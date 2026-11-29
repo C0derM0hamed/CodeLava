@@ -129,6 +129,7 @@ export default async function HomePage({ params }: HomeParams) {
   const visibleSections = sections.filter((s) => isHomeSectionKey(s.sectionKey));
   const hasHero = visibleSections.some((s) => s.sectionKey === "hero");
   const startsWithHero = visibleSections[0]?.sectionKey === "hero";
+  const servicesDefaults = sectionRegistry.home.services.defaults;
   const workDefaults = sectionRegistry.home.work.defaults;
   const ctaDefaults = sectionRegistry.home.cta.defaults;
 
@@ -148,17 +149,28 @@ export default async function HomePage({ params }: HomeParams) {
 
     clients: (copy) => <HomeClientStrip label={copy.eyebrow || t("trustedBy")} clients={clientLogos} />,
 
-    services: (copy) => (
-      <HomeServices
-        eyebrow={copy.eyebrow}
-        title={copy.title || t("exploreServices")}
-        description={copy.description}
-        exploreLabel={t("exploreServices")}
-        moreLabel={t("moreServices")}
-        projectsBadge={(count) => tServices("projectsBadge", { count, formatted: formatNumber(count, locale) })}
-        services={services}
-      />
-    ),
+    services: (copy) => {
+      const customEyebrow =
+        copy.eyebrow && copy.eyebrow !== servicesDefaults.eyebrow[locale] ? copy.eyebrow : undefined;
+      const customTitle =
+        copy.title && copy.title !== servicesDefaults.title[locale] ? copy.title : undefined;
+      return (
+        <HomeServices
+          eyebrow={customEyebrow || t("servicesSection.eyebrow")}
+          title={customTitle || t("servicesSection.title")}
+          description={copy.description || t("servicesSection.description")}
+          exploreLabel={t("servicesSection.cta")}
+          moreLabel={t("moreServices")}
+          highlights={[
+            { icon: "zap", label: t("servicesSection.highlights.faster") },
+            { icon: "layers", label: t("servicesSection.highlights.smarter") },
+            { icon: "target", label: t("servicesSection.highlights.impact") },
+          ]}
+          projectsBadge={(count) => tServices("projectsBadge", { count, formatted: formatNumber(count, locale) })}
+          services={services}
+        />
+      );
+    },
 
     work: (copy) => (
       <HomeFeaturedProject

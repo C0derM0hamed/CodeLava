@@ -96,9 +96,20 @@
     "latestInsights": "أحدث المقالات",
     "startProject": "ابدأ مشروعك",
     "viewWork": "شاهد أعمالنا",
-    "trustedBy": "جهات سعدنا بالعمل معها",
+    "trustedBy": "شركاء نجاح في الخليج وخارجه",
     "exploreServices": "استكشف جميع الخدمات",
     "moreServices": "المزيد من الخدمات",
+    "servicesSection": {
+      "eyebrow": "خدماتنا",
+      "title": "هندسة برمجية\nتنسجم مع طريقة عملك.",
+      "description": "من أول قرار في المنتج إلى الأنظمة التي تدعمه، نبني حول احتياجات فريقك الفعلية.",
+      "cta": "استكشف جميع الخدمات",
+      "highlights": {
+        "faster": "بناء أسرع",
+        "smarter": "توسّع أذكى",
+        "impact": "أثر ملموس"
+      }
+    },
     "viewCaseStudy": "اطّلع على دراسة الحالة",
     "allWork": "جميع المشاريع",
     "projectTechnologies": "التقنيات المستخدمة",

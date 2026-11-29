@@ -96,9 +96,20 @@
     "latestInsights": "Latest insights",
     "startProject": "Start Your Project",
     "viewWork": "View Our Work",
-    "trustedBy": "Teams we’ve had the privilege to build with",
-    "exploreServices": "Explore all services",
+    "trustedBy": "Trusted by teams across the Gulf and beyond",
+    "exploreServices": "Explore All Services",
     "moreServices": "More services",
+    "servicesSection": {
+      "eyebrow": "Our Services",
+      "title": "Engineering for\nthe Way You Work.",
+      "description": "From the first product decision to the systems behind it, we build around the work your team needs to get done.",
+      "cta": "Explore All Services",
+      "highlights": {
+        "faster": "Build Faster",
+        "smarter": "Scale Smarter",
+        "impact": "Create Impact"
+      }
+    },
     "viewCaseStudy": "View case study",
     "allWork": "All projects",
     "projectTechnologies": "Technologies used",
