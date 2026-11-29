@@ -4,7 +4,7 @@ import {
   JetBrains_Mono,
   Readex_Pro,
   IBM_Plex_Sans_Arabic,
-  Bricolage_Grotesque,
+  Poppins,
   Alexandria,
 } from "next/font/google";
 
@@ -13,11 +13,12 @@ export const bodyLatin = Geist({ subsets: ["latin"], variable: "--font-body-lati
 export const code = JetBrains_Mono({ subsets: ["latin"], variable: "--font-code", display: "swap" });
 export const displayArabic = Readex_Pro({ subsets: ["arabic", "latin"], variable: "--font-display-arabic", display: "swap", weight: ["300", "400", "500", "600", "700"] });
 export const bodyArabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], variable: "--font-body-arabic", display: "swap", weight: ["300", "400", "500", "600", "700"] });
-export const heroDisplayLatin = Bricolage_Grotesque({
+export const heroDisplayLatin = Poppins({
   subsets: ["latin"],
   variable: "--font-hero-latin",
   display: "swap",
-  axes: ["opsz"],
+  weight: ["600", "700", "800"],
+  style: ["normal", "italic"],
 });
 export const heroDisplayArabic = Alexandria({
   subsets: ["arabic", "latin"],

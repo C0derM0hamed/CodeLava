@@ -8,6 +8,11 @@
 
 /* 0. Composition stages: Phase A (0 → 0.43 drift & fade) + Phase B (0.80 → 1.00 calm return near logo) */
 .hero-copy-stages {
+  --hero-orange-start: #ff8a1f;
+  --hero-orange-end: #f26a00;
+  --hero-orange-hot: #ffb347;
+  --gradient-hero-accent: linear-gradient(96deg, #ff8a1f 0%, #f26a00 100%);
+  --gradient-hero-cta: linear-gradient(100deg, #ff8a1f 0%, #f26a00 100%);
   display: grid;
   align-items: center;
 }
@@ -18,10 +23,16 @@
 
 .hero-copy-stack {
   --hero-drift-scale: 1;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   max-inline-size: 36rem;
+}
+
+.hero-copy-stack--framed {
+  max-inline-size: 56rem;
+  padding-inline-start: clamp(2.25rem, 1.4rem + 3.3vw, 5.25rem);
 }
 
 .hero-scroll-layer {
@@ -29,11 +40,11 @@
 }
 
 .hero-scroll-layer--eyebrow {
-  margin-block-end: 1.125rem;
+  margin-block-end: 1.05rem;
 }
 
 .hero-scroll-layer--lead {
-  margin-block-end: 1.625rem;
+  margin-block-end: 1.85rem;
 }
 
 .hero-actions {
@@ -43,22 +54,61 @@
   gap: 0.75rem;
 }
 
-/* Phase B — calm, distilled closing composition (only active inside scroll-driven hero stage) */
+.hero-actions--skew {
+  gap: 1.15rem;
+  padding-inline-start: 0.45rem;
+}
+
+/* Angled glowing orange bracket framing the inline-start side of the dark home hero block */
+.hero-frame-bracket {
+  --bracket-flip: 1;
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.08rem;
+  inline-size: clamp(1.85rem, 1.2rem + 3.1vw, 4.9rem);
+  block-size: min(88%, 21.5rem);
+  pointer-events: none;
+  user-select: none;
+  transform: scaleX(var(--bracket-flip));
+  transform-origin: center;
+  filter:
+    drop-shadow(0 0 8px rgba(255, 138, 31, 0.85))
+    drop-shadow(0 0 18px rgba(242, 106, 0, 0.52));
+}
+
+[dir="rtl"] .hero-frame-bracket {
+  --bracket-flip: -1;
+}
+
+.hero-frame-bracket__svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+/* Phase B — cohesive closing composition (only active inside scroll-driven hero stage) */
 .hero-return-stack {
   display: none;
 }
 
 @media (min-width: 640px) {
-  .hero-scroll-layer--eyebrow {
-    margin-block-end: 1.375rem;
+  .hero-copy-stack--framed .hero-scroll-layer--eyebrow {
+    margin-block-end: 1.35rem;
+    padding-inline-start: 0.75rem;
   }
 
   .hero-scroll-layer--lead {
-    margin-block-end: 2.125rem;
+    margin-block-end: 2.35rem;
   }
 
   .hero-actions {
     gap: 1rem;
+  }
+
+  .hero-actions--skew {
+    gap: 1.5rem;
+    padding-inline-start: 0.55rem;
   }
 }
 
@@ -79,6 +129,13 @@
   }
 
   /* Phase A: staggered lift & fade-out so the eruption and code ribbon stay unobstructed */
+  .dl-stage[data-story] .hero-frame-bracket--primary {
+    opacity: calc(1 - var(--hero-t-eyebrow, 0));
+    transform: translate3d(0, calc(var(--hero-t-eyebrow, 0) * -54px * var(--hero-drift-scale)), 0)
+      scaleX(var(--bracket-flip));
+    will-change: transform, opacity;
+  }
+
   .dl-stage[data-story] .hero-scroll-layer--eyebrow {
     opacity: calc(1 - var(--hero-t-eyebrow, 0));
     transform: translate3d(0, calc(var(--hero-t-eyebrow, 0) * -58px * var(--hero-drift-scale)), 0)
@@ -109,26 +166,59 @@
       scale(calc(1 - var(--hero-t-cta, 0) * 0.05));
   }
 
-  /* Phase B: calm closing lockup beside the logo (desktop) or centered under the logo (mobile) */
+  /* Phase B: cohesive closing lockup beside the logo (desktop) or centered under the logo (mobile) */
   .dl-stage[data-story] .hero-return-stack {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    max-inline-size: 30rem;
+    max-inline-size: 42rem;
     align-self: center;
+  }
+
+  .dl-stage[data-story] .hero-return-stack--framed {
+    padding-inline-start: clamp(2.1rem, 1.25rem + 2.7vw, 4.35rem);
+  }
+
+  .dl-stage[data-story] .hero-frame-bracket--return {
+    inset-block-start: 0.06rem;
+    inline-size: clamp(1.7rem, 1rem + 2.35vw, 3.85rem);
+    block-size: min(86%, 15rem);
+    opacity: var(--hero-return-rule, 0);
+    transform: translate3d(0, calc((1 - var(--hero-return-rule, 0)) * 12px), 0)
+      scaleX(var(--bracket-flip));
+    will-change: transform, opacity;
+  }
+
+  .dl-stage[data-story] .hero-return-eyebrow {
+    margin-block-end: 1rem;
+    padding-inline-start: 0.5rem;
+    opacity: var(--hero-return-rule, 0);
+    transform: translate3d(0, calc((1 - var(--hero-return-rule, 0)) * 10px), 0);
+    will-change: transform, opacity;
+  }
+
+  .dl-stage[data-story] .hero-return-streak {
+    transform-origin: left center;
+    transform: scaleX(var(--hero-return-rule, 0));
+    will-change: transform;
+  }
+
+  .dl-stage[data-story][dir="rtl"] .hero-return-streak {
+    transform-origin: right center;
   }
 
   .dl-stage[data-story] .hero-return-rule {
     display: block;
-    inline-size: 3.25rem;
+    inline-size: 3.5rem;
     block-size: 2px;
     border-radius: var(--radius-pill);
-    background: var(--gradient-lava);
+    background: var(--gradient-hero-accent);
     margin-block-end: 1.25rem;
     transform-origin: left center;
     opacity: var(--hero-return-rule, 0);
     transform: scaleX(var(--hero-return-rule, 0));
-    box-shadow: 0 0 14px color-mix(in oklab, var(--lava-500) 48%, transparent);
+    box-shadow: 0 0 14px color-mix(in oklab, var(--hero-orange-start) 55%, transparent);
     will-change: transform, opacity;
   }
 
@@ -138,32 +228,33 @@
 
   .dl-stage[data-story] .hero-return-title {
     font-family: var(--font-hero-display);
-    font-size: clamp(1.75rem, 1.15rem + 1.55vw, 2.75rem);
-    font-weight: 500;
-    line-height: 1.12;
-    letter-spacing: -0.024em;
-    font-optical-sizing: auto;
-    font-variation-settings: "opsz" 48;
+    font-size: clamp(1.75rem, 1rem + 1.6vw, 2.85rem);
+    font-weight: 800;
+    font-style: italic;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
     font-feature-settings: "kern" 1, "liga" 1;
-    text-wrap: balance;
     margin-block-end: 1.75rem;
+    filter: drop-shadow(0 8px 26px color-mix(in oklab, var(--obsidian-950) 68%, transparent));
   }
 
-  .dl-stage[data-story] .hero-return-title .hero-word--accent-dark {
-    font-weight: 600;
+  .dl-stage[data-story] .hero-return-title .hero-word {
+    padding-inline-end: 0.1em;
+    margin-inline-end: -0.1em;
   }
 
   .dl-stage[data-story][dir="rtl"] .hero-return-title {
-    font-size: clamp(1.625rem, 1.05rem + 1.38vw, 2.48rem);
-    font-weight: 500;
-    line-height: 1.44;
+    font-size: clamp(1.6rem, 1rem + 1.4vw, 2.55rem);
+    font-weight: 800;
+    font-style: normal;
+    line-height: 1.36;
     letter-spacing: 0;
-    font-variation-settings: normal;
     font-feature-settings: "kern" 1, "liga" 1, "mark" 1, "mkmk" 1;
   }
 
-  .dl-stage[data-story][dir="rtl"] .hero-return-title .hero-word--accent-dark {
-    font-weight: 600;
+  .dl-stage[data-story][dir="rtl"] .hero-return-title .hero-word {
+    padding-inline-end: 0;
+    margin-inline-end: 0;
   }
 
   /* Word-by-word scroll-staggered reveal (pure reversible CSS smoothstep per word) */
@@ -185,7 +276,7 @@
 
   .dl-stage[data-story] .hero-return-word.hero-word--accent-dark {
     filter: blur(calc((1 - var(--w)) * 3.5px))
-      drop-shadow(0 8px 24px color-mix(in oklab, var(--lava-500) 28%, transparent));
+      drop-shadow(0 0 18px color-mix(in oklab, var(--hero-orange-start) 34%, transparent));
   }
 
   .dl-stage[data-story] .hero-return-actions {
@@ -196,13 +287,24 @@
 
   /* Mobile (<= 900px): center Phase B cleanly underneath the CodeLava logo in the lower stage */
   @media (max-width: 900px) {
-    .dl-stage[data-story] .hero-return-stack {
+    .dl-stage[data-story] .hero-return-stack,
+    .dl-stage[data-story] .hero-return-stack--framed {
+      padding-inline-start: 0;
       align-items: center;
       text-align: center;
       justify-self: center;
       align-self: end;
-      max-inline-size: 23rem;
+      max-inline-size: 24rem;
       padding-block-end: clamp(3.5rem, 8svh, 5rem);
+    }
+
+    .dl-stage[data-story] .hero-frame-bracket--return {
+      display: none;
+    }
+
+    .dl-stage[data-story] .hero-return-eyebrow {
+      justify-content: center;
+      margin-block-end: 0.85rem;
     }
 
     .dl-stage[data-story] .hero-return-rule,
@@ -212,22 +314,140 @@
     }
 
     .dl-stage[data-story] .hero-return-title {
-      font-size: clamp(1.55rem, 1.15rem + 2vw, 2.05rem);
+      font-size: clamp(1.55rem, 1.15rem + 2.1vw, 2.15rem);
       margin-block-end: 1.35rem;
     }
 
     .dl-stage[data-story][dir="rtl"] .hero-return-title {
-      font-size: clamp(1.48rem, 1.12rem + 1.8vw, 1.92rem);
-      line-height: 1.46;
+      font-size: clamp(1.48rem, 1.12rem + 1.8vw, 1.98rem);
+      line-height: 1.44;
     }
 
     .dl-stage[data-story] .hero-return-actions {
       justify-content: center;
+      padding-inline-start: 0;
     }
   }
 }
 
-/* 1. Eyebrow — precision frosted-glass technical chip with hairline gradient border & `</>` glyph */
+/* 1a. Dark home hero editorial eyebrow — wide-tracked uppercase + hairline ending in glowing orange streak */
+.hero-eyebrow-editorial {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.625rem, 0.45rem + 0.55vw, 1.15rem);
+  max-inline-size: 100%;
+}
+
+.hero-eyebrow-editorial__label {
+  font-family: var(--font-sans);
+  font-size: clamp(0.65rem, 0.6rem + 0.18vw, 0.8125rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--pearl-50) 86%, var(--ink-200));
+  text-shadow: 0 2px 12px color-mix(in oklab, var(--obsidian-950) 75%, transparent);
+  white-space: nowrap;
+}
+
+.hero-eyebrow-editorial__streak {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 1 auto;
+  inline-size: clamp(3.5rem, 2.5rem + 6vw, 9.5rem);
+  min-inline-size: 2.5rem;
+  block-size: 14px;
+}
+
+.hero-eyebrow-editorial__streak::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  block-size: 1px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.24) 68%,
+    #ff8a1f 100%
+  );
+}
+
+.hero-eyebrow-editorial__streak::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 0;
+  top: 50%;
+  inline-size: clamp(1.65rem, 1.25rem + 1.25vw, 2.85rem);
+  block-size: 3px;
+  border-radius: var(--radius-pill);
+  transform: translateY(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #ff8a1f 26%,
+    #ffb347 64%,
+    #fff4e0 84%,
+    #f26a00 100%
+  );
+  box-shadow:
+    0 0 10px 2px rgba(255, 138, 31, 0.92),
+    0 0 22px 4px rgba(242, 106, 0, 0.72);
+}
+
+[dir="rtl"] .hero-eyebrow-editorial__streak::before {
+  background: linear-gradient(
+    270deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.24) 68%,
+    #ff8a1f 100%
+  );
+}
+
+[dir="rtl"] .hero-eyebrow-editorial__streak::after {
+  background: linear-gradient(
+    270deg,
+    transparent 0%,
+    #ff8a1f 26%,
+    #ffb347 64%,
+    #fff4e0 84%,
+    #f26a00 100%
+  );
+}
+
+:is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .hero-eyebrow-editorial__label {
+  font-family: var(--font-hero-display);
+  font-size: clamp(0.8125rem, 0.78rem + 0.14vw, 0.9375rem);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.5;
+}
+
+@media (max-width: 479.98px) {
+  .hero-eyebrow-editorial {
+    gap: 0.5rem;
+  }
+
+  .hero-eyebrow-editorial__label {
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+  }
+
+  :is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .hero-eyebrow-editorial__label {
+    font-size: 0.8rem;
+    letter-spacing: 0;
+  }
+
+  .hero-eyebrow-editorial__streak {
+    inline-size: 2.35rem;
+    min-inline-size: 1.5rem;
+  }
+}
+
+/* 1b. Light-tone eyebrow chip (used on daylight pages such as /about) */
 .hero-eyebrow {
   position: relative;
   isolation: isolate;
@@ -239,13 +459,13 @@
   padding-block: 0.425rem;
   padding-inline: 0.85rem 1rem;
   border-radius: var(--radius-pill);
-  background: color-mix(in oklab, var(--obsidian-950) 58%, transparent);
+  background: var(--surface-glass);
   backdrop-filter: blur(18px) saturate(165%);
   -webkit-backdrop-filter: blur(18px) saturate(165%);
-  color: var(--ash-50);
+  color: var(--text);
   box-shadow:
-    inset 0 1px 0 color-mix(in oklab, var(--ash-50) 15%, transparent),
-    0 12px 30px -14px color-mix(in oklab, var(--obsidian-950) 85%, transparent);
+    inset 0 1px 0 var(--pearl-50),
+    var(--shadow-xs);
 }
 
 .hero-eyebrow::before {
@@ -257,10 +477,9 @@
   pointer-events: none;
   background: linear-gradient(
     115deg,
-    color-mix(in oklab, var(--lava-300) 54%, transparent) 0%,
-    color-mix(in oklab, var(--ash-50) 22%, transparent) 38%,
-    color-mix(in oklab, var(--ash-50) 8%, transparent) 72%,
-    color-mix(in oklab, var(--lava-500) 34%, transparent) 100%
+    color-mix(in oklab, var(--lava-500) 45%, transparent) 0%,
+    color-mix(in oklab, var(--ink-900) 14%, transparent) 45%,
+    color-mix(in oklab, var(--ink-900) 8%, transparent) 100%
   );
   -webkit-mask:
     linear-gradient(var(--pearl-50) 0 0) content-box,
@@ -272,74 +491,14 @@
   mask-composite: exclude;
 }
 
-.hero-eyebrow::after {
-  content: "";
-  position: absolute;
-  inset-block: -40%;
-  left: -60%;
-  inline-size: 46%;
-  pointer-events: none;
-  background: linear-gradient(
-    105deg,
-    transparent 0%,
-    color-mix(in oklab, var(--ash-50) 14%, transparent) 50%,
-    transparent 100%
-  );
-  transform: translate3d(-120%, 0, 0) skewX(-18deg);
-  opacity: 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-eyebrow::after {
-    animation: hero-chip-shimmer 7.5s var(--ease-out-expo) 1.6s infinite;
-  }
-}
-
-@keyframes hero-chip-shimmer {
-  0%, 76% {
-    transform: translate3d(-120%, 0, 0) skewX(-18deg);
-    opacity: 0;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(520%, 0, 0) skewX(-18deg);
-    opacity: 0;
-  }
-}
-
-.hero-eyebrow[data-tone="light"] {
-  background: var(--surface-glass);
-  color: var(--text);
-  box-shadow:
-    inset 0 1px 0 var(--pearl-50),
-    var(--shadow-xs);
-}
-
-.hero-eyebrow[data-tone="light"]::before {
-  background: linear-gradient(
-    115deg,
-    color-mix(in oklab, var(--lava-500) 45%, transparent) 0%,
-    color-mix(in oklab, var(--ink-900) 14%, transparent) 45%,
-    color-mix(in oklab, var(--ink-900) 8%, transparent) 100%
-  );
-}
-
 .hero-eyebrow__code {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;
-  color: var(--lava-300);
-  text-shadow: 0 0 14px color-mix(in oklab, var(--lava-500) 50%, transparent);
-  flex: none;
-}
-
-.hero-eyebrow[data-tone="light"] .hero-eyebrow__code {
   color: var(--accent-text);
-  text-shadow: none;
+  flex: none;
 }
 
 .hero-eyebrow__label {
@@ -349,14 +508,10 @@
   line-height: 1.2;
   letter-spacing: 0.105em;
   text-transform: uppercase;
-  color: color-mix(in oklab, var(--ash-50) 96%, transparent);
+  color: var(--text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.hero-eyebrow[data-tone="light"] .hero-eyebrow__label {
-  color: var(--text);
 }
 
 :is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .hero-eyebrow {
@@ -399,38 +554,59 @@
   }
 }
 
-/* 2. Editorial display typography (Bricolage Grotesque Latin + Alexandria Arabic) + split-word entrance */
+/* 2. Editorial display typography (Poppins heavy italic Latin + Alexandria upright bold Arabic) + split-word entrance */
 .home-hero-title {
   font-family: var(--font-hero-display);
-  font-size: clamp(2.4rem, 1.45rem + 2.75vw, 4.3rem);
-  font-weight: 700;
-  line-height: 1.01;
-  letter-spacing: -0.036em;
-  font-optical-sizing: auto;
-  font-variation-settings: "opsz" 72;
+  font-size: clamp(2.15rem, 1.1rem + 2.85vw, 4.45rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
   font-feature-settings: "kern" 1, "liga" 1;
-  text-wrap: balance;
   margin-block-end: 1.25rem;
+}
+
+.home-hero-title--dark {
+  font-style: italic;
+  filter: drop-shadow(0 10px 28px color-mix(in oklab, var(--obsidian-950) 68%, transparent));
+}
+
+.home-hero-title--light {
+  font-size: clamp(2.35rem, 1.4rem + 2.6vw, 4.1rem);
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 @media (min-width: 640px) {
   .home-hero-title {
-    margin-block-end: 1.5rem;
+    margin-block-end: 1.45rem;
   }
 }
 
+@media (min-width: 1024px) {
+  .home-hero-title--dark .hero-scroll-layer--line1,
+  .home-hero-title--dark .hero-scroll-layer--line2,
+  .dl-stage[data-story] .hero-return-title > span {
+    white-space: nowrap;
+  }
+}
+
+/* Arabic: upright bold geometric Alexandria — never italic/skewed so connected glyphs stay crisp */
 :is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .home-hero-title {
   font-family: var(--font-hero-display);
-  font-size: clamp(2.15rem, 1.3rem + 2.4vw, 3.8rem);
-  font-weight: 700;
-  line-height: 1.36;
+  font-size: clamp(1.95rem, 1.05rem + 2.4vw, 3.85rem);
+  font-weight: 800;
+  font-style: normal;
+  line-height: 1.3;
   letter-spacing: 0;
-  font-variation-settings: normal;
   font-feature-settings: "kern" 1, "liga" 1, "mark" 1, "mkmk" 1;
 }
 
-.home-hero-title--dark {
-  filter: drop-shadow(0 10px 30px color-mix(in oklab, var(--obsidian-950) 70%, transparent));
+:is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .home-hero-title--light {
+  font-size: clamp(2.1rem, 1.25rem + 2.3vw, 3.65rem);
+  font-weight: 700;
+  line-height: 1.36;
 }
 
 .hero-word-clip {
@@ -451,17 +627,25 @@
   will-change: transform, opacity;
 }
 
-/* Preserve full vertical headroom for Arabic harakat/diacritics (e.g. تُبنى) inside gradient-clipped text */
+/* Prevent italic overhang clipping on the right edge of gradient-clipped Latin words */
+.home-hero-title--dark .hero-word {
+  padding-inline-end: 0.1em;
+  margin-inline-end: -0.1em;
+}
+
+/* Preserve full vertical headroom for Arabic harakat/diacritics inside gradient-clipped text */
 :is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .hero-word {
   padding-block: 0.16em;
   margin-block: -0.16em;
+  padding-inline-end: 0;
+  margin-inline-end: 0;
 }
 
 .hero-word--base-dark {
   background-image: linear-gradient(
     180deg,
-    var(--pearl-50) 18%,
-    color-mix(in oklab, var(--ash-200) 90%, var(--lava-100)) 100%
+    var(--pearl-50) 24%,
+    color-mix(in oklab, var(--pearl-50) 88%, var(--ink-100)) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -473,17 +657,13 @@
 }
 
 .hero-word--accent-dark {
-  background-image: linear-gradient(
-    168deg,
-    var(--lava-100) 0%,
-    var(--ember) 18%,
-    var(--lava-400) 56%,
-    var(--lava-500) 100%
-  );
+  background-image: linear-gradient(96deg, var(--hero-orange-start, #ff8a1f) 0%, var(--hero-orange-end, #f26a00) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 8px 26px color-mix(in oklab, var(--lava-500) 30%, transparent));
+  filter:
+    drop-shadow(0 0 22px rgba(255, 138, 31, 0.36))
+    drop-shadow(0 8px 22px rgba(7, 6, 10, 0.55));
 }
 
 .hero-word--accent-light {
@@ -513,21 +693,23 @@
 
 .hero-lead {
   font-family: var(--font-sans);
-  font-size: clamp(0.985rem, 0.92rem + 0.22vw, 1.125rem);
+  font-size: clamp(0.9375rem, 0.88rem + 0.22vw, 1.075rem);
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.62;
   max-inline-size: 46ch;
   text-wrap: pretty;
   color: var(--text-muted);
 }
 
 .hero-lead[data-tone="dark"] {
-  color: color-mix(in oklab, var(--ash-50) 86%, var(--ash-200));
+  font-weight: 300;
+  color: color-mix(in oklab, var(--pearl-50) 76%, var(--ink-300));
   text-shadow: 0 2px 16px color-mix(in oklab, var(--obsidian-950) 78%, transparent);
 }
 
 :is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .hero-lead {
-  line-height: 1.86;
+  font-weight: 400;
+  line-height: 1.84;
   max-inline-size: 42ch;
   letter-spacing: 0;
 }
@@ -536,27 +718,19 @@
 .hero-cta {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.875rem;
-  min-block-size: 3.25rem;
-  padding-block: 0.375rem;
-  padding-inline: 1.5rem 0.5rem;
-  border-radius: var(--radius-pill);
   font-family: var(--font-sans);
   font-size: 0.9375rem;
   font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.008em;
+  line-height: 1.15;
+  letter-spacing: -0.006em;
   white-space: nowrap;
   user-select: none;
   text-decoration: none;
   transition:
     transform 340ms var(--ease-out-expo),
-    box-shadow 340ms var(--ease-out-expo),
-    background-color 300ms var(--ease-out-expo),
     color 260ms var(--ease-out-expo);
 }
 
@@ -567,7 +741,7 @@
 
 .hero-cta:focus-visible {
   outline: 2px solid var(--focus);
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
 
 .hero-cta:hover {
@@ -584,27 +758,112 @@
   z-index: 1;
 }
 
-/* Primary CTA — layered molten fill, inner specular bevel, hover glow & circular arrow well */
-.hero-cta--primary {
-  background-image: var(--gradient-cta);
-  color: var(--on-accent);
-  box-shadow:
-    inset 0 1px 0 color-mix(in oklab, var(--lava-100) 48%, transparent),
-    inset 0 -1px 0 color-mix(in oklab, var(--lava-900) 58%, transparent),
-    0 0 0 1px color-mix(in oklab, var(--lava-400) 42%, transparent),
-    0 12px 30px -10px color-mix(in oklab, var(--lava-600) 68%, transparent),
-    0 4px 12px -4px color-mix(in oklab, var(--obsidian-950) 55%, transparent);
+/* 3a. Dark home hero skewed parallelogram CTAs (skew on plate only — text stays crisp & upright) */
+.hero-cta--skew {
+  overflow: visible;
+  min-block-size: 3.75rem;
+  padding-block: 0.6rem;
+  padding-inline: 2.3rem;
+  font-size: 1.02rem;
+  color: var(--pearl-50);
 }
 
-.hero-cta--primary:hover {
-  box-shadow:
-    inset 0 1px 0 color-mix(in oklab, var(--lava-100) 68%, transparent),
-    inset 0 -1px 0 color-mix(in oklab, var(--lava-900) 50%, transparent),
-    0 0 0 1px color-mix(in oklab, var(--lava-300) 65%, transparent),
-    0 18px 40px -8px color-mix(in oklab, var(--lava-500) 72%, transparent),
-    0 6px 18px -4px color-mix(in oklab, var(--obsidian-950) 60%, transparent);
+.hero-cta--skew.hero-cta--primary {
+  font-weight: 700;
 }
 
+.hero-cta__plate {
+  --cta-skew: -14deg;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  pointer-events: none;
+  transform: skewX(var(--cta-skew));
+  transition:
+    box-shadow 340ms var(--ease-out-expo),
+    border-color 280ms var(--ease-out-expo),
+    background-color 280ms var(--ease-out-expo),
+    filter 280ms var(--ease-out-expo);
+}
+
+[dir="rtl"] .hero-cta__plate {
+  --cta-skew: 14deg;
+}
+
+.hero-cta__content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+.hero-cta--skew.hero-cta--primary .hero-cta__plate {
+  background: linear-gradient(100deg, var(--hero-orange-start, #ff8a1f) 0%, var(--hero-orange-end, #f26a00) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -3px 10px rgba(255, 210, 130, 0.52),
+    0 0 28px 0 rgba(255, 138, 31, 0.65),
+    0 12px 32px -4px rgba(242, 106, 0, 0.78);
+}
+
+.hero-cta--skew.hero-cta--primary:hover .hero-cta__plate {
+  filter: brightness(1.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -3px 12px rgba(255, 224, 155, 0.68),
+    0 0 38px 2px rgba(255, 138, 31, 0.78),
+    0 16px 38px -4px rgba(242, 106, 0, 0.86);
+}
+
+.hero-cta--skew.hero-cta--secondary .hero-cta__plate {
+  background: rgba(10, 12, 22, 0.28);
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  border: 1.25px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 10px 26px -14px rgba(7, 6, 10, 0.82);
+}
+
+.hero-cta--skew.hero-cta--secondary:hover .hero-cta__plate {
+  background: rgba(18, 17, 23, 0.52);
+  border-color: #ffffff;
+  box-shadow:
+    0 0 24px -4px rgba(255, 138, 31, 0.44),
+    0 12px 28px -12px rgba(7, 6, 10, 0.85);
+}
+
+.hero-cta__arrow-slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+  overflow: hidden;
+  flex: none;
+}
+
+.hero-cta__play {
+  display: inline-grid;
+  place-items: center;
+  color: var(--pearl-50);
+  transition:
+    transform 280ms var(--ease-out-expo),
+    color 260ms var(--ease-out-expo);
+}
+
+.hero-cta--skew.hero-cta--secondary:hover .hero-cta__play {
+  transform: translateX(2px);
+  color: var(--hero-orange-hot);
+}
+
+[dir="rtl"] .hero-cta--skew.hero-cta--secondary:hover .hero-cta__play {
+  transform: translateX(-2px);
+}
+
+/* Primary hover sheen */
 .hero-cta__sheen {
   position: absolute;
   inset: 0;
@@ -627,7 +886,7 @@
   background: linear-gradient(
     105deg,
     transparent 0%,
-    color-mix(in oklab, var(--lava-100) 32%, transparent) 50%,
+    color-mix(in oklab, var(--lava-100) 34%, transparent) 50%,
     transparent 100%
   );
   opacity: 0;
@@ -651,7 +910,42 @@
   transform: translate3d(-380%, 0, 0) skewX(20deg);
 }
 
-.hero-cta--primary .hero-cta__well {
+/* 3b. Light-tone pill CTAs (used on daylight pages such as /about) */
+.hero-cta--pill {
+  overflow: hidden;
+  gap: 0.875rem;
+  min-block-size: 3.25rem;
+  padding-block: 0.375rem;
+  padding-inline: 1.5rem 0.5rem;
+  border-radius: var(--radius-pill);
+  transition:
+    transform 340ms var(--ease-out-expo),
+    box-shadow 340ms var(--ease-out-expo),
+    background-color 300ms var(--ease-out-expo),
+    color 260ms var(--ease-out-expo);
+}
+
+.hero-cta--pill.hero-cta--primary {
+  background-image: var(--gradient-cta);
+  color: var(--on-accent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--lava-100) 48%, transparent),
+    inset 0 -1px 0 color-mix(in oklab, var(--lava-900) 58%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--lava-400) 42%, transparent),
+    0 12px 30px -10px color-mix(in oklab, var(--lava-600) 68%, transparent),
+    0 4px 12px -4px color-mix(in oklab, var(--obsidian-950) 55%, transparent);
+}
+
+.hero-cta--pill.hero-cta--primary:hover {
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--lava-100) 68%, transparent),
+    inset 0 -1px 0 color-mix(in oklab, var(--lava-900) 50%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--lava-300) 65%, transparent),
+    0 18px 40px -8px color-mix(in oklab, var(--lava-500) 72%, transparent),
+    0 6px 18px -4px color-mix(in oklab, var(--obsidian-950) 60%, transparent);
+}
+
+.hero-cta--pill.hero-cta--primary .hero-cta__well {
   inline-size: 2.25rem;
   block-size: 2.25rem;
   background: color-mix(in oklab, var(--obsidian-950) 24%, transparent);
@@ -660,23 +954,15 @@
   color: var(--on-accent);
 }
 
-.hero-cta--primary:hover .hero-cta__well {
-  background: color-mix(in oklab, var(--obsidian-950) 14%, var(--pearl-50) 14%);
-  border-color: color-mix(in oklab, var(--lava-100) 42%, transparent);
-}
-
-/* Secondary CTA — frosted obsidian glass with directional hairline gradient border */
-.hero-cta--secondary {
-  background: color-mix(in oklab, var(--obsidian-950) 46%, transparent);
-  backdrop-filter: blur(18px) saturate(165%);
-  -webkit-backdrop-filter: blur(18px) saturate(165%);
-  color: var(--ash-50);
+.hero-cta--pill.hero-cta--secondary {
+  background: color-mix(in oklab, var(--pearl-50) 88%, transparent);
+  color: var(--text);
   box-shadow:
-    inset 0 1px 0 color-mix(in oklab, var(--ash-50) 16%, transparent),
-    0 12px 28px -14px color-mix(in oklab, var(--obsidian-950) 80%, transparent);
+    inset 0 1px 0 var(--pearl-50),
+    var(--shadow-xs);
 }
 
-.hero-cta--secondary::before {
+.hero-cta--pill.hero-cta--secondary::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -685,9 +971,9 @@
   pointer-events: none;
   background: linear-gradient(
     130deg,
-    color-mix(in oklab, var(--ash-50) 36%, transparent) 0%,
-    color-mix(in oklab, var(--ash-50) 12%, transparent) 46%,
-    color-mix(in oklab, var(--lava-400) 34%, transparent) 100%
+    color-mix(in oklab, var(--ink-900) 18%, transparent) 0%,
+    color-mix(in oklab, var(--ink-900) 10%, transparent) 55%,
+    color-mix(in oklab, var(--lava-500) 34%, transparent) 100%
   );
   -webkit-mask:
     linear-gradient(var(--pearl-50) 0 0) content-box,
@@ -697,78 +983,28 @@
     linear-gradient(var(--pearl-50) 0 0) content-box,
     linear-gradient(var(--pearl-50) 0 0);
   mask-composite: exclude;
-  transition: opacity 280ms var(--ease-out-expo);
 }
 
-.hero-cta--secondary:hover {
-  background: color-mix(in oklab, var(--obsidian-900) 64%, var(--lava-900) 14%);
-  color: var(--pearl-50);
-  box-shadow:
-    inset 0 1px 0 color-mix(in oklab, var(--lava-100) 28%, transparent),
-    0 16px 34px -14px color-mix(in oklab, var(--obsidian-950) 88%, transparent),
-    0 0 24px -8px color-mix(in oklab, var(--lava-500) 32%, transparent);
-}
-
-.hero-cta--secondary:hover::before {
-  background: linear-gradient(
-    130deg,
-    color-mix(in oklab, var(--lava-300) 62%, transparent) 0%,
-    color-mix(in oklab, var(--ash-50) 24%, transparent) 48%,
-    color-mix(in oklab, var(--lava-400) 56%, transparent) 100%
-  );
-}
-
-.hero-cta--secondary .hero-cta__well {
-  inline-size: 2.125rem;
-  block-size: 2.125rem;
-  background: color-mix(in oklab, var(--ash-50) 7%, transparent);
-  border: 1px solid color-mix(in oklab, var(--ash-50) 16%, transparent);
-  color: var(--ash-200);
-}
-
-.hero-cta--secondary:hover .hero-cta__well {
-  background: color-mix(in oklab, var(--lava-500) 18%, transparent);
-  border-color: color-mix(in oklab, var(--lava-300) 50%, transparent);
-  color: var(--lava-100);
-}
-
-/* Secondary CTA light-surface adaptation (e.g. /about) */
-.hero-cta--secondary[data-tone="light"] {
-  background: color-mix(in oklab, var(--pearl-50) 88%, transparent);
-  color: var(--text);
-  box-shadow:
-    inset 0 1px 0 var(--pearl-50),
-    var(--shadow-xs);
-}
-
-.hero-cta--secondary[data-tone="light"]::before {
-  background: linear-gradient(
-    130deg,
-    color-mix(in oklab, var(--ink-900) 18%, transparent) 0%,
-    color-mix(in oklab, var(--ink-900) 10%, transparent) 55%,
-    color-mix(in oklab, var(--lava-500) 34%, transparent) 100%
-  );
-}
-
-.hero-cta--secondary[data-tone="light"]:hover {
+.hero-cta--pill.hero-cta--secondary:hover {
   background: var(--pearl-50);
   color: var(--text);
   box-shadow: var(--shadow-card);
 }
 
-.hero-cta--secondary[data-tone="light"] .hero-cta__well {
+.hero-cta--pill.hero-cta--secondary .hero-cta__well {
+  inline-size: 2.125rem;
+  block-size: 2.125rem;
   background: var(--accent-soft);
-  border-color: var(--line-lava);
+  border: 1px solid var(--line-lava);
   color: var(--accent-text);
 }
 
-.hero-cta--secondary[data-tone="light"]:hover .hero-cta__well {
+.hero-cta--pill.hero-cta--secondary:hover .hero-cta__well {
   background: var(--accent-soft-strong);
   border-color: var(--line-lava-strong);
-  color: var(--accent-text);
 }
 
-/* Circular sliding icon well */
+/* Shared sliding arrow mechanics */
 .hero-cta__well {
   position: relative;
   z-index: 1;
@@ -825,30 +1061,47 @@
     gap: 0.625rem;
   }
 
-  .hero-cta {
+  .hero-actions--skew {
+    gap: 0.85rem;
+    padding-inline-start: 0.35rem;
+  }
+
+  .hero-cta--skew {
+    min-block-size: 3.1rem;
+    padding-inline: 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .hero-cta--pill {
     min-block-size: 2.875rem;
     padding-inline: 0.95rem 0.35rem;
     gap: 0.5rem;
     font-size: 0.84rem;
   }
 
-  .hero-cta--primary .hero-cta__well,
-  .hero-cta--secondary .hero-cta__well {
+  .hero-cta--pill .hero-cta__well {
     inline-size: 1.85rem;
     block-size: 1.85rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-eyebrow::after,
   .hero-word {
     animation: none;
   }
 
-  .dl-stage .hero-scroll-layer {
+  .dl-stage .hero-scroll-layer,
+  .dl-stage .hero-frame-bracket--primary {
     opacity: 1;
-    transform: none;
     filter: none;
+  }
+
+  .dl-stage .hero-scroll-layer {
+    transform: none;
+  }
+
+  .dl-stage .hero-frame-bracket--primary {
+    transform: scaleX(var(--bracket-flip));
   }
 
   .dl-stage .hero-return-stack {

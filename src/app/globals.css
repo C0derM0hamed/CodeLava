@@ -126,6 +126,12 @@
   --gradient-lava-wordmark-deep: linear-gradient(100deg, #ea6010 0%, #d9520e 55%, #c2410a 100%);
   --gradient-lava-wordmark-bright: linear-gradient(100deg, #ff9a3c 0%, #ff7a1a 45%, #f25a0c 100%);
   --gradient-lava-wordmark: var(--gradient-lava-wordmark-deep);
+  /* Home hero orange accent scale (#ff8a1f → #f26a00) */
+  --hero-orange-start: #ff8a1f;
+  --hero-orange-end: #f26a00;
+  --hero-orange-hot: #ffb347;
+  --gradient-hero-accent: linear-gradient(96deg, var(--hero-orange-start) 0%, var(--hero-orange-end) 100%);
+  --gradient-hero-cta: linear-gradient(100deg, var(--hero-orange-start) 0%, var(--hero-orange-end) 100%);
   /* Heat seam — on light it is a clean warm filament (no dark lava-900 stops that read as mud). */
   --gradient-heat-seam: linear-gradient(
     90deg,

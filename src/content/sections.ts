@@ -49,13 +49,13 @@ export const sectionRegistry = {
   home: {
     hero: section("Home hero", {
       ...block(
-        copy("Software & Applied AI", "البرمجيات والذكاء الاصطناعي"),
-        copy("Digital products,\nengineered to last.", "منتجات رقمية\nتُبنى لتدوم."),
-        copy("CodeLava designs and builds custom software, digital platforms, and applied AI shaped around the way your business runs.",
-          "في CodeLava نصمّم ونطوّر برمجيات مخصّصة ومنصّات رقمية وحلول ذكاء اصطناعي تنسجم مع أسلوب عملك وتنمو معه."),
+        copy("Software & AI Solutions", "حلول البرمجيات والذكاء الاصطناعي"),
+        copy("We Turn Ideas Into\nReal Digital Products.", "نحوّل الأفكار إلى\nمنتجات رقمية حقيقية."),
+        copy("CodeLava designs and engineers digital products, custom software and AI solutions around the way your business works.",
+          "تصمّم CodeLava وتطوّر منتجات رقمية وبرمجيات مخصّصة وحلول ذكاء اصطناعي تنسجم مع أسلوب عملك."),
       ),
-      ctaLabel: copy("Start your project", "ابدأ مشروعك"),
-      secondaryCtaLabel: copy("View our work", "استعرض أعمالنا"),
+      ctaLabel: copy("Start Your Project", "ابدأ مشروعك"),
+      secondaryCtaLabel: copy("View Our Work", "شاهد أعمالنا"),
     }),
     clients: section("Client logos", {
       eyebrow: copy("Trusted by teams across the Gulf and beyond", "شركاء نجاح في الخليج وخارجه"),
