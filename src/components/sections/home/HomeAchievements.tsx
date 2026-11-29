@@ -2,34 +2,42 @@ import { cn } from "@/components/ui/cn";
 import { Counter } from "@/experience/fx/Counter";
 import { StepIcon } from "@/components/sections/process/step-icon";
 import type { AppLocale } from "@/i18n/routing";
+import { formatNumber } from "@/lib/i18n-content";
 import type { Achievement } from "@/server/queries/types";
+import { SilkContourArt } from "./HomePrimitives";
 import { parseStat } from "./utils";
+import "./home-sections.css";
 
 const FALLBACK_ICONS = ["Rocket", "Users", "Trophy", "Globe"];
 
 function StatValue({ item, locale }: { item: Achievement; locale: AppLocale }) {
   const parsed = parseStat(item.value);
   return (
-    <span dir="ltr" className="inline-block tabular-nums">
+    <span dir="ltr" className="inline-flex items-baseline tabular-nums">
       {parsed ? (
         <Counter
           value={parsed.value}
           decimals={parsed.decimals}
           prefix={item.prefix ?? ""}
-          suffix={item.suffix ?? ""}
+          suffix=""
           locale={locale}
         />
       ) : (
-        `${item.prefix ?? ""}${item.value}${item.suffix ?? ""}`
+        <span>{`${item.prefix ?? ""}${item.value}`}</span>
       )}
+      {item.suffix ? (
+        <span className="bg-[linear-gradient(96deg,#ff8a1f_0%,#f25500_100%)] bg-clip-text text-transparent">
+          {item.suffix}
+        </span>
+      ) : null}
     </span>
   );
 }
 
 /**
- * The reference's achievements card: one white card, 2×2 grid with hairline dividers,
- * orange line icon + big number + small label. DB achievements only; nothing when empty.
- * `layout="row"` lays the same items out in a single row (About page).
+ * Volcanic porcelain KPI cards: soft elevated cards with warm silk contour,
+ * glowing orange icon tiles, mono corner index, animated tabular numerals,
+ * and a molten top hover rim. Supports both `row` (4-up ribbon) and `grid` (2×2).
  */
 export function AchievementsCard({
   achievements,
@@ -53,61 +61,63 @@ export function AchievementsCard({
   const row = layout === "row";
 
   return (
-    <div className={cn("overflow-hidden rounded-[var(--radius-lg)] border border-line bg-surface shadow-card", className)}>
-      <dl
-        aria-label={label}
-        className={cn(
-          "grid gap-px bg-line",
-          row
-            ? items.length > 3
+    <dl
+      aria-label={label}
+      className={cn(
+        "hs-stats-grid",
+        row
+          ? items.length > 3
+            ? "grid-cols-2 lg:grid-cols-4"
+            : items.length === 3
+              ? "grid-cols-1 sm:grid-cols-3"
+              : items.length === 2
+                ? "grid-cols-2"
+                : "grid-cols-1"
+          : items.length === 1
+            ? "grid-cols-1"
+            : responsiveRowOnLg && items.length === 4
               ? "grid-cols-2 lg:grid-cols-4"
-              : items.length === 3
-                ? "grid-cols-1 sm:grid-cols-3"
-                : items.length === 2
-                  ? "grid-cols-2"
-                  : "grid-cols-1"
-            : items.length === 1
-              ? "grid-cols-1"
-              : responsiveRowOnLg && items.length === 4
-                ? "grid-cols-2 lg:grid-cols-4 xl:grid-cols-2"
-                : "grid-cols-2",
-        )}
-      >
-        {items.map((item, index) => (
+              : "grid-cols-2",
+        className,
+      )}
+    >
+      {items.map((item, index) => {
+        const idxLabel = formatNumber(index + 1, locale, { minimumIntegerDigits: 2, useGrouping: false });
+        return (
           <div
             key={item.id}
             className={cn(
-              "home-stat-cell flex flex-col justify-between gap-3",
-              row ? "p-[var(--space-card)]" : "p-5 sm:p-6",
-              // An odd last item spans the row so the card never shows an empty cell.
+              "hs-stat-card group",
               !row && items.length === 3 && index === 2 && "col-span-2",
             )}
           >
-            <dd className={cn("flex", row ? "items-center gap-3.5" : "flex-col items-start gap-3")}>
-              <span
-                aria-hidden="true"
-                className="grid size-10 shrink-0 place-items-center rounded-xl border border-lava-500/15 bg-accent-soft text-accent-text"
-              >
-                <StepIcon icon={item.icon || FALLBACK_ICONS[index % FALLBACK_ICONS.length]} className="size-[1.125rem]" />
+            <SilkContourArt />
+
+            <div className="relative z-10 flex items-center justify-between gap-3">
+              <span aria-hidden="true" className="hs-stat-card__icon">
+                <StepIcon icon={item.icon || FALLBACK_ICONS[index % FALLBACK_ICONS.length]} className="size-5" />
               </span>
-              <span
-                className={cn(
-                  "font-display font-bold leading-none tracking-tight text-text whitespace-nowrap",
-                  row ? "text-3xl sm:text-4xl" : "text-[clamp(1.6rem,1.25rem+0.85vw,2.05rem)]",
-                )}
-              >
+              <span dir="ltr" className="hs-card-index">
+                {idxLabel}
+              </span>
+            </div>
+
+            <div className="relative z-10 space-y-1.5">
+              <dd className="hs-stat-card__value">
                 <StatValue item={item} locale={locale} />
-              </span>
-            </dd>
-            <dt className="text-[0.8125rem] font-medium leading-snug text-muted sm:text-sm">
-              {item.label}
-              {row && item.description ? (
-                <span className="mt-1 block text-[0.8125rem] font-normal text-faint">{item.description}</span>
-              ) : null}
-            </dt>
+              </dd>
+              <dt className="text-sm font-semibold leading-snug text-[#1e2536]">
+                {item.label}
+                {item.description ? (
+                  <span className="mt-1 block text-xs font-normal leading-relaxed text-[#5c6375]">
+                    {item.description}
+                  </span>
+                ) : null}
+              </dt>
+            </div>
           </div>
-        ))}
-      </dl>
-    </div>
+        );
+      })}
+    </dl>
   );
 }

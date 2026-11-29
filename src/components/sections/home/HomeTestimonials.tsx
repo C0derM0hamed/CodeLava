@@ -3,13 +3,18 @@
 import Image from "next/image";
 import { useMemo, useState, type CSSProperties, type MouseEvent } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "@/components/ui/Icons";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/components/ui/cn";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { formatNumber } from "@/lib/i18n-content";
 import type { Testimonial } from "@/server/queries/types";
+import {
+  SilkContourArt,
+  VolcanicFissureArt,
+  VolcanicHeading,
+} from "./HomePrimitives";
 import { initials, isSafeHttpUrl } from "./utils";
+import "./home-sections.css";
 
 type SourceKey = Testimonial["source"];
 
@@ -61,7 +66,7 @@ function PlatformIcon({ source, size = 20 }: { source: SourceKey; size?: number 
 function Stars({ rating, label, size = "sm" }: { rating: number; label: string; size?: "sm" | "md" }) {
   const rounded = Math.round(Math.min(5, Math.max(0, rating)) * 2) / 2;
   return (
-    <span role="img" aria-label={label} className="inline-flex items-center gap-0.5 text-ember">
+    <span role="img" aria-label={label} className="inline-flex items-center gap-0.5 text-[#ffaa33]">
       {Array.from({ length: 5 }, (_, i) => {
         const fill = Math.max(0, Math.min(1, rounded - i));
         return (
@@ -100,11 +105,12 @@ function SourcePill({
     <>
       <PlatformIcon source={testimonial.source} size={18} />
       <span>{name}</span>
-      {isSafeHttpUrl(testimonial.sourceUrl) ? <ArrowUpRightIcon size={12} className="opacity-70" /> : null}
+      {isSafeHttpUrl(testimonial.sourceUrl) ? <ArrowUpRightIcon size={12} className="opacity-75" /> : null}
     </>
   );
 
-  const cls = "inline-flex h-8 items-center gap-2 rounded-[var(--radius-pill)] border border-white/15 bg-white/8 ps-1.5 pe-3 text-xs font-semibold text-ash-50 backdrop-blur-sm";
+  const cls =
+    "inline-flex h-8 items-center gap-2 rounded-full border border-white/15 bg-white/8 ps-1.5 pe-3 text-xs font-semibold text-ash-50 backdrop-blur-sm transition-colors hover:border-[#ff8f26]/60 hover:bg-white/12";
 
   return isSafeHttpUrl(testimonial.sourceUrl) ? (
     <a
@@ -118,9 +124,7 @@ function SourcePill({
       {body}
     </a>
   ) : (
-    <span className={cls}>
-      {body}
-    </span>
+    <span className={cls}>{body}</span>
   );
 }
 
@@ -160,31 +164,36 @@ function StreamCard({
         }
       }}
       data-cursor="pointer"
-      className={cn(
-        "reviews-card group relative flex h-full flex-col gap-4 overflow-hidden rounded-[var(--radius-md)] border bg-surface p-5 text-start transition-all duration-300 sm:gap-5 sm:p-6",
-        active
-          ? "border-lava-500/60 shadow-[0_18px_42px_-16px_color-mix(in_oklab,var(--lava-500)_35%,transparent)]"
-          : "border-line shadow-card hover:-translate-y-0.5 hover:border-line-lava hover:shadow-lift",
-      )}
+      className={cn("hs-review-card group", active && "hs-review-card--active")}
     >
-      {active ? (
+      {active ? <VolcanicFissureArt className="opacity-55" /> : <SilkContourArt className="opacity-70" />}
+
+      <div className="relative z-10 flex items-center justify-between gap-2.5">
         <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-0.5 [background-image:var(--gradient-heat-seam)]"
-        />
-      ) : null}
-      <div className="flex items-center justify-between gap-2.5">
-        <span
-          className="inline-flex items-center gap-1.5 rounded-[var(--radius-pill)] px-2.5 py-1 text-xs font-semibold"
-          style={{ background: meta.soft, color: meta.badgeText }}
+          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold"
+          style={
+            active
+              ? { background: "rgba(255, 255, 255, 0.1)", color: "#fff4ec", border: "1px solid rgba(255,138,42,0.35)" }
+              : { background: meta.soft, color: meta.badgeText }
+          }
         >
           <PlatformIcon source={testimonial.source} size={16} />
           <span>{labels.sources[testimonial.source]}</span>
         </span>
+
         {testimonial.rating !== null ? (
           <div className="inline-flex items-center gap-1.5">
-            <Stars rating={testimonial.rating} label={labels.rating.replace("{value}", formatRating(testimonial.rating))} />
-            <span dir="ltr" className="font-mono text-xs font-semibold text-text tabular-nums">
+            <Stars
+              rating={testimonial.rating}
+              label={labels.rating.replace("{value}", formatRating(testimonial.rating))}
+            />
+            <span
+              dir="ltr"
+              className={cn(
+                "font-mono text-xs font-semibold tabular-nums",
+                active ? "text-[#ffe6d2]" : "text-[#151c2c]",
+              )}
+            >
               {formatRating(testimonial.rating)}
             </span>
           </div>
@@ -192,30 +201,62 @@ function StreamCard({
       </div>
 
       <blockquote
-        lang={testimonial.quoteLocale} dir="auto"
-        className="line-clamp-4 text-[0.92rem] leading-relaxed text-text/92"
+        lang={testimonial.quoteLocale}
+        dir="auto"
+        className={cn(
+          "relative z-10 line-clamp-3 text-[0.9rem] leading-relaxed",
+          active ? "text-[#f2e8e1]/90" : "text-[#2c3345]",
+        )}
       >
         “{testimonial.quote}”
       </blockquote>
 
-      <div className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-4">
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-accent-soft font-display text-xs font-bold text-accent-text ring-2 ring-bg sm:size-10 sm:text-sm">
+      <div
+        className={cn(
+          "relative z-10 mt-auto flex items-center justify-between gap-3 border-t pt-3.5",
+          active ? "border-white/12" : "border-[#151c2c]/8",
+        )}
+      >
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span
+            className={cn(
+              "relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-full font-display text-xs font-bold",
+              active
+                ? "bg-[#ff8a1f]/20 text-[#ffcf9e] ring-2 ring-[#ff8a1f]/40"
+                : "bg-[#fff1e6] text-[#c2470a] ring-2 ring-white",
+            )}
+          >
             {testimonial.avatar ? (
-              <Image src={testimonial.avatar.url} alt="" fill sizes="40px" className="object-cover" />
+              <Image src={testimonial.avatar.url} alt="" fill sizes="36px" className="object-cover" />
             ) : (
               <span aria-hidden="true">{initials(testimonial.authorName)}</span>
             )}
           </span>
           <div className="min-w-0">
-            <p className="truncate font-display text-sm font-semibold text-text">{testimonial.authorName}</p>
-            {role ? <p className="truncate text-xs text-muted">{role}</p> : null}
+            <p
+              className={cn(
+                "truncate font-display text-sm font-semibold",
+                active ? "text-white" : "text-[#151c2c]",
+              )}
+            >
+              {testimonial.authorName}
+            </p>
+            {role ? (
+              <p className={cn("truncate text-xs", active ? "text-[#d5c9c1]/78" : "text-[#5f6678]")}>
+                {role}
+              </p>
+            ) : null}
           </div>
         </div>
         {testimonial.country ? (
           <span
             dir="ltr"
-            className="shrink-0 rounded-md border border-line bg-surface-2 px-1.5 py-0.5 font-mono text-[0.6875rem] font-semibold text-faint"
+            className={cn(
+              "shrink-0 rounded-md border px-1.5 py-0.5 font-mono text-[0.68rem] font-semibold",
+              active
+                ? "border-white/15 bg-white/8 text-[#ffcf9e]"
+                : "border-[#151c2c]/10 bg-[#f6f3f1] text-[#5c6375]",
+            )}
           >
             {testimonial.country.toUpperCase()}
           </span>
@@ -226,10 +267,10 @@ function StreamCard({
 }
 
 /**
- * Freelance Platforms Reviews Hub:
- * Live per-platform rating dock (Upwork, Mostaql, Khamsat, Fiverr, Bahr, Clutch, Direct) +
- * interactive dark obsidian spotlight stage with glowing timer + GPU kinetic infinite stream
- * (or staggered filtered grid when a platform is selected). 100% DB-driven.
+ * Verified Client Reviews Hub:
+ * Volcanic editorial header + dark obsidian verified rating badge + platform filter dock +
+ * centerpiece dark volcanic obsidian spotlight monolith + porcelain review selector rail
+ * where the active card transforms into the volcanic lava state.
  */
 export function HomeTestimonials({
   locale = "en",
@@ -267,9 +308,11 @@ export function HomeTestimonials({
   const aggregateRating = ratedCount
     ? platformStats.reduce((total, stat) => total + stat.sum, 0) / ratedCount
     : null;
-  const displayRating = (rating: number) => formatNumber(rating, locale, {
-    minimumFractionDigits: 1, maximumFractionDigits: 1,
-  });
+  const displayRating = (rating: number) =>
+    formatNumber(rating, locale, {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    });
 
   const filtered = useMemo(
     () => (selectedPlatform === "all" ? testimonials : testimonials.filter((t) => t.source === selectedPlatform)),
@@ -282,7 +325,6 @@ export function HomeTestimonials({
   }, [activeId, filtered]);
 
   const activeItem = filtered[activeIndex];
-
   if (!activeItem) return null;
 
   const stepSpotlight = (dir: 1 | -1) => {
@@ -297,7 +339,6 @@ export function HomeTestimonials({
   const slideCurrent = formatNumber(activeIndex + 1, locale, { minimumIntegerDigits: 2, useGrouping: false });
   const slideTotal = formatNumber(filtered.length, locale, { minimumIntegerDigits: 2, useGrouping: false });
 
-  // Prevent orphan trailing cards on desktop grids while keeping mobile as a sleek snap-scroll rail.
   const desktopGridCols =
     filtered.length === 1
       ? "sm:grid-cols-1 sm:max-w-xl"
@@ -310,63 +351,57 @@ export function HomeTestimonials({
   return (
     <section
       aria-labelledby="home-testimonials-title"
-      className="section-y home-band--tinted relative overflow-x-clip"
+      className="hs-band hs-band--sand hs-band--seam-top"
     >
-      <div className="container-lava space-y-[var(--space-heading)]">
-        {/* Heading and rating across the displayed reviews */}
+      <div className="container-lava relative z-10 space-y-8 sm:space-y-10">
+        {/* Heading + Obsidian Aggregate Score Badge */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading
-            layout="intro"
-            size="md"
-            kicker={eyebrow}
+          <VolcanicHeading
+            eyebrow={eyebrow}
             title={title}
-            lead={description}
+            description={description}
             titleId="home-testimonials-title"
             className="max-w-2xl"
           />
 
-          {aggregateRating !== null && (
-            <div className="inline-flex max-w-full flex-nowrap items-center gap-3.5 self-start rounded-[var(--radius-lg)] border border-line bg-surface px-4 py-3 shadow-card sm:gap-4 sm:px-5 sm:py-3.5 lg:self-end">
+          {aggregateRating !== null ? (
+            <div className="hs-score-badge self-start lg:self-end">
               <div className="flex shrink-0 items-baseline gap-1">
-                <span dir="ltr" className="font-display text-2xl font-bold leading-none text-text tabular-nums sm:text-3xl">
+                <span dir="ltr" className="hs-score-badge__num tabular-nums">
                   {displayRating(aggregateRating)}
                 </span>
-                <span dir="ltr" className="text-xs font-medium text-faint sm:text-sm">
+                <span dir="ltr" className="text-xs font-bold text-[#ff9d42] sm:text-sm">
                   / {maxFive}
                 </span>
               </div>
-              <div className="h-8 w-px shrink-0 bg-line sm:h-9" aria-hidden="true" />
+              <div className="h-9 w-px shrink-0 bg-white/14" aria-hidden="true" />
               <div className="grid min-w-0 gap-1">
                 <Stars
                   rating={aggregateRating}
                   label={labels.rating.replace("{value}", displayRating(aggregateRating))}
                   size="md"
                 />
-                <span className="truncate text-[0.72rem] font-medium text-muted sm:text-xs">
+                <span className="truncate text-[0.72rem] font-medium text-[#e0d4cc]/85 sm:text-xs">
                   {labels.ratedReviewsLabel.replace("{count}", formatNumber(ratedCount, locale))}
                 </span>
               </div>
             </div>
-          )}
+          ) : null}
         </div>
 
-        {/* Interactive Freelance Platform Dock */}
+        {/* Interactive Platform Filter Dock */}
         {platformStats.length > 1 ? (
-          <div
-            role="group"
-            aria-label={labels.allPlatforms}
-            className="flex flex-wrap items-center gap-2"
-          >
+          <div role="group" aria-label={labels.allPlatforms} className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               aria-pressed={selectedPlatform === "all"}
               data-cursor="pointer"
               onClick={() => setSelectedPlatform("all")}
               className={cn(
-                "inline-flex h-10 items-center gap-2 rounded-[var(--radius-pill)] border px-3.5 text-[0.8125rem] font-semibold transition-all duration-300",
+                "inline-flex h-10 items-center gap-2 rounded-full border px-4 text-[0.8125rem] font-semibold transition-all duration-300",
                 selectedPlatform === "all"
-                  ? "border-transparent bg-ink-900 text-ash-50 shadow-card"
-                  : "border-line bg-surface text-muted shadow-[var(--shadow-xs)] hover:border-line-lava hover:text-text",
+                  ? "border-[#ff8a24]/70 bg-[linear-gradient(135deg,#25150e_0%,#120b0c_100%)] text-white shadow-[0_10px_24px_-10px_rgba(242,92,5,0.45)]"
+                  : "border-[#151c2c]/12 bg-white/90 text-[#444b5d] shadow-xs hover:border-[#ff8a24]/45 hover:text-[#151c2c]",
               )}
             >
               <span>{labels.allPlatforms}</span>
@@ -374,7 +409,7 @@ export function HomeTestimonials({
                 dir="ltr"
                 className={cn(
                   "rounded-full px-1.5 py-0.5 font-mono text-[0.72rem] tabular-nums",
-                  selectedPlatform === "all" ? "bg-white/15 text-ash-50" : "bg-surface-2 text-faint",
+                  selectedPlatform === "all" ? "bg-[#ff8a1f]/20 text-[#ffbe7a]" : "bg-[#f4efec] text-[#5c6375]",
                 )}
               >
                 {formatNumber(testimonials.length, locale, { useGrouping: false })}
@@ -396,61 +431,52 @@ export function HomeTestimonials({
                     if (first) setActiveId(first.id);
                   }}
                   className={cn(
-                    "inline-flex h-10 items-center gap-1.5 rounded-[var(--radius-pill)] border ps-1.5 pe-3 text-[0.8125rem] font-semibold transition-all duration-300",
+                    "inline-flex h-10 items-center gap-1.5 rounded-full border ps-1.5 pe-3 text-[0.8125rem] font-semibold transition-all duration-300",
                     active
-                      ? "border-transparent bg-ink-900 text-ash-50 shadow-card"
-                      : "border-line bg-surface text-text shadow-[var(--shadow-xs)] hover:-translate-y-0.5 hover:border-line-lava hover:shadow-card",
+                      ? "border-[#ff8a24]/70 bg-[linear-gradient(135deg,#25150e_0%,#120b0c_100%)] text-white shadow-[0_10px_24px_-10px_rgba(242,92,5,0.45)]"
+                      : "border-[#151c2c]/12 bg-white/90 text-[#151c2c] shadow-xs hover:-translate-y-0.5 hover:border-[#ff8a24]/45 hover:shadow-card",
                   )}
                 >
                   <PlatformIcon source={stat.source} size={22} />
                   <span>{labels.sources[stat.source]}</span>
-                  {avg !== null && (
+                  {avg !== null ? (
                     <span
                       dir="ltr"
                       className={cn(
                         "inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 font-mono text-[0.72rem] tabular-nums",
-                        active ? "bg-white/15 text-ember" : "bg-surface-2 text-muted",
+                        active ? "bg-white/14 text-[#ffba52]" : "bg-[#f6f1ee] text-[#52596a]",
                       )}
                     >
                       ★ {avg}
                     </span>
-                  )}
+                  ) : null}
                 </button>
               );
             })}
           </div>
         ) : null}
 
-        {/* Centerpiece Interactive Dark Obsidian Spotlight */}
+        {/* Centerpiece Volcanic Obsidian Spotlight */}
         <div
-          className="surface-dark reviews-spotlight relative overflow-hidden rounded-[var(--radius-xl)] border border-white/10 p-6 shadow-[var(--shadow-pop)] sm:p-10 lg:p-14"
+          className="surface-dark hs-reviews-spotlight p-6 sm:p-10 lg:p-14"
           style={{ "--platform-glow": activeMeta.accent } as CSSProperties}
         >
-          {/* Ambient glow tinted subtly by the active freelance platform + volcanic ember */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-28 -end-20 size-80 rounded-full opacity-25 blur-3xl transition-colors duration-700"
-            style={{ background: activeMeta.accent }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-32 -start-16 size-80 rounded-full opacity-20 blur-3xl"
-            style={{ background: "var(--lava-500)" }}
-          />
-          {/* Subtle oversized editorial quotation watermark */}
+          <VolcanicFissureArt className="opacity-70" />
+
+          {/* Decorative code + quote watermark */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -top-4 end-8 select-none font-display text-[9rem] font-bold leading-none text-white/[0.04] sm:text-[12rem]"
+            className="pointer-events-none absolute -top-3 end-8 select-none font-mono text-[5.5rem] font-bold leading-none text-white/[0.04] sm:text-[8.5rem]"
           >
-            “
+            &lt;/&gt;
           </span>
 
-          <div className="relative z-10 flex min-w-0 flex-col gap-6 sm:gap-7">
+          <div className="relative z-10 flex min-w-0 flex-col gap-6 sm:gap-8">
             <div className="flex min-w-0 flex-wrap items-center justify-between gap-3.5">
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <SourcePill testimonial={activeItem} labels={labels} />
                 {activeItem.rating !== null ? (
-                  <div className="inline-flex items-center gap-2 rounded-[var(--radius-pill)] border border-white/12 bg-white/6 px-3 py-1.5">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/6 px-3 py-1.5">
                     <Stars
                       rating={activeItem.rating}
                       label={labels.rating.replace("{value}", displayRating(activeItem.rating))}
@@ -467,9 +493,9 @@ export function HomeTestimonials({
                 <Link
                   href={`/work/${activeItem.project.slug}`}
                   data-cursor="pointer"
-                  className="inline-flex max-w-full items-center gap-2 rounded-[var(--radius-pill)] border border-lava-400/35 bg-lava-500/12 px-3.5 py-1.5 text-xs font-semibold text-lava-100 transition-colors hover:border-lava-400/70 hover:bg-lava-500/20"
+                  className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#ff8a24]/42 bg-[#ff6a00]/14 px-3.5 py-1.5 text-xs font-semibold text-[#ffe8d4] transition-colors hover:border-[#ff9c3c]/80 hover:bg-[#ff6a00]/24"
                 >
-                  <span className="shrink-0 text-lava-300">{labels.deliveredProject}:</span>
+                  <span className="shrink-0 text-[#ffa048]">{labels.deliveredProject}:</span>
                   <span className="truncate">{activeItem.project.title}</span>
                   <ArrowUpRightIcon size={12} className="shrink-0" />
                 </Link>
@@ -478,15 +504,16 @@ export function HomeTestimonials({
 
             <blockquote
               aria-live="polite"
-              lang={activeItem.quoteLocale} dir="auto"
-              className="max-w-4xl break-words font-display text-lg font-medium leading-[1.6] text-ash-50 sm:text-2xl lg:text-[1.75rem]"
+              lang={activeItem.quoteLocale}
+              dir="auto"
+              className="max-w-4xl break-words font-display text-lg font-medium leading-[1.6] text-[#fbf7f2] sm:text-2xl lg:text-[1.8rem]"
             >
               “{activeItem.quote}”
             </blockquote>
 
-            <div className="flex min-w-0 flex-col gap-5 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex min-w-0 flex-col gap-5 border-t border-white/12 pt-6 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex min-w-0 items-center gap-3.5 sm:gap-4">
-                <span className="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-full bg-lava-500/20 font-display text-sm font-bold text-lava-100 ring-2 ring-white/15 sm:size-13 sm:text-base">
+                <span className="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-full bg-[#ff8a1f]/20 font-display text-sm font-bold text-[#ffe2c4] ring-2 ring-[#ff8a1f]/45 sm:size-13 sm:text-base">
                   {activeItem.avatar ? (
                     <Image src={activeItem.avatar.url} alt="" fill sizes="52px" className="object-cover" />
                   ) : (
@@ -494,10 +521,8 @@ export function HomeTestimonials({
                   )}
                 </span>
                 <div className="min-w-0">
-                  <p className="font-display text-base font-semibold text-ash-50">
-                    {activeItem.authorName}
-                  </p>
-                  <p className="text-sm leading-snug text-ink-200">
+                  <p className="font-display text-base font-semibold text-white">{activeItem.authorName}</p>
+                  <p className="text-sm leading-snug text-[#d8ccc4]/82">
                     {[activeRole, activeItem.countryName].filter(Boolean).join(" · ")}
                   </p>
                 </div>
@@ -517,13 +542,13 @@ export function HomeTestimonials({
                           data-cursor="pointer"
                           className={cn(
                             "h-1.5 rounded-full transition-all duration-300",
-                            isCurrent ? "w-6 bg-lava-400" : "w-1.5 bg-white/20 hover:bg-white/40",
+                            isCurrent ? "w-7 bg-[#ff8a1f] shadow-[0_0_10px_#ff8a1f]" : "w-1.5 bg-white/20 hover:bg-white/40",
                           )}
                         />
                       );
                     })}
                   </div>
-                  <span dir="ltr" className="font-mono text-xs text-ink-300 tabular-nums">
+                  <span dir="ltr" className="font-mono text-xs text-[#cfc3ba] tabular-nums">
                     {slideCurrent} / {slideTotal}
                   </span>
                   <button
@@ -531,7 +556,7 @@ export function HomeTestimonials({
                     onClick={() => stepSpotlight(-1)}
                     aria-label={labels.previous}
                     data-cursor="pointer"
-                    className="grid size-10 place-items-center rounded-full border border-white/16 bg-white/6 text-ash-50 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/14 sm:size-11"
+                    className="grid size-10 place-items-center rounded-full border border-white/16 bg-white/6 text-ash-50 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ff8f26]/65 hover:bg-white/12 sm:size-11"
                   >
                     <ArrowLeftIcon size={17} />
                   </button>
@@ -540,7 +565,7 @@ export function HomeTestimonials({
                     onClick={() => stepSpotlight(1)}
                     aria-label={labels.next}
                     data-cursor="pointer"
-                    className="grid size-10 place-items-center rounded-full text-white shadow-[var(--shadow-lava)] [background-image:var(--gradient-cta)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lava-hover)] sm:size-11"
+                    className="grid size-10 place-items-center rounded-full bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] text-white shadow-[0_0_20px_rgba(255,114,20,0.6)] transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 sm:size-11"
                   >
                     <ArrowRightIcon size={17} />
                   </button>
@@ -549,18 +574,20 @@ export function HomeTestimonials({
             </div>
           </div>
         </div>
-      </div>
 
-      <div className="container-lava mt-[var(--space-grid-lg)]">
+        {/* Review Selector Cards (active card ignites into volcanic dark state) */}
         <ul
           aria-label={labels.region}
           className={cn(
-            "home-reviews-rail flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:gap-[var(--space-grid)] sm:overflow-visible sm:pb-0",
+            "hs-review-rail flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:gap-5 sm:overflow-visible sm:pb-0",
             desktopGridCols,
           )}
         >
           {filtered.map((testimonial) => (
-            <li key={testimonial.id} className="w-[82vw] max-w-[20.5rem] shrink-0 snap-start sm:w-auto sm:max-w-none sm:min-w-0">
+            <li
+              key={testimonial.id}
+              className="w-[82vw] max-w-[20.5rem] shrink-0 snap-start sm:w-auto sm:max-w-none sm:min-w-0"
+            >
               <StreamCard
                 testimonial={testimonial}
                 labels={labels}
