@@ -1,30 +1,42 @@
-import { Check, Clock } from "lucide-react";
+import { Check, Clock, Layers } from "lucide-react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { ActionLink } from "@/components/ui/ActionLink";
-import { ArrowLeftIcon, ArrowUpRightIcon } from "@/components/ui/Icons";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { SplitIntro } from "@/components/ui/SplitIntro";
-import { Tag } from "@/components/ui/Tag";
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "@/components/ui/Icons";
 import { cn } from "@/components/ui/cn";
 import { FaqGroups } from "@/components/sections/faq/FaqGroups";
-import { PageSection, Panel } from "@/components/sections/forms/page-kit";
-import { HighlightTitle } from "@/components/sections/process/kit";
 import { StepIcon } from "@/components/sections/process/step-icon";
 import { serviceDisciplines } from "@/components/sections/services/disciplines";
 import { ServiceIcon } from "@/components/sections/services/service-icons";
 import { ServiceImage } from "@/components/sections/services/ServiceImage";
+import {
+  ServiceBrushSwoosh,
+  ServiceCodeTag,
+  ServiceDisciplineGlyph,
+  ServiceHeroBracket,
+  ServiceLavaFissure,
+  ServicePillCta,
+  ServiceSectionHeading,
+  ServiceSilkContour,
+  ServiceWaveEdge,
+  splitServiceHeadline,
+} from "@/components/sections/services/ServicesPrimitives";
 import { ServiceTiles } from "@/components/sections/services/ServiceTiles";
 import { TechnologyLogo } from "@/components/sections/technologies/TechnologyLogo";
 import { Reveal } from "@/experience/fx/Reveal";
-import { WaveBand } from "@/experience/fx/WaveBand";
 import { Link } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { JsonLd, breadcrumbListJsonLd, serviceJsonLd } from "@/lib/jsonld";
 import { formatNumber } from "@/lib/i18n-content";
 import { buildMetadata, localizedPath } from "@/lib/seo";
-import { getAllSlugs, getFaqs, getProcessSteps, getServiceBySlug, getServices, getTechnologies } from "@/server/queries";
+import {
+  getAllSlugs,
+  getFaqs,
+  getProcessSteps,
+  getServiceBySlug,
+  getServices,
+  getTechnologies,
+} from "@/server/queries";
 import "@/components/sections/forms/conversion.css";
 import "@/components/sections/services/services.css";
 
@@ -56,6 +68,7 @@ export default async function ServicePage({ params }: Props) {
   setRequestLocale(locale);
   const service = await getServiceBySlug(slug, locale);
   if (!service) notFound();
+
   const [t, common, processCopy, faqCopy, workCopy, nav, homeCopy, steps, faqs, allServices, technologies] =
     await Promise.all([
       getTranslations("services"),
@@ -70,17 +83,29 @@ export default async function ServicePage({ params }: Props) {
       getServices(locale),
       getTechnologies({}, locale),
     ]);
+
   const quoteHref = `/quote?service=${encodeURIComponent(slug)}`;
   const url = localizedPath(locale, `/services/${slug}`);
   const serviceQuestions = faqs.filter(({ question, answerHtml }) => question && answerHtml);
   const projects = service.relatedProjects;
   const visibleSteps = steps.filter(({ title }) => title.trim()).slice(0, 4);
   const related = allServices.filter((item) => item.slug !== slug).slice(0, 3);
-  const stack = technologies.filter(({ category }) => serviceDisciplines[slug]?.includes(category)).slice(0, 12);
+  const stack = technologies
+    .filter(({ category }) => serviceDisciplines[slug]?.includes(category))
+    .slice(0, 12);
   const hasBody = Boolean(service.bodyHtml);
   const hasDeliverables = service.deliverables.length > 0;
+
+  const formatOrdinal = (num: number) =>
+    formatNumber(num, locale, {
+      minimumIntegerDigits: locale === "ar" ? 1 : 2,
+      useGrouping: false,
+    });
+
   const formatProjectsBadge = (count: number) =>
     t("projectsBadge", { count, formatted: formatNumber(count, locale) });
+
+  const [titleLine1, titleLine2] = splitServiceHeadline(service.title);
 
   // Smart project grid layout — eliminates single orphaned cards on 2- or 4-project services
   const projectGridClass =
@@ -91,7 +116,7 @@ export default async function ServicePage({ params }: Props) {
         : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
 
   return (
-    <main id="main-content" className="relative bg-bg text-text">
+    <main id="main-content" className="relative bg-[#f7f3f1] text-[#151c2c]">
       <JsonLd
         data={serviceJsonLd({
           title: service.title,
@@ -110,97 +135,314 @@ export default async function ServicePage({ params }: Props) {
         ])}
       />
 
-      {/* Distinctive Magma Service Hero */}
-      <section className="services-hero">
-        <div className="container-lava relative">
+      {/* 1. DARK VOLCANIC SERVICE HERO */}
+      <section data-hero-dark="true" className="svc-hero">
+        <div aria-hidden="true" className="svc-hero__volcano" />
+        <div aria-hidden="true" className="svc-hero__grid" />
+
+        <div className="container-lava relative z-10">
           <div className="grid items-center gap-[var(--space-split)] lg:grid-cols-12">
-            <div className="flex flex-col items-start gap-[var(--space-copy)] lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-2.5">
+            {/* Start Column: Back Pill + Display Headline + Lead + Volcanic CTAs */}
+            <div className="svc-hero-copy lg:col-span-7">
+              <ServiceHeroBracket />
+
+              <div className="mb-5 flex flex-wrap items-center gap-2.5">
                 <Link
                   href="/services"
                   data-cursor="pointer"
-                  className="inline-flex items-center gap-2 rounded-[var(--radius-pill)] border border-line-strong bg-surface/90 px-3.5 py-1.5 text-xs font-semibold text-muted shadow-xs backdrop-blur-sm transition-[border-color,color,box-shadow] duration-250 hover:border-line-lava-strong hover:text-accent-text hover:shadow-card"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/18 bg-white/[0.07] px-3.5 py-1.5 text-xs font-semibold text-[#f7ece4] backdrop-blur-md transition-[border-color,background-color,color] duration-200 hover:border-[#ff9c3c]/65 hover:bg-[#ff7a14]/18 hover:text-white"
                 >
                   <ArrowLeftIcon size={14} />
                   <span>{t("allServices")}</span>
                 </Link>
-                {projects.length > 0 ? (
-                  <Tag tone="lava" size="md" dot>
-                    {formatProjectsBadge(service.projectCount)}
-                  </Tag>
+                {service.projectCount > 0 ? (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff8a1f]/45 bg-[#ff7a14]/20 px-3 py-1.5 text-xs font-semibold text-[#ffe2c7] tabular-nums">
+                    <Layers size={12} aria-hidden="true" className="text-[#ff9c3c]" />
+                    <span>{formatProjectsBadge(service.projectCount)}</span>
+                  </span>
                 ) : null}
               </div>
 
-              <h1 className="text-display-lg max-w-[18ch] text-text">
-                <HighlightTitle text={service.title} />
+              <h1 className="svc-title svc-title--hero svc-heading--dark">
+                {titleLine1 ? <span className="svc-title__line1 text-white">{titleLine1}</span> : null}
+                {titleLine2 ? (
+                  <span className="svc-title__accent-wrap">
+                    <span
+                      className="svc-title__line2"
+                      style={{
+                        backgroundImage:
+                          "linear-gradient(96deg, #ff9d3b 0%, #ff7a18 52%, #f25800 100%)",
+                      }}
+                    >
+                      {titleLine2}
+                    </span>
+                    <ServiceBrushSwoosh />
+                  </span>
+                ) : null}
               </h1>
 
               {service.tagline ? (
-                <p className="text-lead max-w-[46ch] text-text/85">{service.tagline}</p>
+                <p className="mt-5 max-w-[46ch] text-lg font-medium leading-relaxed text-[#f7ece4]/92">
+                  {service.tagline}
+                </p>
               ) : null}
 
               {service.summary && service.summary !== service.tagline ? (
-                <p className="max-w-[54ch] text-body text-muted">{service.summary}</p>
+                <p className="mt-3 max-w-[54ch] text-[0.98rem] leading-relaxed text-[#dfd2c8]/78">
+                  {service.summary}
+                </p>
               ) : null}
 
-              <div className="flex flex-wrap items-center gap-3.5 pt-[var(--space-cta)]">
-                <ActionLink href={quoteHref} size="lg">
-                  {common("requestQuote")}
-                </ActionLink>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <ServicePillCta
+                  href={quoteHref}
+                  label={common("requestQuote")}
+                  variant="lava"
+                  rings
+                />
                 {projects.length > 0 ? (
-                  <ActionLink href="#service-projects" variant="secondary" size="lg">
-                    {t("viewServiceProjects")}
-                  </ActionLink>
+                  <ServicePillCta
+                    href="#service-projects"
+                    label={t("viewServiceProjects")}
+                    variant="dark-glass"
+                    direction="down"
+                  />
                 ) : (
-                  <ActionLink href="/contact" variant="secondary" size="lg" arrow="none">
-                    {common("getInTouch")}
-                  </ActionLink>
+                  <ServicePillCta
+                    href="/contact"
+                    label={common("getInTouch")}
+                    variant="dark-glass"
+                  />
                 )}
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="service-cover-stage">
-                {service.cover?.kind === "image" ? (
-                  <div className="service-cover">
-                    <ServiceImage media={service.cover} priority sizes="(max-width: 1024px) 100vw, 42vw" />
+            {/* End Column: Volcanic Obsidian Studio Frame */}
+            <div className="min-w-0 lg:col-span-5">
+              <div className="svc-studio-stage">
+                <div className="svc-studio-frame">
+                  <div className="svc-studio-chrome">
+                    <span aria-hidden="true" className="svc-studio-dots">
+                      <span className="svc-studio-dot svc-studio-dot--hot" />
+                      <span className="svc-studio-dot" />
+                      <span className="svc-studio-dot" />
+                    </span>
+                    <ServiceCodeTag label={t("previewLabel")} />
                   </div>
-                ) : (
-                  <div className="service-emblem" aria-hidden="true">
-                    <ServiceIcon name={service.icon} size={88} strokeWidth={1.2} />
-                  </div>
-                )}
+
+                  {service.cover?.kind === "image" ? (
+                    <ServiceImage
+                      media={service.cover}
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 42vw"
+                    />
+                  ) : (
+                    <div className="svc-emblem-panel" aria-hidden="true">
+                      <ServiceDisciplineGlyph
+                        slug={service.slug}
+                        iconName={service.icon}
+                        size={74}
+                      />
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Projects built under this service — adaptive balanced grid */}
-      {projects.length ? (
-        <PageSection labelledBy="service-projects">
-          <div className="space-y-[var(--space-heading)]">
-            <SectionHeading
-              as="h2"
-              size="md"
-              layout="split"
-              kicker={service.title}
-              title={t("relatedProjects")}
-              lead={t("relatedProjectsLead")}
-              titleId="service-projects"
-              animated={false}
-              action={
-                <ActionLink href={`/work?service=${encodeURIComponent(slug)}`} variant="text" size="sm">
-                  {t("allInPortfolio")}
-                </ActionLink>
-              }
-            />
+      {/* Luminous Wave Transition with </> Emblem: Dark Hero -> Warm Pearl */}
+      <ServiceWaveEdge position="bottom" emblem outerBg="#f7f3f1" innerBg="#0c080d" />
+
+      {/* 2. WARM PEARL — EDITORIAL NARRATIVE + OBSIDIAN DELIVERABLES DOSSIER */}
+      {hasBody || hasDeliverables ? (
+        <section className="svc-band svc-band--pearl">
+          <div className="container-lava">
+            <Reveal mode="block">
+              <div className="grid items-start gap-[var(--space-split)] lg:grid-cols-12">
+                {hasBody ? (
+                  <article
+                    className={cn(
+                      "flex flex-col gap-6",
+                      hasDeliverables ? "lg:col-span-6 lg:pt-2" : "lg:col-span-12",
+                    )}
+                  >
+                    <p className="svc-eyebrow !mb-0">
+                      <span aria-hidden="true" className="svc-eyebrow__rule" />
+                      <span className="svc-eyebrow__text">{t("narrativeEyebrow")}</span>
+                    </p>
+                    <div className="svc-narrative">
+                      <div
+                        className="conversion-prose text-[1.08rem] leading-[1.82] [&>p:first-child]:text-[#151c2c]"
+                        dangerouslySetInnerHTML={{ __html: service.bodyHtml }}
+                      />
+                    </div>
+                    <div className="pt-2">
+                      <ServicePillCta
+                        href={quoteHref}
+                        label={common("discussProject")}
+                        variant="obsidian"
+                      />
+                    </div>
+                  </article>
+                ) : null}
+
+                {hasDeliverables ? (
+                  <aside
+                    aria-labelledby="service-deliverables"
+                    className={cn(
+                      "svc-deliverables-card",
+                      hasBody ? "lg:col-span-6" : "lg:col-span-12",
+                    )}
+                  >
+                    <ServiceLavaFissure />
+
+                    <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-4">
+                      <div className="space-y-1">
+                        <ServiceCodeTag label={t("deliverablesSubtitle")} />
+                        <h2
+                          id="service-deliverables"
+                          className="pt-1 font-display text-2xl font-bold text-white"
+                        >
+                          {t("deliverables")}
+                        </h2>
+                      </div>
+                      <span
+                        dir="ltr"
+                        className="inline-flex items-center rounded-full border border-[#ff8a1f]/45 bg-[#ff7a14]/20 px-3 py-1 font-mono text-xs font-bold text-[#ffe2c7] tabular-nums"
+                      >
+                        {formatOrdinal(service.deliverables.length)}
+                      </span>
+                    </div>
+
+                    <ul className="relative z-10 mt-5 divide-y divide-white/[0.08]">
+                      {service.deliverables.map((value, index) => (
+                        <li
+                          key={index}
+                          className="flex items-start gap-3.5 py-3.5 text-[0.95rem] leading-relaxed text-[#f2e5dc]/90 first:pt-1 last:pb-0"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border border-[#ff8a1f]/48 bg-[#ff7a14]/22 text-[#ffb066]"
+                          >
+                            <Check size={13} strokeWidth={2.6} />
+                          </span>
+                          <span>{value}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </aside>
+                ) : null}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      ) : null}
+
+      {/* 3. WARM IVORY — WHAT'S INCLUDED (CORE CAPABILITIES) */}
+      {service.features.length > 0 ? (
+        <section
+          aria-labelledby="service-features"
+          className="svc-band svc-band--ivory svc-band--seam-top"
+        >
+          <div className="container-lava">
+            <div className="grid items-start gap-[var(--space-split)] lg:grid-cols-12">
+              <div className="lg:sticky lg:top-[calc(var(--header-h)+2.5rem)] lg:col-span-4">
+                <ServiceSectionHeading
+                  eyebrow={t("includedEyebrow")}
+                  title={t("features")}
+                  description={service.tagline}
+                  titleId="service-features"
+                  size="md"
+                />
+                <div className="mt-7">
+                  <ServicePillCta
+                    href={quoteHref}
+                    label={t("readyToScope")}
+                    variant="glass"
+                  />
+                </div>
+              </div>
+
+              <ul className="grid gap-[var(--space-grid)] sm:grid-cols-2 lg:col-span-8">
+                {service.features.map(({ title, description, icon }, index) => (
+                  <Reveal as="li" mode="block" delay={index * 65} key={index} className="min-w-0">
+                    <div className="svc-feature-card">
+                      <ServiceSilkContour />
+
+                      <div className="relative z-10 flex items-start justify-between gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="inline-grid size-13 place-items-center rounded-[15px] border border-[#ff8a1f]/20 bg-[linear-gradient(145deg,#fff3ea_0%,#ffe6d5_100%)] text-[#e45500]"
+                        >
+                          <ServiceIcon name={icon} size={23} />
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="font-mono text-xs font-bold text-[#c2470a]/55"
+                        >
+                          &lt;/&gt;
+                        </span>
+                      </div>
+
+                      <h3 className="relative z-10 mt-5 font-display text-lg font-bold leading-snug text-[#131826]">
+                        {title}
+                      </h3>
+                      {description ? (
+                        <p className="relative z-10 mt-2.5 text-sm leading-relaxed text-[#52596a]">
+                          {description}
+                        </p>
+                      ) : null}
+
+                      <div className="relative z-10 mt-auto pt-5">
+                        <span aria-hidden="true" className="svc-card-index-wrap">
+                          <span dir="ltr" className="svc-card-index">
+                            {formatOrdinal(index + 1)}
+                          </span>
+                          <span className="svc-card-rule" />
+                        </span>
+                      </div>
+                    </div>
+                  </Reveal>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {/* 4. WARM PEARL — PROJECTS BUILT IN THIS SERVICE */}
+      {projects.length > 0 ? (
+        <section
+          id="service-projects"
+          aria-labelledby="service-projects-title"
+          className="svc-band svc-band--pearl svc-band--seam-top scroll-mt-[calc(var(--header-h)+1rem)]"
+        >
+          <div className="container-lava space-y-[var(--space-heading)]">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+              <ServiceSectionHeading
+                eyebrow={service.title}
+                title={t("relatedProjects")}
+                description={t("relatedProjectsLead")}
+                titleId="service-projects-title"
+                size="md"
+              />
+              <ServicePillCta
+                href={`/work?service=${encodeURIComponent(slug)}`}
+                label={t("allInPortfolio")}
+                variant="glass"
+              />
+            </div>
+
             <ul className={cn("grid gap-[var(--space-grid)]", projectGridClass)}>
               {projects.map((project, index) => {
                 const yearText = project.year
                   ? formatNumber(project.year, locale, { useGrouping: false })
                   : null;
-                const meta = [project.clientName, project.clientCountryName, yearText].filter(Boolean);
+                const meta = [project.clientName, project.clientCountryName, yearText].filter(
+                  Boolean,
+                );
                 const isSingle = projects.length === 1;
                 const spanHero = projects.length === 5 && index === 0;
 
@@ -216,13 +458,15 @@ export default async function ServicePage({ params }: Props) {
                       href={`/work/${project.slug}`}
                       data-cursor="view"
                       className={cn(
-                        "group flex h-full overflow-hidden rounded-[var(--radius-lg)] border border-line bg-surface p-3 shadow-card transition-[transform,box-shadow,border-color] duration-300 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:border-line-lava hover:shadow-[var(--shadow-lift)] motion-reduce:hover:translate-y-0",
-                        isSingle ? "flex-col lg:grid lg:grid-cols-12 lg:items-center lg:gap-4" : "flex-col",
+                        "svc-project-card group",
+                        isSingle
+                          ? "flex-col lg:grid lg:grid-cols-12 lg:items-center lg:gap-4"
+                          : "flex-col",
                       )}
                     >
                       <div
                         className={cn(
-                          "relative overflow-hidden rounded-[calc(var(--radius-lg)-6px)] bg-pearl-300",
+                          "relative overflow-hidden rounded-[20px] bg-[#140f14]",
                           isSingle && "lg:col-span-7",
                         )}
                       >
@@ -239,50 +483,67 @@ export default async function ServicePage({ params }: Props) {
                             className="transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
                           />
                         ) : (
-                          <div className="aspect-[16/10] w-full bg-ink-900" />
+                          <div className="aspect-[16/10] w-full bg-[#151a29]" />
                         )}
+
                         {project.highlightMetric ? (
-                          <span className="pointer-events-none absolute start-3 bottom-3 inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-white/15 bg-ink-950/88 px-3 py-1.5 text-xs text-ash-50 shadow-card backdrop-blur-md">
-                            <span aria-hidden="true" className="size-1.5 rounded-full bg-lava-400" />
-                            <strong dir="ltr" className="font-display text-sm font-bold text-lava-300 tabular-nums">
+                          <span className="pointer-events-none absolute start-3 bottom-3 inline-flex items-center gap-2 rounded-full border border-[#ff8a1f]/40 bg-[#120c10]/88 px-3.5 py-1.5 text-xs text-[#fbf7f2] shadow-lg backdrop-blur-md">
+                            <span aria-hidden="true" className="size-1.5 rounded-full bg-[#ff8f26]" />
+                            <strong
+                              dir="ltr"
+                              className="font-display text-sm font-bold text-[#ffb066] tabular-nums"
+                            >
                               {project.highlightMetric.value}
                             </strong>
-                            <span className="text-ink-200">{project.highlightMetric.label}</span>
+                            <span className="text-[#dfd2c8]">{project.highlightMetric.label}</span>
                           </span>
                         ) : null}
                       </div>
 
                       <div
                         className={cn(
-                          "flex flex-1 flex-col gap-2.5 p-3 pt-4",
+                          "flex flex-1 flex-col gap-2.5 p-3.5 pt-4",
                           isSingle && "lg:col-span-5 lg:p-6",
                         )}
                       >
                         {meta.length > 0 ? (
-                          <p className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-faint">
+                          <p className="flex flex-wrap items-center gap-1.5 text-xs font-medium">
                             {meta.map((entry, idx) => (
                               <span
                                 key={`${entry}-${idx}`}
-                                className="inline-flex items-center rounded-[var(--radius-pill)] bg-surface-2 px-2.5 py-0.5 text-muted"
+                                className="inline-flex items-center rounded-full border border-[#151c2c]/10 bg-[#f7f3f1] px-2.5 py-0.5 text-[#4e5567]"
                               >
                                 {entry}
                               </span>
                             ))}
                           </p>
                         ) : null}
-                        <h3 className="font-display text-xl font-semibold leading-snug text-text transition-colors group-hover:text-accent-text">
+
+                        <h3 className="font-display text-xl font-bold leading-snug text-[#131826] transition-colors group-hover:text-[#c2470a]">
                           {project.title}
                         </h3>
+
                         {project.summary ? (
-                          <p className="line-clamp-3 text-sm leading-relaxed text-muted">{project.summary}</p>
+                          <p className="line-clamp-3 text-sm leading-relaxed text-[#52596a]">
+                            {project.summary}
+                          </p>
                         ) : null}
-                        <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-sm font-semibold text-accent-text">
-                          <span>{workCopy("openCaseStudy")}</span>
-                          <ArrowUpRightIcon
-                            size={14}
-                            className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5"
-                          />
-                        </span>
+
+                        <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+                          <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#c2470a]">
+                            <span>{workCopy("openCaseStudy")}</span>
+                            <ArrowUpRightIcon
+                              size={14}
+                              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5"
+                            />
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="inline-grid size-9 place-items-center rounded-full border border-[#151c2c]/14 bg-white text-[#151c2c] transition-all duration-300 group-hover:border-transparent group-hover:bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] group-hover:text-white group-hover:shadow-[0_0_16px_rgba(255,114,20,0.6)]"
+                          >
+                            <ArrowRightIcon size={15} />
+                          </span>
+                        </div>
                       </div>
                     </Link>
                   </Reveal>
@@ -290,260 +551,177 @@ export default async function ServicePage({ params }: Props) {
               })}
             </ul>
           </div>
-        </PageSection>
+        </section>
       ) : null}
 
-      {/* Editorial Narrative + Obsidian Deliverables Spread */}
-      {hasBody || hasDeliverables ? (
-        <PageSection className={cn(projects.length ? "border-t border-line" : undefined)}>
-          <Reveal mode="block">
-            <div className="grid items-start gap-[var(--space-split)] lg:grid-cols-12">
-              {hasBody ? (
-                <article
-                  className={cn(
-                    "flex flex-col gap-6",
-                    hasDeliverables ? "lg:col-span-6 lg:pt-2" : "lg:col-span-12",
-                  )}
-                >
-                  <p className="kicker-rule">{service.title}</p>
-                  <div className="service-narrative">
-                    <div
-                      className="conversion-prose text-[1.125rem] leading-[1.8] [&>p:first-child]:text-text"
-                      dangerouslySetInnerHTML={{ __html: service.bodyHtml }}
-                    />
-                  </div>
-                  <div className="pt-2">
-                    <ActionLink href={quoteHref} variant="text" size="md">
-                      {common("discussProject")}
-                    </ActionLink>
-                  </div>
-                </article>
-              ) : null}
+      {/* 5. DARK VOLCANIC OBSIDIAN BAND — DELIVERY PROCESS */}
+      {visibleSteps.length > 0 ? (
+        <section aria-labelledby="service-process" className="svc-volcanic-band">
+          <ServiceWaveEdge
+            position="top"
+            emblem
+            outerBg={projects.length > 0 ? "#f7f3f1" : service.features.length > 0 ? "#fbf9f7" : "#f7f3f1"}
+            innerBg="#130e14"
+          />
 
-              {hasDeliverables ? (
-                <aside
-                  aria-labelledby="service-deliverables"
-                  className={cn(
-                    "services-obsidian-card surface-dark",
-                    hasBody ? "lg:col-span-6" : "lg:col-span-12",
-                  )}
-                >
-                  <div className="flex items-center justify-between gap-3 border-b border-white/12 pb-4">
-                    <h2 id="service-deliverables" className="font-display text-xl font-semibold text-ash-50">
-                      {t("deliverables")}
-                    </h2>
-                    <span
-                      dir="ltr"
-                      className="inline-flex items-center rounded-[var(--radius-pill)] border border-lava-400/35 bg-lava-500/20 px-2.5 py-0.5 font-mono text-xs font-semibold text-lava-100 tabular-nums"
-                    >
-                      {formatNumber(service.deliverables.length, locale, {
-                        minimumIntegerDigits: locale === "ar" ? 1 : 2,
-                        useGrouping: false,
-                      })}
-                    </span>
-                  </div>
-                  <ul className="mt-5 divide-y divide-white/[0.08]">
-                    {service.deliverables.map((value, index) => (
-                      <li
-                        key={index}
-                        className="flex items-start gap-3.5 py-3.5 first:pt-1 last:pb-0 text-[0.95rem] leading-relaxed text-ash-200"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border border-lava-400/40 bg-lava-500/20 text-lava-300"
-                        >
-                          <Check size={13} strokeWidth={2.5} />
-                        </span>
-                        <span>{value}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </aside>
-              ) : null}
-            </div>
-          </Reveal>
-        </PageSection>
-      ) : null}
+          <div className="svc-volcanic-band__body">
+            <div aria-hidden="true" className="svc-volcanic-band__grid" />
+            <div className="container-lava relative z-10 space-y-[var(--space-heading)]">
+              <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+                <ServiceSectionHeading
+                  eyebrow={nav("process")}
+                  title={processCopy("title")}
+                  titleId="service-process"
+                  surface="dark"
+                  size="md"
+                />
+                <ServicePillCta
+                  href="/process"
+                  label={processCopy("seeStages")}
+                  variant="dark-glass"
+                />
+              </div>
 
-      {/* What's included — elevated feature cards */}
-      {service.features.length ? (
-        <PageSection labelledBy="service-features" className="border-t border-line">
-          <SplitIntro titleId="service-features" animated={false} kicker={service.title} title={t("features")}>
-            <ul className="grid gap-[var(--space-grid)] sm:grid-cols-2">
-              {service.features.map(({ title, description, icon }, index) => (
-                <Reveal as="li" mode="block" delay={index * 65} key={index} className="min-w-0">
-                  <div className="service-feature-card h-full">
-                    <div className="flex items-start justify-between gap-3">
-                      <span
-                        aria-hidden="true"
-                        className="grid size-12 place-items-center rounded-[14px] border border-line-lava bg-accent-soft text-accent-text"
-                      >
-                        <ServiceIcon name={icon} size={23} />
-                      </span>
-                      <span aria-hidden="true" dir="ltr" className="font-mono text-xs text-faint tabular-nums">
-                        {formatNumber(index + 1, locale, {
-                          minimumIntegerDigits: locale === "ar" ? 1 : 2,
-                          useGrouping: false,
-                        })}
-                      </span>
-                    </div>
-                    <h3 className="mt-5 font-display text-lg font-semibold leading-snug text-text">{title}</h3>
-                    {description ? <p className="mt-2.5 text-sm leading-relaxed text-muted">{description}</p> : null}
-                  </div>
-                </Reveal>
-              ))}
-            </ul>
-          </SplitIntro>
-        </PageSection>
-      ) : null}
-
-      {/* Dark Obsidian Process WaveBand — visual rhythm anchor */}
-      {visibleSteps.length ? (
-        <WaveBand
-          aria-labelledby="service-process"
-          rim="both"
-          className="my-4 sm:my-8"
-          contentClassName="container-lava band-y"
-        >
-          <div className="space-y-[var(--space-heading)]">
-            <SectionHeading
-              as="h2"
-              size="md"
-              layout="split"
-              kicker={nav("process")}
-              title={processCopy("title")}
-              titleId="service-process"
-              animated={false}
-              action={
-                <ActionLink href="/process" variant="inverse" size="sm">
-                  {processCopy("seeStages")}
-                </ActionLink>
-              }
-            />
-
-            <div className="relative">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-10 top-12 z-0 hidden h-px bg-[image:var(--gradient-heat-seam)] opacity-85 lg:block"
-              />
-              <ol className="relative z-10 grid gap-[var(--space-grid)] sm:grid-cols-2 lg:grid-cols-4">
-                {visibleSteps.map(({ id, title, description, duration, icon }, index) => (
-                  <Reveal as="li" mode="block" delay={index * 75} key={id} className="min-w-0">
-                    <div className="relative flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] border border-white/12 bg-[color-mix(in_oklab,var(--ink-800)_84%,var(--ink-900))] p-[var(--space-card)] shadow-[inset_0_1px_0_rgb(255_255_255/0.07)] transition-[border-color,background-color,transform] duration-300 hover:-translate-y-0.5 hover:border-lava-400/50 hover:bg-ink-800 motion-reduce:hover:translate-y-0">
-                      <div className="flex items-center justify-between gap-3">
-                        <span
-                          aria-hidden="true"
-                          className="grid size-11 place-items-center rounded-xl border border-lava-400/35 bg-lava-500/18 text-lava-300"
-                        >
-                          <StepIcon icon={icon} className="size-5" />
-                        </span>
-                        <span
-                          dir="ltr"
-                          className="font-mono text-xs font-semibold text-lava-300/90 tabular-nums"
-                        >
-                          {formatNumber(index + 1, locale, {
-                            minimumIntegerDigits: locale === "ar" ? 1 : 2,
-                            useGrouping: false,
-                          })}
-                        </span>
+              <div className="relative">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-10 top-12 z-0 hidden h-[1.5px] bg-[image:var(--gradient-heat-seam)] opacity-85 lg:block"
+                />
+                <ol className="relative z-10 grid gap-[var(--space-grid)] sm:grid-cols-2 lg:grid-cols-4">
+                  {visibleSteps.map(({ id, title, description, duration, icon }, index) => (
+                    <Reveal as="li" mode="block" delay={index * 75} key={id} className="min-w-0">
+                      <div className="svc-process-card">
+                        <div className="flex items-center justify-between gap-3">
+                          <span aria-hidden="true" className="svc-process-card__icon">
+                            <StepIcon icon={icon} className="size-5" />
+                          </span>
+                          <span
+                            dir="ltr"
+                            className="font-mono text-sm font-bold text-[#ff9a3c] tabular-nums"
+                          >
+                            {formatOrdinal(index + 1)}
+                          </span>
+                        </div>
+                        <h3 className="mt-5 font-display text-lg font-bold text-white">{title}</h3>
+                        {description ? (
+                          <p className="mt-2.5 text-sm leading-relaxed text-[#e2d7cf]/80">
+                            {description}
+                          </p>
+                        ) : null}
+                        {duration ? (
+                          <span className="mt-auto inline-flex w-fit items-center gap-1.5 rounded-full border border-[#ff8a1f]/32 bg-[#ff7a14]/15 px-3 py-1 text-xs font-semibold text-[#ffd1a3] mt-5">
+                            <Clock aria-hidden="true" className="size-3.5 text-[#ff9436]" />
+                            <span>{duration}</span>
+                          </span>
+                        ) : null}
                       </div>
-                      <h3 className="mt-5 font-display text-lg font-semibold text-ash-50">{title}</h3>
-                      {description ? (
-                        <p className="mt-2.5 text-sm leading-relaxed text-ink-200">{description}</p>
-                      ) : null}
-                      {duration ? (
-                        <span className="mt-auto inline-flex w-fit items-center gap-1.5 pt-5 text-xs font-medium text-lava-300">
-                          <Clock aria-hidden="true" className="size-3.5" />
-                          <span>{duration}</span>
-                        </span>
-                      ) : null}
-                    </div>
-                  </Reveal>
-                ))}
-              </ol>
+                    </Reveal>
+                  ))}
+                </ol>
+              </div>
             </div>
           </div>
-        </WaveBand>
+
+          <ServiceWaveEdge position="bottom" outerBg="#fbf9f7" innerBg="#120d13" />
+        </section>
       ) : null}
 
-      {/* Technologies with real TechnologyLogo badges */}
-      {stack.length ? (
-        <PageSection labelledBy="service-tech">
-          <Panel as="section" aria-labelledby="service-tech" className="space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
-              <div className="space-y-1">
-                <p className="kicker-rule">{nav("technologies")}</p>
-                <h2 id="service-tech" className="font-display text-xl font-semibold text-text sm:text-2xl">
-                  {t("technologies")}
-                </h2>
+      {/* 6. WARM IVORY — TECHNOLOGIES & SERVICE FAQ */}
+      {stack.length > 0 || serviceQuestions.length > 0 ? (
+        <div className="svc-band svc-band--ivory space-y-[var(--section-y)]">
+          {stack.length > 0 ? (
+            <section aria-labelledby="service-tech" className="container-lava">
+              <div className="svc-tech-panel space-y-6">
+                <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#151c2c]/10 pb-5">
+                  <div className="space-y-1.5">
+                    <p className="svc-eyebrow !mb-0">
+                      <span aria-hidden="true" className="svc-eyebrow__rule" />
+                      <span className="svc-eyebrow__text">{nav("technologies")}</span>
+                    </p>
+                    <h2
+                      id="service-tech"
+                      className="font-display text-xl font-bold text-[#131826] sm:text-2xl"
+                    >
+                      {t("technologies")}
+                    </h2>
+                  </div>
+                  <ServicePillCta
+                    href="/technologies"
+                    label={homeCopy("exploreTechnologies")}
+                    variant="glass"
+                  />
+                </div>
+
+                <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                  {stack.map((tech) => (
+                    <li key={tech.slug} className="svc-tech-tile">
+                      <TechnologyLogo technology={tech} size="sm" bare />
+                      <span
+                        dir="auto"
+                        className="min-w-0 font-display text-sm font-semibold leading-snug text-[#151c2c]"
+                      >
+                        {tech.name}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ActionLink href="/technologies" variant="text" size="sm">
-                {homeCopy("exploreTechnologies")}
-              </ActionLink>
+            </section>
+          ) : null}
+
+          {serviceQuestions.length > 0 ? (
+            <section aria-labelledby="service-faq" className="container-lava">
+              <div className="grid items-start gap-[var(--space-split)] lg:grid-cols-12">
+                <div className="lg:col-span-4">
+                  <ServiceSectionHeading
+                    eyebrow={nav("faq")}
+                    title={faqCopy("title")}
+                    titleId="service-faq"
+                    size="md"
+                  />
+                  <div className="mt-6">
+                    <ServicePillCta href="/faq" label={nav("faq")} variant="glass" />
+                  </div>
+                </div>
+                <div className="min-w-0 lg:col-span-8">
+                  <FaqGroups
+                    groups={[{ id: slug, title: "", items: serviceQuestions }]}
+                    searchable={false}
+                    locale={locale}
+                  />
+                </div>
+              </div>
+            </section>
+          ) : null}
+        </div>
+      ) : null}
+
+      {/* 7. WARM PEARL — RELATED SERVICES */}
+      {related.length > 0 ? (
+        <section
+          aria-labelledby="service-related"
+          className="svc-band svc-band--pearl svc-band--seam-top svc-band--footer-blend"
+        >
+          <div className="container-lava space-y-[var(--space-heading)]">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+              <ServiceSectionHeading
+                eyebrow={t("title")}
+                title={t("relatedServices")}
+                titleId="service-related"
+                size="md"
+              />
+              <ServicePillCta href="/services" label={t("allServices")} variant="obsidian" />
             </div>
 
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-              {stack.map((tech) => (
-                <li
-                  key={tech.slug}
-                  className="flex items-center gap-3 rounded-[var(--radius-md)] border border-line bg-surface-2 px-3.5 py-3 transition-[border-color,background-color,transform] duration-250 hover:-translate-y-0.5 hover:border-line-lava hover:bg-surface motion-reduce:hover:translate-y-0"
-                >
-                  <TechnologyLogo technology={tech} size="sm" bare />
-                  <span dir="auto" className="min-w-0 font-display text-sm font-semibold leading-snug text-text">
-                    {tech.name}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </Panel>
-        </PageSection>
-      ) : null}
-
-      {/* Service-specific FAQ */}
-      {serviceQuestions.length ? (
-        <PageSection labelledBy="service-faq" className="border-t border-line">
-          <SplitIntro
-            titleId="service-faq"
-            animated={false}
-            alignIntro={serviceQuestions.length <= 2 ? "center" : "start"}
-            kicker={nav("faq")}
-            title={faqCopy("title")}
-            link={{ href: "/faq", label: nav("faq") }}
-          >
-            <FaqGroups
-              groups={[{ id: slug, title: "", items: serviceQuestions }]}
-              searchable={false}
+            <ServiceTiles
+              services={related}
+              actionLabel={t("viewService")}
+              projectsBadge={formatProjectsBadge}
+              featuredFirst
               locale={locale}
             />
-          </SplitIntro>
-        </PageSection>
-      ) : null}
-
-      {/* Related Services */}
-      {related.length ? (
-        <PageSection labelledBy="service-related" className="border-t border-line">
-          <SectionHeading
-            as="h2"
-            size="md"
-            layout="split"
-            kicker={t("title")}
-            title={t("relatedServices")}
-            titleId="service-related"
-            animated={false}
-            action={
-              <ActionLink href="/services" variant="text" size="sm">
-                {t("allServices")}
-              </ActionLink>
-            }
-          />
-          <ServiceTiles
-            services={related}
-            actionLabel={t("viewService")}
-            projectsBadge={formatProjectsBadge}
-            locale={locale}
-            className="mt-[var(--space-heading)]"
-          />
-        </PageSection>
+          </div>
+        </section>
       ) : null}
     </main>
   );

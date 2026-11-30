@@ -1,478 +1,1981 @@
-/* Services list + service detail — Daylight Magma craft (scoped to services). */
+/*
+ * Services & Service Detail — Volcanic Magma Editorial Design System
+ * Scoped exclusively to /services and /services/[slug].
+ * Cohesive with the CodeLava Volcanic brand: #ff8a1f -> #f26a00 gradients, heavy two-tone
+ * display headlines with italic orange line + calligraphic swoosh, warm pearl/ivory bands
+ * alternating with deep obsidian volcanic bands, glassy cards, featured dark lava cards,
+ * </> motifs, numbered items, circular arrow buttons, and glowing wave transitions.
+ */
 
-/* ---- Hero atmosphere ---------------------------------------------------------------------- */
-.services-hero {
+/* ================================================================ HERO (DARK VOLCANIC) */
+
+.svc-hero {
   position: relative;
-  overflow: hidden;
-  padding-block: calc(var(--header-h) + var(--hero-top)) var(--hero-bottom);
+  isolation: isolate;
+  overflow: clip;
+  padding-block: calc(var(--header-h) + clamp(2.5rem, 1.8rem + 2.4vw, 4.4rem)) clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
+  background-color: #100b10;
   background-image:
-    radial-gradient(62% 58% at 88% 8%, color-mix(in oklab, var(--lava-100) 68%, transparent) 0%, transparent 66%),
-    radial-gradient(50% 45% at 6% 18%, color-mix(in oklab, var(--mist) 85%, transparent) 0%, transparent 68%);
+    radial-gradient(54% 68% at 88% 22%, rgba(255, 118, 22, 0.22) 0%, rgba(212, 62, 0, 0.08) 46%, transparent 72%),
+    radial-gradient(46% 58% at 10% 82%, rgba(255, 134, 38, 0.14) 0%, transparent 66%),
+    linear-gradient(165deg, #161019 0%, #100b11 52%, #0c080d 100%);
+  color: #fbf7f2;
 }
 
-[dir="rtl"] .services-hero {
+[dir="rtl"] .svc-hero {
   background-image:
-    radial-gradient(62% 58% at 12% 8%, color-mix(in oklab, var(--lava-100) 68%, transparent) 0%, transparent 66%),
-    radial-gradient(50% 45% at 94% 18%, color-mix(in oklab, var(--mist) 85%, transparent) 0%, transparent 68%);
+    radial-gradient(54% 68% at 12% 22%, rgba(255, 118, 22, 0.22) 0%, rgba(212, 62, 0, 0.08) 46%, transparent 72%),
+    radial-gradient(46% 58% at 90% 82%, rgba(255, 134, 38, 0.14) 0%, transparent 66%),
+    linear-gradient(195deg, #161019 0%, #100b11 52%, #0c080d 100%);
 }
 
-.services-hero::before {
-  content: "";
+/* Subtle volcano landscape atmosphere blended on the far inline-end edge */
+.svc-hero__volcano {
   position: absolute;
   inset: 0;
+  z-index: 0;
   pointer-events: none;
-  background-image: radial-gradient(color-mix(in oklab, var(--ink-900) 11%, transparent) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.55) 0%, rgb(0 0 0 / 0.14) 68%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.55) 0%, rgb(0 0 0 / 0.14) 68%, transparent 100%);
+  background-image: url("/media/hero/calm.webp");
+  background-size: cover;
+  background-position: 78% 42%;
+  opacity: 0.24;
+  -webkit-mask-image: radial-gradient(72% 84% at 82% 52%, black 0%, rgba(0, 0, 0, 0.45) 48%, transparent 82%);
+  mask-image: radial-gradient(72% 84% at 82% 52%, black 0%, rgba(0, 0, 0, 0.45) 48%, transparent 82%);
 }
 
-.services-hero::after {
-  content: "";
+[dir="rtl"] .svc-hero__volcano {
+  transform: scaleX(-1);
+}
+
+.svc-hero__grid {
   position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0;
-  block-size: 1px;
-  background: var(--gradient-heat-seam);
-  opacity: 0.45;
+  inset: 0;
+  z-index: 0;
   pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 84% 72% at 50% 35%, black 15%, transparent 82%);
+  mask-image: radial-gradient(ellipse 84% 72% at 50% 35%, black 15%, transparent 82%);
 }
 
-/* ---- Obsidian summary / index panel in /services hero ------------------------------------- */
-.services-obsidian-card {
+/* Framed copy column with angled glowing orange bracket */
+.svc-hero-copy {
   position: relative;
-  overflow: hidden;
-  border: 1px solid color-mix(in oklab, var(--lava-500) 32%, transparent);
-  border-radius: var(--radius-lg);
-  padding: var(--space-card);
-  background:
-    radial-gradient(
-      90% 80% at 92% 4%,
-      color-mix(in oklab, var(--lava-500) 42%, transparent) 0%,
-      color-mix(in oklab, var(--lava-600) 18%, transparent) 42%,
-      transparent 74%
-    ),
-    linear-gradient(155deg, var(--ink-800) 0%, var(--ink-900) 58%, var(--ink-950) 100%);
-  box-shadow:
-    inset 0 1px 0 color-mix(in oklab, var(--ash-50) 12%, transparent),
-    0 22px 54px -20px color-mix(in oklab, var(--ink-950) 60%, transparent),
-    0 12px 32px -16px color-mix(in oklab, var(--lava-600) 38%, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-inline-size: 0;
+  padding-inline-start: clamp(1.4rem, 0.9rem + 2vw, 3.25rem);
 }
 
-[dir="rtl"] .services-obsidian-card {
-  background:
-    radial-gradient(
-      90% 80% at 8% 4%,
-      color-mix(in oklab, var(--lava-500) 42%, transparent) 0%,
-      color-mix(in oklab, var(--lava-600) 18%, transparent) 42%,
-      transparent 74%
-    ),
-    linear-gradient(205deg, var(--ink-800) 0%, var(--ink-900) 58%, var(--ink-950) 100%);
+.svc-hero-bracket {
+  --svc-bracket-flip: 1;
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.2rem;
+  inline-size: clamp(1.25rem, 0.85rem + 1.8vw, 3rem);
+  block-size: min(86%, 20.5rem);
+  pointer-events: none;
+  user-select: none;
+  transform: scaleX(var(--svc-bracket-flip));
+  transform-origin: center;
+  filter:
+    drop-shadow(0 0 8px rgba(255, 138, 31, 0.85))
+    drop-shadow(0 0 18px rgba(242, 106, 0, 0.48));
 }
 
-.services-obsidian-card::before {
+[dir="rtl"] .svc-hero-bracket {
+  --svc-bracket-flip: -1;
+}
+
+.svc-hero-bracket__svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+/* Hero editorial eyebrow with glowing ember streak (matches Home Hero) */
+.svc-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.65rem, 0.45rem + 0.5vw, 1.05rem);
+  margin: 0 0 1.15rem;
+  max-inline-size: 100%;
+}
+
+.svc-hero-eyebrow__label {
+  font-family: var(--font-sans);
+  font-size: clamp(0.68rem, 0.62rem + 0.16vw, 0.8125rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(251, 247, 242, 0.88);
+  white-space: nowrap;
+}
+
+:is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .svc-hero-eyebrow__label {
+  font-family: var(--font-hero-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.svc-hero-eyebrow__streak {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  inline-size: clamp(3.25rem, 2.2rem + 4.5vw, 7.25rem);
+  block-size: 14px;
+  flex: 0 1 auto;
+}
+
+.svc-hero-eyebrow__streak::before {
   content: "";
   position: absolute;
   inset-inline: 0;
+  top: 50%;
+  block-size: 1px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.22) 66%, #ff8a1f 100%);
+}
+
+.svc-hero-eyebrow__streak::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 0;
+  top: 50%;
+  inline-size: clamp(1.5rem, 1.1rem + 1vw, 2.5rem);
+  block-size: 3px;
+  border-radius: 9999px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, transparent 0%, #ff8a1f 28%, #ffb347 64%, #fff4e0 84%, #f26a00 100%);
+  box-shadow:
+    0 0 10px 2px rgba(255, 138, 31, 0.88),
+    0 0 20px 3px rgba(242, 106, 0, 0.62);
+}
+
+[dir="rtl"] .svc-hero-eyebrow__streak::before {
+  background: linear-gradient(270deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.22) 66%, #ff8a1f 100%);
+}
+
+[dir="rtl"] .svc-hero-eyebrow__streak::after {
+  background: linear-gradient(270deg, transparent 0%, #ff8a1f 28%, #ffb347 64%, #fff4e0 84%, #f26a00 100%);
+}
+
+/* Inline value pillars in hero */
+.svc-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 0.65rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.svc-highlight {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline-end: 1.15rem;
+}
+
+.svc-highlight + .svc-highlight {
+  padding-inline-start: 1.15rem;
+}
+
+.svc-highlight + .svc-highlight::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  inline-size: 1px;
+  block-size: 1.25rem;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.svc-highlight:last-child {
+  padding-inline-end: 0;
+}
+
+.svc-highlight__icon {
+  display: inline-flex;
+  align-items: center;
+  color: #ff8c24;
+}
+
+.svc-highlight__label {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgba(251, 247, 242, 0.92);
+  white-space: nowrap;
+}
+
+@media (max-width: 479.98px) {
+  .svc-hero-copy {
+    padding-inline-start: 0;
+  }
+
+  .svc-hero-bracket {
+    display: none;
+  }
+
+  .svc-highlights {
+    gap: 0.55rem 1rem;
+  }
+
+  .svc-highlight,
+  .svc-highlight + .svc-highlight {
+    padding-inline: 0;
+  }
+
+  .svc-highlight + .svc-highlight::before {
+    display: none;
+  }
+}
+
+/* ---- Obsidian Command Index Panel in /services hero ---- */
+.svc-index-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 134, 38, 0.42);
+  padding: clamp(1.35rem, 1.05rem + 0.9vw, 1.9rem);
+  background:
+    radial-gradient(85% 60% at 88% 0%, rgba(255, 122, 24, 0.24) 0%, transparent 66%),
+    linear-gradient(155deg, rgba(35, 21, 16, 0.92) 0%, rgba(19, 13, 16, 0.96) 56%, rgba(12, 8, 10, 0.98) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 210, 156, 0.22),
+    0 28px 64px -24px rgba(0, 0, 0, 0.72),
+    0 0 32px -12px rgba(255, 114, 20, 0.34);
+}
+
+[dir="rtl"] .svc-index-card {
+  background:
+    radial-gradient(85% 60% at 12% 0%, rgba(255, 122, 24, 0.24) 0%, transparent 66%),
+    linear-gradient(205deg, rgba(35, 21, 16, 0.92) 0%, rgba(19, 13, 16, 0.96) 56%, rgba(12, 8, 10, 0.98) 100%);
+}
+
+.svc-index-card::before {
+  content: "";
+  position: absolute;
   inset-block-start: 0;
+  inset-inline: 10%;
   block-size: 2px;
   background: var(--gradient-heat-seam);
-  opacity: 0.85;
+  opacity: 0.92;
   pointer-events: none;
 }
 
-.services-index-link {
+.svc-index-row {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  padding-block: 0.65rem;
-  padding-inline: 0.5rem;
-  margin-inline: -0.5rem;
-  border-radius: var(--radius-sm);
-  transition: background-color 220ms var(--ease-out-expo), color 220ms ease;
+  padding: 0.7rem 0.65rem;
+  margin-inline: -0.65rem;
+  border-radius: 14px;
+  text-decoration: none;
+  transition:
+    background-color 240ms var(--ease-out-expo),
+    transform 260ms var(--ease-out-expo);
 }
 
-.services-index-link:hover {
-  background: color-mix(in oklab, var(--ash-50) 6%, transparent);
+.svc-index-row:hover {
+  background: rgba(255, 134, 38, 0.11);
 }
 
-.services-index-link:focus-visible {
+.svc-index-row:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
-/* ---- Service tiles ------------------------------------------------------------------------ */
-.service-tile {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  block-size: 100%;
-  min-block-size: 17.5rem;
-  padding: var(--space-card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
+.svc-index-row__icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.35rem;
+  block-size: 2.35rem;
+  flex: none;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 138, 42, 0.28);
+  background: rgba(255, 130, 30, 0.1);
+  color: #ff9230;
   transition:
-    transform 340ms var(--ease-out-expo),
-    box-shadow 340ms var(--ease-out-expo),
-    border-color 300ms var(--ease-out-expo);
+    background 260ms ease,
+    border-color 260ms ease,
+    color 240ms ease,
+    box-shadow 260ms ease;
 }
 
-/* Molten top filament that sweeps open on hover */
-.service-tile::before {
+.svc-index-row:hover .svc-index-row__icon {
+  border-color: rgba(255, 198, 132, 0.55);
+  background: linear-gradient(135deg, #ff8f26 0%, #f55900 100%);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(255, 114, 20, 0.55);
+}
+
+.svc-index-row__arrow {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.9rem;
+  block-size: 1.9rem;
+  flex: none;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(251, 247, 242, 0.72);
+  transition:
+    background 260ms ease,
+    border-color 260ms ease,
+    color 240ms ease,
+    transform 280ms var(--ease-out-expo);
+}
+
+.svc-index-row:hover .svc-index-row__arrow {
+  border-color: transparent;
+  background: linear-gradient(135deg, #ff8f26 0%, #f55900 100%);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+/* ================================================================ BANDS & WAVE TRANSITIONS */
+
+.svc-band {
+  position: relative;
+  overflow-x: clip;
+  padding-block: clamp(4rem, 3rem + 3.2vw, 6.5rem);
+}
+
+.svc-band--pearl {
+  background-color: #f7f3f1;
+  background-image:
+    radial-gradient(40% 48% at 12% 18%, rgba(255, 146, 68, 0.1) 0%, transparent 70%),
+    radial-gradient(48% 54% at 88% 82%, rgba(255, 224, 206, 0.25) 0%, transparent 72%);
+}
+
+[dir="rtl"] .svc-band--pearl {
+  background-image:
+    radial-gradient(40% 48% at 88% 18%, rgba(255, 146, 68, 0.1) 0%, transparent 70%),
+    radial-gradient(48% 54% at 12% 82%, rgba(255, 224, 206, 0.25) 0%, transparent 72%);
+}
+
+.svc-band--ivory {
+  background-color: #fbf9f7;
+  background-image:
+    radial-gradient(42% 46% at 86% 18%, rgba(255, 146, 68, 0.085) 0%, transparent 70%),
+    radial-gradient(46% 52% at 14% 86%, rgba(238, 232, 238, 0.45) 0%, transparent 74%);
+}
+
+[dir="rtl"] .svc-band--ivory {
+  background-image:
+    radial-gradient(42% 46% at 14% 18%, rgba(255, 146, 68, 0.085) 0%, transparent 70%),
+    radial-gradient(46% 52% at 86% 86%, rgba(238, 232, 238, 0.45) 0%, transparent 74%);
+}
+
+.svc-band--seam-top::before {
   content: "";
   position: absolute;
-  inset-inline: 0;
   inset-block-start: 0;
-  block-size: 2.5px;
-  background: var(--gradient-lava);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 420ms var(--ease-out-expo);
+  inset-inline: clamp(1.25rem, 4vw, 5rem);
+  block-size: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(21, 28, 44, 0.08) 18%,
+    rgba(255, 122, 24, 0.34) 50%,
+    rgba(21, 28, 44, 0.08) 82%,
+    transparent 100%
+  );
+}
+
+.svc-band--footer-blend {
+  padding-block-end: clamp(2rem, 1.5rem + 1.5vw, 3.25rem);
+  background-image:
+    linear-gradient(180deg, transparent 62%, var(--bg) 100%),
+    radial-gradient(42% 46% at 86% 18%, rgba(255, 146, 68, 0.085) 0%, transparent 70%);
+}
+
+/* Deep Volcanic Obsidian Band */
+.svc-volcanic-band {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+.svc-volcanic-band__body {
+  position: relative;
+  overflow: clip;
+  background-color: #100c11;
+  background-image:
+    radial-gradient(48% 58% at 78% 18%, rgba(255, 114, 20, 0.16) 0%, transparent 66%),
+    radial-gradient(44% 52% at 14% 86%, rgba(242, 82, 0, 0.13) 0%, transparent 68%),
+    linear-gradient(180deg, #130e14 0%, #0e0a0f 55%, #120d13 100%);
+  padding-block: clamp(3.5rem, 2.5rem + 3vw, 5.75rem);
+}
+
+[dir="rtl"] .svc-volcanic-band__body {
+  background-image:
+    radial-gradient(48% 58% at 22% 18%, rgba(255, 114, 20, 0.16) 0%, transparent 66%),
+    radial-gradient(44% 52% at 86% 86%, rgba(242, 82, 0, 0.13) 0%, transparent 68%),
+    linear-gradient(180deg, #130e14 0%, #0e0a0f 55%, #120d13 100%);
+}
+
+.svc-volcanic-band__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 72% at 50% 45%, black 15%, transparent 82%);
+  mask-image: radial-gradient(ellipse 80% 72% at 50% 45%, black 15%, transparent 82%);
+}
+
+/* Wavy section transition + glowing </> emblem */
+.svc-wave-edge {
+  position: relative;
+  z-index: 2;
+  line-height: 0;
+}
+
+.svc-wave-edge--top {
+  margin-block-end: -1px;
+}
+
+.svc-wave-edge--bottom {
+  margin-block-start: -1px;
+}
+
+.svc-wave-edge__svg {
+  display: block;
+  inline-size: 100%;
+  block-size: clamp(3.25rem, 5.2vw, 5.75rem);
+  overflow: visible;
+}
+
+.svc-wave-edge__emblem {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  transform: translateY(-48%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 1.3vw, 1.25rem);
   pointer-events: none;
 }
 
-[dir="rtl"] .service-tile::before {
-  transform-origin: right center;
+.svc-wave-edge__glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.65rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(22, 13, 12, 0.94) 45%, rgba(22, 13, 12, 0.44) 100%);
+  border: 1px solid rgba(255, 138, 36, 0.4);
+  filter:
+    drop-shadow(0 0 12px rgba(255, 122, 24, 0.85))
+    drop-shadow(0 0 24px rgba(242, 82, 0, 0.5));
 }
 
-.service-tile:hover {
+.svc-wave-edge__line {
+  display: block;
+  inline-size: clamp(3rem, 8vw, 8.5rem);
+  block-size: 1.5px;
+  border-radius: 9999px;
+}
+
+.svc-wave-edge__line--start {
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 130, 32, 0.55) 55%, rgba(255, 184, 92, 0.95) 100%);
+}
+
+.svc-wave-edge__line--end {
+  background: linear-gradient(270deg, transparent 0%, rgba(255, 130, 32, 0.55) 55%, rgba(255, 184, 92, 0.95) 100%);
+}
+
+[dir="rtl"] .svc-wave-edge__line--start {
+  background: linear-gradient(270deg, transparent 0%, rgba(255, 130, 32, 0.55) 55%, rgba(255, 184, 92, 0.95) 100%);
+}
+
+[dir="rtl"] .svc-wave-edge__line--end {
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 130, 32, 0.55) 55%, rgba(255, 184, 92, 0.95) 100%);
+}
+
+/* ================================================================ HEADINGS & CTAs */
+
+.svc-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-inline-size: 0;
+}
+
+.svc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0 0 1.15rem;
+}
+
+.svc-eyebrow__rule {
+  display: block;
+  inline-size: 2.25rem;
+  block-size: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #ff8a1f 0%, #f25500 100%);
+  box-shadow: 0 0 10px rgba(255, 122, 24, 0.45);
+  flex: none;
+}
+
+.svc-eyebrow__text {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #3f4556;
+}
+
+.svc-heading--dark .svc-eyebrow__text {
+  color: rgba(247, 238, 232, 0.84);
+}
+
+:is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .svc-eyebrow__text {
+  font-family: var(--font-hero-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.svc-title {
+  font-family: var(--font-hero-display);
+  font-size: clamp(2rem, 1.3rem + 1.85vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.09;
+  letter-spacing: -0.026em;
+  margin: 0;
+  max-inline-size: 100%;
+  text-wrap: balance;
+}
+
+.svc-title--lg {
+  font-size: clamp(2.15rem, 1.35rem + 2.15vw, 3.45rem);
+}
+
+.svc-title--hero {
+  font-size: clamp(2.35rem, 1.35rem + 2.75vw, 4.15rem);
+  line-height: 1.06;
+}
+
+.svc-title__line1 {
+  display: block;
+  color: #151c2c;
+}
+
+.svc-heading--dark .svc-title__line1 {
+  color: #ffffff;
+}
+
+.svc-title__accent-wrap {
+  position: relative;
+  display: inline-block;
+  max-inline-size: 100%;
+}
+
+.svc-title__line2 {
+  display: inline-block;
+  font-style: italic;
+  padding-inline-end: 0.14em;
+  margin-inline-end: -0.14em;
+  background-image: linear-gradient(96deg, #ff8a1f 0%, #f55c00 56%, #e54400 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.svc-heading--dark .svc-title__line2 {
+  background-image: linear-gradient(96deg, #ff9d3b 0%, #ff7a18 52%, #f25800 100%);
+  filter: drop-shadow(0 0 22px rgba(255, 130, 28, 0.28));
+}
+
+:is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .svc-title {
+  font-size: clamp(1.8rem, 1.15rem + 1.5vw, 2.75rem);
+  line-height: 1.32;
+  letter-spacing: 0;
+}
+
+:is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .svc-title--lg {
+  font-size: clamp(1.95rem, 1.2rem + 1.7vw, 3.05rem);
+}
+
+:is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .svc-title--hero {
+  font-size: clamp(2.05rem, 1.25rem + 2.2vw, 3.55rem);
+  line-height: 1.3;
+}
+
+:is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .svc-title__line2 {
+  font-style: normal;
+  padding-inline-end: 0;
+  margin-inline-end: 0;
+  padding-block: 0.14em;
+  margin-block: -0.14em;
+}
+
+.svc-swoosh {
+  display: block;
+  inline-size: min(84%, 19rem);
+  block-size: 1.05rem;
+  margin-block-start: 0.22rem;
+  margin-inline-start: 6%;
+  filter: drop-shadow(0 4px 10px rgba(242, 92, 5, 0.28));
+}
+
+.svc-lead {
+  margin: 1.25rem 0 0;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 0.91rem + 0.18vw, 1.08rem);
+  line-height: 1.65;
+  color: #444b5d;
+  max-inline-size: 48ch;
+  text-wrap: pretty;
+}
+
+.svc-heading--dark .svc-lead {
+  color: rgba(242, 232, 224, 0.8);
+}
+
+:is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .svc-lead {
+  line-height: 1.84;
+}
+
+/* Pill CTAs */
+.svc-pill-cta-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  isolation: isolate;
+  max-inline-size: 100%;
+}
+
+.svc-pill-cta-ring {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 126, 28, 0.26);
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.85) 55%, #000 100%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.85) 55%, #000 100%);
+}
+
+[dir="rtl"] .svc-pill-cta-ring {
+  -webkit-mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.85) 55%, #000 100%);
+  mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.85) 55%, #000 100%);
+}
+
+.svc-pill-cta-ring--inner {
+  inset-block: -10px;
+  inset-inline: -8px -16px;
+}
+
+.svc-pill-cta-ring--outer {
+  inset-block: -22px;
+  inset-inline: -16px -30px;
+  border-color: rgba(255, 126, 28, 0.13);
+}
+
+.svc-pill-cta {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  min-block-size: 3.6rem;
+  padding-block: 0.42rem;
+  padding-inline: 1.6rem 0.48rem;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.15;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 320ms var(--ease-out-expo),
+    box-shadow 320ms var(--ease-out-expo),
+    border-color 260ms ease,
+    background 280ms ease;
+}
+
+.svc-pill-cta:hover {
+  transform: translateY(-2px);
+}
+
+.svc-pill-cta:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.svc-pill-cta--obsidian {
+  border: 1.5px solid rgba(255, 130, 30, 0.84);
+  background:
+    radial-gradient(75% 110% at 88% 85%, rgba(255, 108, 18, 0.32) 0%, transparent 65%),
+    linear-gradient(135deg, #271a16 0%, #171113 54%, #100b0c 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 200, 145, 0.24),
+    0 0 20px -4px rgba(255, 114, 20, 0.46),
+    0 14px 30px -10px rgba(226, 76, 4, 0.38);
+}
+
+[dir="rtl"] .svc-pill-cta--obsidian {
+  background:
+    radial-gradient(75% 110% at 12% 85%, rgba(255, 108, 18, 0.32) 0%, transparent 65%),
+    linear-gradient(225deg, #271a16 0%, #171113 54%, #100b0c 100%);
+}
+
+.svc-pill-cta--obsidian:hover {
+  border-color: #ff9c3c;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 175, 0.34),
+    0 0 28px 0 rgba(255, 122, 24, 0.62),
+    0 18px 36px -10px rgba(226, 76, 4, 0.48);
+}
+
+.svc-pill-cta--lava {
+  border: 1px solid rgba(255, 214, 158, 0.45);
+  background: linear-gradient(100deg, #ff8a1f 0%, #f25c00 62%, #d94600 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 206, 0.48),
+    0 0 24px -4px rgba(255, 118, 22, 0.58),
+    0 16px 34px -12px rgba(242, 82, 0, 0.55);
+}
+
+.svc-pill-cta--lava:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 242, 220, 0.62),
+    0 0 34px 0 rgba(255, 134, 34, 0.75),
+    0 20px 40px -10px rgba(242, 82, 0, 0.66);
+}
+
+.svc-pill-cta--glass {
+  border: 1px solid rgba(21, 28, 44, 0.14);
+  background: linear-gradient(180deg, #ffffff 0%, #fbf7f4 100%);
+  color: #151c2c;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 10px 24px -14px rgba(21, 28, 44, 0.18);
+}
+
+.svc-pill-cta--glass:hover {
+  border-color: rgba(255, 122, 24, 0.48);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 14px 30px -14px rgba(242, 92, 5, 0.25);
+}
+
+.svc-pill-cta--dark-glass {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fbf7f2;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.svc-pill-cta--dark-glass:hover {
+  border-color: rgba(255, 140, 42, 0.65);
+  background: rgba(255, 130, 30, 0.14);
+  color: #ffffff;
+}
+
+.svc-pill-cta__circle {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.65rem;
+  block-size: 2.65rem;
+  flex: none;
+  border-radius: 9999px;
+  transition: transform 320ms var(--ease-out-expo), background 260ms ease, box-shadow 260ms ease;
+}
+
+.svc-pill-cta--obsidian .svc-pill-cta__circle {
+  background: linear-gradient(135deg, #ff8f26 0%, #f55900 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 198, 0.52),
+    0 0 16px rgba(255, 112, 20, 0.65);
+}
+
+.svc-pill-cta--lava .svc-pill-cta__circle {
+  background: linear-gradient(145deg, #25150e 0%, #110a08 100%);
+  color: #ff9c3c;
+  box-shadow: inset 0 1px 0 rgba(255, 200, 145, 0.22);
+}
+
+.svc-pill-cta--glass .svc-pill-cta__circle {
+  border: 1px solid rgba(21, 28, 44, 0.12);
+  background: #fff4ec;
+  color: #c2470a;
+}
+
+.svc-pill-cta--glass:hover .svc-pill-cta__circle {
+  border-color: transparent;
+  background: linear-gradient(135deg, #ff8f26 0%, #f55900 100%);
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(255, 112, 20, 0.55);
+}
+
+.svc-pill-cta--dark-glass .svc-pill-cta__circle {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.svc-pill-cta--dark-glass:hover .svc-pill-cta__circle {
+  border-color: transparent;
+  background: linear-gradient(135deg, #ff8f26 0%, #f55900 100%);
+  color: #ffffff;
+}
+
+.svc-pill-cta:hover .svc-pill-cta__circle {
+  transform: scale(1.06);
+}
+
+@media (max-width: 479.98px) {
+  .svc-pill-cta-ring--outer {
+    display: none;
+  }
+
+  .svc-pill-cta {
+    min-block-size: 3.35rem;
+    padding-inline: 1.35rem 0.4rem;
+    gap: 0.95rem;
+    font-size: 0.9rem;
+  }
+
+  .svc-pill-cta__circle {
+    inline-size: 2.45rem;
+    block-size: 2.45rem;
+  }
+}
+
+.svc-code-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.3rem 0.72rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(16, 11, 14, 0.58);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fbf7f2;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.svc-code-tag__glyph {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ff8f26;
+}
+
+/* ================================================================ ARTWORK OVERLAYS */
+
+.svc-lava-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+[dir="rtl"] .svc-lava-art {
+  transform: scaleX(-1);
+}
+
+.svc-lava-art__photo {
+  position: absolute;
+  inset: 0;
+  background-image: url("/media/hero/calm.webp");
+  background-size: 165% auto;
+  background-position: 86% 90%;
+  opacity: 0.36;
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(88% 82% at 92% 94%, black 0%, rgba(0, 0, 0, 0.72) 38%, transparent 74%);
+  mask-image: radial-gradient(88% 82% at 92% 94%, black 0%, rgba(0, 0, 0, 0.72) 38%, transparent 74%);
+}
+
+.svc-lava-art__svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.svc-silk-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+[dir="rtl"] .svc-silk-art {
+  transform: scaleX(-1);
+}
+
+/* ================================================================ SHOWCASE FILTER BAR */
+
+.svc-filter-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.55rem;
+  overflow-x: auto;
+  padding-block: 0.2rem;
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+}
+
+@media (min-width: 640px) {
+  .svc-filter-bar {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+
+.svc-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  white-space: nowrap;
+  gap: 0.45rem;
+  padding: 0.52rem 0.95rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(21, 28, 44, 0.12);
+  background: rgba(255, 255, 255, 0.86);
+  color: #363d4f;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background 240ms ease,
+    border-color 240ms ease,
+    color 220ms ease,
+    transform 240ms var(--ease-out-expo),
+    box-shadow 260ms ease;
+}
+
+.svc-filter-pill:hover {
+  border-color: rgba(255, 122, 24, 0.48);
+  color: #151c2c;
+  transform: translateY(-1px);
+}
+
+.svc-filter-pill:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.svc-filter-pill--active {
+  border-color: rgba(255, 134, 38, 0.85);
+  background: linear-gradient(135deg, #25150e 0%, #140c0a 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 204, 148, 0.25),
+    0 10px 24px -10px rgba(242, 92, 5, 0.48);
+}
+
+.svc-filter-pill--active:hover {
+  color: #ffffff;
+}
+
+.svc-filter-pill__num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #c2470a;
+}
+
+.svc-filter-pill--active .svc-filter-pill__num {
+  color: #ff9a3c;
+}
+
+/* ================================================================ RICH SERVICE DOSSIER CARDS */
+
+.svc-dossier-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.35rem, 1.1rem + 1.1vw, 2rem);
+}
+
+@media (min-width: 1024px) {
+  .svc-dossier-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .svc-dossier-grid--single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.svc-dossier {
+  --svc-icon-fill: #fff2e8;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  block-size: 100%;
+  padding: clamp(1.45rem, 1.15rem + 1vw, 2.15rem);
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  background: linear-gradient(180deg, #ffffff 0%, #fdfaf8 100%);
+  box-shadow:
+    0 16px 38px -16px rgba(32, 20, 18, 0.095),
+    0 2px 6px rgba(32, 20, 18, 0.03);
+  transition:
+    transform 340ms var(--ease-out-expo),
+    border-color 280ms ease,
+    box-shadow 340ms var(--ease-out-expo);
+}
+
+.svc-dossier:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-lift);
-  border-color: var(--line-lava);
+  border-color: rgba(255, 134, 38, 0.48);
+  box-shadow:
+    0 26px 52px -18px rgba(32, 20, 18, 0.14),
+    0 10px 26px -12px rgba(242, 92, 5, 0.22);
 }
 
-.service-tile:hover::before,
-.service-tile:focus-visible::before {
-  transform: scaleX(1);
+/* Featured Card 01 — Deep Obsidian Volcanic Lava */
+.svc-dossier--featured {
+  --svc-icon-fill: #2c160b;
+  border-color: rgba(255, 134, 38, 0.72);
+  background:
+    radial-gradient(64% 40% at 46% 0%, rgba(255, 130, 28, 0.32) 0%, transparent 72%),
+    linear-gradient(155deg, #25150e 0%, #170e0b 48%, #0e0807 100%);
+  color: #fbf7f2;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 206, 148, 0.3),
+    0 0 28px -6px rgba(255, 114, 18, 0.42),
+    0 24px 50px -16px rgba(18, 10, 8, 0.56);
 }
 
-.service-tile:focus-visible {
+.svc-dossier--featured:hover {
+  border-color: #ff9c3c;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 175, 0.38),
+    0 0 36px -4px rgba(255, 122, 24, 0.58),
+    0 28px 58px -16px rgba(18, 10, 8, 0.64);
+}
+
+.svc-dossier__icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 3.6rem;
+  block-size: 3.6rem;
+  flex: none;
+  border-radius: 17px;
+  border: 1px solid rgba(255, 130, 34, 0.16);
+  background: linear-gradient(145deg, #fff3ea 0%, #ffe6d5 100%);
+  color: #e45500;
+  transition:
+    transform 300ms var(--ease-out-expo),
+    background 280ms ease,
+    border-color 280ms ease,
+    box-shadow 280ms ease;
+}
+
+.svc-dossier:hover .svc-dossier__icon {
+  transform: scale(1.04);
+}
+
+.svc-dossier--featured .svc-dossier__icon {
+  border-color: rgba(255, 134, 38, 0.5);
+  background: linear-gradient(145deg, rgba(64, 31, 14, 0.88) 0%, rgba(36, 17, 9, 0.94) 100%);
+  color: #ff8b24;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 198, 132, 0.24),
+    0 0 18px -4px rgba(255, 116, 20, 0.5);
+}
+
+.svc-dossier__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.36rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(242, 108, 22, 0.28);
+  background: #fff6ef;
+  color: #b83d00;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.svc-dossier--featured .svc-dossier__badge {
+  border-color: rgba(255, 138, 42, 0.48);
+  background: rgba(58, 29, 15, 0.72);
+  color: #fff4ec;
+}
+
+.svc-dossier__title {
+  margin: 0;
+  font-family: var(--font-hero-display);
+  font-size: clamp(1.3rem, 1.12rem + 0.55vw, 1.65rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #131826;
+}
+
+:is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .svc-dossier__title {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+.svc-dossier--featured .svc-dossier__title {
+  color: #ffffff;
+}
+
+.svc-dossier__title-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 220ms ease;
+}
+
+.svc-dossier__title-link:hover {
+  color: #c2470a;
+}
+
+.svc-dossier--featured .svc-dossier__title-link:hover {
+  color: #ff9c3c;
+}
+
+.svc-dossier__deliverables {
+  border-radius: 18px;
+  border: 1px solid rgba(21, 28, 44, 0.08);
+  background: rgba(247, 243, 241, 0.72);
+  padding: 1rem 1.15rem;
+}
+
+.svc-dossier--featured .svc-dossier__deliverables {
+  border-color: rgba(255, 146, 56, 0.22);
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(8px);
+}
+
+.svc-dossier__check {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  flex: none;
+  margin-block-start: 0.14rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(242, 92, 5, 0.34);
+  background: #fff3ea;
+  color: #c2470a;
+}
+
+.svc-dossier--featured .svc-dossier__check {
+  border-color: rgba(255, 142, 46, 0.45);
+  background: rgba(255, 118, 22, 0.22);
+  color: #ffb066;
+}
+
+.svc-tech-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(21, 28, 44, 0.1);
+  background: #ffffff;
+  color: #2c3345;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.svc-dossier--featured .svc-tech-chip {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4ebe4;
+}
+
+/* Numbered rule + round arrow footer */
+.svc-card-index-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+@media (max-width: 639.98px) {
+  .svc-dossier__index-wrap {
+    display: none;
+  }
+}
+
+.svc-card-index {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: #6b7282;
+}
+
+.svc-dossier--featured .svc-card-index {
+  color: #ff9230;
+}
+
+.svc-card-rule {
+  display: block;
+  inline-size: 2.5rem;
+  block-size: 1px;
+  background: linear-gradient(90deg, rgba(116, 122, 137, 0.38) 0%, rgba(116, 122, 137, 0.06) 100%);
+}
+
+[dir="rtl"] .svc-card-rule {
+  background: linear-gradient(270deg, rgba(116, 122, 137, 0.38) 0%, rgba(116, 122, 137, 0.06) 100%);
+}
+
+.svc-dossier--featured .svc-card-rule {
+  background: linear-gradient(90deg, rgba(255, 138, 36, 0.78) 0%, rgba(255, 138, 36, 0.14) 100%);
+}
+
+[dir="rtl"] .svc-dossier--featured .svc-card-rule {
+  background: linear-gradient(270deg, rgba(255, 138, 36, 0.78) 0%, rgba(255, 138, 36, 0.14) 100%);
+}
+
+.svc-round-arrow {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.4rem;
+  block-size: 2.4rem;
+  flex: none;
+  border-radius: 9999px;
+  border: 1px solid rgba(21, 28, 44, 0.14);
+  background: rgba(255, 255, 255, 0.88);
+  color: #161d2e;
+  transition:
+    transform 300ms var(--ease-out-expo),
+    background 260ms ease,
+    border-color 260ms ease,
+    color 240ms ease,
+    box-shadow 280ms ease;
+}
+
+.svc-dossier:hover .svc-round-arrow,
+.svc-dossier--featured .svc-round-arrow {
+  border-color: rgba(255, 206, 146, 0.45);
+  background: linear-gradient(135deg, #ff8f26 0%, #f55900 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 198, 0.45),
+    0 0 16px rgba(255, 114, 20, 0.65);
+}
+
+/* ================================================================ VOLCANIC SERVICE TILES (Compact / Related) */
+
+.svc-tiles-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .svc-tiles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .svc-tiles-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.svc-tile-card {
+  --svc-icon-fill: #fff2e8;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  min-block-size: 16rem;
+  padding: 1.55rem 1.65rem 1.45rem;
+  border-radius: 24px;
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  background: linear-gradient(180deg, #ffffff 0%, #fdfaf8 100%);
+  box-shadow:
+    0 14px 34px -14px rgba(32, 20, 18, 0.085),
+    0 2px 6px rgba(32, 20, 18, 0.03);
+  text-decoration: none;
+  transition:
+    transform 340ms var(--ease-out-expo),
+    border-color 300ms var(--ease-out-expo),
+    box-shadow 340ms var(--ease-out-expo),
+    background 320ms var(--ease-out-expo);
+}
+
+.svc-tile-card:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
-.service-tile-icon {
-  display: inline-grid;
-  place-items: center;
-  inline-size: 3.125rem;
-  block-size: 3.125rem;
-  border-radius: 14px;
-  border: 1px solid var(--line-lava);
-  background: var(--accent-soft);
-  color: var(--accent-text);
-  transition:
-    background-color 280ms var(--ease-out-expo),
-    border-color 280ms var(--ease-out-expo),
-    color 280ms var(--ease-out-expo),
-    transform 320ms var(--ease-out-expo),
-    box-shadow 320ms var(--ease-out-expo);
+.svc-tile-card__light-wave {
+  opacity: 1;
+  transition: opacity 320ms var(--ease-out-expo);
 }
 
-.service-tile:hover .service-tile-icon {
-  background: var(--gradient-cta);
-  border-color: transparent;
-  color: var(--on-accent);
-  transform: scale(1.04);
-  box-shadow: var(--shadow-lava);
+.svc-tile-card__lava-art {
+  opacity: 0;
+  transition: opacity 340ms var(--ease-out-expo);
 }
 
-.service-tile-arrow {
+.svc-tile-card__icon {
   display: inline-grid;
   place-items: center;
-  flex: none;
-  inline-size: 2.125rem;
-  block-size: 2.125rem;
-  border: 1px solid var(--line-lava);
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  inline-size: 3.45rem;
+  block-size: 3.45rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 130, 34, 0.14);
+  background: linear-gradient(145deg, #fff3ea 0%, #ffe6d5 100%);
+  color: #e45500;
   transition:
-    background-color 260ms var(--ease-out-expo),
-    border-color 260ms var(--ease-out-expo),
-    color 260ms var(--ease-out-expo),
+    background 300ms var(--ease-out-expo),
+    border-color 300ms var(--ease-out-expo),
+    color 260ms ease,
+    box-shadow 300ms var(--ease-out-expo);
+}
+
+.svc-tile-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.36rem 0.8rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(242, 108, 22, 0.28);
+  background: #fff6ef;
+  color: #b83d00;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: background 280ms ease, border-color 280ms ease, color 260ms ease;
+}
+
+.svc-tile-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.26;
+  letter-spacing: -0.015em;
+  color: #131826;
+  transition: color 260ms ease;
+}
+
+:is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .svc-tile-card__title {
+  letter-spacing: 0;
+  line-height: 1.38;
+}
+
+.svc-tile-card__desc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.54;
+  color: #52596a;
+  transition: color 260ms ease;
+}
+
+:is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .svc-tile-card__desc {
+  line-height: 1.72;
+}
+
+.svc-tile-card__arrow {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.45rem;
+  block-size: 2.45rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(21, 28, 44, 0.14);
+  background: rgba(255, 255, 255, 0.78);
+  color: #161d2e;
+  transition:
+    background 300ms var(--ease-out-expo),
+    border-color 300ms var(--ease-out-expo),
+    color 260ms ease,
+    box-shadow 300ms var(--ease-out-expo),
     transform 300ms var(--ease-out-expo);
 }
 
-.service-tile:hover .service-tile-arrow {
-  background: var(--gradient-cta);
-  border-color: transparent;
-  color: var(--on-accent);
-}
-
-/* Featured tile: dark ink, magma glow bleeding from the corner (mirrored in RTL). */
-.service-tile--featured {
-  border-color: color-mix(in oklab, var(--lava-500) 44%, transparent);
+/* Featured / Hover Dark Volcanic Transformation on ServiceTiles */
+.svc-tile-card:hover,
+.svc-tile-card:focus-visible,
+.svc-tiles-grid:not(:has(.svc-tile-card:not(.svc-tile-card--featured):is(:hover, :focus-visible)))
+  .svc-tile-card--featured {
+  --svc-icon-fill: #2c160b;
+  border-color: rgba(255, 134, 38, 0.76);
   background:
-    radial-gradient(
-      95% 85% at 90% 10%,
-      color-mix(in oklab, var(--lava-500) 64%, transparent) 0%,
-      color-mix(in oklab, var(--lava-600) 28%, transparent) 40%,
-      transparent 74%
-    ),
-    linear-gradient(155deg, var(--ink-800) 0%, var(--ink-900) 58%, var(--ink-950) 100%);
+    radial-gradient(64% 40% at 46% 0%, rgba(255, 130, 28, 0.34) 0%, transparent 72%),
+    linear-gradient(155deg, #25150e 0%, #170e0b 48%, #0e0807 100%);
   box-shadow:
-    inset 0 1px 0 color-mix(in oklab, var(--ash-50) 14%, transparent),
-    0 20px 44px -18px color-mix(in oklab, var(--lava-600) 48%, transparent),
-    0 12px 30px -14px color-mix(in oklab, var(--ink-950) 48%, transparent);
+    inset 0 1px 0 rgba(255, 206, 148, 0.32),
+    0 0 26px -6px rgba(255, 114, 18, 0.45),
+    0 20px 44px -14px rgba(18, 10, 8, 0.56);
 }
 
-[dir="rtl"] .service-tile--featured {
-  background:
-    radial-gradient(
-      95% 85% at 10% 10%,
-      color-mix(in oklab, var(--lava-500) 64%, transparent) 0%,
-      color-mix(in oklab, var(--lava-600) 28%, transparent) 40%,
-      transparent 74%
-    ),
-    linear-gradient(205deg, var(--ink-800) 0%, var(--ink-900) 58%, var(--ink-950) 100%);
+.svc-tile-card:hover {
+  transform: translateY(-4px);
 }
 
-.service-tile--featured::before {
-  background: var(--gradient-heat-seam);
-  transform: scaleX(1);
-  opacity: 0.72;
+.svc-tile-card:hover .svc-tile-card__light-wave,
+.svc-tile-card:focus-visible .svc-tile-card__light-wave,
+.svc-tiles-grid:not(:has(.svc-tile-card:not(.svc-tile-card--featured):is(:hover, :focus-visible)))
+  .svc-tile-card--featured
+  .svc-tile-card__light-wave {
+  opacity: 0;
 }
 
-.service-tile--featured:hover {
-  box-shadow:
-    inset 0 1px 0 color-mix(in oklab, var(--lava-100) 22%, transparent),
-    0 26px 56px -16px color-mix(in oklab, var(--lava-600) 60%, transparent),
-    0 16px 36px -14px color-mix(in oklab, var(--ink-950) 58%, transparent);
-  border-color: color-mix(in oklab, var(--lava-400) 68%, transparent);
-}
-
-.service-tile--featured:hover::before {
+.svc-tile-card:hover .svc-tile-card__lava-art,
+.svc-tile-card:focus-visible .svc-tile-card__lava-art,
+.svc-tiles-grid:not(:has(.svc-tile-card:not(.svc-tile-card--featured):is(:hover, :focus-visible)))
+  .svc-tile-card--featured
+  .svc-tile-card__lava-art {
   opacity: 1;
 }
 
-.service-tile--featured .service-tile-icon {
-  background: color-mix(in oklab, var(--ink-800) 78%, transparent);
-  border: 1px solid color-mix(in oklab, var(--lava-400) 32%, transparent);
-  color: var(--lava-300);
+.svc-tile-card:hover .svc-tile-card__icon,
+.svc-tile-card:focus-visible .svc-tile-card__icon,
+.svc-tiles-grid:not(:has(.svc-tile-card:not(.svc-tile-card--featured):is(:hover, :focus-visible)))
+  .svc-tile-card--featured
+  .svc-tile-card__icon {
+  border-color: rgba(255, 134, 38, 0.48);
+  background: linear-gradient(145deg, rgba(64, 31, 14, 0.85) 0%, rgba(36, 17, 9, 0.9) 100%);
+  color: #ff851b;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 198, 132, 0.22),
+    0 0 18px -4px rgba(255, 116, 20, 0.48);
 }
 
-.service-tile--featured:hover .service-tile-icon {
-  background: var(--gradient-cta);
-  border-color: transparent;
-  color: var(--on-accent);
+.svc-tile-card:hover .svc-tile-card__badge,
+.svc-tile-card:focus-visible .svc-tile-card__badge,
+.svc-tiles-grid:not(:has(.svc-tile-card:not(.svc-tile-card--featured):is(:hover, :focus-visible)))
+  .svc-tile-card--featured
+  .svc-tile-card__badge {
+  border-color: rgba(255, 138, 42, 0.46);
+  background: rgba(58, 29, 15, 0.68);
+  color: #fff4ec;
 }
 
-.service-tile--featured .service-tile-arrow {
-  border-color: color-mix(in oklab, var(--lava-400) 58%, transparent);
-  background: color-mix(in oklab, var(--lava-500) 24%, transparent);
-  color: var(--lava-100);
+.svc-tile-card:hover .svc-tile-card__title,
+.svc-tile-card:focus-visible .svc-tile-card__title,
+.svc-tiles-grid:not(:has(.svc-tile-card:not(.svc-tile-card--featured):is(:hover, :focus-visible)))
+  .svc-tile-card--featured
+  .svc-tile-card__title {
+  color: #ffffff;
 }
 
-.service-tile--featured:hover .service-tile-arrow {
-  background: var(--pearl-50);
-  border-color: transparent;
-  color: var(--ink-900);
+.svc-tile-card:hover .svc-tile-card__desc,
+.svc-tile-card:focus-visible .svc-tile-card__desc,
+.svc-tiles-grid:not(:has(.svc-tile-card:not(.svc-tile-card--featured):is(:hover, :focus-visible)))
+  .svc-tile-card--featured
+  .svc-tile-card__desc {
+  color: rgba(244, 232, 224, 0.8);
 }
 
-/* ---- Architectural process steps (on /services) ------------------------------------------- */
-.services-step-card {
+.svc-tile-card:hover .svc-card-index,
+.svc-tile-card:focus-visible .svc-card-index,
+.svc-tiles-grid:not(:has(.svc-tile-card:not(.svc-tile-card--featured):is(:hover, :focus-visible)))
+  .svc-tile-card--featured
+  .svc-card-index {
+  color: #ff8a24;
+}
+
+.svc-tile-card:hover .svc-card-rule,
+.svc-tile-card:focus-visible .svc-card-rule,
+.svc-tiles-grid:not(:has(.svc-tile-card:not(.svc-tile-card--featured):is(:hover, :focus-visible)))
+  .svc-tile-card--featured
+  .svc-card-rule {
+  background: linear-gradient(90deg, rgba(255, 138, 36, 0.78) 0%, rgba(255, 138, 36, 0.14) 100%);
+}
+
+[dir="rtl"] .svc-tile-card:hover .svc-card-rule,
+[dir="rtl"] .svc-tile-card:focus-visible .svc-card-rule,
+[dir="rtl"]
+  .svc-tiles-grid:not(:has(.svc-tile-card:not(.svc-tile-card--featured):is(:hover, :focus-visible)))
+  .svc-tile-card--featured
+  .svc-card-rule {
+  background: linear-gradient(270deg, rgba(255, 138, 36, 0.78) 0%, rgba(255, 138, 36, 0.14) 100%);
+}
+
+.svc-tile-card:hover .svc-tile-card__arrow,
+.svc-tile-card:focus-visible .svc-tile-card__arrow,
+.svc-tiles-grid:not(:has(.svc-tile-card:not(.svc-tile-card--featured):is(:hover, :focus-visible)))
+  .svc-tile-card--featured
+  .svc-tile-card__arrow {
+  border-color: rgba(255, 206, 146, 0.45);
+  background: linear-gradient(135deg, #ff8f26 0%, #f55900 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 198, 0.45),
+    0 0 18px rgba(255, 114, 20, 0.72);
+}
+
+/* ================================================================ DARK PROCESS CARDS */
+
+.svc-process-card {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  padding: var(--space-card);
-  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  padding: clamp(1.45rem, 1.15rem + 0.9vw, 1.95rem);
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: linear-gradient(160deg, rgba(31, 21, 22, 0.88) 0%, rgba(18, 12, 16, 0.94) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 44px -20px rgba(0, 0, 0, 0.65);
   transition:
-    transform 320ms var(--ease-out-expo),
-    box-shadow 320ms var(--ease-out-expo),
-    border-color 280ms ease;
+    transform 340ms var(--ease-out-expo),
+    border-color 280ms ease,
+    box-shadow 340ms var(--ease-out-expo);
 }
 
-.services-step-card::before {
+.svc-process-card::before {
   content: "";
   position: absolute;
-  inset-inline: 0;
   inset-block-start: 0;
+  inset-inline: 18%;
   block-size: 2px;
-  background: var(--gradient-lava);
+  border-radius: 0 0 9999px 9999px;
+  background: var(--gradient-heat-seam);
   opacity: 0;
   transition: opacity 280ms ease;
 }
 
-.services-step-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--line-lava);
-  box-shadow: var(--shadow-lift);
+.svc-process-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 134, 38, 0.56);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 206, 148, 0.2),
+    0 24px 52px -20px rgba(0, 0, 0, 0.75),
+    0 0 28px -10px rgba(255, 114, 20, 0.35);
 }
 
-.services-step-card:hover::before {
+.svc-process-card:hover::before {
   opacity: 1;
 }
 
-/* ---- Detail hero cover & emblem ----------------------------------------------------------- */
-.service-cover-stage {
+.svc-process-card__icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 3.1rem;
+  block-size: 3.1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 138, 42, 0.36);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 122, 24, 0.26), transparent 72%),
+    rgba(36, 20, 14, 0.86);
+  color: #ff9436;
+  box-shadow: 0 0 20px -6px rgba(255, 114, 20, 0.45);
+}
+
+/* Commitment bar inside volcanic band (echoes trusted-by glowing pill) */
+.svc-commit-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.75rem;
+  padding: 1.05rem 1.65rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 138, 42, 0.34);
+  background:
+    radial-gradient(60% 100% at 50% 0%, rgba(255, 122, 24, 0.14) 0%, transparent 70%),
+    rgba(22, 15, 18, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 210, 160, 0.16),
+    0 0 28px -10px rgba(255, 114, 20, 0.32);
+}
+
+@media (max-width: 767.98px) {
+  .svc-commit-bar {
+    border-radius: 22px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ================================================================ ENGAGEMENT CARDS */
+
+.svc-engage-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+  border-radius: 24px;
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  background: linear-gradient(180deg, #ffffff 0%, #fdfaf8 100%);
+  box-shadow:
+    0 14px 34px -14px rgba(32, 20, 18, 0.085),
+    0 2px 6px rgba(32, 20, 18, 0.03);
+  text-decoration: none;
+  transition:
+    transform 340ms var(--ease-out-expo),
+    border-color 280ms ease,
+    box-shadow 340ms var(--ease-out-expo);
+}
+
+.svc-engage-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 134, 38, 0.52);
+  box-shadow:
+    0 24px 48px -16px rgba(32, 20, 18, 0.14),
+    0 10px 24px -12px rgba(242, 92, 5, 0.22);
+}
+
+.svc-engage-card:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.svc-engage-card--featured {
+  border-color: rgba(255, 134, 38, 0.72);
+  background:
+    radial-gradient(64% 40% at 46% 0%, rgba(255, 130, 28, 0.3) 0%, transparent 72%),
+    linear-gradient(155deg, #25150e 0%, #170e0b 48%, #0e0807 100%);
+  color: #fbf7f2;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 206, 148, 0.3),
+    0 0 26px -6px rgba(255, 114, 18, 0.44),
+    0 20px 44px -14px rgba(18, 10, 8, 0.54);
+}
+
+.svc-engage-card--featured:hover {
+  border-color: #ff9c3c;
+}
+
+/* ================================================================ DETAIL PAGE ELEMENTS */
+
+.svc-studio-stage {
   position: relative;
   isolation: isolate;
 }
 
-.service-cover-stage::before {
+.svc-studio-stage::before {
   content: "";
   position: absolute;
-  inset: -12px;
+  inset: 10% 4% -10%;
   z-index: -1;
-  border-radius: calc(var(--radius-lg) + 12px);
-  background: radial-gradient(
-    75% 75% at 80% 20%,
-    color-mix(in oklab, var(--lava-400) 28%, transparent) 0%,
-    color-mix(in oklab, var(--lava-100) 22%, transparent) 45%,
-    transparent 74%
-  );
-  filter: blur(18px);
-  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 122, 24, 0.34), transparent 72%);
+  filter: blur(32px);
 }
 
-[dir="rtl"] .service-cover-stage::before {
-  background: radial-gradient(
-    75% 75% at 20% 20%,
-    color-mix(in oklab, var(--lava-400) 28%, transparent) 0%,
-    color-mix(in oklab, var(--lava-100) 22%, transparent) 45%,
-    transparent 74%
-  );
+.svc-studio-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 134, 38, 0.42);
+  background: linear-gradient(155deg, #221512 0%, #140e12 52%, #0c080c 100%);
+  padding: 0.65rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 214, 168, 0.24),
+    0 28px 64px -24px rgba(0, 0, 0, 0.72),
+    0 12px 30px -14px rgba(242, 92, 5, 0.3);
 }
 
-.service-emblem {
+.svc-studio-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.4rem 0.65rem 0.7rem;
+}
+
+.svc-studio-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.svc-studio-dot {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.svc-studio-dot--hot {
+  background: #ff8a1f;
+  box-shadow: 0 0 8px rgba(255, 138, 31, 0.85);
+}
+
+.svc-emblem-panel {
   position: relative;
   isolation: isolate;
   display: grid;
   place-items: center;
   overflow: hidden;
-  min-block-size: 17rem;
-  aspect-ratio: 1.25;
-  border: 1px solid color-mix(in oklab, var(--lava-500) 38%, transparent);
-  border-radius: var(--radius-lg);
+  min-block-size: 16.5rem;
+  aspect-ratio: 16 / 10;
+  border-radius: 19px;
   background:
-    radial-gradient(80% 80% at 50% 108%, color-mix(in oklab, var(--lava-500) 60%, transparent) 0%, transparent 70%),
-    linear-gradient(155deg, var(--ink-800) 0%, var(--ink-900) 60%, var(--ink-950) 100%);
-  box-shadow: var(--shadow-lift);
-  color: var(--lava-400);
+    radial-gradient(80% 80% at 50% 108%, rgba(255, 114, 20, 0.55) 0%, transparent 70%),
+    linear-gradient(155deg, #211410 0%, #120c10 60%, #0b070a 100%);
+  color: #ff8f26;
 }
 
-.service-emblem::before,
-.service-emblem::after {
+.svc-emblem-panel::before,
+.svc-emblem-panel::after {
   content: "";
   position: absolute;
   left: 50%;
   top: 50%;
-  border: 1px solid color-mix(in oklab, var(--lava-400) 30%, transparent);
-  border-radius: 999px;
+  border: 1px solid rgba(255, 138, 42, 0.28);
+  border-radius: 9999px;
   transform: translate(-50%, -50%);
   z-index: -1;
 }
 
-.service-emblem::before {
+.svc-emblem-panel::before {
   inline-size: 11rem;
   block-size: 11rem;
 }
 
-.service-emblem::after {
+.svc-emblem-panel::after {
   inline-size: 16rem;
   block-size: 16rem;
-  border-color: color-mix(in oklab, var(--lava-400) 14%, transparent);
-}
-
-.service-emblem svg {
-  inline-size: 5.5rem;
-  block-size: 5.5rem;
-  filter: drop-shadow(0 0 24px color-mix(in oklab, var(--lava-500) 60%, transparent));
+  border-color: rgba(255, 138, 42, 0.14);
 }
 
 .service-media {
   position: relative;
   overflow: hidden;
   inline-size: 100%;
-  border-radius: var(--radius-md);
-  background: var(--surface-2);
+  border-radius: 19px;
+  background: #140f14;
 }
 
-.service-cover {
-  border-radius: var(--radius-lg);
-  box-shadow:
-    inset 0 1px 0 color-mix(in oklab, var(--pearl-50) 65%, transparent),
-    var(--shadow-lift);
-  overflow: hidden;
-  border: 1px solid color-mix(in oklab, var(--ink-900) 12%, transparent);
-  background: var(--surface);
-  padding: 0.45rem;
-}
-
-.service-cover .service-media {
-  border-radius: calc(var(--radius-lg) - 6px);
-}
-
-/* ---- Detail editorial narrative & deliverables -------------------------------------------- */
-.service-narrative {
+/* Narrative vertical molten accent */
+.svc-narrative {
   position: relative;
   padding-inline-start: 1.5rem;
 }
 
-.service-narrative::before {
+.svc-narrative::before {
   content: "";
   position: absolute;
   inset-inline-start: 0;
   inset-block: 0.25rem;
   inline-size: 3px;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, var(--lava-400) 0%, var(--lava-600) 65%, transparent 100%);
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #ff8a1f 0%, #f25500 62%, transparent 100%);
 }
 
-/* ---- Detail feature cards ----------------------------------------------------------------- */
-.service-feature-card {
+/* Obsidian deliverables card */
+.svc-deliverables-card {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  padding: var(--space-card);
-  box-shadow: var(--shadow-card);
-  transition:
-    transform 320ms var(--ease-out-expo),
-    box-shadow 320ms var(--ease-out-expo),
-    border-color 280ms ease;
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 134, 38, 0.55);
+  padding: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+  background:
+    radial-gradient(64% 40% at 50% 0%, rgba(255, 130, 28, 0.26) 0%, transparent 72%),
+    linear-gradient(155deg, #25150e 0%, #170e0b 50%, #0e0807 100%);
+  color: #fbf7f2;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 206, 148, 0.28),
+    0 0 28px -8px rgba(255, 114, 18, 0.4),
+    0 24px 52px -18px rgba(18, 10, 8, 0.56);
 }
 
-.service-feature-card::before {
+.svc-deliverables-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 12%;
+  block-size: 2px;
+  background: var(--gradient-heat-seam);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* Feature cards on detail page */
+.svc-feature-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  padding: clamp(1.4rem, 1.15rem + 0.8vw, 1.9rem);
+  border-radius: 24px;
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  background: linear-gradient(180deg, #ffffff 0%, #fdfaf8 100%);
+  box-shadow:
+    0 14px 34px -14px rgba(32, 20, 18, 0.085),
+    0 2px 6px rgba(32, 20, 18, 0.03);
+  transition:
+    transform 340ms var(--ease-out-expo),
+    border-color 280ms ease,
+    box-shadow 340ms var(--ease-out-expo);
+}
+
+.svc-feature-card::before {
   content: "";
   position: absolute;
   inset-inline: 0;
   inset-block-start: 0;
-  block-size: 2px;
-  background: var(--gradient-lava);
+  block-size: 2.5px;
+  background: linear-gradient(90deg, #ff8a1f 0%, #f25500 100%);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 380ms var(--ease-out-expo);
 }
 
-[dir="rtl"] .service-feature-card::before {
+[dir="rtl"] .svc-feature-card::before {
   transform-origin: right center;
 }
 
-.service-feature-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--line-lava);
-  box-shadow: var(--shadow-lift);
+.svc-feature-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 134, 38, 0.45);
+  box-shadow:
+    0 22px 46px -16px rgba(32, 20, 18, 0.14),
+    0 8px 24px -12px rgba(242, 92, 5, 0.2);
 }
 
-.service-feature-card:hover::before {
+.svc-feature-card:hover::before {
   transform: scaleX(1);
 }
 
+/* Project case study cards on detail page */
+.svc-project-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  block-size: 100%;
+  padding: 0.7rem;
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  background: linear-gradient(180deg, #ffffff 0%, #fdfaf8 100%);
+  box-shadow:
+    0 16px 36px -16px rgba(32, 20, 18, 0.095),
+    0 2px 6px rgba(32, 20, 18, 0.03);
+  text-decoration: none;
+  transition:
+    transform 360ms var(--ease-out-expo),
+    border-color 280ms ease,
+    box-shadow 360ms var(--ease-out-expo);
+}
+
+.svc-project-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 134, 38, 0.5);
+  box-shadow:
+    0 26px 56px -18px rgba(32, 20, 18, 0.16),
+    0 12px 28px -12px rgba(242, 92, 5, 0.22);
+}
+
+.svc-project-card:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Technology grid panel on detail page */
+.svc-tech-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  background: linear-gradient(180deg, #ffffff 0%, #fcf8f5 100%);
+  padding: clamp(1.5rem, 1.15rem + 1.2vw, 2.5rem);
+  box-shadow:
+    0 18px 42px -18px rgba(32, 20, 18, 0.09),
+    0 2px 6px rgba(32, 20, 18, 0.03);
+}
+
+.svc-tech-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: 16px;
+  border: 1px solid rgba(21, 28, 44, 0.08);
+  background: rgba(247, 243, 241, 0.7);
+  transition:
+    transform 280ms var(--ease-out-expo),
+    border-color 240ms ease,
+    background-color 240ms ease,
+    box-shadow 280ms ease;
+}
+
+.svc-tech-tile:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 134, 38, 0.45);
+  background: #ffffff;
+  box-shadow: 0 12px 24px -14px rgba(242, 92, 5, 0.24);
+}
+
+/* ================================================================ REDUCED MOTION */
+
 @media (prefers-reduced-motion: reduce) {
-  .service-tile:hover,
-  .services-step-card:hover,
-  .service-feature-card:hover {
-    transform: none;
-  }
-  .service-tile:hover .service-tile-icon {
+  .svc-pill-cta:hover,
+  .svc-filter-pill:hover,
+  .svc-dossier:hover,
+  .svc-dossier:hover .svc-dossier__icon,
+  .svc-tile-card:hover,
+  .svc-process-card:hover,
+  .svc-engage-card:hover,
+  .svc-feature-card:hover,
+  .svc-project-card:hover,
+  .svc-tech-tile:hover,
+  .svc-index-row:hover .svc-index-row__arrow {
     transform: none;
   }
 }

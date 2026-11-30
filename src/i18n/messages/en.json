@@ -172,7 +172,54 @@
     "projectsBadge": "{count, plural, one {{formatted} project} other {{formatted} projects}}",
     "empty": "Services will appear here as they’re published.",
     "relatedServices": "More ways we can help",
-    "technologies": "Technologies we use for this service"
+    "technologies": "Technologies we use for this service",
+    "capabilitiesEyebrow": "Capabilities",
+    "showcaseTitle": "Six Disciplines,\nOne Engineering Standard.",
+    "showcaseLead": "Every engagement combines product strategy, bilingual UX and production-grade engineering with transparent deliverables.",
+    "allDisciplines": "All disciplines",
+    "keyDeliverables": "Key deliverables",
+    "coreStack": "Core stack",
+    "scopeThis": "Request quote",
+    "disciplinesCount": "{formatted} disciplines",
+    "heroIndexTitle": "Service index",
+    "heroIndexSubtitle": "Jump to a discipline",
+    "highlights": {
+      "faster": "Build Faster",
+      "smarter": "Scale Smarter",
+      "impact": "Create Impact"
+    },
+    "processEyebrow": "How we deliver",
+    "processTitle": "From Discovery\nto Production.",
+    "commitments": {
+      "bilingual": "Native Arabic RTL & English parity",
+      "demos": "Weekly working software demos",
+      "handover": "Full code ownership & clean handover"
+    },
+    "engagementEyebrow": "Flexible engagement",
+    "engagements": {
+      "discovery": {
+        "tag": "1–2 Weeks",
+        "title": "Discovery & Architecture",
+        "body": "Map real workflows, validate clickable bilingual prototypes and lock a transparent scope before writing production code."
+      },
+      "build": {
+        "tag": "Most Popular",
+        "title": "End-to-End Product Build",
+        "body": "A senior design and engineering squad taking your web platform, mobile app or AI system from kickoff to live launch."
+      },
+      "retainer": {
+        "tag": "Ongoing",
+        "title": "Dedicated Evolution & Ops",
+        "body": "Continuous feature delivery, cloud SRE, performance optimization and technical leadership as your business scales."
+      }
+    },
+    "startModelCta": "Discuss this model",
+    "detailEyebrow": "Service discipline",
+    "narrativeEyebrow": "Approach & depth",
+    "includedEyebrow": "Core capabilities",
+    "deliverablesSubtitle": "Included in handover",
+    "readyToScope": "Start this service",
+    "previewLabel": "Discipline preview"
   },
   "work": {
     "title": "Our work",
