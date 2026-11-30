@@ -303,10 +303,10 @@ async function ContentList({
                     </td>
                     {translations ? (
                       <>
-                        <td className={`${cellClass} max-w-56 truncate text-ash-200`} dir="ltr">
+                        <td className={`${cellClass} max-w-sm truncate text-ash-200 xl:max-w-md`} dir="ltr">
                           {String(row.en ?? translations.en[id] ?? "—")}
                         </td>
-                        <td dir="rtl" lang="ar" className={`${cellClass} max-w-56 truncate text-ash-200`}>
+                        <td dir="rtl" lang="ar" className={`${cellClass} max-w-sm truncate text-ash-200 xl:max-w-md`}>
                           {String(row.ar ?? translations.ar[id] ?? "—")}
                         </td>
                       </>

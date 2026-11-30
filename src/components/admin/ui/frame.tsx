@@ -25,7 +25,7 @@ export function PageHeading({
         <h1 className="font-display text-2xl font-bold tracking-tight text-ash-50 sm:text-3xl">
           {title}
         </h1>
-        {detail && <p className="mt-1.5 max-w-2xl text-sm text-muted">{detail}</p>}
+        {detail && <p className="mt-1.5 max-w-4xl text-sm text-muted">{detail}</p>}
       </div>
       {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
     </header>
@@ -64,13 +64,13 @@ export function Label({ title, children }: { title: string; children: ReactNode 
 export type BadgeTone = "lava" | "success" | "warning" | "danger" | "info" | "violet" | "neutral";
 
 const TONE_STYLES: Record<BadgeTone, string> = {
-  lava: "border-lava-500/35 bg-lava-500/15 text-lava-300",
-  success: "border-emerald-500/30 bg-emerald-500/12 text-emerald-300",
-  warning: "border-amber-400/30 bg-amber-400/12 text-amber-200",
-  danger: "border-red-500/30 bg-red-500/12 text-red-300",
-  info: "border-cyan-400/30 bg-cyan-400/12 text-cyan-200",
-  violet: "border-violet-400/30 bg-violet-400/12 text-violet-200",
-  neutral: "border-line-strong bg-obsidian-800 text-muted",
+  lava: "border-lava-400/45 bg-lava-500/18 text-lava-300",
+  success: "border-emerald-400/40 bg-emerald-500/16 text-emerald-300",
+  warning: "border-amber-400/40 bg-amber-400/16 text-amber-200",
+  danger: "border-red-400/40 bg-red-500/16 text-red-200",
+  info: "border-cyan-400/40 bg-cyan-400/16 text-cyan-200",
+  violet: "border-violet-400/40 bg-violet-400/16 text-violet-200",
+  neutral: "border-line-strong bg-surface-2 text-ash-200",
 };
 
 const DOT_STYLES: Record<BadgeTone, string> = {

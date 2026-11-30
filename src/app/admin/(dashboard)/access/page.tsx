@@ -62,7 +62,7 @@ export default async function AccessPage() {
       <div className="grid items-start gap-5 xl:grid-cols-2">
         <Panel title={t("access.users")}>
           <div className="grid gap-3">
-            <details className="group rounded-xl border border-line-strong bg-obsidian-900/75 p-3">
+            <details className="group rounded-xl border border-line-strong bg-surface-2/60 p-3">
               <summary className={`${buttonClass} cursor-pointer justify-between`}>
                 <span className="inline-flex items-center gap-2">
                   <UserPlus size={15} aria-hidden />
@@ -78,7 +78,7 @@ export default async function AccessPage() {
             {members.map((member) => (
               <details
                 key={member.id}
-                className="group rounded-xl border border-line bg-obsidian-900/55 p-3.5 transition-colors hover:border-line-strong"
+                className="group rounded-xl border border-line bg-surface-2/50 p-3.5 transition-colors hover:border-line-strong"
               >
                 <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2 text-sm font-medium text-ash-50">
                   <div className="flex min-w-0 flex-wrap items-center gap-2">
@@ -105,7 +105,7 @@ export default async function AccessPage() {
 
         <Panel title={t("access.roles")}>
           <div className="grid gap-3">
-            <details className="group rounded-xl border border-line-strong bg-obsidian-900/75 p-3">
+            <details className="group rounded-xl border border-line-strong bg-surface-2/60 p-3">
               <summary className={`${buttonClass} cursor-pointer justify-between`}>
                 <span className="inline-flex items-center gap-2">
                   <Shield size={15} aria-hidden />
@@ -121,7 +121,7 @@ export default async function AccessPage() {
             {rolesList.map((role) => (
               <details
                 key={role.id}
-                className="group rounded-xl border border-line bg-obsidian-900/55 p-3.5 transition-colors hover:border-line-strong"
+                className="group rounded-xl border border-line bg-surface-2/50 p-3.5 transition-colors hover:border-line-strong"
               >
                 <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2 text-sm font-medium text-ash-50">
                   <div className="flex flex-wrap items-center gap-2">

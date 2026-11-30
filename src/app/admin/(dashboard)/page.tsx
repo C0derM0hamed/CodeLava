@@ -234,7 +234,7 @@ export default async function Dashboard() {
             <Link
               key={label}
               href={href}
-              className="group relative overflow-hidden rounded-2xl border border-line bg-surface p-5 shadow-card transition-all hover:-translate-y-0.5 hover:border-line-lava hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lava-400/70"
+              className="group relative overflow-hidden rounded-2xl border border-line-strong/80 bg-surface p-5 shadow-card transition-all hover:-translate-y-0.5 hover:border-line-lava hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lava-400/70"
             >
               <div
                 className={`pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b ${accent} opacity-70 transition-opacity group-hover:opacity-100`}
@@ -362,10 +362,10 @@ export default async function Dashboard() {
               <Link
                 key={href}
                 href={href}
-                className="group flex flex-col justify-between gap-3 rounded-xl border border-line bg-obsidian-900/75 p-4 transition-all hover:border-line-lava hover:bg-obsidian-800/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lava-400/70"
+                className="group flex flex-col justify-between gap-3 rounded-xl border border-line bg-surface-2/60 p-4 transition-all hover:border-line-lava hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lava-400/70"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="flex size-9 items-center justify-center rounded-xl border border-line-strong bg-obsidian-800 text-lava-400 transition-colors group-hover:border-lava-500/40 group-hover:bg-lava-500/15">
+                  <span className="flex size-9 items-center justify-center rounded-xl border border-line-strong bg-surface text-lava-400 transition-colors group-hover:border-lava-400/50 group-hover:bg-lava-500/18">
                     <Icon size={17} aria-hidden />
                   </span>
                   <ArrowUpRight

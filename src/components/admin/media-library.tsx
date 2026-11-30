@@ -230,7 +230,7 @@ export function MediaLibrary({
       </div>
 
       {matches.length ? (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           {matches.map((asset) => (
             <article key={asset.id} className={`${paneClass} flex min-w-0 flex-col gap-3 p-4!`}>
               <MediaThumbnail asset={asset} className="aspect-[5/3] w-full rounded-xl border border-line" />

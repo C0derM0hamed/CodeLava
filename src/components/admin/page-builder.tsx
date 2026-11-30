@@ -91,7 +91,7 @@ export function PageBuilder({
           </div>
         </div>
         {canEditLayout && (
-          <label className="flex min-h-9 cursor-pointer items-center gap-2 rounded-lg border border-line bg-obsidian-850 px-3 py-1.5 text-xs font-medium text-ash-200 hover:border-line-strong">
+          <label className="flex min-h-9 cursor-pointer items-center gap-2 rounded-lg border border-line-strong bg-surface-2 px-3 py-1.5 text-xs font-medium text-ash-50 hover:border-line-lava">
             <input
               type="checkbox"
               aria-label={t("pages.showSectionAria", { label })}
@@ -226,7 +226,7 @@ export function PageCopyEditor({
         if (edited && !pending) void save();
       }}
     >
-      <fieldset disabled={!canWrite || pending} className={`${paneClass} min-w-0`}>
+      <fieldset disabled={!canWrite || pending} className={`${paneClass} w-full min-w-0`}>
         <ContentFields
           fields={fields}
           values={copy}
@@ -234,13 +234,15 @@ export function PageCopyEditor({
           change={(key, value) => setCopy((current) => ({ ...current, [key]: value }))}
         />
       </fieldset>
-      <div className="flex flex-wrap items-center gap-3">
-        {canWrite && (
-          <button className={primaryClass} disabled={pending || !edited}>
-            {t("pages.saveCopyDraft")}
-          </button>
-        )}
-        {!edited && !pending && previews}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line-strong/80 bg-surface px-5 py-4 shadow-card">
+        <div className="flex flex-wrap items-center gap-2.5">
+          {canWrite && (
+            <button className={primaryClass} disabled={pending || !edited}>
+              {t("pages.saveCopyDraft")}
+            </button>
+          )}
+          {!edited && !pending && previews}
+        </div>
         <Link href={`/admin/pages/${page}`} className={`${linkClass} inline-flex items-center gap-1.5 text-sm`}>
           <ArrowLeft size={15} className="rtl-flip" aria-hidden />
           {t("pages.backToBuilder")}

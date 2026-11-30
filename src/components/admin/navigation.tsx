@@ -252,7 +252,7 @@ export function AdminShell({
       </a>
 
       {/* Topbar */}
-      <header className="sticky top-0 z-30 border-b border-line bg-surface-glass backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-line bg-[var(--surface-glass)] backdrop-blur-xl">
         <div className="admin-lava-bar h-px w-full opacity-75" aria-hidden />
         <div className="flex min-h-16 items-center justify-between gap-3 px-4 py-2 sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5">
@@ -419,18 +419,18 @@ export function AdminShell({
 
       {/* Main layout grid */}
       <div
-        className={`mx-auto grid max-w-[1680px] transition-[grid-template-columns] duration-200 ${
+        className={`grid w-full transition-[grid-template-columns] duration-200 ${
           collapsed ? "lg:grid-cols-[4.5rem_minmax(0,1fr)]" : "lg:grid-cols-[16.5rem_minmax(0,1fr)]"
         }`}
       >
-        <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] flex-col border-e border-line bg-obsidian-900/80 lg:flex">
+        <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] flex-col border-e border-line bg-bg-elevated lg:flex">
           <div className="flex-1 overflow-y-auto px-3 py-5">
             <AdminNavigation groups={groups} collapsed={collapsed} />
           </div>
           {!collapsed && (
-            <div className="border-t border-line bg-obsidian-950/50 p-3.5">
+            <div className="border-t border-line bg-obsidian-950/45 p-3.5">
               <div className="flex items-center gap-2.5">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-obsidian-800 text-xs font-bold text-lava-300 ring-1 ring-lava-500/30">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface-2 text-xs font-bold text-lava-300 ring-1 ring-lava-500/40">
                   {initials}
                 </span>
                 <div className="min-w-0">
@@ -442,8 +442,10 @@ export function AdminShell({
           )}
         </aside>
 
-        <main id="admin-main" tabIndex={-1} className="min-w-0 px-4 py-6 sm:px-7 lg:px-10 lg:py-8">
-          {children}
+        <main id="admin-main" tabIndex={-1} className="min-w-0 w-full px-4 py-6 sm:px-6 lg:px-8 xl:px-10 lg:py-8">
+          <div className="mx-auto w-full max-w-[1640px]">
+            {children}
+          </div>
         </main>
       </div>
     </div>

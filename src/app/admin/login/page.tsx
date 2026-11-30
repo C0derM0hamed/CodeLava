@@ -39,17 +39,17 @@ export default async function Login() {
       <div className="magma-grid-bg pointer-events-none absolute inset-0 opacity-45" aria-hidden />
 
       {/* Top utility bar with language switcher */}
-      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
+      <header className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
         <div className="inline-flex items-center gap-2.5">
           <Logo tone="dark" size="sm" />
-          <span className="rounded-md border border-lava-500/35 bg-lava-500/12 px-2 py-0.5 text-[11px] font-semibold text-lava-300">
+          <span className="rounded-md border border-lava-400/40 bg-lava-500/16 px-2 py-0.5 text-[11px] font-semibold text-lava-300">
             {t("common.adminBadge")}
           </span>
         </div>
         <AdminLocaleToggle />
       </header>
 
-      <main className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-10 px-5 pb-12 pt-4 sm:px-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,26rem)] lg:gap-14 lg:py-10">
+      <main className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 px-5 pb-12 pt-4 sm:px-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,28rem)] lg:gap-14 lg:py-10">
         {/* Brand column */}
         <div className="min-w-0 space-y-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-lava-500/30 bg-lava-500/10 px-3 py-1 text-xs font-semibold text-lava-300">

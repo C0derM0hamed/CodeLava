@@ -95,7 +95,7 @@ export function ContentFields({
   sectionLabels?: Record<string, string>;
 }) {
   return (
-    <div className="grid gap-x-5 gap-y-5 md:grid-cols-2">
+    <div className="grid gap-x-6 gap-y-6 md:grid-cols-2">
       {fields.map((field) => (
         <div
           key={field.key}
@@ -145,7 +145,7 @@ function FieldControl({
       return <Bilingual field={field} fieldLabel={fieldLabel} value={objectValue(value)} change={change} />;
     case "boolean":
       return (
-        <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-line bg-obsidian-900/70 px-3.5 py-2 text-sm font-medium text-ash-50 transition-colors hover:border-line-strong">
+        <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-line-input bg-[var(--admin-input)] px-3.5 py-2 text-sm font-medium text-ash-50 transition-colors hover:border-ash-50/40 hover:bg-[var(--admin-input-hover)]">
           <input
             type="checkbox"
             className="size-4 accent-lava-500"
@@ -190,13 +190,13 @@ function FieldControl({
       );
     case "multi":
       return (
-        <fieldset className="min-w-0 rounded-xl border border-line bg-obsidian-900/60 p-3">
+        <fieldset className="min-w-0 rounded-xl border border-line-strong bg-surface-2/55 p-3.5">
           <legend className="px-1.5 text-xs font-semibold text-ash-200">{fieldLabel}</legend>
           <div className="max-h-44 overflow-y-auto">
             {(field.choices ?? []).map(({ value: id, label }) => (
               <label
                 key={id}
-                className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-ash-200 hover:bg-obsidian-800/70"
+                className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-ash-200 hover:bg-surface-2"
               >
                 <input
                   type="checkbox"
@@ -221,7 +221,7 @@ function FieldControl({
       );
     case "group":
       return (
-        <fieldset className="rounded-2xl border border-line-strong bg-obsidian-900/45 p-4 sm:p-5">
+        <fieldset className="w-full min-w-0 rounded-2xl border border-line-strong bg-surface-2/40 p-4 sm:p-5">
           <legend className="px-2 font-display text-base font-semibold text-ash-50">{fieldLabel}</legend>
           <ContentFields
             fields={field.fields ?? []}
@@ -281,13 +281,30 @@ function FieldControl({
   }
 }
 
-function Lines({ value, change, dir }: { value: unknown; change: (value: string[]) => void; dir?: "rtl" }) {
+function Lines({
+  id,
+  value,
+  change,
+  dir,
+  lang,
+  ariaLabel,
+}: {
+  id?: string;
+  value: unknown;
+  change: (value: string[]) => void;
+  dir?: "ltr" | "rtl";
+  lang?: string;
+  ariaLabel?: string;
+}) {
   const t = useTranslations("admin.content");
   const [text, setText] = useState(lines(value));
   return (
     <textarea
+      id={id}
+      aria-label={ariaLabel}
       className={inputClass}
       dir={dir}
+      lang={lang}
       value={text}
       rows={4}
       placeholder={t("oneItemPerLine")}
@@ -314,9 +331,9 @@ function Bilingual({
   const id = useId();
 
   return (
-    <fieldset className="min-w-0">
-      <legend className="mb-2 text-xs font-semibold text-ash-200">{fieldLabel}</legend>
-      <div className="grid gap-3.5 sm:grid-cols-2">
+    <fieldset className="w-full min-w-0">
+      <legend className="mb-2.5 text-sm font-semibold text-ash-50">{fieldLabel}</legend>
+      <div className="grid gap-4 md:grid-cols-2">
         {(["en", "ar"] as const).map((locale) => {
           const language = locale === "en" ? t("common.english") : t("common.arabic");
           const axes = { lang: locale, dir: locale === "ar" ? ("rtl" as const) : ("ltr" as const) };
@@ -327,26 +344,33 @@ function Bilingual({
           return (
             <div
               key={locale}
-              className="grid min-w-0 content-start gap-2 rounded-xl border border-line bg-obsidian-900/45 p-3"
+              className="grid min-w-0 content-start gap-2.5 rounded-xl border border-line bg-surface-2/55 p-3.5 sm:p-4"
             >
               <label
-                htmlFor={field.type === "localizedLines" ? undefined : fieldId}
-                className="flex items-center gap-2 text-xs font-medium text-muted"
+                htmlFor={fieldId}
+                className="flex items-center gap-2 text-xs font-medium text-ash-200"
               >
-                <span className="rounded bg-obsidian-800 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-lava-300">
+                <span className="rounded-md border border-lava-400/35 bg-lava-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-lava-300">
                   {locale.toUpperCase()}
                 </span>
                 <span>{language}</span>
-                {field.type === "localizedLines" && (
-                  <Lines value={value[locale]} dir={locale === "ar" ? "rtl" : undefined} change={onChange} />
-                )}
               </label>
+              {field.type === "localizedLines" && (
+                <Lines
+                  id={fieldId}
+                  ariaLabel={label}
+                  value={value[locale]}
+                  dir={locale === "ar" ? "rtl" : "ltr"}
+                  lang={locale}
+                  change={onChange}
+                />
+              )}
               {field.type === "localized" && (
                 <textarea
                   id={fieldId}
                   aria-label={label}
                   className={inputClass}
-                  rows={2}
+                  rows={3}
                   {...axes}
                   value={content}
                   onChange={(event) => onChange(event.target.value)}
@@ -406,7 +430,7 @@ function MarkdownInput({
         <div
           lang={lang}
           dir={dir}
-          className="min-h-12 overflow-auto rounded-xl border border-line bg-obsidian-950 p-3.5 text-sm text-ash-200 [&_a]:text-accent-text [&_h1]:text-xl [&_h1]:font-bold [&_h1]:text-ash-50 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-ash-50 [&_li]:ms-5 [&_li]:list-disc [&_p]:mb-2"
+          className="min-h-12 overflow-auto rounded-xl border border-line-strong bg-bg-elevated p-3.5 text-sm text-ash-200 [&_a]:text-accent-text [&_h1]:text-xl [&_h1]:font-bold [&_h1]:text-ash-50 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-ash-50 [&_li]:ms-5 [&_li]:list-disc [&_p]:mb-2"
           dangerouslySetInnerHTML={{ __html: renderMarkdown(value).html }}
         />
       )}
@@ -429,12 +453,12 @@ function RepeatFields({
 }) {
   const t = useTranslations("admin.content");
   return (
-    <fieldset className="grid gap-3.5 rounded-2xl border border-line-strong bg-obsidian-900/45 p-4">
+    <fieldset className="grid w-full min-w-0 gap-3.5 rounded-2xl border border-line-strong bg-surface-2/40 p-4">
       <legend className="px-2 font-display text-base font-semibold text-ash-50">{fieldLabel}</legend>
       {value.map((item, index) => {
         const record = objectValue(item);
         return (
-          <div key={index} className="grid gap-3 rounded-xl border border-line bg-obsidian-900/80 p-3.5">
+          <div key={index} className="grid gap-3 rounded-xl border border-line-strong bg-surface p-4">
             <ContentFields
               fields={field.fields ?? []}
               values={record}
@@ -494,7 +518,7 @@ function SectionFields({
   }
 
   return (
-    <fieldset className="grid gap-4 rounded-2xl border border-line-strong bg-obsidian-900/45 p-4">
+    <fieldset className="grid w-full min-w-0 gap-5 rounded-2xl border border-line-strong bg-surface-2/40 p-4 sm:p-5">
       <legend className="px-2 font-display text-base font-semibold text-ash-50">{fieldLabel}</legend>
       {keys.map((key) => {
         const current = record[key];

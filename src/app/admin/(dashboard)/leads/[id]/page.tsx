@@ -95,10 +95,10 @@ export default async function LeadDetail({ params }: { params: Promise<{ id: str
         }
       />
 
-      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(18rem,26rem)]">
+      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(20rem,28rem)]">
         <div className="grid gap-5">
           <Panel title={t("leads.detail.message")}>
-            <div className="rounded-xl border border-line bg-obsidian-900/80 p-4">
+            <div className="rounded-xl border border-line bg-surface-2/65 p-4">
               <p className="whitespace-pre-wrap break-words text-sm leading-7 text-ash-50" dir="auto">
                 {lead.message}
               </p>
@@ -109,7 +109,7 @@ export default async function LeadDetail({ params }: { params: Promise<{ id: str
             <dl className="grid gap-4 sm:grid-cols-2">
               {fields.map(({ label, value, ltr }, index) => (
                 <div
-                  className="rounded-xl border border-line bg-obsidian-900/55 px-3.5 py-2.5 text-sm break-all"
+                  className="rounded-xl border border-line bg-surface-2/55 px-3.5 py-2.5 text-sm break-all"
                   key={`${label}-${index}`}
                 >
                   <dt className="text-xs font-medium text-muted">{label}</dt>

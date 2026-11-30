@@ -96,7 +96,7 @@ export function ContentEditor({
         void submit(false);
       }}
     >
-      <fieldset disabled={!ready} className={`${paneClass} min-w-0`}>
+      <fieldset disabled={!ready} className={`${paneClass} w-full min-w-0`}>
         <ContentFields
           fields={fields.filter((field) => !fixedKey || field.key !== fixedKey)}
           values={values}
@@ -132,7 +132,7 @@ export function ContentEditor({
             {gallery.map((item) => (
               <div
                 key={item.mediaId}
-                className="grid gap-3 rounded-xl border border-line bg-obsidian-900/75 p-4 sm:grid-cols-3"
+                className="grid gap-3 rounded-xl border border-line bg-surface-2/60 p-4 sm:grid-cols-3"
               >
                 <Label
                   title={t("content.roleForAsset", {
