@@ -1,7 +1,12 @@
 export { AboutHero } from "./AboutHero";
+export type { AboutHeroHighlight, AboutHeroProps } from "./AboutHero";
 export { AboutStory } from "./AboutStory";
+export type { AboutMarketItem, AboutStatement, AboutStoryProps } from "./AboutStory";
 export { AboutValues } from "./AboutValues";
-export { AboutMarkets } from "./AboutMarkets";
-export type { Market } from "./AboutMarkets";
+export type { AboutValueItem, AboutValuesProps } from "./AboutValues";
+export { AboutMilestones } from "./AboutMilestones";
+export type { AboutMilestoneItem, AboutMilestonesProps } from "./AboutMilestones";
 export { AboutTeam } from "./AboutTeam";
-export { AboutProof } from "./AboutProof";
+export type { AboutTeamProps } from "./AboutTeam";
+export { AboutWhyUs } from "./AboutWhyUs";
+export type { AboutWhyUsProps, WhyUsComparisonRow, WhyUsDifferentiator } from "./AboutWhyUs";

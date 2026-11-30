@@ -295,32 +295,72 @@
     "achievements": "Milestones",
     "clients": "Clients",
     "testimonials": "From our clients",
+    "heroEyebrow": "About CodeLava",
+    "heroTitle": "Built Like a Partner,\nEngineered to Last.",
+    "heroDescription": "We are a senior studio of product thinkers, designers, and engineers crafting custom software, bilingual digital platforms, and applied AI for ambitious teams across the Gulf, Egypt, and beyond.",
+    "heroExploreStory": "Read our story",
+    "heroBadgeTag": "Est. 2021 · Studio",
+    "heroRegionsTag": "Gulf · Egypt · Global",
     "heroImageAlt": "CodeLava key art: code brackets around a glowing volcano",
+    "heroHighlights": {
+      "senior": "Senior-Led Squads",
+      "bilingual": "Native AR & EN Craft",
+      "ownership": "100% IP Ownership"
+    },
+    "storyTitle": "Product Thinking\nMeets Deep Craft.",
+    "storyLead": "We started CodeLava to close the gap between strategic product advice and production-grade software execution.",
     "storyBody": "CodeLava brings product thinking, design and engineering into one team. We work closely with founders and business owners, ask the questions that shape the right solution, and explain every important decision in plain language — in Arabic or English.",
+    "storySecondParagraph": "Instead of passing your vision through account layers, you work directly with the architects and designers making the decisions—keeping scope honest, velocity high, and systems maintainable long after launch.",
+    "storySignatureLabel": "The CodeLava standard",
+    "storySignatureNote": "Small senior squads. Zero black boxes. Software your team is proud to own.",
     "missionLabel": "Our mission",
+    "missionTitle": "Dependable Software,\nHonest Delivery.",
     "mission": "To give ambitious businesses software they can rely on: clear in scope, honest in delivery and built to keep working long after launch.",
-    "visionLabel": "Where we’re headed",
+    "missionTags": "Clear scope|Production durability",
+    "visionLabel": "Our vision",
+    "visionTitle": "The Region’s Most\nTrusted Build Partner.",
     "vision": "To be the engineering partner companies across the region turn to first when an idea needs to become a dependable product.",
-    "valuesKicker": "How we work",
-    "valuesTitle": "Principles behind\nevery build",
-    "valuesLead": "The habits that keep projects clear, predictable and easy to own after we hand them over.",
+    "visionTags": "Bilingual excellence|Applied AI leadership",
+    "valuesKicker": "Our values",
+    "valuesTitle": "Principles behind\nevery build.",
+    "valuesLead": "The operating habits that keep every engagement clear, predictable, and easy to own long after handover.",
+    "valuesCta": "Explore our process",
     "values": {
       "clarity": {
         "title": "Clarity before code",
-        "body": "We map real workflows, edge cases and trade-offs before writing production code, so scope stays honest and predictable."
+        "body": "We map real workflows, edge cases and trade-offs before writing production code, so scope stays honest and predictable.",
+        "tag": "Written specs & ADRs"
       },
       "bilingual": {
         "title": "Bilingual by architecture",
-        "body": "Arabic and English are engineered in from day one — true RTL layouts, careful typography and content that reads naturally in both."
+        "body": "Arabic and English are engineered in from day one — true RTL layouts, careful typography and content that reads naturally in both.",
+        "tag": "True RTL & LTR parity"
       },
       "ai": {
         "title": "Applied AI with guardrails",
-        "body": "We use AI where results can be measured on real examples, with human review wherever judgement matters."
+        "body": "We use AI where results can be measured on real examples, with human review wherever judgement matters.",
+        "tag": "Eval-backed accuracy"
       },
       "handover": {
         "title": "Built to hand over",
-        "body": "Maintainable code, documented infrastructure and clear release steps, so your team can run the system with confidence."
+        "body": "Maintainable code, documented infrastructure and clear release steps, so your team can run the system with confidence.",
+        "tag": "100% IP ownership"
+      },
+      "ownership": {
+        "title": "Owner mindset",
+        "body": "We challenge assumptions, protect your budget from unnecessary complexity, and optimize for business impact rather than billable hours.",
+        "tag": "Outcome-driven"
+      },
+      "craft": {
+        "title": "Relentless execution craft",
+        "body": "Performance budgets, accessible interfaces, automated CI checks, and crisp design polish are built into every sprint—not bolted on late.",
+        "tag": "Production polish"
       }
+    },
+    "valuesCommitments": {
+      "direct": "Direct access to senior engineers & product designers",
+      "bilingual": "Arabic RTL & English LTR engineered in parallel",
+      "handover": "Full Git, design system & cloud handover from day one"
     },
     "marketsKicker": "Where we work",
     "marketsTitle": "Rooted in the region,\nbuilding for the world",
@@ -339,10 +379,93 @@
         "body": "Remote-first collaboration with clear communication and overlap across time zones."
       }
     },
+    "milestonesKicker": "Numbers & journey",
+    "milestonesTitle": "Proof Built\nYear by Year.",
+    "milestonesLead": "Measured outcomes from real production launches—and the defining milestones that shaped how CodeLava operates today.",
+    "milestonesBadge": "Verified track record",
+    "timelineHeading": "How we grew",
+    "timelineSubheading": "Four defining chapters from our first custom build to a full-stack AI & product studio.",
+    "milestones": {
+      "m1": {
+        "year": "2021",
+        "title": "The Foundation",
+        "body": "Launched CodeLava with a simple conviction: ambitious teams deserve senior engineers who think like product owners, not ticket takers.",
+        "metric": "First 10 custom builds"
+      },
+      "m2": {
+        "year": "2022–23",
+        "title": "Gulf & Bilingual Expansion",
+        "body": "Expanded across Saudi Arabia, the UAE, Kuwait, and Qatar—pioneering true Arabic RTL and English LTR design systems built in parallel.",
+        "metric": "6+ active regional markets"
+      },
+      "m3": {
+        "year": "2024",
+        "title": "Applied AI Practice",
+        "body": "Built our dedicated AI engineering track—shipping Arabic/English RAG systems, workflow automation, and eval-backed assistants into production.",
+        "metric": "Production AI & RAG systems"
+      },
+      "m4": {
+        "year": "2025–Now",
+        "title": "Full-Lifecycle Product Studio",
+        "body": "Operating as a cohesive multidisciplinary squad delivering web platforms, Flutter apps, and AI infrastructure with a 4.9★ verified client rating.",
+        "metric": "48+ products shipped"
+      }
+    },
+    "teamKicker": "Leadership & team",
+    "teamTitle": "Senior Builders,\nDirect Access.",
     "teamLead": "The engineers and designers you’ll work with directly, from the first call to launch.",
+    "teamBadge": "Zero account-manager layers",
     "socialLink": "{name} on {network}",
+    "whyKicker": "Why CodeLava",
+    "whyTitle": "Built for Teams\nThat Can’t Afford Misses.",
+    "whyLead": "We combine boutique studio focus with enterprise engineering discipline—so your product launches sharp and stays easy to scale.",
+    "whyCta": "Start a conversation",
+    "whyCompareTitle": "The CodeLava difference",
+    "whyCompareLeft": "Typical agency",
+    "whyCompareRight": "CodeLava",
+    "whyCompareRows": {
+      "r1": {
+        "typical": "Senior pitch, junior execution",
+        "codelava": "Senior leads on every sprint"
+      },
+      "r2": {
+        "typical": "Arabic patched on at the end",
+        "codelava": "Native AR RTL & EN from day one"
+      },
+      "r3": {
+        "typical": "Slide decks & silent weeks",
+        "codelava": "Weekly live staging builds"
+      },
+      "r4": {
+        "typical": "Opaque handoff & lock-in",
+        "codelava": "100% Git, docs & cloud ownership"
+      }
+    },
+    "whyItems": {
+      "product": {
+        "title": "Product-First Architecture",
+        "body": "Every technical choice ties back to business velocity, conversion, and long-term maintenance cost—never resume-driven complexity.",
+        "proof": "Written specs & ADRs"
+      },
+      "bilingual": {
+        "title": "Regional & Global Fluency",
+        "body": "Deep fluency in Gulf, Egyptian, and international expectations—payments, typography, compliance, and cultural nuance baked in.",
+        "proof": "SA · AE · KW · QA · EG · EU"
+      },
+      "ai": {
+        "title": "Measured, Production AI",
+        "body": "From Arabic/English retrieval to agentic workflows, we benchmark accuracy on your real data and design clear human-in-the-loop guardrails.",
+        "proof": "Eval-backed pipelines"
+      },
+      "velocity": {
+        "title": "Calm, Predictable Releases",
+        "body": "Milestone-tracked sprints, automated CI checks, and transparent communication give leadership total clarity from kickoff to launch.",
+        "proof": "98% on-time delivery"
+      }
+    },
     "achievementsTitle": "Milestones from our work",
-    "clientsTitle": "Teams we’ve built with"
+    "clientsTitle": "Teams we’ve built with",
+    "clientsEyebrow": "Trusted by ambitious teams"
   },
   "process": {
     "title": "Our process",
