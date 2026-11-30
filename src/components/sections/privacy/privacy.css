@@ -1,0 +1,469 @@
+/*
+ * Privacy Policy Page — Volcanic Magma Editorial Design System
+ * Scoped to /privacy (.prv-*).
+ * Harmonized with HomePrimitives (home-sections.css), ServicesPrimitives (services.css),
+ * and Blog/FAQ prose patterns: #ff8a1f -> #f26a00 lava gradients, heavy two-tone display
+ * headlines with italic orange second line + calligraphic brush swoosh, alternating dark
+ * obsidian and warm ivory/pearl surfaces, sticky numbered TOC, comfortable EN/AR legal
+ * prose, and a sculpted volcanic privacy contact card.
+ */
+
+/* ================================================================ 01. DARK VOLCANIC HERO */
+
+.prv-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: calc(var(--header-h) + clamp(2rem, 1.5rem + 2vw, 3.6rem))
+    clamp(3.25rem, 2.3rem + 2.8vw, 5rem);
+  background-color: #100b10;
+  background-image:
+    radial-gradient(54% 68% at 88% 20%, rgba(255, 118, 22, 0.24) 0%, rgba(212, 62, 0, 0.08) 46%, transparent 72%),
+    radial-gradient(46% 58% at 10% 84%, rgba(255, 134, 38, 0.14) 0%, transparent 66%),
+    linear-gradient(165deg, #161019 0%, #100b11 52%, #0c080d 100%);
+  color: #fbf7f2;
+}
+
+[dir="rtl"] .prv-hero {
+  background-image:
+    radial-gradient(54% 68% at 12% 20%, rgba(255, 118, 22, 0.24) 0%, rgba(212, 62, 0, 0.08) 46%, transparent 72%),
+    radial-gradient(46% 58% at 90% 84%, rgba(255, 134, 38, 0.14) 0%, transparent 66%),
+    linear-gradient(195deg, #161019 0%, #100b11 52%, #0c080d 100%);
+}
+
+.prv-hero__volcano {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("/media/hero/calm.webp");
+  background-size: cover;
+  background-position: 78% 42%;
+  opacity: 0.2;
+  -webkit-mask-image: radial-gradient(72% 84% at 82% 52%, black 0%, rgba(0, 0, 0, 0.45) 48%, transparent 82%);
+  mask-image: radial-gradient(72% 84% at 82% 52%, black 0%, rgba(0, 0, 0, 0.45) 48%, transparent 82%);
+}
+
+[dir="rtl"] .prv-hero__volcano {
+  transform: scaleX(-1);
+}
+
+.prv-hero__grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 84% 72% at 50% 35%, black 15%, transparent 82%);
+  mask-image: radial-gradient(ellipse 84% 72% at 50% 35%, black 15%, transparent 82%);
+}
+
+.prv-updated-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 138, 36, 0.4);
+  background: rgba(58, 29, 15, 0.76);
+  padding: 0.32rem 0.85rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #ffe6d2;
+  font-variant-numeric: tabular-nums;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.prv-updated-pill__dot {
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  border-radius: 9999px;
+  background: #ff8a1f;
+  box-shadow: 0 0 0 3px rgba(255, 138, 31, 0.25), 0 0 10px #ff8a1f;
+  flex: none;
+}
+
+/* End-column Obsidian Document Brief Console */
+.prv-hero-console {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 134, 38, 0.42);
+  padding: clamp(1.25rem, 1rem + 0.9vw, 1.75rem);
+  background:
+    radial-gradient(85% 60% at 88% 0%, rgba(255, 122, 24, 0.24) 0%, transparent 66%),
+    linear-gradient(155deg, rgba(35, 21, 16, 0.92) 0%, rgba(19, 13, 16, 0.96) 56%, rgba(12, 8, 10, 0.98) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 210, 156, 0.22),
+    0 28px 64px -24px rgba(0, 0, 0, 0.72),
+    0 0 34px -12px rgba(255, 114, 20, 0.36);
+}
+
+[dir="rtl"] .prv-hero-console {
+  background:
+    radial-gradient(85% 60% at 12% 0%, rgba(255, 122, 24, 0.24) 0%, transparent 66%),
+    linear-gradient(205deg, rgba(35, 21, 16, 0.92) 0%, rgba(19, 13, 16, 0.96) 56%, rgba(12, 8, 10, 0.98) 100%);
+}
+
+.prv-hero-console::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 10%;
+  z-index: 2;
+  block-size: 2px;
+  background: var(--gradient-heat-seam);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.prv-hero-kpi {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 146, 56, 0.22);
+  background: rgba(255, 255, 255, 0.045);
+  min-inline-size: 0;
+}
+
+.prv-hero-kpi__value {
+  font-family: var(--font-hero-display);
+  font-size: clamp(1rem, 0.92rem + 0.35vw, 1.25rem);
+  font-weight: 800;
+  line-height: 1.25;
+  background-image: linear-gradient(96deg, #ffb86c 0%, #ff821a 55%, #f55900 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ================================================================ 02. STICKY TOC & DOCUMENT SHEET */
+
+.prv-rail-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  background: linear-gradient(180deg, #ffffff 0%, #fdf9f6 100%);
+  padding: 1.35rem;
+  box-shadow:
+    0 14px 34px -18px rgba(32, 20, 18, 0.095),
+    0 2px 6px rgba(32, 20, 18, 0.03);
+}
+
+.prv-rail-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 14%;
+  block-size: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 130, 32, 0.55) 50%, transparent);
+  pointer-events: none;
+}
+
+.prv-rail-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1.5px solid rgba(255, 134, 38, 0.44);
+  padding: 1.4rem;
+  background:
+    radial-gradient(80% 56% at 88% 0%, rgba(255, 122, 24, 0.26) 0%, transparent 70%),
+    linear-gradient(155deg, #24140e 0%, #150e11 56%, #0d080a 100%);
+  color: #fbf7f2;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 210, 158, 0.22),
+    0 22px 48px -22px rgba(18, 10, 8, 0.55);
+}
+
+[dir="rtl"] .prv-rail-cta {
+  background:
+    radial-gradient(80% 56% at 12% 0%, rgba(255, 122, 24, 0.26) 0%, transparent 70%),
+    linear-gradient(205deg, #24140e 0%, #150e11 56%, #0d080a 100%);
+}
+
+.prv-rail-cta::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 14%;
+  z-index: 2;
+  block-size: 2px;
+  background: var(--gradient-heat-seam);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* Porcelain Editorial Legal Document Sheet */
+.prv-doc-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  background: linear-gradient(180deg, #ffffff 0%, #fdfaf7 100%);
+  padding: clamp(1.4rem, 1rem + 1.8vw, 3.1rem);
+  box-shadow:
+    0 18px 46px -24px rgba(32, 20, 18, 0.11),
+    0 2px 8px rgba(32, 20, 18, 0.035);
+}
+
+.prv-doc-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 10%;
+  block-size: 2px;
+  background: linear-gradient(90deg, transparent, #ff8a1f 35%, #f25500 65%, transparent);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.prv-clause {
+  scroll-margin-top: calc(var(--header-h) + 2rem);
+  padding-block: clamp(1.75rem, 1.35rem + 1vw, 2.5rem);
+}
+
+.prv-clause:first-child {
+  padding-block-start: 0;
+}
+
+.prv-clause:last-child {
+  padding-block-end: 0;
+}
+
+.prv-clause-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.15rem;
+  block-size: 2.15rem;
+  padding-inline: 0.45rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 134, 38, 0.34);
+  background: linear-gradient(135deg, #fff5ec 0%, #ffead8 100%);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #c84600;
+  flex: none;
+}
+
+.prv-clause-title {
+  font-family: var(--font-hero-display);
+  font-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.65rem);
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: #151c2c;
+  margin: 0;
+}
+
+:is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .prv-clause-title {
+  font-size: clamp(1.22rem, 1.05rem + 0.45vw, 1.55rem);
+  line-height: 1.48;
+  letter-spacing: 0;
+}
+
+/* Comfortable Legal Prose (augments .work-prose with legal-grade EN & Arabic rhythm) */
+.prv-prose {
+  max-width: 65ch;
+  font-size: clamp(0.99rem, 0.95rem + 0.16vw, 1.075rem);
+  line-height: 1.85;
+  color: #3a4154;
+  overflow-wrap: break-word;
+}
+
+:is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .prv-prose {
+  font-size: clamp(1.03rem, 0.99rem + 0.16vw, 1.125rem);
+  line-height: 2.02;
+  letter-spacing: 0;
+}
+
+.prv-prose > * + * {
+  margin-top: 1.15em;
+}
+
+:is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .prv-prose > * + * {
+  margin-top: 1.3em;
+}
+
+.prv-prose p {
+  color: #3a4154;
+}
+
+.prv-prose strong {
+  color: #151c2c;
+  font-weight: 700;
+}
+
+.prv-prose ul > li {
+  color: #3a4154;
+}
+
+/* ================================================================ 03. DARK COMMITMENTS BAND */
+
+.prv-right-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background:
+    radial-gradient(72% 52% at 88% 0%, rgba(255, 122, 24, 0.16) 0%, transparent 68%),
+    linear-gradient(160deg, rgba(31, 21, 24, 0.88) 0%, rgba(18, 13, 19, 0.96) 100%);
+  padding: 1.45rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 214, 168, 0.12),
+    0 20px 44px -24px rgba(0, 0, 0, 0.65);
+  transition:
+    transform 320ms var(--ease-out-expo),
+    border-color 260ms ease,
+    box-shadow 320ms var(--ease-out-expo);
+}
+
+[dir="rtl"] .prv-right-card {
+  background:
+    radial-gradient(72% 52% at 12% 0%, rgba(255, 122, 24, 0.16) 0%, transparent 68%),
+    linear-gradient(200deg, rgba(31, 21, 24, 0.88) 0%, rgba(18, 13, 19, 0.96) 100%);
+}
+
+.prv-right-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 16%;
+  block-size: 1.5px;
+  background: var(--gradient-heat-seam);
+  opacity: 0.65;
+  transition: opacity 260ms ease;
+  pointer-events: none;
+}
+
+.prv-right-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 138, 36, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 184, 0.2),
+    0 26px 52px -22px rgba(0, 0, 0, 0.78),
+    0 0 26px -12px rgba(255, 118, 22, 0.36);
+}
+
+.prv-right-card:hover::before {
+  opacity: 1;
+}
+
+.prv-right-card__icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.7rem;
+  block-size: 2.7rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 138, 42, 0.36);
+  background: rgba(255, 122, 24, 0.15);
+  color: #ff9c3c;
+  box-shadow: 0 0 16px -6px rgba(255, 122, 24, 0.55);
+}
+
+/* ================================================================ 04. FOOTER-BLENDED PRIVACY CONTACT BAND */
+
+.prv-contact-band {
+  background-color: #fbf9f7;
+  background-image:
+    linear-gradient(180deg, transparent 58%, var(--bg) 100%),
+    radial-gradient(44% 52% at 86% 18%, rgba(255, 146, 68, 0.09) 0%, transparent 70%),
+    radial-gradient(44% 52% at 14% 82%, rgba(238, 232, 238, 0.45) 0%, transparent 74%);
+  padding-block-end: clamp(2.25rem, 1.5rem + 1.8vw, 3.5rem);
+}
+
+[dir="rtl"] .prv-contact-band {
+  background-image:
+    linear-gradient(180deg, transparent 58%, var(--bg) 100%),
+    radial-gradient(44% 52% at 14% 18%, rgba(255, 146, 68, 0.09) 0%, transparent 70%),
+    radial-gradient(44% 52% at 86% 82%, rgba(238, 232, 238, 0.45) 0%, transparent 74%);
+}
+
+.prv-contact-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1.5px solid rgba(255, 134, 38, 0.46);
+  padding: clamp(1.5rem, 1.15rem + 1.4vw, 2.5rem);
+  background:
+    radial-gradient(76% 52% at 88% 0%, rgba(255, 126, 26, 0.24) 0%, transparent 70%),
+    linear-gradient(155deg, #25150f 0%, #150e11 54%, #0d080a 100%);
+  color: #fbf7f2;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 214, 162, 0.24),
+    0 28px 64px -24px rgba(18, 10, 8, 0.62),
+    0 0 32px -12px rgba(255, 114, 20, 0.36);
+}
+
+[dir="rtl"] .prv-contact-card {
+  background:
+    radial-gradient(76% 52% at 12% 0%, rgba(255, 126, 26, 0.24) 0%, transparent 70%),
+    linear-gradient(205deg, #25150f 0%, #150e11 54%, #0d080a 100%);
+}
+
+.prv-contact-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 12%;
+  z-index: 2;
+  block-size: 2px;
+  background: var(--gradient-heat-seam);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.prv-channel-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-inline-size: 100%;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.45rem 0.9rem;
+  font-size: 0.8rem;
+  text-decoration: none;
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease,
+    transform 240ms var(--ease-out-expo);
+}
+
+.prv-channel-chip:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 138, 36, 0.65);
+  background: rgba(255, 122, 24, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prv-right-card,
+  .prv-channel-chip {
+    transition: none;
+  }
+
+  .prv-right-card:hover,
+  .prv-channel-chip:hover {
+    transform: none;
+  }
+}

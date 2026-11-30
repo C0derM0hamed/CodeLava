@@ -1277,10 +1277,103 @@
     },
     "consentLabel": "I agree to the privacy policy and to being contacted about this request."
   },
+  "privacy": {
+    "heroEyebrow": "Legal & Privacy",
+    "lastUpdatedLabel": "Last updated",
+    "heroTitle": "Your Data, Handled\nWith Full Clarity.",
+    "heroDescription": "A plain-language overview of what CodeLava collects when you contact us or request a quote, how we protect your project files, and how you can review or delete your information at any time.",
+    "heroPrimaryCta": "Read the policy",
+    "heroSecondaryCta": "Privacy questions",
+    "highlights": {
+      "noTrackers": "Zero default ad trackers",
+      "privateFiles": "Private attachment storage",
+      "control": "Delete anytime on request"
+    },
+    "console": {
+      "badge": "Policy Summary",
+      "subtitle": "Key facts at a glance",
+      "updatedTitle": "Last updated",
+      "sectionsTitle": "Policy scope",
+      "sectionsCount": "{formatted} clauses",
+      "summaryTitle": "What matters most",
+      "summaryPoints": {
+        "1": "We collect only the contact details and project context you submit.",
+        "2": "Uploaded project briefs stay private—never sold or shared with third parties.",
+        "3": "Request access, correction, deletion, or a mutual NDA whenever you need."
+      }
+    },
+    "tocLabel": "In this policy",
+    "sidebar": {
+      "eyebrow": "Privacy Desk",
+      "title": "Need a copy or deletion?",
+      "body": "Reach our team directly for data requests, attachment removal, or a mutual NDA before sharing confidential materials.",
+      "cta": "Privacy contact"
+    },
+    "rights": {
+      "eyebrow": "Your Controls",
+      "title": "Your Information,\nAlways Under Your Control.",
+      "description": "Every inquiry and project file you share with CodeLava is governed by clear, straightforward commitments.",
+      "items": {
+        "access": {
+          "title": "Right to Access",
+          "body": "Ask us at any time what contact details, inquiry notes, or uploaded files we currently hold for your request.",
+          "tag": "Full transparency"
+        },
+        "correction": {
+          "title": "Right to Correct",
+          "body": "Spot outdated company or contact details? Let us know and we will update your records promptly.",
+          "tag": "Accurate records"
+        },
+        "deletion": {
+          "title": "Right to Delete",
+          "body": "Request permanent removal of your inquiry history and project attachments from our active systems whenever you choose.",
+          "tag": "Clean erasure"
+        },
+        "confidentiality": {
+          "title": "NDA & Confidentiality",
+          "body": "Planning a sensitive product brief? Request a mutual Non-Disclosure Agreement before uploading any architectural files.",
+          "tag": "Mutual NDA ready"
+        }
+      }
+    },
+    "contact": {
+      "eyebrow": "Privacy Inquiries",
+      "title": "Questions About\nHow We Protect Data?",
+      "description": "Whether you want to review stored inquiry records, remove an attachment, or sign an NDA before sharing a brief, a real person on our team will respond directly.",
+      "highlights": {
+        "human": "Direct human response",
+        "requests": "Access & deletion honored",
+        "nda": "Mutual NDA on request"
+      },
+      "cardTag": "Data & Privacy Desk",
+      "cardTitle": "Reach CodeLava’s Privacy Contact",
+      "cardBody": "Send us a quick note describing your question or request—access, correction, deletion, or NDA—and include the email address you used when contacting us so we can verify and process it swiftly.",
+      "emailCta": "Email Privacy Desk",
+      "contactCta": "Contact CodeLava",
+      "faqCta": "Browse FAQ",
+      "directEmailLabel": "Email",
+      "directWhatsappLabel": "WhatsApp"
+    }
+  },
   "notFound": {
     "title": "Page not found",
-    "description": "This page may have moved, or the link may be incorrect.",
-    "home": "Return home"
+    "badge": "HTTP 404 · Route Not Found",
+    "eyebrow": "Off the Map",
+    "heroTitle": "We Couldn’t Find\nThat Page.",
+    "description": "The page you’re looking for may have moved, been renamed, or the URL might have a typo. Head back home or jump straight to one of our core pages below.",
+    "home": "Return Home",
+    "contactCta": "Contact Us",
+    "destinationsEyebrow": "Keep Exploring",
+    "destinationsTitle": "Where Would You\nLike to Go Next?",
+    "destinationsLead": "Pick up right where you left off—explore our services, case studies, engineering process, or start a quote.",
+    "links": {
+      "services": "Custom web platforms, mobile apps, product design, and applied AI.",
+      "work": "Production case studies and measurable outcomes across the Gulf and beyond.",
+      "process": "See our six transparent phases from discovery to clean handover.",
+      "blog": "Practical notes on engineering, Arabic RTL craft, and production AI.",
+      "faq": "Straight answers on timelines, pricing, IP ownership, and collaboration.",
+      "quote": "Share your goals and get a tailored scope, timeline, and estimate."
+    }
   },
   "consent": {
     "title": "Your privacy choices",
