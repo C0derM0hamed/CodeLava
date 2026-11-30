@@ -487,6 +487,27 @@ body {
   color: transparent;
 }
 
+/* Brand mark auto-tone switching between light surfaces and dark bands/heroes */
+.cl-logo-dark {
+  display: none;
+}
+
+.cl-logo-light {
+  display: block;
+}
+
+.surface-dark .cl-logo-dark,
+[data-surface="dark"] .cl-logo-dark,
+[data-hero-dark="true"] .cl-logo-dark {
+  display: block;
+}
+
+.surface-dark .cl-logo-light,
+[data-surface="dark"] .cl-logo-light,
+[data-hero-dark="true"] .cl-logo-light {
+  display: none;
+}
+
 /* RTL mirroring helper for directional arrows & chevrons */
 [dir="rtl"] .rtl-flip {
   transform: scaleX(-1);

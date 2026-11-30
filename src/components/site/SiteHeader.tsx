@@ -142,7 +142,7 @@ export function SiteHeader({
             onClick={() => onNavigate?.("/")}
             className="shrink-0 rounded-md transition-opacity duration-200 hover:opacity-90"
           >
-            <Logo size="md" tone={darkChrome ? "dark" : "light"} />
+            <Logo size="md" tone={darkChrome ? "dark" : "light"} priority />
           </Link>
 
           <nav aria-label={t("mainLabel")} className="hidden lg:block">

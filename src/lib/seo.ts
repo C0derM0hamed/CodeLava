@@ -5,7 +5,10 @@ import { locales, routing, type AppLocale } from "@/i18n/routing";
 
 export const appUrl = new URL(process.env.APP_URL || "http://localhost:3000");
 export const brandIcons = {
-  icon: [{ url: "/brand/icons/favicon.svg", type: "image/svg+xml" }, { url: "/brand/icons/icon-32.png", sizes: "32x32" }],
+  icon: [
+    { url: "/brand/icons/icon-32.png", type: "image/png", sizes: "32x32" },
+    { url: "/brand/icons/icon-192.png", type: "image/png", sizes: "192x192" },
+  ],
   apple: "/brand/icons/apple-touch-icon.png",
 };
 

@@ -8,41 +8,50 @@ export interface LogoProps {
   size?: LogoSize;
   variant?: LogoVariant;
   layout?: LogoLayout;
-  /** Animates crater glow & rising embers on the mark. */
+  /** @deprecated kept for call-site compatibility. */
   animated?: boolean;
   /** Small tracked line under the wordmark (e.g. "Software & AI Solutions"). */
   tagline?: string;
   /**
    * Background the logo sits on. "auto" (default) follows surface tokens (`.surface-dark` flips it);
-   * "light" = ink "Code" for light backgrounds; "dark" = warm-white "Code" for dark backgrounds.
+   * "light" = ink "Code" & ink `<` for light backgrounds; "dark" = warm-white "Code" & white `<` for dark backgrounds.
    */
   tone?: LogoTone;
   /** @deprecated kept for compatibility — the dot now always belongs to "Lava." */
   dotTone?: "white" | "lava";
+  /** Preload mark image when rendered above the fold (e.g. site header). */
+  priority?: boolean;
   className?: string;
 }
 
 const SIZE_MAP: Record<
   LogoSize,
-  { mark: number; markStacked: number; text: string; gap: string; tagline: string }
+  { mark: number; markClass?: string; markStacked: number; text: string; gap: string; tagline: string }
 > = {
-  sm: { mark: 24, markStacked: 40, text: "text-[1.1875rem]", gap: "gap-2", tagline: "text-[0.5rem]" },
-  md: { mark: 30, markStacked: 56, text: "text-[1.4375rem]", gap: "gap-2.5", tagline: "text-[0.5625rem]" },
-  lg: { mark: 40, markStacked: 76, text: "text-[1.9375rem]", gap: "gap-3", tagline: "text-[0.6875rem]" },
-  xl: { mark: 56, markStacked: 104, text: "text-[2.75rem]", gap: "gap-4", tagline: "text-[0.8125rem]" },
+  sm: { mark: 28, markStacked: 40, text: "text-[1.1875rem]", gap: "gap-2", tagline: "text-[0.5rem]" },
+  md: {
+    mark: 40,
+    markClass: "h-8 md:h-10",
+    markStacked: 56,
+    text: "text-[1.25rem] md:text-[1.5rem]",
+    gap: "gap-2 md:gap-2.5",
+    tagline: "text-[0.5625rem]",
+  },
+  lg: { mark: 48, markStacked: 76, text: "text-[1.9375rem]", gap: "gap-3", tagline: "text-[0.6875rem]" },
+  xl: { mark: 64, markStacked: 104, text: "text-[2.75rem]", gap: "gap-4", tagline: "text-[0.8125rem]" },
 };
 
 /**
- * CodeLava lockup: mark + geometric wordmark ("Code" ink/warm-white + "Lava." lava gradient).
+ * CodeLava lockup: official mark image + geometric wordmark ("Code" ink/warm-white + "Lava." lava gradient).
  * Always LTR so "CodeLava." never reverses in Arabic layouts.
  */
 export function Logo({
   size = "md",
   variant = "full",
   layout = "horizontal",
-  animated = false,
   tagline,
   tone = "auto",
+  priority = false,
   className = "",
 }: LogoProps) {
   const spec = SIZE_MAP[size];
@@ -60,13 +69,18 @@ export function Logo({
       {variant !== "wordmark" ? (
         <LogoMark
           size={isStacked ? spec.markStacked : spec.mark}
-          animated={animated}
-          aria-hidden={variant === "full"}
+          sizeClassName={isStacked ? undefined : spec.markClass}
+          tone={tone}
+          priority={priority}
+          title="CodeLava"
         />
       ) : null}
 
       {variant !== "mark" ? (
-        <span className={`inline-flex flex-col ${isStacked ? "items-center" : "items-start"}`}>
+        <span
+          aria-hidden={variant === "full" || undefined}
+          className={`inline-flex flex-col ${isStacked ? "items-center" : "items-start"}`}
+        >
           <span
             dir="ltr"
             style={{ fontFamily: "var(--font-display-latin), var(--font-display), sans-serif" }}
