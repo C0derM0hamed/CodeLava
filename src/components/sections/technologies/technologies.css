@@ -1,139 +1,275 @@
-/* Technologies page — Daylight Magma craft (scoped to technologies). */
+/*
+ * Technologies Page — Volcanic Magma Editorial Design System
+ * Scoped to /technologies (src/components/sections/technologies/**).
+ * Harmonized with HomePrimitives (home-sections.css) and ServicesPrimitives (services.css):
+ * #ff8a1f -> #f26a00 lava gradients, heavy two-tone display headlines with italic orange
+ * second line + calligraphic brush swoosh, alternating dark volcanic obsidian and warm
+ * pearl/ivory editorial bands, sculpted porcelain & obsidian cards, and full EN/AR RTL parity.
+ */
+
+/* ================================================================ 01. DARK VOLCANIC HERO */
 
 .tech-hero {
   position: relative;
-  overflow: hidden;
-  padding-block: calc(var(--header-h) + var(--hero-top)) var(--hero-bottom);
+  isolation: isolate;
+  overflow: clip;
+  padding-block: calc(var(--header-h) + clamp(2.5rem, 1.8rem + 2.4vw, 4.4rem))
+    clamp(3.25rem, 2.3rem + 2.8vw, 5.25rem);
+  background-color: #100b10;
   background-image:
-    radial-gradient(62% 58% at 86% 10%, color-mix(in oklab, var(--lava-100) 68%, transparent) 0%, transparent 66%),
-    radial-gradient(50% 45% at 6% 16%, color-mix(in oklab, var(--mist) 85%, transparent) 0%, transparent 68%);
+    radial-gradient(54% 68% at 88% 20%, rgba(255, 118, 22, 0.24) 0%, rgba(212, 62, 0, 0.08) 46%, transparent 72%),
+    radial-gradient(46% 58% at 10% 84%, rgba(255, 134, 38, 0.14) 0%, transparent 66%),
+    linear-gradient(165deg, #161019 0%, #100b11 52%, #0c080d 100%);
+  color: #fbf7f2;
 }
 
 [dir="rtl"] .tech-hero {
   background-image:
-    radial-gradient(62% 58% at 14% 10%, color-mix(in oklab, var(--lava-100) 68%, transparent) 0%, transparent 66%),
-    radial-gradient(50% 45% at 94% 16%, color-mix(in oklab, var(--mist) 85%, transparent) 0%, transparent 68%);
+    radial-gradient(54% 68% at 12% 20%, rgba(255, 118, 22, 0.24) 0%, rgba(212, 62, 0, 0.08) 46%, transparent 72%),
+    radial-gradient(46% 58% at 90% 84%, rgba(255, 134, 38, 0.14) 0%, transparent 66%),
+    linear-gradient(195deg, #161019 0%, #100b11 52%, #0c080d 100%);
 }
 
-.tech-hero::before {
-  content: "";
+.tech-hero__volcano {
   position: absolute;
   inset: 0;
+  z-index: 0;
   pointer-events: none;
-  background-image: radial-gradient(color-mix(in oklab, var(--ink-900) 10%, transparent) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.52) 0%, rgb(0 0 0 / 0.14) 68%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.52) 0%, rgb(0 0 0 / 0.14) 68%, transparent 100%);
+  background-image: url("/media/hero/calm.webp");
+  background-size: cover;
+  background-position: 78% 42%;
+  opacity: 0.22;
+  -webkit-mask-image: radial-gradient(72% 84% at 82% 52%, black 0%, rgba(0, 0, 0, 0.45) 48%, transparent 82%);
+  mask-image: radial-gradient(72% 84% at 82% 52%, black 0%, rgba(0, 0, 0, 0.45) 48%, transparent 82%);
 }
 
-.tech-hero::after {
-  content: "";
+[dir="rtl"] .tech-hero__volcano {
+  transform: scaleX(-1);
+}
+
+.tech-hero__grid {
   position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0;
-  block-size: 1px;
-  background: var(--gradient-heat-seam);
-  opacity: 0.45;
+  inset: 0;
+  z-index: 0;
   pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 84% 72% at 50% 35%, black 15%, transparent 82%);
+  mask-image: radial-gradient(ellipse 84% 72% at 50% 35%, black 15%, transparent 82%);
 }
 
-/* ---- Hero constellation matrix ------------------------------------------------------------ */
-.tech-constellation-stage {
+/* Right-side Obsidian Stack Architecture Console */
+.tech-hero-console {
   position: relative;
   isolation: isolate;
-  padding-block-end: 1.25rem;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 134, 38, 0.42);
+  padding: clamp(1.2rem, 0.95rem + 0.85vw, 1.65rem);
+  background:
+    radial-gradient(85% 60% at 88% 0%, rgba(255, 122, 24, 0.24) 0%, transparent 66%),
+    linear-gradient(155deg, rgba(35, 21, 16, 0.92) 0%, rgba(19, 13, 16, 0.96) 56%, rgba(12, 8, 10, 0.98) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 210, 156, 0.22),
+    0 28px 64px -24px rgba(0, 0, 0, 0.72),
+    0 0 34px -12px rgba(255, 114, 20, 0.36);
 }
 
-.tech-constellation-stage::before {
+[dir="rtl"] .tech-hero-console {
+  background:
+    radial-gradient(85% 60% at 12% 0%, rgba(255, 122, 24, 0.24) 0%, transparent 66%),
+    linear-gradient(205deg, rgba(35, 21, 16, 0.92) 0%, rgba(19, 13, 16, 0.96) 56%, rgba(12, 8, 10, 0.98) 100%);
+}
+
+.tech-hero-console::before {
   content: "";
   position: absolute;
-  inset: -1.5rem;
-  z-index: -1;
-  border-radius: 999px;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in oklab, var(--lava-300) 26%, transparent) 0%,
-    color-mix(in oklab, var(--lava-100) 18%, transparent) 48%,
-    transparent 78%
-  );
-  filter: blur(18px);
+  inset-block-start: 0;
+  inset-inline: 10%;
+  block-size: 2px;
+  background: var(--gradient-heat-seam);
+  opacity: 0.92;
   pointer-events: none;
 }
 
-.tech-constellation-tile {
+.tech-hero-kpi {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.22rem;
+  padding: 0.65rem 0.65rem;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 146, 56, 0.22);
+  background: rgba(255, 255, 255, 0.045);
+  min-inline-size: 0;
+}
+
+@media (min-width: 640px) {
+  .tech-hero-kpi {
+    padding: 0.75rem 0.85rem;
+  }
+}
+
+.tech-hero-kpi__value {
+  font-family: var(--font-hero-display);
+  font-size: clamp(1.3rem, 1rem + 0.55vw, 1.7rem);
+  font-weight: 800;
+  line-height: 1.05;
+  background-image: linear-gradient(96deg, #ffb86c 0%, #ff821a 55%, #f55900 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tech-console-tile {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  aspect-ratio: 1;
-  padding: 0.5rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: color-mix(in oklab, var(--surface) 92%, transparent);
-  backdrop-filter: blur(8px);
-  box-shadow: var(--shadow-card);
+  padding: 0.65rem 0.35rem;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  min-inline-size: 0;
   transition:
-    transform 320ms var(--ease-out-expo),
-    box-shadow 320ms var(--ease-out-expo),
-    border-color 260ms ease;
+    transform 260ms var(--ease-out-expo),
+    border-color 240ms ease,
+    background-color 240ms ease,
+    box-shadow 260ms ease;
 }
 
-.tech-constellation-tile:hover {
-  transform: translateY(-4px);
-  border-color: color-mix(in oklab, var(--tech-brand, var(--lava-500)) 48%, transparent);
+.tech-console-tile:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in oklab, var(--tech-brand, #ff8a1f) 55%, rgba(255, 138, 31, 0.45));
+  background: rgba(255, 255, 255, 0.075);
+  box-shadow: 0 10px 22px -12px color-mix(in oklab, var(--tech-brand, #ff8a1f) 50%, transparent);
+}
+
+.tech-hero-layer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.055);
+  padding: 0.36rem 0.75rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #efe5de;
+  text-decoration: none;
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease,
+    color 220ms ease,
+    transform 240ms var(--ease-out-expo);
+}
+
+.tech-hero-layer-chip:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 138, 36, 0.65);
+  background: rgba(255, 122, 24, 0.18);
+  color: #ffffff;
+}
+
+.tech-hero-layer-chip:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ================================================================ 02. STACK MATRIX & FILTER CONSOLE */
+
+.tech-filter-console {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  background: linear-gradient(180deg, #ffffff 0%, #fdf9f6 100%);
   box-shadow:
-    0 14px 28px -12px color-mix(in oklab, var(--tech-brand, var(--lava-500)) 28%, transparent),
-    var(--shadow-lift);
+    0 14px 36px -18px rgba(32, 20, 18, 0.1),
+    0 2px 6px rgba(32, 20, 18, 0.035);
 }
 
-/* ---- Sticky filter bar -------------------------------------------------------------------- */
-.tech-filter-bar {
-  position: sticky;
-  top: calc(var(--header-h) + 0.75rem);
-  z-index: var(--z-sticky);
-  padding: 0.625rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: color-mix(in oklab, var(--surface) 86%, transparent);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  box-shadow: var(--shadow-card);
+.tech-filter-console::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 14%;
+  block-size: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 130, 32, 0.52) 50%, transparent);
+  pointer-events: none;
+}
+
+.tech-filter-rail {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: 0.125rem;
+  max-inline-size: 100%;
+}
+
+.tech-filter-rail::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .tech-filter-rail {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
 }
 
 .tech-filter-pill {
   display: inline-flex;
   align-items: center;
+  flex: none;
   gap: 0.45rem;
-  min-block-size: 2.375rem;
+  min-block-size: 2.5rem;
   padding-inline: 0.95rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid transparent;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  background: transparent;
+  border-radius: 9999px;
+  border: 1px solid rgba(21, 28, 44, 0.12);
+  background: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #444b5d;
+  white-space: nowrap;
   transition:
     background-color 220ms ease,
     border-color 220ms ease,
     color 220ms ease,
-    box-shadow 260ms var(--ease-out-expo),
-    transform 220ms var(--ease-out-expo);
+    box-shadow 260ms ease,
+    transform 240ms var(--ease-out-expo);
 }
 
 .tech-filter-pill:hover {
-  border-color: var(--line-lava);
-  background: var(--surface);
-  color: var(--text);
+  transform: translateY(-1px);
+  border-color: rgba(255, 122, 24, 0.52);
+  color: #151c2c;
+  box-shadow: 0 10px 22px -14px rgba(242, 92, 5, 0.35);
 }
 
-.tech-filter-pill[aria-pressed="true"] {
-  border-color: transparent;
-  background-image: var(--gradient-cta);
-  color: var(--on-accent);
-  font-weight: 600;
-  box-shadow: var(--shadow-lava);
+.tech-filter-pill--active {
+  border-color: rgba(255, 138, 36, 0.65);
+  background:
+    radial-gradient(80% 110% at 88% 85%, rgba(255, 112, 20, 0.28) 0%, transparent 70%),
+    linear-gradient(135deg, #241612 0%, #150f12 60%, #0e090c 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 212, 160, 0.22),
+    0 12px 24px -14px rgba(242, 82, 0, 0.55);
+}
+
+.tech-filter-pill--active:hover {
+  color: #ffffff;
+  border-color: #ff9c3c;
 }
 
 .tech-filter-pill:focus-visible {
@@ -141,107 +277,295 @@
   outline-offset: 2px;
 }
 
-/* ---- Brand-reactive technology card ------------------------------------------------------- */
+/* Sticky Category Rail Icon Badge */
+.tech-cat-icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.65rem;
+  block-size: 2.65rem;
+  flex: none;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 138, 36, 0.28);
+  background: linear-gradient(145deg, #fff6ee 0%, #ffe9d6 100%);
+  color: #d94e04;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 10px 20px -12px rgba(242, 92, 5, 0.35);
+}
+
+/* Brand-reactive Porcelain Technology Card */
 .tech-card {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.1rem;
   block-size: 100%;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  padding: 1.15rem;
-  box-shadow: var(--shadow-card);
+  border-radius: 22px;
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  background: linear-gradient(180deg, #ffffff 0%, #fdfaf7 100%);
+  padding: clamp(1.2rem, 1rem + 0.65vw, 1.55rem);
+  box-shadow:
+    0 12px 30px -15px rgba(32, 20, 18, 0.085),
+    0 2px 6px rgba(32, 20, 18, 0.03);
   transition:
     transform 320ms var(--ease-out-expo),
     box-shadow 320ms var(--ease-out-expo),
     border-color 280ms ease;
 }
 
-@media (min-width: 640px) {
-  .tech-card {
-    gap: 1.15rem;
-    padding: var(--space-card);
-  }
-}
-
 .tech-card::before {
   content: "";
   position: absolute;
-  inset-inline: 0;
+  inset-inline: 12%;
   inset-block-start: 0;
+  z-index: 2;
   block-size: 2.5px;
+  border-radius: 0 0 9999px 9999px;
   background: linear-gradient(
     90deg,
-    var(--tech-brand, var(--lava-500)) 0%,
-    color-mix(in oklab, var(--tech-brand, var(--lava-500)) 35%, transparent) 100%
+    transparent 0%,
+    var(--tech-brand, #ff7a14) 50%,
+    transparent 100%
   );
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 380ms var(--ease-out-expo);
+  opacity: 0;
+  transition: opacity 280ms ease;
   pointer-events: none;
 }
 
-[dir="rtl"] .tech-card::before {
-  background: linear-gradient(
-    270deg,
-    var(--tech-brand, var(--lava-500)) 0%,
-    color-mix(in oklab, var(--tech-brand, var(--lava-500)) 35%, transparent) 100%
-  );
-  transform-origin: right center;
-}
-
 .tech-card:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in oklab, var(--tech-brand, var(--lava-500)) 36%, var(--line));
-  box-shadow: var(--shadow-lift);
+  transform: translateY(-4px);
+  border-color: color-mix(in oklab, var(--tech-brand, #ff7a14) 36%, rgba(255, 134, 38, 0.4));
+  box-shadow:
+    0 22px 44px -18px rgba(32, 20, 18, 0.14),
+    0 8px 22px -12px color-mix(in oklab, var(--tech-brand, #ff7a14) 26%, transparent);
 }
 
 .tech-card:hover::before {
-  transform: scaleX(1);
+  opacity: 1;
 }
 
 .tech-card:hover .tech-card-logo {
-  transform: scale(1.05);
+  transform: scale(1.06);
 }
 
-/* ---- "Why this stack" callout ------------------------------------------------------------- */
+.tech-card-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(21, 28, 44, 0.09);
+  background: rgba(255, 255, 255, 0.88);
+  padding: 0.26rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #5c6375;
+  white-space: nowrap;
+}
+
+/* ================================================================ 03. WHY THIS STACK (DARK BAND) */
+
 .tech-why-card {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-xl);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  block-size: 100%;
+  padding: clamp(1.4rem, 1.15rem + 0.8vw, 1.85rem);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
   background:
-    radial-gradient(65% 85% at 96% 8%, color-mix(in oklab, var(--lava-100) 75%, transparent) 0%, transparent 64%),
-    radial-gradient(45% 65% at 4% 92%, color-mix(in oklab, var(--mist) 80%, transparent) 0%, transparent 66%),
-    var(--surface);
-  box-shadow: var(--shadow-card);
+    radial-gradient(66% 52% at 88% 0%, rgba(255, 122, 24, 0.16) 0%, transparent 66%),
+    linear-gradient(155deg, rgba(31, 22, 27, 0.9) 0%, rgba(18, 13, 19, 0.96) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 212, 160, 0.12),
+    0 20px 44px -22px rgba(0, 0, 0, 0.65);
+  transition:
+    transform 340ms var(--ease-out-expo),
+    border-color 280ms ease,
+    box-shadow 340ms var(--ease-out-expo);
 }
 
 [dir="rtl"] .tech-why-card {
   background:
-    radial-gradient(65% 85% at 4% 8%, color-mix(in oklab, var(--lava-100) 75%, transparent) 0%, transparent 64%),
-    radial-gradient(45% 65% at 96% 92%, color-mix(in oklab, var(--mist) 80%, transparent) 0%, transparent 66%),
-    var(--surface);
+    radial-gradient(66% 52% at 12% 0%, rgba(255, 122, 24, 0.16) 0%, transparent 66%),
+    linear-gradient(205deg, rgba(31, 22, 27, 0.9) 0%, rgba(18, 13, 19, 0.96) 100%);
 }
 
 .tech-why-card::before {
   content: "";
   position: absolute;
-  inset-inline: 0;
   inset-block-start: 0;
-  block-size: 2px;
+  inset-inline: 18%;
+  z-index: 2;
+  block-size: 1.5px;
   background: var(--gradient-heat-seam);
-  opacity: 0.72;
+  opacity: 0.4;
+  transition: opacity 260ms ease;
   pointer-events: none;
 }
 
+.tech-why-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 138, 36, 0.56);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 218, 174, 0.24),
+    0 26px 52px -20px rgba(0, 0, 0, 0.72),
+    0 0 28px -10px rgba(255, 118, 22, 0.36);
+}
+
+.tech-why-card:hover::before {
+  opacity: 0.95;
+}
+
+.tech-why-card__icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.85rem;
+  block-size: 2.85rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 138, 36, 0.38);
+  background: rgba(255, 122, 24, 0.15);
+  color: #ff9838;
+  transition:
+    background 260ms ease,
+    border-color 260ms ease,
+    color 240ms ease,
+    box-shadow 260ms ease;
+}
+
+.tech-why-card:hover .tech-why-card__icon {
+  border-color: rgba(255, 208, 152, 0.6);
+  background: linear-gradient(135deg, #ff8f26 0%, #f55900 100%);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(255, 114, 20, 0.62);
+}
+
+.tech-commit-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 1.15rem 1.5rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 146, 56, 0.24);
+  background:
+    radial-gradient(60% 100% at 50% 0%, rgba(255, 122, 24, 0.12) 0%, transparent 72%),
+    rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  list-style: none;
+  margin: 0;
+}
+
+/* ================================================================ 04. TECH-TO-SERVICES MAP */
+
+.tech-map-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  block-size: 100%;
+  padding: clamp(1.4rem, 1.15rem + 0.8vw, 1.9rem);
+  border-radius: 24px;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  background: linear-gradient(180deg, #ffffff 0%, #fdfaf7 100%);
+  text-decoration: none;
+  box-shadow:
+    0 14px 34px -16px rgba(32, 20, 18, 0.09),
+    0 2px 6px rgba(32, 20, 18, 0.03);
+  transition:
+    transform 340ms var(--ease-out-expo),
+    border-color 280ms ease,
+    box-shadow 340ms var(--ease-out-expo);
+}
+
+.tech-map-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 134, 38, 0.46);
+  box-shadow:
+    0 24px 48px -18px rgba(32, 20, 18, 0.15),
+    0 10px 24px -14px rgba(242, 92, 5, 0.22);
+}
+
+.tech-map-card:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.tech-map-card--featured {
+  border: 1.5px solid rgba(255, 134, 38, 0.56);
+  background:
+    radial-gradient(76% 52% at 88% 0%, rgba(255, 126, 26, 0.28) 0%, transparent 70%),
+    linear-gradient(155deg, #25150f 0%, #150e11 54%, #0d080a 100%);
+  color: #fbf7f2;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 210, 158, 0.24),
+    0 24px 54px -22px rgba(18, 10, 8, 0.54),
+    0 0 28px -10px rgba(255, 114, 20, 0.36);
+}
+
+[dir="rtl"] .tech-map-card--featured {
+  background:
+    radial-gradient(76% 52% at 12% 0%, rgba(255, 126, 26, 0.28) 0%, transparent 70%),
+    linear-gradient(205deg, #25150f 0%, #150e11 54%, #0d080a 100%);
+}
+
+.tech-map-card--featured::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 12%;
+  z-index: 2;
+  block-size: 2px;
+  background: var(--gradient-heat-seam);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.tech-map-card--featured:hover {
+  border-color: #ff9c3c;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 182, 0.32),
+    0 28px 58px -20px rgba(18, 10, 8, 0.64),
+    0 0 36px -6px rgba(255, 122, 24, 0.52);
+}
+
+@keyframes tech-group-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tech-group-enter {
+  animation: tech-group-in 340ms var(--ease-out-expo) both;
+}
+
+/* ================================================================ REDUCED MOTION */
+
 @media (prefers-reduced-motion: reduce) {
-  .tech-constellation-tile:hover,
+  .tech-group-enter {
+    animation: none;
+  }
+
+  .tech-console-tile:hover,
+  .tech-hero-layer-chip:hover,
+  .tech-filter-pill:hover,
   .tech-card:hover,
-  .tech-card:hover .tech-card-logo {
+  .tech-card:hover .tech-card-logo,
+  .tech-why-card:hover,
+  .tech-map-card:hover {
     transform: none;
   }
 }

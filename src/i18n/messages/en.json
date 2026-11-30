@@ -720,16 +720,103 @@
     "frontend": "Frontend",
     "backend": "Backend",
     "mobile": "Mobile",
-    "ai": "Artificial intelligence",
-    "cloud": "Cloud",
-    "database": "Databases",
-    "design": "Design",
-    "other": "Other technologies",
+    "ai": "AI & ML",
+    "cloud": "Cloud & DevOps",
+    "database": "Data & Databases",
+    "design": "Design Systems",
+    "other": "Other Technologies",
     "empty": "Technologies will appear here as they’re published.",
     "filterByCategory": "Filter by category",
     "count": "{count, plural, one {{formatted} technology} other {{formatted} technologies}}",
     "showing": "Showing {count, plural, one {{formatted} technology} other {{formatted} technologies}}",
-    "whyKicker": "Why this stack"
+    "whyKicker": "Why this stack",
+    "heroEyebrow": "Technology Stack",
+    "heroTitle": "A Battle-Tested Stack\nBuilt to Outlast Hype.",
+    "heroDescription": "We choose proven, type-safe, observable tools that your engineering team can deploy, scale, and own cleanly—with zero vendor lock-in.",
+    "heroPrimaryCta": "Discuss Your Stack",
+    "heroSecondaryCta": "Explore the Matrix",
+    "heroBadgeTag": "Production Stack",
+    "heroConsoleSubtitle": "Jump directly to any architectural layer",
+    "heroHighlights": {
+      "proven": "Production-Proven LTS",
+      "bilingual": "RTL & Arabic Native",
+      "ownership": "Zero Vendor Lock-In"
+    },
+    "stats": {
+      "technologies": "Technologies",
+      "layers": "Stack Layers",
+      "services": "Service Lines"
+    },
+    "jumpToLayer": "Jump to layer",
+    "matrix": {
+      "eyebrow": "Stack Matrix",
+      "title": "Every Layer,\nChosen on Purpose.",
+      "description": "Filter by architectural layer or inspect the complete matrix—each tool earns its place through production reliability, hiring depth, and maintainability.",
+      "layersCount": "{count, plural, one {{formatted} layer} other {{formatted} layers}}",
+      "clearFilter": "Show all layers",
+      "categories": {
+        "frontend": "Fast server-rendered interfaces, strict typing, and logical RTL/LTR design tokens.",
+        "backend": "Resilient APIs, async workers, and typed microservices engineered for real load.",
+        "mobile": "Fluid 60fps cross-platform apps and native iOS/Android modules when hardware matters.",
+        "ai": "Arabic-aware NLP, private model inference, and measurable evaluation harnesses.",
+        "cloud": "Reproducible containers, Gulf edge routing, and automated zero-downtime releases.",
+        "database": "ACID relational reliability, bilingual full-text indexing, and sub-millisecond caching.",
+        "design": "Tokenized bilingual component libraries and interactive prototypes built for code.",
+        "other": "Specialized tooling supporting product delivery, security, and integrations."
+      }
+    },
+    "why": {
+      "eyebrow": "Why This Stack",
+      "title": "Six Principles Behind\nEvery Technical Choice.",
+      "description": "Every tool becomes an operating commitment after launch. These principles govern what enters production across our client platforms.",
+      "cta": "See Our Process",
+      "items": {
+        "longevity": {
+          "title": "Proven Over Trendy",
+          "body": "We bet on ecosystems with multi-year LTS roadmaps, deep documentation, and healthy regional hiring pools—never fragile hype.",
+          "tag": "LTS & Longevity"
+        },
+        "typesafety": {
+          "title": "End-to-End Type Safety",
+          "body": "Shared TypeScript and Pydantic schemas connect database tables, API contracts, and UI components so regressions fail at build time.",
+          "tag": "Strict Contracts"
+        },
+        "bilingual": {
+          "title": "RTL & Bilingual Native",
+          "body": "Logical CSS geometry, bilingual Postgres search, and Arabic-first typography ensure both languages feel handcrafted from day one.",
+          "tag": "AR / EN Parity"
+        },
+        "resilience": {
+          "title": "Observable & Zero-Downtime",
+          "body": "Dockerized environments, automated CI quality gates, and Cloudflare edge caching deliver calm releases and fast regional latency.",
+          "tag": "Production SRE"
+        },
+        "ai": {
+          "title": "Private, Governed AI",
+          "body": "Open-weights models, regional hosting, and deterministic evaluation suites keep sensitive enterprise data inside your compliance perimeter.",
+          "tag": "Data Sovereignty"
+        },
+        "ownership": {
+          "title": "Clean Handover, Zero Lock-In",
+          "body": "Standard Git repositories, reproducible infrastructure, and clear runbooks let your in-house engineers take full ownership at any stage.",
+          "tag": "100% IP Ownership"
+        }
+      },
+      "commitments": {
+        "ownership": "100% Source Code & Cloud Ownership",
+        "residency": "Gulf & Regional Data Residency Ready",
+        "runbooks": "Architecture Runbooks & CI/CD Handover"
+      }
+    },
+    "serviceMap": {
+      "eyebrow": "Stack in Action",
+      "title": "How Our Stack Powers\nEvery Service Line.",
+      "description": "Technology only matters in service of business outcomes. See how each discipline combines specific stack layers to ship reliable products.",
+      "cta": "Explore All Services",
+      "stackLabel": "Core stack",
+      "exploreService": "Explore service",
+      "techCount": "{count, plural, one {{formatted} tool} other {{formatted} tools}}"
+    }
   },
   "blog": {
     "title": "Insights",

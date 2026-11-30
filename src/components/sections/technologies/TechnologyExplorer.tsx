@@ -8,22 +8,25 @@ import {
   Database,
   Layers,
   Palette,
+  RotateCcw,
   Server,
   Smartphone,
+  Sparkles,
   type LucideIcon,
 } from "lucide-react";
+import { SilkContourArt } from "@/components/sections/home/HomePrimitives";
 import { cn } from "@/components/ui/cn";
-import { Reveal } from "@/experience/fx/Reveal";
 import type { Technology } from "@/server/queries/types";
 import { resolveTechnologyBrand, TechnologyLogo } from "./TechnologyLogo";
-import "./technologies.css";
 
 export interface TechnologyExplorerProps {
   technologies: Technology[];
   categoryLabels: Record<string, string>;
+  categorySummaries?: Record<string, string>;
   /** Pre-formatted (locale digits) counts so the client never has to format numbers. */
   allLabel: string;
   filterLabel: string;
+  clearFilterLabel: string;
   counts: Record<string, string>;
   totalCount: string;
   countLabels: Record<string, string>;
@@ -45,11 +48,19 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   other: Cpu,
 };
 
+/**
+ * Interactive Volcanic Stack Matrix:
+ * Porcelain filter console with obsidian active pills + category-grouped matrix
+ * with sticky architectural rails, brand-reactive porcelain cards, vector brand logos,
+ * category tags, and zero-orphan smart grids.
+ */
 export function TechnologyExplorer({
   technologies,
   categoryLabels,
+  categorySummaries = {},
   allLabel,
   filterLabel,
+  clearFilterLabel,
   counts,
   totalCount,
   countLabels,
@@ -74,128 +85,178 @@ export function TechnologyExplorer({
 
   const visible = active ? groups.filter(([category]) => category === active) : groups;
   const labelOf = (category: string) =>
-    categoryLabels[category] ?? category.replace(/[-_]+/g, " ").replace(/^./, (c) => c.toUpperCase());
+    categoryLabels[category] ??
+    category.replace(/[-_]+/g, " ").replace(/^./, (c) => c.toUpperCase());
 
   return (
-    <div className="space-y-[var(--space-heading)]">
-      {/* Sticky Frosted Filter Bar */}
-      <div className="tech-filter-bar">
-        <div role="group" aria-label={filterLabel} className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          {[
-            ["", allLabel, totalCount] as const,
-            ...groups.map(([category]) => [category, labelOf(category), counts[category]] as const),
-          ].map(([value, label, count]) => {
-            const selected = value === active;
-            return (
-              <button
-                key={value || "all"}
-                type="button"
-                aria-pressed={selected}
-                onClick={() => setActive(value)}
-                data-cursor="pointer"
-                className="tech-filter-pill"
-              >
-                <span>{label}</span>
-                <span
-                  dir="ltr"
-                  className={cn(
-                    "inline-flex min-w-[1.35rem] items-center justify-center rounded-[var(--radius-pill)] px-1.5 py-0.5 text-[0.7rem] font-semibold tabular-nums",
-                    selected ? "bg-white/20 text-on-accent" : "bg-surface-2 text-faint",
-                  )}
+    <div className="space-y-10 sm:space-y-12">
+      {/* Volcanic Filter Console */}
+      <div className="tech-filter-console">
+        <div className="flex flex-col gap-3.5 px-4 py-4 sm:px-5 sm:py-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-[#5c6375] uppercase rtl:tracking-normal rtl:normal-case">
+              <Sparkles aria-hidden="true" className="size-3.5 text-[#f26a00]" />
+              <span>{filterLabel}</span>
+            </span>
+
+            <div className="flex items-center gap-3">
+              <p role="status" aria-live="polite" className="text-xs font-semibold text-[#666d80]">
+                {active ? statusLabels[active] : statusLabels[""]}
+              </p>
+              {active ? (
+                <button
+                  type="button"
+                  onClick={() => setActive("")}
+                  data-cursor="pointer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#ff8a1f]/35 bg-[#fff5ec] px-3 py-1 text-xs font-semibold text-[#c2470a] transition-colors hover:bg-[#ffead6]"
                 >
-                  {count}
-                </span>
-              </button>
-            );
-          })}
+                  <RotateCcw aria-hidden="true" className="size-3" />
+                  <span>{clearFilterLabel}</span>
+                </button>
+              ) : null}
+            </div>
+          </div>
+
+          <div role="group" aria-label={filterLabel} className="tech-filter-rail">
+            {[
+              ["", allLabel, totalCount] as const,
+              ...groups.map(([category]) => [category, labelOf(category), counts[category]] as const),
+            ].map(([value, label, count]) => {
+              const selected = value === active;
+              const PillIcon = value ? (CATEGORY_ICONS[value] ?? Cpu) : Layers;
+              return (
+                <button
+                  key={value || "all"}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setActive(value)}
+                  data-cursor="pointer"
+                  className={cn("tech-filter-pill", selected && "tech-filter-pill--active")}
+                >
+                  <PillIcon
+                    aria-hidden="true"
+                    className={cn(
+                      "size-3.5 shrink-0",
+                      selected ? "text-[#ff9c3c]" : "text-[#c2470a]",
+                    )}
+                  />
+                  <span>{label}</span>
+                  <span
+                    dir="ltr"
+                    className={cn(
+                      "inline-flex min-w-[1.35rem] items-center justify-center rounded-full px-1.5 py-0.5 font-mono text-[0.7rem] font-semibold tabular-nums",
+                      selected
+                        ? "bg-white/16 text-[#ffe2c7]"
+                        : "bg-[#f5efeb] text-[#5c6375]",
+                    )}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
-        <p role="status" aria-live="polite" className="sr-only">
-          {active ? statusLabels[active] : statusLabels[""]}
-        </p>
       </div>
 
-      {/* Category Sections */}
-      <div className="divide-y divide-line">
+      {/* Category Stack Matrix */}
+      <div className="divide-y divide-[#151c2c]/10">
         {visible.map(([category, items], groupIndex) => {
           const Icon = CATEGORY_ICONS[category] ?? Cpu;
           const ordinal = ordinals?.[category] ?? String(groupIndex + 1).padStart(2, "0");
+          const summary = categorySummaries[category];
 
-          // Smart grid columns per category size to eliminate awkward half-empty orphan rows
+          // Balanced column geometry per group size (2×2 for 4 items, 3×1 for 3, 2×1 for 2)
           const gridClass =
             items.length === 1
-              ? "grid-cols-1 sm:max-w-lg"
+              ? "grid-cols-1 sm:max-w-xl"
               : items.length === 2
                 ? "grid-cols-1 sm:grid-cols-2"
-                : items.length === 3
-                  ? "grid-cols-1 min-[360px]:grid-cols-2 xl:grid-cols-3"
-                  : "grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
+                : items.length === 4
+                  ? "grid-cols-1 sm:grid-cols-2"
+                  : "grid-cols-1 sm:grid-cols-2 xl:grid-cols-3";
 
           return (
-            <Reveal key={`${active}-${category}`} mode="block">
-              <section
-                aria-labelledby={`tech-${category}`}
-                className={cn(
-                  "grid gap-[var(--space-split)] lg:grid-cols-12",
-                  groupIndex === 0 ? "pb-[var(--space-heading)]" : "py-[var(--space-heading)]",
-                  groupIndex === visible.length - 1 && "pb-0",
-                )}
-              >
-                <header className="flex flex-col items-start gap-3 lg:sticky lg:top-[calc(var(--header-h)+5.5rem)] lg:col-span-3 lg:self-start">
-                  <div className="flex items-center gap-2.5">
-                    <span
-                      aria-hidden="true"
-                      className="grid size-9 place-items-center rounded-[11px] border border-line-lava bg-accent-soft text-accent-text"
-                    >
-                      <Icon size={17} strokeWidth={1.75} />
-                    </span>
-                    <span dir="ltr" className="font-mono text-xs font-semibold tracking-wider text-accent-text tabular-nums">
+            <section
+              key={category}
+              id={`tech-${category}`}
+              aria-labelledby={`tech-heading-${category}`}
+              className={cn(
+                "tech-group-enter grid scroll-mt-[calc(var(--header-h)+2.5rem)] gap-8 lg:grid-cols-12 lg:gap-10",
+                groupIndex === 0 ? "pb-12 sm:pb-14" : "py-12 sm:py-14",
+                groupIndex === visible.length - 1 && "!pb-0",
+              )}
+            >
+              {/* Sticky Architectural Layer Header */}
+              <header className="flex flex-col items-start gap-3.5 lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:col-span-3 lg:self-start">
+                <div className="flex items-center gap-3">
+                  <span aria-hidden="true" className="tech-cat-icon">
+                    <Icon size={19} strokeWidth={1.9} />
+                  </span>
+                  <span aria-hidden="true" className="hs-card-index-wrap">
+                    <span dir="ltr" className="hs-card-index !text-[#c2470a]">
                       {ordinal}
                     </span>
-                  </div>
-                  <h2 id={`tech-${category}`} className="text-display-sm text-text">
-                    {labelOf(category)}
-                  </h2>
-                  <p className="inline-flex items-center rounded-[var(--radius-pill)] border border-line bg-surface px-3 py-1 text-xs font-medium text-muted shadow-xs">
-                    {countLabels[category]}
-                  </p>
-                </header>
+                    <span className="hs-card-rule !w-8 !bg-[linear-gradient(90deg,rgba(242,106,0,0.6),rgba(242,106,0,0.08))] rtl:!bg-[linear-gradient(270deg,rgba(242,106,0,0.6),rgba(242,106,0,0.08))]" />
+                  </span>
+                </div>
 
-                <ul className={cn("grid gap-[var(--space-grid)] lg:col-span-9", gridClass)}>
-                  {items.map((technology) => {
-                    const brand = resolveTechnologyBrand(technology);
-                    return (
-                      <li
-                        key={technology.id}
-                        className="tech-card group"
-                        style={{ "--tech-brand": brand } as CSSProperties}
-                      >
-                        <div className="flex items-center justify-between gap-3">
-                          <TechnologyLogo technology={technology} className="tech-card-logo" />
+                <h3
+                  id={`tech-heading-${category}`}
+                  className="font-display text-2xl font-extrabold tracking-[-0.02em] text-[#151c2c] rtl:tracking-normal sm:text-[1.65rem]"
+                >
+                  {labelOf(category)}
+                </h3>
+
+                {summary ? (
+                  <p className="text-sm leading-relaxed text-[#52596a]">{summary}</p>
+                ) : null}
+
+                <p className="inline-flex items-center gap-1.5 rounded-full border border-[#151c2c]/10 bg-white/90 px-3 py-1 text-xs font-semibold text-[#444b5d] shadow-[0_6px_16px_-10px_rgba(32,20,18,0.14)] tabular-nums">
+                  <span aria-hidden="true" className="size-1.5 rounded-full bg-[#ff7a14]" />
+                  <span>{countLabels[category]}</span>
+                </p>
+              </header>
+
+              {/* Technology Cards Grid */}
+              <ul className={cn("grid gap-5 lg:col-span-9", gridClass)}>
+                {items.map((technology) => {
+                  const brand = resolveTechnologyBrand(technology);
+                  return (
+                    <li
+                      key={technology.id}
+                      className="tech-card group"
+                      style={{ "--tech-brand": brand } as CSSProperties}
+                    >
+                      <SilkContourArt className="opacity-75" />
+
+                      <div className="relative z-10 flex items-start justify-between gap-3">
+                        <TechnologyLogo technology={technology} className="tech-card-logo" />
+                        <span className="tech-card-cat">
                           <span
                             aria-hidden="true"
-                            className="size-2 rounded-full opacity-55 transition-opacity duration-300 group-hover:opacity-100"
+                            className="size-1.5 rounded-full"
                             style={{ backgroundColor: brand }}
                           />
-                        </div>
-                        <div className="min-w-0 space-y-1.5">
-                          <h3
-                            dir="auto"
-                            className="break-words font-display text-[0.95rem] font-semibold leading-snug text-text sm:text-base"
-                          >
-                            {technology.name}
-                          </h3>
-                          {technology.description ? (
-                            <p className="text-[0.8125rem] leading-relaxed text-muted sm:text-[0.84375rem]">
-                              {technology.description}
-                            </p>
-                          ) : null}
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            </Reveal>
+                          <span>{labelOf(technology.category)}</span>
+                        </span>
+                      </div>
+
+                      <div className="relative z-10 min-w-0 space-y-2">
+                        <h4 className="break-words font-display text-[1.0625rem] font-bold leading-snug text-[#151c2c] transition-colors group-hover:text-[#b83d00]">
+                          <bdi dir="ltr">{technology.name}</bdi>
+                        </h4>
+                        {technology.description ? (
+                          <p className="text-[0.875rem] leading-relaxed text-[#4f5668]">
+                            {technology.description}
+                          </p>
+                        ) : null}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
           );
         })}
       </div>
