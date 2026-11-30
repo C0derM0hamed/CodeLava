@@ -1,20 +1,49 @@
-import { ArrowDown } from "lucide-react";
+import { Clock, Code2, Layers, Languages, ShieldCheck } from "lucide-react";
 import { ArrowRightIcon } from "@/components/ui/Icons";
+import {
+  ServiceBrushSwoosh,
+  ServiceCodeTag,
+  ServiceHeroBracket,
+  ServicePillCta,
+  ServiceWaveEdge,
+  splitServiceHeadline,
+} from "@/components/sections/services/ServicesPrimitives";
 import { Reveal } from "@/experience/fx/Reveal";
-import { HighlightTitle, Kicker, PillLink } from "./kit";
+import "@/components/sections/services/services.css";
 import "./process.css";
 
+export interface ProcessHeroPhaseItem {
+  key: string;
+  number: string;
+  title: string;
+  duration: string;
+}
+
 export interface ProcessHeroProps {
-  eyebrow?: string;
+  eyebrow: string;
   title: string;
   description?: string;
   ctaLabel: string;
   stagesLabel: string;
   glanceLabel: string;
+  glanceSubtitle: string;
   durationLabel: string;
-  steps: { id: string; number: string; title: string; duration: string | null }[];
+  phasesCountLabel: string;
+  typicalTimelineLabel: string;
+  highlights: {
+    demos: string;
+    ownership: string;
+    bilingual: string;
+  };
+  phases: ProcessHeroPhaseItem[];
 }
 
+/**
+ * Dark volcanic hero matching Services & Home editorial craft:
+ * angled glowing orange bracket, ember-streak eyebrow, two-tone display H1 with italic
+ * orange second line + brush swoosh, inline engineering highlights, volcanic pill CTAs,
+ * and an obsidian 6-phase delivery roadmap index card.
+ */
 export function ProcessHero({
   eyebrow,
   title,
@@ -22,90 +51,154 @@ export function ProcessHero({
   ctaLabel,
   stagesLabel,
   glanceLabel,
+  glanceSubtitle,
   durationLabel,
-  steps,
+  phasesCountLabel,
+  typicalTimelineLabel,
+  highlights,
+  phases,
 }: ProcessHeroProps) {
+  const [heroLine1, heroLine2] = splitServiceHeadline(title);
+
+  const highlightItems = [
+    { icon: Layers, label: highlights.demos },
+    { icon: Code2, label: highlights.ownership },
+    { icon: Languages, label: highlights.bilingual },
+  ];
+
   return (
-    <section className="process-hero">
-      <div className="container-lava relative">
-        <div className="grid items-center gap-[var(--space-split)] lg:grid-cols-12">
-          <div className="flex flex-col items-start gap-[var(--space-copy)] lg:col-span-7">
-            {eyebrow ? <Kicker>{eyebrow}</Kicker> : null}
-            <h1 className="text-display-xl max-w-[16ch] text-text">
-              <HighlightTitle text={title} />
-            </h1>
-            {description ? <p className="text-lead max-w-[54ch]">{description}</p> : null}
-            <div className="flex flex-wrap items-center gap-3.5 pt-[var(--space-cta)]">
-              <PillLink href="/quote" size="lg">
-                {ctaLabel}
-              </PillLink>
-              {steps.length > 0 ? (
-                <a
-                  href="#stages"
-                  data-cursor="pointer"
-                  className="group inline-flex h-14 items-center gap-2.5 rounded-pill border border-line-strong bg-surface px-7 text-base font-semibold text-text shadow-xs transition-[transform,box-shadow,border-color] duration-300 ease-[var(--ease-out-expo)] hover:-translate-y-0.5 hover:border-line-lava-strong hover:shadow-card motion-reduce:hover:translate-y-0"
-                >
-                  <span>{stagesLabel}</span>
-                  <ArrowDown
-                    aria-hidden="true"
-                    className="size-4 text-accent-text transition-transform duration-300 group-hover:translate-y-0.5"
-                  />
-                </a>
-              ) : null}
-            </div>
-          </div>
+    <>
+      <section data-hero-dark="true" className="svc-hero">
+        <div aria-hidden="true" className="svc-hero__volcano" />
+        <div aria-hidden="true" className="svc-hero__grid" />
 
-          {steps.length > 0 ? (
-            <Reveal mode="block" immediate className="lg:col-span-5">
-              <div className="process-roadmap">
-                <div className="flex items-center justify-between gap-3 border-b border-line pb-4">
-                  <h2 className="font-display text-sm font-semibold tracking-tight text-text">{glanceLabel}</h2>
-                  <span
-                    dir="ltr"
-                    className="inline-flex items-center rounded-[var(--radius-pill)] border border-line-lava bg-accent-soft px-2.5 py-0.5 font-mono text-xs font-semibold text-accent-text tabular-nums"
-                  >
-                    {steps[steps.length - 1]?.number ?? steps.length}
-                  </span>
-                </div>
+        <div className="container-lava relative z-10">
+          <div className="grid items-center gap-[var(--space-split)] lg:grid-cols-12">
+            {/* Start Column: Framed Volcanic Hero Copy */}
+            <div className="svc-hero-copy lg:col-span-7">
+              <ServiceHeroBracket />
 
-                <div className="relative mt-3">
-                  {/* Connecting vertical rail behind the numbered dots */}
-                  {steps.length > 1 ? (
+              <p className="svc-hero-eyebrow">
+                <span className="svc-hero-eyebrow__label">{eyebrow}</span>
+                <span aria-hidden="true" className="svc-hero-eyebrow__streak" />
+              </p>
+
+              <h1 className="svc-title svc-title--hero svc-heading--dark">
+                {heroLine1 ? <span className="svc-title__line1 text-white">{heroLine1}</span> : null}
+                {heroLine2 ? (
+                  <span className="svc-title__accent-wrap">
                     <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute start-[1.125rem] top-6 bottom-6 w-px bg-[linear-gradient(180deg,var(--line-lava-strong),var(--line-lava)_70%,transparent)]"
-                    />
-                  ) : null}
-                  <ol className="relative space-y-1">
-                    {steps.map((step) => (
-                      <li key={step.id}>
-                        <a href={`#step-${step.id}`} data-cursor="pointer" className="process-roadmap-item group">
-                          <span dir="ltr" className="process-roadmap-dot">
-                            {step.number}
-                          </span>
-                          <span className="min-w-0 flex-1 font-display text-[1.03125rem] font-semibold text-text transition-colors group-hover:text-accent-text">
-                            {step.title}
-                          </span>
-                          {step.duration ? (
-                            <span className="shrink-0 rounded-[var(--radius-pill)] bg-surface-2 px-2.5 py-0.5 text-xs font-medium text-muted">
-                              <span className="sr-only">{durationLabel}: </span>
-                              {step.duration}
-                            </span>
-                          ) : null}
-                          <ArrowRightIcon
-                            size={14}
-                            className="text-faint opacity-0 transition-[transform,opacity,color] duration-250 group-hover:translate-x-0.5 group-hover:text-accent-text group-hover:opacity-100 rtl:group-hover:-translate-x-0.5"
-                          />
-                        </a>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
+                      className="svc-title__line2"
+                      style={{
+                        backgroundImage:
+                          "linear-gradient(96deg, #ff9d3b 0%, #ff7a18 52%, #f25800 100%)",
+                      }}
+                    >
+                      {heroLine2}
+                    </span>
+                    <ServiceBrushSwoosh />
+                  </span>
+                ) : null}
+              </h1>
+
+              {description ? (
+                <p className="svc-lead !text-[#ebe0d8]/82">{description}</p>
+              ) : null}
+
+              <ul className="svc-highlights" aria-label={eyebrow}>
+                {highlightItems.map((item, idx) => {
+                  const Icon = item.icon;
+                  return (
+                    <li key={idx} className="svc-highlight">
+                      <span aria-hidden="true" className="svc-highlight__icon">
+                        <Icon size={18} strokeWidth={2} />
+                      </span>
+                      <span className="svc-highlight__label">{item.label}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <ServicePillCta href="/quote" label={ctaLabel} variant="lava" rings />
+                {phases.length > 0 ? (
+                  <ServicePillCta
+                    href="#phases"
+                    label={stagesLabel}
+                    variant="dark-glass"
+                    direction="down"
+                  />
+                ) : null}
               </div>
-            </Reveal>
-          ) : null}
+            </div>
+
+            {/* End Column: Obsidian 6-Phase Index Card */}
+            {phases.length > 0 ? (
+              <Reveal mode="block" immediate className="min-w-0 lg:col-span-5">
+                <aside className="svc-index-card" aria-label={glanceLabel}>
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-4">
+                    <div className="space-y-0.5">
+                      <ServiceCodeTag label={glanceLabel} />
+                      <p className="pt-1 text-xs text-[#d6c9bf]/75">{glanceSubtitle}</p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/14 bg-white/[0.06] px-2.5 py-1 text-xs font-semibold text-[#f4ebe4] tabular-nums">
+                        <ShieldCheck size={12} aria-hidden="true" className="text-[#ff9c3c]" />
+                        <span>{phasesCountLabel}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff8a1f]/40 bg-[#ff7a14]/20 px-2.5 py-1 text-xs font-semibold text-[#ffe2c7] tabular-nums">
+                        <Clock size={12} aria-hidden="true" className="text-[#ff9c3c]" />
+                        <span>{typicalTimelineLabel}</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="proc-index-rail">
+                    {phases.length > 1 ? (
+                      <span aria-hidden="true" className="proc-index-rail__line" />
+                    ) : null}
+                    <ol className="relative space-y-0.5">
+                      {phases.map((phase) => (
+                        <li key={phase.key}>
+                          <a
+                            href={`#phase-${phase.key}`}
+                            data-cursor="pointer"
+                            className="proc-index-row group"
+                          >
+                            <span dir="ltr" className="proc-index-row__dot">
+                              {phase.number}
+                            </span>
+                            <span className="min-w-0 flex-1">
+                              <span className="block truncate font-display text-[0.94rem] font-semibold text-[#fbf7f2] transition-colors group-hover:text-[#ffb066]">
+                                {phase.title}
+                              </span>
+                            </span>
+                            {phase.duration ? (
+                              <span className="proc-index-row__duration hidden sm:inline-flex">
+                                <span className="sr-only">{durationLabel}: </span>
+                                {phase.duration}
+                              </span>
+                            ) : null}
+                            <span aria-hidden="true" className="proc-index-row__arrow">
+                              <ArrowRightIcon
+                                size={13}
+                                className="transition-transform duration-300 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
+                              />
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                </aside>
+              </Reveal>
+            ) : null}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* Luminous Wave Transition with </> Emblem: Dark Hero -> Warm Pearl */}
+      <ServiceWaveEdge position="bottom" emblem outerBg="#f7f3f1" innerBg="#0c080d" />
+    </>
   );
 }

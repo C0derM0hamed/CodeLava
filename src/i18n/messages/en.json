@@ -224,10 +224,28 @@
   "work": {
     "title": "Our work",
     "allCategories": "All categories",
+    "allIndustries": "All industries",
     "allServices": "All services",
     "openCaseStudy": "Read the case study",
     "filterByCategory": "Filter by category",
+    "filterByIndustry": "Filter by industry",
     "filterByService": "Filter by service",
+    "categoryLabel": "Category",
+    "industryLabel": "Industry",
+    "serviceLabel": "Service",
+    "featuredEyebrow": "Featured case study",
+    "featuredTitle": "Flagship Work,\nin Depth.",
+    "featuredDescription": "Production platforms, applied AI systems and bilingual products engineered for measurable business outcomes.",
+    "featuredBadge": "Featured",
+    "archiveEyebrow": "Selected portfolio",
+    "archiveTitle": "More of\nOur Work.",
+    "archiveAllTitle": "All Case\nStudies.",
+    "statsCaseStudies": "Case studies",
+    "statsDisciplines": "Disciplines",
+    "statsMarkets": "Active markets",
+    "explorePortfolio": "Explore projects",
+    "showingCount": "Showing {shown} of {total}",
+    "publishedBadge": "{count, plural, one {{formatted} case study} other {{formatted} case studies}}",
     "empty": "Case studies will appear here as they’re published.",
     "noResults": "No projects match this filter."
   },
@@ -252,7 +270,23 @@
     "next": "Next project",
     "visitSite": "Visit website",
     "appStore": "View on the App Store",
-    "playStore": "View on Google Play"
+    "playStore": "View on Google Play",
+    "liveLinks": "Live links",
+    "measuredOutcomes": "Measured outcomes",
+    "outcomesHeading": "Impact You Can\nMeasure.",
+    "indexTitle": "Case study index",
+    "chapterLabel": "Chapter {number}",
+    "capabilitiesEyebrow": "Key capabilities",
+    "featuresHeading": "Core Product\nCapabilities.",
+    "galleryEyebrow": "Visuals & mockups",
+    "galleryHeading": "Product\nShowcase.",
+    "galleryHint": "Select any visual to inspect",
+    "testimonialEyebrow": "Client voice",
+    "relatedEyebrow": "Continue exploring",
+    "sidebarCtaTitle": "Building something similar?",
+    "sidebarCtaBody": "Share your goals and timeline — we’ll return with a clear architecture and scope.",
+    "draftPreview": "Draft preview",
+    "sequenceNav": "Project sequence navigation"
   },
   "about": {
     "title": "About CodeLava",
@@ -312,12 +346,251 @@
   },
   "process": {
     "title": "Our process",
-    "step": "Step {step}",
+    "step": "Phase {step}",
     "duration": "Estimated duration",
     "empty": "Process details will appear here when available.",
-    "seeStages": "See the stages",
-    "glance": "At a glance",
-    "allQuestions": "Browse all questions"
+    "seeStages": "Explore the 6 phases",
+    "glance": "Delivery roadmap",
+    "glanceSubtitle": "Jump directly to any phase",
+    "allQuestions": "Browse all questions",
+    "heroEyebrow": "Our Process",
+    "heroTitle": "A Clear Path\nfrom Idea to Release.",
+    "heroDescription": "Every product we ship follows six transparent phases—from discovery workshops and clickable prototypes to iterative engineering, rigorous QA, and clean handover.",
+    "highlights": {
+      "demos": "Weekly Working Demos",
+      "ownership": "100% Code Ownership",
+      "bilingual": "Native AR & EN Parity"
+    },
+    "phasesCount": "{formatted} phases",
+    "typicalTimeline": "8–16 wks typical",
+    "timeline": {
+      "eyebrow": "Delivery Playbook",
+      "title": "Six Phases,\nZero Guesswork.",
+      "description": "Every stage has named owners, concrete deliverables, and a clear sign-off gate before we move forward.",
+      "navigatorTitle": "Phase progress",
+      "navigatorLead": "Select a stage to inspect its deliverables, duration, and sign-off criteria.",
+      "startPhaseCta": "Start at Phase 01",
+      "activitiesLabel": "What we do",
+      "deliverablesLabel": "What you receive",
+      "exitGateLabel": "Sign-off gate",
+      "phases": {
+        "discovery": {
+          "title": "Discovery & Strategy",
+          "duration": "1–2 weeks",
+          "owner": "Product + Tech Lead",
+          "summary": "We align on business goals, user workflows, technical constraints, and success metrics before a single line of code is written.",
+          "activities": {
+            "1": "Stakeholder interviews & workflow mapping",
+            "2": "Technical architecture & integration audit",
+            "3": "Risk assessment, bilingual scope & MVP prioritization"
+          },
+          "deliverables": {
+            "1": "Product requirements & user journeys",
+            "2": "System architecture blueprint",
+            "3": "Fixed milestone roadmap & transparent estimate",
+            "4": "Risk register & integration checklist"
+          },
+          "exitGate": "Signed-off scope, architecture blueprint, and agreed milestone schedule."
+        },
+        "design": {
+          "title": "UX/UI Design & Prototyping",
+          "duration": "2–3 weeks",
+          "owner": "Product Design Squad",
+          "summary": "We turn requirements into interactive bilingual prototypes and a scalable design system engineered for both Arabic RTL and English LTR.",
+          "activities": {
+            "1": "Information architecture & low-fi wireflows",
+            "2": "High-fidelity bilingual UI & brand direction",
+            "3": "Interactive Figma prototype walkthroughs with your team"
+          },
+          "deliverables": {
+            "1": "Clickable end-to-end Figma prototype",
+            "2": "Tokenized component & RTL/LTR design system",
+            "3": "Responsive mobile & desktop screen specs",
+            "4": "Micro-interaction & state documentation"
+          },
+          "exitGate": "Approved interactive prototype and locked visual design system."
+        },
+        "build": {
+          "title": "Iterative Engineering & Build",
+          "duration": "4–10 weeks",
+          "owner": "Full-Stack & AI Engineers",
+          "summary": "We build in focused weekly sprints with continuous staging deployments so you review real working software—not status slides.",
+          "activities": {
+            "1": "Modular frontend, API & database implementation",
+            "2": "Third-party payments, ERP & AI workflow integration",
+            "3": "Weekly live sprint demos on dedicated staging URLs"
+          },
+          "deliverables": {
+            "1": "Clean, typed, peer-reviewed source code in Git",
+            "2": "Live staging environment updated continuously",
+            "3": "Automated CI/CD pipelines & preview builds",
+            "4": "Weekly sprint demo recordings & changelog"
+          },
+          "exitGate": "Feature-complete build deployed on staging and approved across core user flows."
+        },
+        "qa": {
+          "title": "QA, Performance & Security",
+          "duration": "1–2 weeks",
+          "owner": "QA & Security Engineers",
+          "summary": "Before launch, we stress-test every screen, API, and edge case across real devices, Arabic/English layouts, and production loads.",
+          "activities": {
+            "1": "End-to-end automated & manual regression testing",
+            "2": "RTL/LTR visual parity & accessibility (WCAG) audit",
+            "3": "Core Web Vitals tuning, load testing & security review"
+          },
+          "deliverables": {
+            "1": "Automated E2E & API test suite",
+            "2": "Cross-browser & mobile device QA sign-off report",
+            "3": "Performance, SEO & accessibility audit scorecard",
+            "4": "Security hardening & data privacy checklist"
+          },
+          "exitGate": "Zero critical defects, verified performance targets, and release readiness approval."
+        },
+        "launch": {
+          "title": "Launch & Clean Handover",
+          "duration": "1 week",
+          "owner": "DevOps & Delivery Lead",
+          "summary": "We orchestrate a calm, zero-downtime launch and hand over full repository ownership, cloud access, and operational documentation.",
+          "activities": {
+            "1": "Zero-downtime production cutover & DNS/SSL setup",
+            "2": "App Store / Google Play submission if applicable",
+            "3": "Live handover workshop & admin training for your team"
+          },
+          "deliverables": {
+            "1": "Production deployment with automated backups",
+            "2": "100% source code, IP & cloud account ownership",
+            "3": "Architecture, API & deployment runbooks",
+            "4": "Recorded team onboarding & admin training"
+          },
+          "exitGate": "Stable production release live with real-time monitoring and full team sign-off."
+        },
+        "support": {
+          "title": "Post-Launch Support & Evolution",
+          "duration": "Ongoing",
+          "owner": "Dedicated SRE & Product Squad",
+          "summary": "Launch is day one. We monitor uptime, respond fast to real user feedback, and evolve your roadmap as your business scales.",
+          "activities": {
+            "1": "24/7 uptime, error tracking & latency monitoring",
+            "2": "Analytics-driven UX & conversion improvements",
+            "3": "Scheduled dependency, security & feature sprints"
+          },
+          "deliverables": {
+            "1": "Hypercare warranty window post-launch",
+            "2": "Defined SLA response & uptime commitments",
+            "3": "Monthly health, performance & security reports",
+            "4": "Flexible retainer backlog for continuous iteration"
+          },
+          "exitGate": "Continuous operational stability and measurable product growth sprint over sprint."
+        }
+      }
+    },
+    "principles": {
+      "eyebrow": "How We Work",
+      "title": "Engineering Habits\nBuilt to Last.",
+      "description": "The operating principles that keep every engagement predictable, transparent, and easy for your team to own long after launch.",
+      "cta": "See them in our work",
+      "items": {
+        "clarity": {
+          "title": "Clarity before code",
+          "body": "We map real workflows, edge cases, and architectural trade-offs before engineering starts, keeping scope honest and timelines reliable.",
+          "tag": "Written specs & ADRs"
+        },
+        "demos": {
+          "title": "Working software weekly",
+          "body": "You never wait months for a big reveal. Every week ends with a live staging build you can click through on desktop and mobile.",
+          "tag": "Live staging links"
+        },
+        "bilingual": {
+          "title": "Native bilingual parity",
+          "body": "Arabic RTL and English LTR are engineered side-by-side from day one—typography, layout mirroring, dates, and content craft.",
+          "tag": "True RTL & LTR"
+        },
+        "quality": {
+          "title": "Quality built in",
+          "body": "Automated tests, strict type safety, code reviews, and performance budgets run on every pull request—not rushed before launch.",
+          "tag": "CI-enforced standards"
+        },
+        "scope": {
+          "title": "Milestone accountability",
+          "body": "Pricing and progress tie directly to verifiable deliverables and sign-off gates, with zero surprise change orders.",
+          "tag": "Transparent milestones"
+        },
+        "ownership": {
+          "title": "100% IP & clean handover",
+          "body": "You own every line of code, design file, and cloud resource from commit one—documented cleanly so any senior engineer can extend it.",
+          "tag": "Zero vendor lock-in"
+        }
+      },
+      "commitments": {
+        "nda": "Mutual NDA available before first brief",
+        "direct": "Direct Slack & call access to senior engineers",
+        "overlap": "Seamless Gulf, Egypt & global timezone overlap"
+      }
+    },
+    "cadence": {
+      "eyebrow": "Tools & Cadence",
+      "title": "Always in Sync,\nNever in the Dark.",
+      "description": "Predictable touchpoints and modern collaborative tools keep leadership informed without drowning your calendar in meetings.",
+      "rhythms": {
+        "daily": {
+          "frequency": "Daily",
+          "channel": "Slack / Teams",
+          "title": "Async Progress Pulse",
+          "body": "Short written updates on what shipped, what’s next, and any decisions needed—keeping momentum high without status-meeting fatigue."
+        },
+        "weekly": {
+          "frequency": "Weekly",
+          "channel": "Live Staging + Call",
+          "title": "Working Software Demo",
+          "body": "A focused 30-minute walkthrough of newly deployed features on staging so you test real flows and shape the upcoming sprint."
+        },
+        "reviews": {
+          "frequency": "Per Milestone",
+          "channel": "Figma + Loom",
+          "title": "Design & Architecture Reviews",
+          "body": "Interactive prototypes, recorded async walkthroughs, and concise decision logs so every stakeholder can review on their own time."
+        },
+        "signoff": {
+          "frequency": "Bi-weekly",
+          "channel": "Linear / Jira",
+          "title": "Milestone Sign-Off & Velocity",
+          "body": "Clear board visibility, QA acceptance checklists, and structured milestone sign-offs that keep budget and release dates aligned."
+        }
+      },
+      "tooling": {
+        "tag": "Operating Stack",
+        "title": "Tools Your Team Already Knows",
+        "subtitle": "Modern, transparent workflows—or we plug straight into your company’s existing workspace.",
+        "groups": {
+          "tracking": {
+            "label": "Planning & Tracking",
+            "tools": "Linear|Jira|Notion"
+          },
+          "design": {
+            "label": "Design & Prototyping",
+            "tools": "Figma|FigJam|Storybook"
+          },
+          "engineering": {
+            "label": "Code & CI/CD",
+            "tools": "GitHub|GitLab|Docker|GitHub Actions"
+          },
+          "comms": {
+            "label": "Comms & Walkthroughs",
+            "tools": "Slack|Microsoft Teams|Loom|Google Meet"
+          },
+          "qa": {
+            "label": "QA & Observability",
+            "tools": "Playwright|Sentry|Lighthouse|Datadog"
+          }
+        },
+        "footnote": "Prefer your own workspace? We integrate directly into your Slack, Jira, and Git repositories with zero friction."
+      }
+    },
+    "faq": {
+      "eyebrow": "Before We Begin",
+      "title": "Common Questions\nAbout Our Process.",
+      "description": "Straight answers on kickoff, timelines, code ownership, and how our team collaborates with yours."
+    }
   },
   "technologies": {
     "title": "Technologies",

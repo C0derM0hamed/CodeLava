@@ -1,199 +1,789 @@
-/* Process page — Daylight Magma craft (scoped to process). */
+/*
+ * Process Page — Volcanic Magma Editorial Design System
+ * Scoped to /process (.proc-*).
+ * Cohesive with Home and Services volcanic bands:
+ * #ff8a1f -> #f26a00 lava gradients, heavy two-tone display headlines with italic orange
+ * second line + calligraphic brush swoosh, deep obsidian dark hero & principles band,
+ * warm pearl (#f7f3f1) and ivory (#fbf9f7) daylight bands, glassy rounded cards,
+ * scroll-lit molten lava conduit, </> emblems, and glowing wave transitions.
+ */
 
-.process-hero {
+/* ================================================================ 01. HERO PHASE INDEX */
+
+.proc-index-rail {
   position: relative;
-  overflow: hidden;
-  padding-block: calc(var(--header-h) + var(--hero-top)) var(--hero-bottom);
-  background-image:
-    radial-gradient(62% 58% at 88% 8%, color-mix(in oklab, var(--lava-100) 68%, transparent) 0%, transparent 66%),
-    radial-gradient(50% 45% at 6% 18%, color-mix(in oklab, var(--mist) 85%, transparent) 0%, transparent 68%);
+  margin-block-start: 0.65rem;
 }
 
-[dir="rtl"] .process-hero {
-  background-image:
-    radial-gradient(62% 58% at 12% 8%, color-mix(in oklab, var(--lava-100) 68%, transparent) 0%, transparent 66%),
-    radial-gradient(50% 45% at 94% 18%, color-mix(in oklab, var(--mist) 85%, transparent) 0%, transparent 68%);
-}
-
-.process-hero::before {
-  content: "";
+.proc-index-rail__line {
   position: absolute;
-  inset: 0;
+  inset-inline-start: 1.15rem;
+  inset-block: 1.45rem;
+  inline-size: 1.5px;
   pointer-events: none;
-  background-image: radial-gradient(color-mix(in oklab, var(--ink-900) 10%, transparent) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.52) 0%, rgb(0 0 0 / 0.14) 68%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.52) 0%, rgb(0 0 0 / 0.14) 68%, transparent 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 146, 48, 0.82) 0%,
+    rgba(255, 122, 24, 0.34) 65%,
+    rgba(255, 122, 24, 0.08) 100%
+  );
 }
 
-/* ---- "At a glance" roadmap card ----------------------------------------------------------- */
-.process-roadmap {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  padding: var(--space-card);
-  box-shadow: var(--shadow-lift);
-}
-
-.process-roadmap::before {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  inset-block-start: 0;
-  block-size: 2.5px;
-  background: var(--gradient-heat-seam);
-  opacity: 0.85;
-  pointer-events: none;
-}
-
-.process-roadmap-item {
+.proc-index-row {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 0.95rem;
-  padding-block: 0.8rem;
-  padding-inline: 0.6rem;
-  margin-inline: -0.6rem;
-  border-radius: var(--radius-md);
-  transition: background-color 240ms var(--ease-out-expo);
+  gap: 0.85rem;
+  padding: 0.62rem 0.65rem;
+  margin-inline: -0.65rem;
+  border-radius: 14px;
+  text-decoration: none;
+  transition:
+    background-color 240ms var(--ease-out-expo),
+    transform 260ms var(--ease-out-expo);
 }
 
-.process-roadmap-item:hover {
-  background: var(--surface-2);
+.proc-index-row:hover {
+  background: rgba(255, 134, 38, 0.11);
 }
 
-.process-roadmap-item:focus-visible {
+.proc-index-row:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
-.process-roadmap-dot {
+.proc-index-row__dot {
   position: relative;
   z-index: 1;
-  display: grid;
+  display: inline-grid;
   place-items: center;
-  inline-size: 2.25rem;
-  block-size: 2.25rem;
+  inline-size: 2.3rem;
+  block-size: 2.3rem;
   flex: none;
-  border-radius: 999px;
-  border: 1px solid var(--line-lava);
-  background: color-mix(in oklab, var(--lava-500) 8%, white);
-  color: var(--accent-text);
+  border-radius: 11px;
+  border: 1px solid rgba(255, 138, 42, 0.36);
+  background: linear-gradient(145deg, #2a1710 0%, #160e10 100%);
+  color: #ff9c3c;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.74rem;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 1px 0 rgba(255, 212, 160, 0.16);
   transition:
-    background-color 260ms var(--ease-out-expo),
-    border-color 260ms var(--ease-out-expo),
-    color 260ms ease,
+    background 260ms ease,
+    border-color 260ms ease,
+    color 240ms ease,
     box-shadow 260ms ease,
     transform 260ms var(--ease-out-expo);
 }
 
-.process-roadmap-item:hover .process-roadmap-dot {
+.proc-index-row:hover .proc-index-row__dot {
+  border-color: rgba(255, 208, 152, 0.6);
+  background: linear-gradient(135deg, #ff8f26 0%, #f55900 100%);
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(255, 114, 20, 0.62);
+  transform: scale(1.05);
+}
+
+.proc-index-row__duration {
+  display: none;
+  align-items: center;
+  flex: none;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.055);
+  padding: 0.22rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(242, 232, 224, 0.82);
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .proc-index-row__duration {
+    display: inline-flex;
+  }
+}
+
+.proc-index-row__arrow {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.85rem;
+  block-size: 1.85rem;
+  flex: none;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(251, 247, 242, 0.72);
+  transition:
+    background 260ms ease,
+    border-color 260ms ease,
+    color 240ms ease,
+    transform 280ms var(--ease-out-expo);
+}
+
+.proc-index-row:hover .proc-index-row__arrow {
   border-color: transparent;
-  background-image: var(--gradient-cta);
-  color: var(--on-accent);
-  box-shadow: var(--shadow-lava);
+  background: linear-gradient(135deg, #ff8f26 0%, #f55900 100%);
+  color: #ffffff;
   transform: scale(1.06);
 }
 
-/* ---- Dark timeline step cards ------------------------------------------------------------- */
-.process-step-card {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid color-mix(in oklab, var(--ash-50) 11%, transparent);
-  border-radius: var(--radius-lg);
-  background:
-    radial-gradient(
-      65% 80% at 96% 0%,
-      color-mix(in oklab, var(--lava-500) 12%, transparent) 0%,
-      transparent 65%
-    ),
-    color-mix(in oklab, var(--ash-50) 4.5%, transparent);
-  padding: var(--space-card);
-  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--ash-50) 8%, transparent);
+/* ================================================================ 02. PHASE TIMELINE BAND */
+
+.proc-timeline-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.75rem, 2.5vw, 3rem);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .proc-timeline-layout {
+    grid-template-columns: minmax(0, 21.5rem) minmax(0, 1fr);
+  }
+}
+
+/* Mobile quick-jump pill bar (hidden on lg+ where sticky obsidian navigator is shown) */
+.proc-jump-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-block: 0.2rem;
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+
+@media (min-width: 1024px) {
+  .proc-jump-bar {
+    display: none;
+  }
+}
+
+.proc-jump-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.proc-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(21, 28, 44, 0.12);
+  background: rgba(255, 255, 255, 0.9);
+  color: #353c4d;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
   transition:
-    border-color 420ms var(--ease-out-expo),
-    background-color 420ms var(--ease-out-expo),
-    box-shadow 420ms var(--ease-out-expo),
-    transform 320ms var(--ease-out-expo);
+    background 240ms ease,
+    border-color 240ms ease,
+    color 220ms ease,
+    box-shadow 240ms ease;
 }
 
-[dir="rtl"] .process-step-card {
+.proc-jump-pill--active {
+  border-color: rgba(255, 134, 38, 0.8);
+  background: linear-gradient(135deg, #25150e 0%, #140c0a 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px -8px rgba(242, 92, 5, 0.45);
+}
+
+.proc-jump-pill__num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #c2470a;
+}
+
+.proc-jump-pill--active .proc-jump-pill__num {
+  color: #ff9a3c;
+}
+
+/* Desktop sticky obsidian phase navigator */
+.proc-nav-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 134, 38, 0.42);
   background:
-    radial-gradient(
-      65% 80% at 4% 0%,
-      color-mix(in oklab, var(--lava-500) 12%, transparent) 0%,
-      transparent 65%
-    ),
-    color-mix(in oklab, var(--ash-50) 4.5%, transparent);
+    radial-gradient(80% 50% at 86% 0%, rgba(255, 122, 24, 0.24) 0%, transparent 68%),
+    linear-gradient(155deg, #23140e 0%, #140d11 54%, #0c080b 100%);
+  color: #fbf7f2;
+  padding: 1.5rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 212, 160, 0.22),
+    0 26px 56px -24px rgba(18, 10, 12, 0.52),
+    0 0 28px -10px rgba(255, 114, 20, 0.3);
 }
 
-.process-step-card::before {
+[dir="rtl"] .proc-nav-card {
+  background:
+    radial-gradient(80% 50% at 14% 0%, rgba(255, 122, 24, 0.24) 0%, transparent 68%),
+    linear-gradient(205deg, #23140e 0%, #140d11 54%, #0c080b 100%);
+}
+
+.proc-nav-card::before {
   content: "";
   position: absolute;
-  inset-inline: 0;
   inset-block-start: 0;
+  inset-inline: 12%;
   block-size: 2px;
   background: var(--gradient-heat-seam);
-  opacity: 0.2;
-  transition: opacity 420ms var(--ease-out-expo);
-  pointer-events: none;
-}
-
-.group\/step[data-active="true"] .process-step-card,
-.process-step-card:hover {
-  border-color: color-mix(in oklab, var(--lava-400) 38%, transparent);
-  background-color: color-mix(in oklab, var(--ash-50) 7.5%, transparent);
-  box-shadow:
-    inset 0 1px 0 color-mix(in oklab, var(--lava-100) 14%, transparent),
-    0 20px 44px -22px color-mix(in oklab, var(--lava-600) 35%, transparent);
-}
-
-.group\/step[data-active="true"] .process-step-card::before,
-.process-step-card:hover::before {
   opacity: 0.9;
-}
-
-.process-step-watermark {
   pointer-events: none;
-  position: absolute;
-  inset-inline-end: 1.5rem;
-  top: -0.6rem;
-  font-family: var(--font-display);
-  font-size: 7.25rem;
-  line-height: 1;
+}
+
+.proc-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.62rem 0.75rem;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  text-decoration: none;
+  color: rgba(242, 232, 224, 0.78);
+  transition:
+    background-color 240ms var(--ease-out-expo),
+    border-color 240ms ease,
+    color 220ms ease;
+}
+
+.proc-nav-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+.proc-nav-item--active {
+  border-color: rgba(255, 138, 36, 0.45);
+  background: linear-gradient(96deg, rgba(255, 122, 24, 0.22) 0%, rgba(255, 122, 24, 0.06) 100%);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 212, 160, 0.14);
+}
+
+[dir="rtl"] .proc-nav-item--active {
+  background: linear-gradient(264deg, rgba(255, 122, 24, 0.22) 0%, rgba(255, 122, 24, 0.06) 100%);
+}
+
+.proc-nav-item__num {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.9rem;
+  block-size: 1.9rem;
+  flex: none;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-weight: 700;
-  color: transparent;
-  user-select: none;
-  -webkit-text-stroke: 1px color-mix(in oklab, var(--ash-50) 13%, transparent);
-  transition: -webkit-text-stroke-color 420ms var(--ease-out-expo);
+  color: #ff9c3c;
+  font-variant-numeric: tabular-nums;
+  transition: background 240ms ease, color 220ms ease, border-color 220ms ease, box-shadow 240ms ease;
 }
 
-.group\/step[data-active="true"] .process-step-watermark,
-.process-step-card:hover .process-step-watermark {
-  -webkit-text-stroke-color: color-mix(in oklab, var(--lava-400) 26%, transparent);
+.proc-nav-item--active .proc-nav-item__num {
+  border-color: transparent;
+  background: linear-gradient(135deg, #ff8f26 0%, #f55900 100%);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(255, 114, 20, 0.6);
 }
 
-/* Ambient warm baseline inside the connecting lava conduit so it always feels alive */
-.process-conduit-ambient {
+/* Scroll-lit molten timeline rail + phase dossier cards */
+.proc-step-item {
+  position: relative;
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+  padding-inline-start: 0;
+  padding-block-end: 1.5rem;
+}
+
+.proc-step-item:last-child {
+  padding-block-end: 0;
+}
+
+@media (min-width: 640px) {
+  .proc-step-item {
+    padding-inline-start: 5.25rem;
+    padding-block-end: 2rem;
+  }
+}
+
+.proc-step-node {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .proc-step-node {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    inline-size: 3.75rem;
+    block-size: 3.75rem;
+    border-radius: 18px;
+    border: 1.5px solid rgba(21, 28, 44, 0.12);
+    background: linear-gradient(180deg, #ffffff 0%, #fdf8f4 100%);
+    color: #c2470a;
+    box-shadow:
+      0 12px 28px -14px rgba(32, 20, 18, 0.16),
+      0 2px 5px rgba(32, 20, 18, 0.04);
+    transition:
+      border-color 360ms ease,
+      background 360ms ease,
+      color 300ms ease,
+      box-shadow 360ms var(--ease-out-expo),
+      transform 320ms var(--ease-out-expo);
+  }
+
+  .proc-step-item[data-active="true"] .proc-step-node {
+    border-color: rgba(255, 206, 146, 0.65);
+    background: linear-gradient(135deg, #ff8f26 0%, #f55900 100%);
+    color: #ffffff;
+    box-shadow:
+      0 0 0 5px rgba(255, 134, 38, 0.16),
+      0 14px 32px -10px rgba(242, 88, 0, 0.55);
+  }
+}
+
+.proc-step-conduit {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .proc-step-conduit {
+    position: absolute;
+    inset-inline-start: calc(1.875rem - 1.5px);
+    inset-block-start: 3.75rem;
+    inset-block-end: 0;
+    inline-size: 3px;
+    z-index: 1;
+    display: block;
+    pointer-events: none;
+  }
+}
+
+.proc-step-conduit__track {
   position: absolute;
   inset: 0;
-  border-radius: 999px;
-  background: linear-gradient(
-    180deg,
-    color-mix(in oklab, var(--lava-400) 40%, transparent) 0%,
-    color-mix(in oklab, var(--lava-500) 22%, transparent) 55%,
-    color-mix(in oklab, var(--ash-50) 12%, transparent) 100%
-  );
+  border-radius: 9999px;
+  background: rgba(21, 28, 44, 0.1);
 }
 
+.proc-step-conduit__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  transform-origin: top;
+  transform: scaleY(var(--seg, 0.25));
+  background: linear-gradient(180deg, #ffb347 0%, #ff8a1f 45%, #f25500 100%);
+}
+
+.proc-step-conduit__glow {
+  position: absolute;
+  inset-inline: -4px;
+  inset-block: 0;
+  border-radius: 9999px;
+  transform-origin: top;
+  transform: scaleY(var(--seg, 0.25));
+  background: rgba(255, 122, 24, 0.45);
+  filter: blur(5px);
+}
+
+/* Porcelain Phase Dossier Card */
+.proc-phase-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  background: linear-gradient(180deg, #ffffff 0%, #fdfaf7 100%);
+  padding: clamp(1.35rem, 1.05rem + 1vw, 2.15rem);
+  box-shadow:
+    0 16px 38px -18px rgba(32, 20, 18, 0.095),
+    0 2px 6px rgba(32, 20, 18, 0.03);
+  transition:
+    border-color 360ms ease,
+    box-shadow 360ms var(--ease-out-expo),
+    transform 340ms var(--ease-out-expo);
+}
+
+.proc-phase-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 14%;
+  block-size: 2.5px;
+  border-radius: 0 0 9999px 9999px;
+  background: linear-gradient(90deg, transparent, #ff8a1f 32%, #f25500 68%, transparent);
+  opacity: 0.28;
+  transition: opacity 320ms ease, inset-inline 360ms var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.proc-step-item[data-active="true"] .proc-phase-card,
+.proc-phase-card:hover {
+  border-color: rgba(255, 134, 38, 0.46);
+  box-shadow:
+    0 24px 50px -20px rgba(32, 20, 18, 0.14),
+    0 10px 26px -14px rgba(242, 92, 5, 0.22);
+}
+
+.proc-step-item[data-active="true"] .proc-phase-card::before,
+.proc-phase-card:hover::before {
+  opacity: 1;
+  inset-inline: 6%;
+}
+
+.proc-phase-watermark {
+  position: absolute;
+  inset-inline-end: 1.4rem;
+  inset-block-start: -0.45rem;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-hero-display);
+  font-size: clamp(4.75rem, 4rem + 2vw, 6.75rem);
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(21, 28, 44, 0.07);
+  transition: -webkit-text-stroke-color 320ms ease;
+}
+
+.proc-step-item[data-active="true"] .proc-phase-watermark,
+.proc-phase-card:hover .proc-phase-watermark {
+  -webkit-text-stroke-color: rgba(242, 92, 5, 0.17);
+}
+
+.proc-phase-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.3rem 0.78rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(242, 108, 22, 0.28);
+  background: #fff4eb;
+  color: #b83d00;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.proc-phase-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(21, 28, 44, 0.1);
+  background: #f7f3f1;
+  color: #3b4254;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.proc-phase-deliverables {
+  border-radius: 18px;
+  border: 1px solid rgba(21, 28, 44, 0.08);
+  background: rgba(247, 243, 241, 0.76);
+  padding: 1.05rem 1.15rem;
+}
+
+.proc-phase-check {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  flex: none;
+  margin-block-start: 0.14rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(242, 92, 5, 0.34);
+  background: #fff3ea;
+  color: #c2470a;
+}
+
+.proc-phase-gate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 0.75rem;
+  margin-block-start: 1.35rem;
+  padding: 0.85rem 1.05rem;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 134, 38, 0.22);
+  background: linear-gradient(96deg, rgba(255, 138, 31, 0.08) 0%, rgba(255, 246, 239, 0.75) 100%);
+}
+
+[dir="rtl"] .proc-phase-gate {
+  background: linear-gradient(264deg, rgba(255, 138, 31, 0.08) 0%, rgba(255, 246, 239, 0.75) 100%);
+}
+
+/* ================================================================ 03. PRINCIPLES (OBSIDIAN BAND) */
+
+.proc-principle-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  block-size: 100%;
+  padding: clamp(1.4rem, 1.15rem + 0.8vw, 1.9rem);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background:
+    radial-gradient(70% 45% at 50% 0%, rgba(255, 126, 26, 0.13) 0%, transparent 72%),
+    linear-gradient(160deg, rgba(31, 22, 26, 0.92) 0%, rgba(18, 13, 18, 0.96) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 44px -22px rgba(0, 0, 0, 0.65);
+  transition:
+    transform 340ms var(--ease-out-expo),
+    border-color 280ms ease,
+    box-shadow 340ms var(--ease-out-expo);
+}
+
+.proc-principle-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 18%;
+  block-size: 1.5px;
+  background: linear-gradient(90deg, transparent, #ff8a1f 35%, #ffcf4a 50%, #f25500 65%, transparent);
+  opacity: 0.42;
+  transition: opacity 280ms ease, inset-inline 320ms var(--ease-out-expo);
+}
+
+.proc-principle-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 134, 38, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 210, 158, 0.24),
+    0 0 26px -6px rgba(255, 114, 20, 0.42),
+    0 26px 52px -20px rgba(0, 0, 0, 0.74);
+}
+
+.proc-principle-card:hover::before {
+  opacity: 1;
+  inset-inline: 8%;
+}
+
+.proc-principle-card__icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 3.15rem;
+  block-size: 3.15rem;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 138, 42, 0.36);
+  background: linear-gradient(145deg, rgba(64, 31, 14, 0.85) 0%, rgba(32, 16, 9, 0.92) 100%);
+  color: #ff922e;
+  box-shadow: 0 0 18px -6px rgba(255, 114, 20, 0.45);
+  transition:
+    transform 300ms var(--ease-out-expo),
+    background 260ms ease,
+    color 240ms ease,
+    box-shadow 280ms ease;
+}
+
+.proc-principle-card:hover .proc-principle-card__icon {
+  transform: scale(1.06);
+  border-color: transparent;
+  background: linear-gradient(135deg, #ff8f26 0%, #f55900 100%);
+  color: #ffffff;
+  box-shadow: 0 0 22px rgba(255, 114, 20, 0.7);
+}
+
+.proc-principle-card__num {
+  font-family: var(--font-hero-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  background-image: linear-gradient(180deg, rgba(255, 162, 74, 0.88) 0%, rgba(255, 114, 20, 0.3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.proc-commit-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem 1.75rem;
+  margin: 0;
+  padding: 1.1rem 1.5rem;
+  list-style: none;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 146, 56, 0.24);
+  background: linear-gradient(96deg, rgba(255, 122, 24, 0.12) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(255, 122, 24, 0.08) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* ================================================================ 04. CADENCE & TOOLING (IVORY BAND) */
+
+.proc-cadence-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  block-size: 100%;
+  padding: clamp(1.3rem, 1.05rem + 0.75vw, 1.75rem);
+  border-radius: 24px;
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  background: linear-gradient(180deg, #ffffff 0%, #fdfaf7 100%);
+  box-shadow:
+    0 14px 32px -16px rgba(32, 20, 18, 0.09),
+    0 2px 6px rgba(32, 20, 18, 0.03);
+  transition:
+    transform 340ms var(--ease-out-expo),
+    border-color 280ms ease,
+    box-shadow 340ms var(--ease-out-expo);
+}
+
+.proc-cadence-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 18%;
+  block-size: 2px;
+  border-radius: 0 0 9999px 9999px;
+  background: linear-gradient(90deg, transparent, #ff8a1f 35%, #f25500 65%, transparent);
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.proc-cadence-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 134, 38, 0.44);
+  box-shadow:
+    0 22px 44px -18px rgba(32, 20, 18, 0.14),
+    0 8px 22px -12px rgba(242, 92, 5, 0.2);
+}
+
+.proc-cadence-card:hover::before {
+  opacity: 1;
+}
+
+.proc-cadence-card__icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.9rem;
+  block-size: 2.9rem;
+  flex: none;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 130, 34, 0.18);
+  background: linear-gradient(145deg, #fff3ea 0%, #ffe6d5 100%);
+  color: #e45500;
+  transition: transform 300ms var(--ease-out-expo), background 260ms ease, color 240ms ease;
+}
+
+.proc-cadence-card:hover .proc-cadence-card__icon {
+  transform: scale(1.06);
+  border-color: transparent;
+  background: linear-gradient(135deg, #ff8f26 0%, #f55900 100%);
+  color: #ffffff;
+}
+
+/* Featured Dark Obsidian Tooling Panel */
+.proc-tooling-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1.45rem;
+  block-size: 100%;
+  padding: clamp(1.5rem, 1.2rem + 1vw, 2.2rem);
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 134, 38, 0.46);
+  background:
+    radial-gradient(72% 44% at 82% 0%, rgba(255, 126, 26, 0.26) 0%, transparent 72%),
+    linear-gradient(155deg, #24140e 0%, #150e11 54%, #0d080a 100%);
+  color: #fbf7f2;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 212, 160, 0.24),
+    0 28px 60px -24px rgba(18, 10, 12, 0.5),
+    0 0 30px -10px rgba(255, 114, 20, 0.34);
+}
+
+[dir="rtl"] .proc-tooling-panel {
+  background:
+    radial-gradient(72% 44% at 18% 0%, rgba(255, 126, 26, 0.26) 0%, transparent 72%),
+    linear-gradient(205deg, #24140e 0%, #150e11 54%, #0d080a 100%);
+}
+
+.proc-tooling-panel::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 12%;
+  block-size: 2px;
+  background: var(--gradient-heat-seam);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.proc-tool-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f7efe8;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: border-color 220ms ease, background-color 220ms ease, color 220ms ease;
+}
+
+.proc-tool-chip:hover {
+  border-color: rgba(255, 146, 56, 0.52);
+  background: rgba(255, 122, 24, 0.18);
+  color: #ffffff;
+}
+
+/* ================================================================ 05. FAQ FOOTER BLEND */
+
+.proc-faq-band {
+  padding-block-end: clamp(2rem, 1.5rem + 1.5vw, 3.25rem);
+  background-color: #f7f3f1;
+  background-image:
+    linear-gradient(180deg, transparent 62%, var(--bg) 100%),
+    radial-gradient(40% 48% at 12% 20%, rgba(255, 146, 68, 0.09) 0%, transparent 70%);
+}
+
+[dir="rtl"] .proc-faq-band {
+  background-image:
+    linear-gradient(180deg, transparent 62%, var(--bg) 100%),
+    radial-gradient(40% 48% at 88% 20%, rgba(255, 146, 68, 0.09) 0%, transparent 70%);
+}
+
+/* ================================================================ REDUCED MOTION */
+
 @media (prefers-reduced-motion: reduce) {
-  .process-roadmap-item:hover .process-roadmap-dot {
+  .proc-index-row:hover .proc-index-row__dot,
+  .proc-index-row:hover .proc-index-row__arrow,
+  .proc-phase-card:hover,
+  .proc-principle-card:hover,
+  .proc-principle-card:hover .proc-principle-card__icon,
+  .proc-cadence-card:hover,
+  .proc-cadence-card:hover .proc-cadence-card__icon {
     transform: none;
   }
 }

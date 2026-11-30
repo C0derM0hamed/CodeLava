@@ -1,6 +1,12 @@
 export { ProcessHero } from "./ProcessHero";
-export { ProcessStory } from "./ProcessStory";
+export type { ProcessHeroPhaseItem, ProcessHeroProps } from "./ProcessHero";
+export { ProcessTimeline } from "./ProcessTimeline";
+export type { ProcessPhase, ProcessTimelineProps } from "./ProcessTimeline";
+export { ProcessPrinciples } from "./ProcessPrinciples";
+export type { ProcessPrincipleItem, ProcessPrinciplesProps } from "./ProcessPrinciples";
+export { ProcessCadence } from "./ProcessCadence";
+export type { CadenceRhythm, ProcessCadenceProps, ToolingGroup } from "./ProcessCadence";
 export { ProcessFaq } from "./ProcessFaq";
+export type { ProcessFaqProps } from "./ProcessFaq";
 export { StepIcon } from "./step-icon";
-export type { TimelineStep } from "./ProcessTimeline";
 export * from "./kit";
