@@ -915,7 +915,107 @@
     "successDescription": "Thank you for reaching out. We’ll use the contact details you provided to follow up.",
     "failure": "We couldn’t send your message. Please try again.",
     "quoteCardTitle": "Planning a larger project?",
-    "quoteCardBody": "Share your scope, budget and timeline in a guided brief and we’ll prepare a tailored quote."
+    "quoteCardBody": "Share your scope, budget and timeline in a guided brief and we’ll prepare a tailored quote.",
+    "heroEyebrow": "Contact CodeLava",
+    "heroStatus": "Replies within 1 business day",
+    "heroTitle": "Let’s build something\nworth shipping.",
+    "heroDescription": "Reach out about a new product, an AI workflow, a redesign or a technical partnership — a senior engineer reads every message personally.",
+    "heroPrimaryCta": "Send a message",
+    "heroSecondaryCta": "Request a quote",
+    "heroHighlights": {
+      "reply": "< 24h response",
+      "nda": "NDA on request",
+      "bilingual": "Arabic & English"
+    },
+    "console": {
+      "badge": "Direct Desk",
+      "subtitle": "Senior engineering & product team",
+      "responseLabel": "Typical reply",
+      "responseValue": "< 24h",
+      "zonesLabel": "Time zones",
+      "zonesValue": "AST · EET",
+      "channelsLabel": "Instant channels",
+      "whatsappFast": "Fastest",
+      "hoursLabel": "Studio hours"
+    },
+    "workspace": {
+      "eyebrow": "Start the conversation",
+      "title": "Write to us,\nor pick a direct line.",
+      "description": "Tell us what you are building, fixing or exploring. A short note is plenty to start — we will follow up with the right questions.",
+      "slaBadge": "Avg. reply under 1 business day",
+      "formTag": "Direct Message",
+      "formTrust": {
+        "direct": "Read by senior engineers",
+        "nda": "NDA available upfront",
+        "noObligation": "Zero obligation"
+      },
+      "channelsEyebrow": "Direct channels",
+      "channelsTitle": "Reach the team directly",
+      "emailHint": "Best for briefs, specs & attachments",
+      "phoneHint": "Direct call during studio hours",
+      "whatsappHint": "Quick questions & voice notes",
+      "responseLabel": "Response time",
+      "responseValue": "Within 1 business day (often same day)",
+      "officesEyebrow": "Offices & regions",
+      "officesTitle": "Where we operate",
+      "offices": {
+        "riyadh": {
+          "city": "Riyadh",
+          "region": "Saudi Arabia · GCC",
+          "detail": "Client advisory, discovery workshops & GCC enterprise delivery (GMT+3)."
+        },
+        "cairo": {
+          "city": "Cairo",
+          "region": "Egypt · Engineering Hub",
+          "detail": "Core product design, full-stack engineering & applied AI studio (GMT+2)."
+        },
+        "global": {
+          "city": "Worldwide",
+          "region": "MENA · Europe · North America",
+          "detail": "Async-ready workflows with overlapping hours for distributed product teams."
+        }
+      },
+      "socialsLabel": "Find us online",
+      "quoteTag": "Guided Brief"
+    },
+    "nextSteps": {
+      "eyebrow": "What happens next",
+      "title": "From your first message\nto a clear plan.",
+      "description": "No endless sales handoffs or canned decks. Here is the exact sequence once your message lands in our inbox.",
+      "cta": "Explore our full process",
+      "steps": {
+        "s1": {
+          "timing": "Within 4–12 hours",
+          "title": "Senior lead reviews your note",
+          "body": "An engineering or product lead reads your message and maps out any clarifying technical questions."
+        },
+        "s2": {
+          "timing": "Within 1 business day",
+          "title": "Direct reply or 20-min call",
+          "body": "We respond on your preferred channel — email, WhatsApp, or a focused video call with zero fluff."
+        },
+        "s3": {
+          "timing": "2–4 business days",
+          "title": "Clear scope, timeline & range",
+          "body": "You receive recommended architecture options, phased milestones, and an honest investment range."
+        },
+        "s4": {
+          "timing": "When you’re ready",
+          "title": "NDA, kickoff & weekly demos",
+          "body": "Once approved, we sign any needed NDA, onboard your dedicated squad, and ship visible progress every week."
+        }
+      }
+    },
+    "faq": {
+      "eyebrow": "Before you write",
+      "title": "Quick answers to\ncommon questions.",
+      "description": "A few practical details on how we start conversations, protect confidentiality and scope new work.",
+      "allQuestions": "View all FAQs",
+      "helpTag": "Scoped Estimate",
+      "helpTitle": "Already have a scope or RFP ready?",
+      "helpBody": "Use our 4-step Quote Wizard to share services, budget range, timeline and reference files in one place.",
+      "helpCta": "Open Quote Wizard"
+    }
   },
   "quote": {
     "title": "Request a quote",

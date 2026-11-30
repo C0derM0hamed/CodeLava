@@ -1,175 +1,386 @@
 import { headers } from "next/headers";
-import { ArrowUpRight, Clock, Globe, Mail, MapPin, MessageCircle, Phone, type LucideIcon } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ActionLink } from "@/components/ui/ActionLink";
-import { SocialIcon, detectSocialNetwork } from "@/components/ui/Icons";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import {
+  ContactFaq,
+  ContactHero,
+  ContactNextSteps,
+  ContactWorkspace,
+  type ContactChannelItem,
+  type ContactHeroQuickChannel,
+  type ContactNextStepItem,
+  type ContactNextStepKey,
+  type ContactOfficeItem,
+} from "@/components/sections/contact";
 import { ContactForm } from "@/components/sections/forms/ContactForm";
 import { formCopy } from "@/components/sections/forms/copy";
 import { readNativeLead } from "@/components/sections/forms/native";
-import { campaignQuery, conversionMetadata, formOpenedAt, publicHttpLink, type SearchParams } from "@/components/sections/forms/page-data";
-import { IconTile, PageTop, Panel, ReassuranceList } from "@/components/sections/forms/page-kit";
+import {
+  campaignQuery,
+  conversionMetadata,
+  formOpenedAt,
+  publicHttpLink,
+  type SearchParams,
+} from "@/components/sections/forms/page-data";
+import { detectSocialNetwork } from "@/components/ui/Icons";
+import { sectionRegistry } from "@/content/sections";
 import type { AppLocale } from "@/i18n/routing";
-import { getPageSections, getSiteSettings } from "@/server/queries";
+import { formatNumber } from "@/lib/i18n-content";
+import { breadcrumbListJsonLd, JsonLd } from "@/lib/jsonld";
+import { localizedPath } from "@/lib/seo";
+import { getFaqs, getPageSections, getSiteSettings } from "@/server/queries";
+import "@/components/sections/home/home-sections.css";
+import "@/components/sections/services/services.css";
 import "@/components/sections/forms/conversion.css";
+import "@/components/sections/contact/contact.css";
 
 type Props = { params: Promise<{ locale: AppLocale }>; searchParams: Promise<SearchParams> };
-const socialLabels: Record<string, string> = {
-  linkedin: "LinkedIn", github: "GitHub", x: "X", behance: "Behance", dribbble: "Dribbble", upwork: "Upwork",
+
+const SOCIAL_LABELS: Record<string, string> = {
+  linkedin: "LinkedIn",
+  github: "GitHub",
+  x: "X",
+  behance: "Behance",
+  dribbble: "Dribbble",
+  upwork: "Upwork",
 };
 
-type Method = { key: string; icon: LucideIcon; label: string; value: string; href?: string; ltr?: boolean };
+const NEXT_STEP_KEYS: ContactNextStepKey[] = ["s1", "s2", "s3", "s4"];
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "contact" });
-  const hero = (await getPageSections("contact", locale)).find(({ sectionKey }) => sectionKey === "hero")?.content;
-  return conversionMetadata(locale, "contact", t("title"), hero?.description);
+  const hero = (await getPageSections("contact", locale)).find(
+    ({ sectionKey }) => sectionKey === "hero",
+  )?.content;
+  const heroDefaults = sectionRegistry.contact.hero.defaults;
+  const customDescription =
+    hero?.description && hero.description !== heroDefaults.description[locale]
+      ? hero.description
+      : t("heroDescription");
+  return conversionMetadata(locale, "contact", t("title"), customDescription);
 }
 
-function MethodCard({ icon, label, value, href, ltr }: Method) {
-  const body = (
-    <>
-      <IconTile
-        icon={icon}
-        className={href ? "group-hover:border-transparent group-hover:bg-accent-soft-strong group-hover:scale-[1.03]" : undefined}
-      />
-      <span className="min-w-0 flex-1 text-start">
-        <span className="block text-xs font-semibold text-faint">{label}</span>
-        <span className="mt-0.5 block break-words font-display text-[1.03125rem] font-semibold leading-snug text-text transition-colors group-hover:text-accent-text">
-          {ltr ? <bdi dir="ltr" className="inline-block tabular-nums">{value}</bdi> : value}
-        </span>
-      </span>
-      {href ? (
-        <span
-          aria-hidden="true"
-          className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-line bg-bg/70 text-faint transition-[border-color,background-color,color,transform] duration-250 group-hover:border-line-lava group-hover:bg-accent-soft group-hover:text-accent-text"
-        >
-          <ArrowUpRight className="rtl-flip size-4 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5" />
-        </span>
-      ) : null}
-    </>
-  );
-  const base = "group flex items-center gap-4 rounded-[var(--radius-md)] border border-line bg-surface p-4 shadow-card sm:px-5 sm:py-4";
-  return href ? (
-    <a href={href} data-cursor="pointer" {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`${base} transition-[transform,box-shadow,border-color] duration-300 ease-[var(--ease-out-expo)] hover:-translate-y-0.5 hover:border-line-lava hover:shadow-[var(--shadow-lift)] motion-reduce:hover:translate-y-0`}>
-      {body}
-    </a>
-  ) : <div className={base}>{body}</div>;
-}
-
+/**
+ * Contact Page — Volcanic Magma Editorial Architecture (alternating dark/light):
+ * 1. Dark volcanic hero with glowing bracket, two-tone H1 & Obsidian Direct-Desk Console
+ * 2. Warm pearl workspace: Sculpted porcelain ContactForm + Direct Channels, Offices, Socials & Quote Switcher
+ * 3. Dark volcanic obsidian wave band: "What happens next" 4-step journey + Reassurance commitments
+ * 4. Warm ivory footer-blended band: Compact pre-contact FAQ accordion
+ * Note: Shared CtaBanner is skipped on /contact (SiteFooter hideCtaOn) to avoid a self-loop.
+ */
 export default async function ContactPage({ params, searchParams }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [query, settings, sections, t, common, aside, requestHeaders] = await Promise.all([
-    searchParams, getSiteSettings(locale), getPageSections("contact", locale), getTranslations("contact"),
-    getTranslations("common"), getTranslations("reassurance"), headers(),
-  ]);
+
+  const [query, settings, sections, faqs, t, tNav, common, aside, requestHeaders] =
+    await Promise.all([
+      searchParams,
+      getSiteSettings(locale),
+      getPageSections("contact", locale),
+      getFaqs({}, locale),
+      getTranslations("contact"),
+      getTranslations("nav"),
+      getTranslations("common"),
+      getTranslations("reassurance"),
+      headers(),
+    ]);
+
   const hero = sections.find(({ sectionKey }) => sectionKey === "hero")?.content;
   const intro = sections.find(({ sectionKey }) => sectionKey === "intro")?.content;
+  const heroDefaults = sectionRegistry.contact.hero.defaults;
+  const introDefaults = sectionRegistry.contact.intro.defaults;
+
+  const customHeroTitle =
+    hero?.title && hero.title !== heroDefaults.title[locale] ? hero.title : undefined;
+  const customHeroDescription =
+    hero?.description && hero.description !== heroDefaults.description[locale]
+      ? hero.description
+      : undefined;
+  const customIntroTitle =
+    intro?.title && intro.title !== introDefaults.title[locale] ? intro.title : undefined;
+  const customIntroDescription =
+    intro?.description && intro.description !== introDefaults.description[locale]
+      ? intro.description
+      : undefined;
+
   const contact = settings.contact;
   const email = contact.email?.trim();
   const phone = contact.phone?.trim();
   const whatsapp = contact.whatsapp?.trim();
-  const whatsappNumber = whatsapp && /^\+?[\d\s().-]+$/.test(whatsapp) ? whatsapp.replace(/\D/g, "") : "";
-  const whatsappUrl = publicHttpLink(whatsapp) ?? (whatsappNumber ? `https://wa.me/${whatsappNumber}` : undefined);
-  const map = publicHttpLink(contact.mapUrl) ?? publicHttpLink(contact.map);
+  const whatsappNumber =
+    whatsapp && /^\+?[\d\s().-]+$/.test(whatsapp) ? whatsapp.replace(/\D/g, "") : "";
+  const whatsappDisplay =
+    whatsappNumber && phone && phone.replace(/\D/g, "") === whatsappNumber
+      ? phone
+      : whatsappNumber
+        ? whatsapp!
+        : t("whatsapp");
+  const whatsappUrl =
+    publicHttpLink(whatsapp) ?? (whatsappNumber ? `https://wa.me/${whatsappNumber}` : undefined);
+  const mapUrl = publicHttpLink(contact.mapUrl) ?? publicHttpLink(contact.map);
   const address = contact.address?.trim();
-  const methods = ([
-    email ? { key: "email", icon: Mail, label: t("email"), value: email, href: `mailto:${email}`, ltr: true } : null,
-    phone ? { key: "phone", icon: Phone, label: t("phone"), value: phone, href: `tel:${phone.replace(/[^+\d]/g, "")}`, ltr: true } : null,
-    whatsappUrl ? {
-      key: "whatsapp", icon: MessageCircle, label: t("whatsapp"), value: whatsappNumber ? whatsapp! : t("whatsapp"),
-      href: whatsappUrl, ltr: Boolean(whatsappNumber),
-    } : null,
-    address ? { key: "address", icon: MapPin, label: t("address"), value: address, href: map } : null,
-    !address && map ? { key: "map", icon: MapPin, label: t("map"), value: t("map"), href: map } : null,
-    contact.hours?.trim() ? { key: "hours", icon: Clock, label: t("hours"), value: contact.hours.trim() } : null,
-  ] as (Method | null)[]).filter((method): method is Method => method !== null);
+  const hours = contact.hours?.trim();
+
+  const quickChannels: ContactHeroQuickChannel[] = (
+    [
+      email
+        ? {
+            key: "email",
+            label: t("email"),
+            value: email,
+            href: `mailto:${email}`,
+            ltr: true,
+          }
+        : null,
+      whatsappUrl
+        ? {
+            key: "whatsapp",
+            label: t("whatsapp"),
+            value: whatsappDisplay,
+            href: whatsappUrl,
+            ltr: Boolean(whatsappNumber),
+            badge: t("console.whatsappFast"),
+          }
+        : null,
+      phone
+        ? {
+            key: "phone",
+            label: t("phone"),
+            value: phone,
+            href: `tel:${phone.replace(/[^+\d]/g, "")}`,
+            ltr: true,
+          }
+        : null,
+    ] as (ContactHeroQuickChannel | null)[]
+  ).filter((item): item is ContactHeroQuickChannel => item !== null);
+
+  const channels: ContactChannelItem[] = (
+    [
+      email
+        ? {
+            key: "email",
+            kind: "email",
+            label: t("email"),
+            value: email,
+            hint: t("workspace.emailHint"),
+            href: `mailto:${email}`,
+            ltr: true,
+          }
+        : null,
+      phone
+        ? {
+            key: "phone",
+            kind: "phone",
+            label: t("phone"),
+            value: phone,
+            hint: t("workspace.phoneHint"),
+            href: `tel:${phone.replace(/[^+\d]/g, "")}`,
+            ltr: true,
+          }
+        : null,
+      whatsappUrl
+        ? {
+            key: "whatsapp",
+            kind: "whatsapp",
+            label: t("whatsapp"),
+            value: whatsappDisplay,
+            hint: t("workspace.whatsappHint"),
+            href: whatsappUrl,
+            ltr: Boolean(whatsappNumber),
+            badge: t("console.whatsappFast"),
+          }
+        : null,
+      {
+        key: "response",
+        kind: "response",
+        label: t("workspace.responseLabel"),
+        value: t("workspace.responseValue"),
+      },
+      hours
+        ? {
+            key: "hours",
+            kind: "hours",
+            label: t("hours"),
+            value: hours,
+          }
+        : null,
+    ] as (ContactChannelItem | null)[]
+  ).filter((item): item is ContactChannelItem => item !== null);
+
+  const offices: ContactOfficeItem[] = [
+    {
+      key: "riyadh",
+      city: t("workspace.offices.riyadh.city"),
+      region: t("workspace.offices.riyadh.region"),
+      detail: t("workspace.offices.riyadh.detail"),
+      mapHref: mapUrl,
+      mapLabel: mapUrl ? t("map") : undefined,
+    },
+    {
+      key: "cairo",
+      city: t("workspace.offices.cairo.city"),
+      region: t("workspace.offices.cairo.region"),
+      detail: t("workspace.offices.cairo.detail"),
+    },
+    {
+      key: "global",
+      city: t("workspace.offices.global.city"),
+      region: t("workspace.offices.global.region"),
+      detail: t("workspace.offices.global.detail"),
+    },
+  ];
+
   const socials = Object.entries(settings.socials).flatMap(([key, value]) => {
     const href = publicHttpLink(value);
-    const label = socialLabels[key] ?? (key === "mostaql" ? locale === "ar" ? "مستقل" : "Mostaql" : locale === "ar" ? "الموقع الإلكتروني" : "Website");
-    return href ? [{ key, label, href, network: detectSocialNetwork(key) ?? detectSocialNetwork(href) }] : [];
+    const label =
+      SOCIAL_LABELS[key] ??
+      (key === "mostaql"
+        ? locale === "ar"
+          ? "مستقل"
+          : "Mostaql"
+        : locale === "ar"
+          ? "الموقع الإلكتروني"
+          : "Website");
+    return href
+      ? [
+          {
+            key,
+            label,
+            href,
+            network: detectSocialNetwork(key) ?? detectSocialNetwork(href) ?? undefined,
+          },
+        ]
+      : [];
   });
-  const reassurance = {
-    title: aside("title"),
-    reply: { title: aside("reply.title"), body: aside("reply.body") },
-    nda: { title: aside("nda.title"), body: aside("nda.body") },
-    bilingual: { title: aside("bilingual.title"), body: aside("bilingual.body") },
-    free: { title: aside("free.title"), body: aside("free.body") },
-  };
+
+  const formatOrdinal = (num: number) =>
+    formatNumber(num, locale, { minimumIntegerDigits: 2, useGrouping: false });
+
+  const nextSteps: ContactNextStepItem[] = NEXT_STEP_KEYS.map((key, idx) => ({
+    key,
+    number: formatOrdinal(idx + 1),
+    timing: t(`nextSteps.steps.${key}.timing`),
+    title: t(`nextSteps.steps.${key}.title`),
+    body: t(`nextSteps.steps.${key}.body`),
+  }));
+
+  const commitments = [
+    { title: aside("reply.title"), body: aside("reply.body") },
+    { title: aside("nda.title"), body: aside("nda.body") },
+    { title: aside("bilingual.title"), body: aside("bilingual.body") },
+    { title: aside("free.title"), body: aside("free.body") },
+  ];
+
+  const validFaqs = faqs.filter((f) => f.question.trim() && f.answerHtml.trim());
+  const generalFaqs = validFaqs.filter((f) => f.category === "general");
+  const faqItems = (generalFaqs.length >= 4 ? generalFaqs : validFaqs).slice(0, 5);
 
   return (
-    <main id="main-content" className="relative bg-bg text-text">
-      <PageTop className="!pb-[var(--section-y)]">
-        <div className="grid items-start gap-[var(--space-split)] lg:grid-cols-12">
-          <div className="flex flex-col gap-7 lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:col-span-5">
-            <SectionHeading as="h1" size="lg" layout="intro" kicker={hero?.eyebrow} title={hero?.title || t("title")}
-              lead={hero?.description} animated={false} />
+    <main id="main-content" className="relative overflow-x-clip bg-[#f7f3f1] text-[#151c2c]">
+      <JsonLd
+        data={breadcrumbListJsonLd([
+          { name: tNav("home"), url: localizedPath(locale, "/") },
+          { name: tNav("contact"), url: localizedPath(locale, "/contact") },
+        ])}
+      />
 
-            {methods.length ? (
-              <section aria-label={formCopy(locale, "contactChannels")}>
-                <ul className="grid gap-3.5">
-                  {methods.map((method) => <li key={method.key}><MethodCard {...method} /></li>)}
-                </ul>
-              </section>
-            ) : (
-              <section aria-labelledby="contact-expect">
-                <h2 id="contact-expect" className="kicker-rule mb-5">{reassurance.title}</h2>
-                <ReassuranceList copy={reassurance} limit={3} />
-              </section>
-            )}
+      {/* 1. DARK VOLCANIC HERO + OBSIDIAN DIRECT-DESK CONSOLE */}
+      <ContactHero
+        eyebrow={hero?.eyebrow && hero.eyebrow !== heroDefaults.eyebrow[locale] ? hero.eyebrow : t("heroEyebrow")}
+        statusBadge={t("heroStatus")}
+        title={customHeroTitle || t("heroTitle")}
+        description={customHeroDescription || t("heroDescription")}
+        primaryCta={{ href: "#contact-form", label: t("heroPrimaryCta") }}
+        secondaryCta={{ href: "/quote", label: t("heroSecondaryCta") }}
+        highlights={{
+          reply: t("heroHighlights.reply"),
+          nda: t("heroHighlights.nda"),
+          bilingual: t("heroHighlights.bilingual"),
+        }}
+        console={{
+          badge: t("console.badge"),
+          subtitle: t("console.subtitle"),
+          responseLabel: t("console.responseLabel"),
+          responseValue: t("console.responseValue"),
+          zonesLabel: t("console.zonesLabel"),
+          zonesValue: t("console.zonesValue"),
+          channelsLabel: t("console.channelsLabel"),
+          hoursLabel: t("console.hoursLabel"),
+          hoursValue: hours,
+          quickChannels,
+        }}
+      />
 
-            {socials.length ? (
-              <ul className="flex flex-wrap gap-2" aria-label={formCopy(locale, "socials")}>
-                {socials.map(({ key, label, href, network }) => (
-                  <li key={key}>
-                    <a href={href} target="_blank" rel="noopener noreferrer" data-cursor="pointer"
-                      className="inline-flex h-10 items-center gap-2 rounded-pill border border-line-strong/80 bg-surface px-4 text-sm font-medium text-text shadow-xs transition-[border-color,color,transform,box-shadow] duration-200 hover:-translate-y-px hover:border-line-lava-strong hover:text-accent-text hover:shadow-card motion-reduce:hover:translate-y-0">
-                      {network ? <SocialIcon network={network} size={15} /> : <Globe size={15} aria-hidden="true" />}
-                      <span>{label}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
+      {/* 2. WARM PEARL — CONTACT FORM + CHANNELS, OFFICES, SOCIALS & QUOTE SWITCHER */}
+      <ContactWorkspace
+        eyebrow={t("workspace.eyebrow")}
+        title={t("workspace.title")}
+        description={t("workspace.description")}
+        slaBadge={t("workspace.slaBadge")}
+        formTag={t("workspace.formTag")}
+        formTitle={customIntroTitle || t("formTitle")}
+        formDescription={customIntroDescription || intro?.description}
+        formSlaValue={t("console.responseValue")}
+        formTrust={[
+          t("workspace.formTrust.direct"),
+          t("workspace.formTrust.nda"),
+          t("workspace.formTrust.noObligation"),
+        ]}
+        formSlot={
+          <ContactForm
+            locale={locale}
+            campaign={campaignQuery(query)}
+            startedAt={formOpenedAt()}
+            initialReferrer={requestHeaders.get("referer") ?? ""}
+            nativeResult={readNativeLead(query.result, "contact", locale)}
+          />
+        }
+        channelsEyebrow={t("workspace.channelsEyebrow")}
+        channelsTitle={t("workspace.channelsTitle")}
+        channelsAriaLabel={formCopy(locale, "contactChannels")}
+        channels={channels}
+        officesEyebrow={t("workspace.officesEyebrow")}
+        officesTitle={t("workspace.officesTitle")}
+        addressSummary={address}
+        offices={offices}
+        socialsLabel={t("workspace.socialsLabel")}
+        socialsAriaLabel={formCopy(locale, "socials")}
+        socials={socials}
+        quoteCard={{
+          tag: t("workspace.quoteTag"),
+          title: t("quoteCardTitle"),
+          body: t("quoteCardBody"),
+          ctaLabel: common("requestQuote"),
+        }}
+      />
 
-            {/* Dark-ink magma switcher card to the guided Quote wizard */}
-            <div className="surface-dark relative overflow-hidden rounded-[var(--radius-lg)] border border-line-strong bg-[linear-gradient(145deg,color-mix(in_oklab,var(--lava-500)_14%,var(--ink-900))_0%,var(--ink-900)_62%)] p-6 shadow-lift">
-              <span aria-hidden="true" className="lava-seam-hairline pointer-events-none absolute inset-x-6 top-0 h-[1.5px] opacity-85" />
-              <div className="relative flex flex-col items-start gap-4">
-                <div>
-                  <p className="font-display text-lg font-semibold text-text">{t("quoteCardTitle")}</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{t("quoteCardBody")}</p>
-                </div>
-                <ActionLink href="/quote" variant="primary" size="sm">{common("requestQuote")}</ActionLink>
-              </div>
-            </div>
-          </div>
+      {/* 3. DARK VOLCANIC OBSIDIAN WAVE BAND — WHAT HAPPENS NEXT + REASSURANCE */}
+      <ContactNextSteps
+        eyebrow={t("nextSteps.eyebrow")}
+        title={t("nextSteps.title")}
+        description={t("nextSteps.description")}
+        ctaLabel={t("nextSteps.cta")}
+        steps={nextSteps}
+        commitments={commitments}
+        topOuterBg="#f7f3f1"
+        bottomOuterBg={faqItems.length > 0 ? "#fbf9f7" : "#f6f5f3"}
+      />
 
-          <div className="min-w-0 space-y-6 lg:col-span-7">
-            <Panel as="section" aria-labelledby="contact-form-title" className="overflow-hidden rounded-[var(--radius-xl)] sm:!p-[clamp(2rem,3vw,3rem)]">
-              <span aria-hidden="true" className="lava-seam-hairline pointer-events-none absolute inset-x-10 top-0 h-[2px] opacity-85" />
-              <div className="border-b border-line pb-6">
-                <h2 id="contact-form-title" className="text-display-sm text-text">{intro?.title || t("formTitle")}</h2>
-                {intro?.description ? <p className="mt-2 text-body text-muted">{intro.description}</p> : null}
-              </div>
-              <div className="mt-7">
-                <ContactForm locale={locale} campaign={campaignQuery(query)} startedAt={formOpenedAt()}
-                  initialReferrer={requestHeaders.get("referer") ?? ""} nativeResult={readNativeLead(query.result, "contact", locale)} />
-              </div>
-            </Panel>
-
-            {methods.length ? (
-              <Panel as="section" aria-labelledby="contact-reassurance" className="rounded-[var(--radius-lg)] !p-6 sm:!p-7">
-                <h2 id="contact-reassurance" className="kicker-rule mb-5">{reassurance.title}</h2>
-                <ReassuranceList copy={reassurance} columns={2} />
-              </Panel>
-            ) : null}
-          </div>
-        </div>
-      </PageTop>
+      {/* 4. WARM IVORY FOOTER-BLENDED BAND — COMPACT CONTACT FAQ */}
+      <ContactFaq
+        eyebrow={t("faq.eyebrow")}
+        title={t("faq.title")}
+        description={t("faq.description")}
+        allLabel={t("faq.allQuestions")}
+        helpCard={{
+          tag: t("faq.helpTag"),
+          title: t("faq.helpTitle"),
+          body: t("faq.helpBody"),
+          ctaLabel: t("faq.helpCta"),
+          ctaHref: "/quote",
+        }}
+        items={faqItems}
+      />
     </main>
   );
 }
