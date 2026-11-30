@@ -1,7 +1,28 @@
-export const inputClass = "min-h-11 w-full rounded-[12px] border border-line-input bg-surface px-3 py-2 text-sm text-text placeholder:text-muted/80 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20";
-export const buttonClass = "inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-line-strong bg-surface px-3.5 py-2 text-sm font-medium text-text hover:border-line-lava-strong hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-50";
-export const primaryClass = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[image:var(--gradient-cta)] px-5 py-2 text-sm font-semibold text-white shadow-lava enabled:hover:shadow-lava-hover disabled:cursor-not-allowed disabled:opacity-50";
-export const paneClass = "rounded-2xl border border-line bg-surface p-4 shadow-card sm:p-5";
-export const linkClass = "font-medium text-accent-text underline-offset-4 hover:underline";
-export const rowClass = "border-t border-line hover:bg-surface-2";
-export const cellClass = "px-4 py-3 align-top";
+export const inputClass =
+  "min-h-11 w-full rounded-xl border border-line-input bg-obsidian-900 px-3.5 py-2 text-sm text-text placeholder:text-faint transition-colors hover:border-ash-50/25 focus:border-lava-400 focus:bg-obsidian-950 focus:outline-none focus:ring-2 focus:ring-lava-500/25 disabled:cursor-not-allowed disabled:opacity-50";
+
+export const buttonClass =
+  "inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-line-strong bg-obsidian-800/80 px-3.5 py-2 text-sm font-medium text-text transition-all hover:border-line-lava-strong hover:bg-accent-soft hover:text-ash-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lava-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian-950 disabled:cursor-not-allowed disabled:opacity-45";
+
+export const primaryClass =
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[image:var(--gradient-admin-cta)] px-5 py-2 text-sm font-semibold text-white shadow-lava transition-all enabled:hover:brightness-110 enabled:hover:shadow-lava-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lava-300 focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian-950 disabled:cursor-not-allowed disabled:opacity-45";
+
+export const dangerClass =
+  "inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2 text-sm font-medium text-red-300 transition-all hover:border-red-400/60 hover:bg-red-500/20 hover:text-red-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian-950 disabled:cursor-not-allowed disabled:opacity-45";
+
+export const paneClass =
+  "rounded-2xl border border-line bg-surface p-5 shadow-card sm:p-6";
+
+export const tableWrapClass =
+  "overflow-x-auto rounded-2xl border border-line bg-surface shadow-card";
+
+export const tableHeadClass =
+  "admin-table-head border-b border-line bg-obsidian-800/70 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted";
+
+export const linkClass =
+  "font-medium text-accent-text underline-offset-4 transition-colors hover:text-lava-300 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lava-400/60";
+
+export const rowClass =
+  "border-t border-line transition-colors hover:bg-obsidian-800/65";
+
+export const cellClass = "px-4 py-3.5 align-middle";

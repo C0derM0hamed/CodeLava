@@ -1,0 +1,146 @@
+/*
+ * CodeLava Admin — Obsidian & Magma dark theme.
+ * Scoped strictly to [data-admin="true"] so public light-first routes are untouched.
+ */
+
+[data-admin="true"] {
+  --bg: var(--obsidian-950);
+  --bg-elevated: var(--obsidian-900);
+  --surface: var(--obsidian-850);
+  --surface-2: var(--obsidian-800);
+  --surface-3: var(--obsidian-700);
+  --surface-glass: color-mix(in oklab, var(--obsidian-900) 84%, transparent);
+
+  --line: color-mix(in oklab, var(--ash-50) 8%, transparent);
+  --line-strong: color-mix(in oklab, var(--ash-50) 15%, transparent);
+  --line-input: color-mix(in oklab, var(--ash-50) 18%, transparent);
+  --line-lava: color-mix(in oklab, var(--lava-500) 34%, transparent);
+  --line-lava-strong: color-mix(in oklab, var(--lava-500) 64%, transparent);
+
+  --text: var(--ash-50);
+  --text-muted: var(--ash-400);
+  --text-faint: var(--ash-500);
+
+  --accent: var(--lava-500);
+  --accent-hot: var(--lava-400);
+  --accent-text: var(--lava-400);
+  --accent-soft: color-mix(in oklab, var(--lava-500) 14%, transparent);
+  --accent-soft-strong: color-mix(in oklab, var(--lava-500) 24%, transparent);
+  --on-accent: #ffffff;
+  --focus: var(--lava-400);
+
+  --danger: #f87171;
+  --success: #4ade80;
+  --code-cyan: var(--syntax-cyan);
+  --code-blue: var(--syntax-blue);
+  --code-green: var(--syntax-green);
+  --code-amber: var(--syntax-yellow);
+
+  --logo-rock: var(--obsidian-600);
+  --logo-rock-edge: var(--ash-400);
+  --logo-word: var(--ash-50);
+  --gradient-lava-wordmark: var(--gradient-lava-wordmark-bright);
+  --gradient-admin-cta: linear-gradient(135deg, var(--lava-400) 0%, var(--lava-500) 48%, var(--lava-600) 100%);
+  --gradient-admin-cta-hover: linear-gradient(135deg, var(--lava-300) 0%, var(--lava-400) 45%, var(--lava-500) 100%);
+
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.45);
+  --shadow-card:
+    inset 0 1px 0 color-mix(in oklab, var(--ash-50) 5%, transparent),
+    0 18px 42px -22px rgb(0 0 0 / 0.8);
+  --shadow-lift:
+    inset 0 1px 0 color-mix(in oklab, var(--ash-50) 7%, transparent),
+    0 24px 56px -18px rgb(0 0 0 / 0.85);
+  --shadow-lava: 0 10px 28px -10px color-mix(in oklab, var(--lava-500) 60%, transparent);
+  --shadow-lava-hover: 0 14px 36px -8px color-mix(in oklab, var(--lava-400) 70%, transparent);
+  --shadow-pop:
+    0 0 0 1px color-mix(in oklab, var(--ash-50) 10%, transparent),
+    0 24px 64px -16px rgb(0 0 0 / 0.88);
+
+  /* Crisp geometric radii for admin controls (overrides marketing site's 28px --radius-xl) */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+
+  color-scheme: dark;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+[data-admin="true"] body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 65% 42% at 50% -12%, color-mix(in oklab, var(--lava-600) 14%, transparent) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 35% at 100% 0%, color-mix(in oklab, var(--lava-500) 7%, transparent) 0%, transparent 65%);
+  background-attachment: fixed;
+  color: var(--text);
+}
+
+/* Login volcanic backdrop */
+.admin-login-backdrop {
+  background-image:
+    radial-gradient(ellipse 58% 55% at 22% 45%, color-mix(in oklab, var(--lava-600) 18%, transparent) 0%, transparent 72%),
+    radial-gradient(ellipse 48% 50% at 82% 85%, color-mix(in oklab, var(--lava-900) 32%, transparent) 0%, transparent 70%);
+}
+
+[dir="rtl"] .admin-login-backdrop {
+  background-image:
+    radial-gradient(ellipse 58% 55% at 78% 45%, color-mix(in oklab, var(--lava-600) 18%, transparent) 0%, transparent 72%),
+    radial-gradient(ellipse 48% 50% at 18% 85%, color-mix(in oklab, var(--lava-900) 32%, transparent) 0%, transparent 70%);
+}
+
+/* Molten top accent seam */
+.admin-lava-bar {
+  background: linear-gradient(90deg, transparent 0%, var(--lava-600) 20%, var(--lava-400) 50%, var(--ember) 56%, var(--lava-500) 80%, transparent 100%);
+}
+
+/* Native form control polish on obsidian dark */
+[data-admin="true"] select option {
+  background-color: var(--obsidian-900);
+  color: var(--ash-50);
+}
+
+[data-admin="true"] input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85) sepia(0.15) saturate(2) hue-rotate(340deg);
+  opacity: 0.75;
+  cursor: pointer;
+}
+
+[data-admin="true"] input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* Clean details/summary without ugly default triangle */
+[data-admin="true"] details > summary {
+  list-style: none;
+}
+
+[data-admin="true"] details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Subtle obsidian scrollbar */
+[data-admin="true"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+[data-admin="true"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+[data-admin="true"] ::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--ash-50) 14%, transparent);
+  border-radius: 999px;
+}
+
+[data-admin="true"] ::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--lava-500) 45%, transparent);
+}
+
+/* Arabic typography adjustments inside admin */
+[data-admin="true"]:lang(ar) .admin-table-head,
+[data-admin="true"][dir="rtl"] .admin-table-head {
+  letter-spacing: 0;
+  text-transform: none;
+}
