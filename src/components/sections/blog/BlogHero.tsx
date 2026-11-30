@@ -1,109 +1,239 @@
-import { BookOpen, Layers } from "lucide-react";
-import { LogoMark } from "@/components/brand/LogoMark";
+import { BookOpen, BrainCircuit, Clock, Code2, Languages, Layers } from "lucide-react";
+import { VolcanicFissureArt } from "@/components/sections/home/HomePrimitives";
+import {
+  ServiceBrushSwoosh,
+  ServiceCodeTag,
+  ServiceHeroBracket,
+  ServicePillCta,
+  ServiceWaveEdge,
+  splitServiceHeadline,
+} from "@/components/sections/services/ServicesPrimitives";
 import { Reveal } from "@/experience/fx/Reveal";
-import { Kicker, PageHero } from "../process/kit";
-
-function EditorialHeadline({ text }: { text: string }) {
-  const words = text.trim().split(/\s+/);
-  if (words.length < 3) return <>{text}</>;
-  const tailCount = Math.max(1, Math.round(words.length * 0.45));
-  const lead = words.slice(0, words.length - tailCount).join(" ");
-  const tail = words.slice(words.length - tailCount).join(" ");
-  return (
-    <>
-      <span className="block">{lead} </span>
-      <span className="text-lava-gradient block pb-[0.08em]">{tail}</span>
-    </>
-  );
-}
+import { Link } from "@/i18n/navigation";
 
 export interface BlogHeroProps {
-  eyebrow?: string;
+  eyebrow: string;
   title: string;
   description?: string;
+  badgeTag: string;
+  publishedBadge?: string;
+  primaryCta: { href: string; label: string };
+  secondaryCta: { href: string; label: string };
+  highlights: {
+    architecture: string;
+    bilingual: string;
+    ai: string;
+  };
   stats?: {
     articleCount: string;
     articleLabel: string;
     topicCount: string;
     topicLabel: string;
-    topTopics?: string[];
+    avgMinutes?: string;
+    avgMinutesLabel?: string;
+    topTopicsLabel?: string;
+    topTopics?: Array<{ name: string; href: string }>;
   };
 }
 
-export function BlogHero({ eyebrow, title, description, stats }: BlogHeroProps) {
+/**
+ * Dark volcanic Blog Index hero:
+ * Angled glowing orange bracket, ember-streak eyebrow, heavy two-tone display H1 with
+ * italic fiery orange second line + brush swoosh, pillar highlights, volcanic pill CTAs,
+ * and an obsidian editorial dispatch desk card with live counts & clickable topic chips.
+ */
+export function BlogHero({
+  eyebrow,
+  title,
+  description,
+  badgeTag,
+  publishedBadge,
+  primaryCta,
+  secondaryCta,
+  highlights,
+  stats,
+}: BlogHeroProps) {
+  const [line1, line2] = splitServiceHeadline(title);
+
+  const highlightItems = [
+    { icon: Code2, label: highlights.architecture },
+    { icon: Languages, label: highlights.bilingual },
+    { icon: BrainCircuit, label: highlights.ai },
+  ];
+
   return (
-    <PageHero className="pb-10 sm:pb-14">
-      <div aria-hidden="true" className="magma-grid-bg pointer-events-none absolute inset-0 opacity-75" />
-      <div className="relative grid items-center gap-[var(--space-split)] lg:grid-cols-12">
-        <div className="flex flex-col items-start gap-[var(--space-copy)] lg:col-span-7 xl:col-span-8">
-          {eyebrow ? <Kicker>{eyebrow}</Kicker> : null}
-          <h1 className="text-display-xl max-w-[18ch] text-text">
-            <EditorialHeadline text={title} />
-          </h1>
-          {description ? <p className="text-lead max-w-[54ch]">{description}</p> : null}
-        </div>
+    <>
+      <section data-hero-dark="true" aria-labelledby="blog-hero-title" className="blg-hero">
+        <div aria-hidden="true" className="blg-hero__volcano" />
+        <div aria-hidden="true" className="blg-hero__grid" />
 
-        <Reveal mode="block" className="hidden lg:col-span-5 lg:block xl:col-span-4">
-          <div className="surface-dark relative overflow-hidden rounded-[var(--radius-xl)] border border-line-strong p-6 shadow-[var(--shadow-lift)]">
-            <span aria-hidden="true" className="lava-seam-hairline pointer-events-none absolute inset-x-6 top-0 h-[1.5px] opacity-90" />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -end-12 -bottom-16 h-44 w-44 rounded-full opacity-45 blur-3xl"
-              style={{ background: "radial-gradient(circle, var(--lava-500), transparent 70%)" }}
-            />
+        <div className="container-lava relative z-10">
+          <div className="grid items-center gap-[var(--space-split)] lg:grid-cols-12">
+            {/* Start Column: Framed Volcanic Editorial Copy */}
+            <div className="svc-hero-copy lg:col-span-7">
+              <ServiceHeroBracket />
 
-            <div className="relative flex items-center justify-between gap-4 border-b border-line pb-4">
-              <div className="flex items-center gap-3">
-                <LogoMark size={32} animated glow tone="dark" aria-hidden />
-                <div className="font-mono text-xs leading-tight text-muted" dir="ltr">
-                  <span className="block font-semibold text-text">codelava://insights</span>
-                  <span className="text-[11px] text-faint">field-notes · en / ar</span>
-                </div>
+              <div className="mb-4 flex flex-wrap items-center gap-3">
+                <p className="svc-hero-eyebrow !mb-0">
+                  <span className="svc-hero-eyebrow__label">{eyebrow}</span>
+                  <span aria-hidden="true" className="svc-hero-eyebrow__streak" />
+                </p>
+
+                {publishedBadge ? (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff8a24]/38 bg-[#3a1d0f]/70 px-3 py-1 font-mono text-[0.72rem] font-semibold text-[#ffe6d2] backdrop-blur-md">
+                    <span
+                      aria-hidden="true"
+                      className="size-1.5 rounded-full bg-[#ff8a1f] shadow-[0_0_8px_#ff8a1f]"
+                    />
+                    <span>{publishedBadge}</span>
+                  </span>
+                ) : null}
               </div>
-              <span aria-hidden="true" className="inline-flex items-center gap-1.5" dir="ltr">
-                <span className="size-2 rounded-full bg-lava-400" />
-                <span className="size-2 rounded-full bg-syntax-cyan/70" />
-              </span>
+
+              <h1 id="blog-hero-title" className="svc-title svc-title--hero svc-heading--dark">
+                {line1 ? <span className="svc-title__line1 text-white">{line1}</span> : null}
+                {line2 ? (
+                  <span className="svc-title__accent-wrap">
+                    <span
+                      className="svc-title__line2"
+                      style={{
+                        backgroundImage:
+                          "linear-gradient(96deg, #ff9d3b 0%, #ff7a18 52%, #f25800 100%)",
+                      }}
+                    >
+                      {line2}
+                    </span>
+                    <ServiceBrushSwoosh />
+                  </span>
+                ) : null}
+              </h1>
+
+              {description ? (
+                <p className="svc-lead !text-[#ebe0d8]/82">{description}</p>
+              ) : null}
+
+              <ul className="svc-highlights" aria-label={eyebrow}>
+                {highlightItems.map((item, idx) => {
+                  const Icon = item.icon;
+                  return (
+                    <li key={idx} className="svc-highlight">
+                      <span aria-hidden="true" className="svc-highlight__icon">
+                        <Icon size={17} strokeWidth={2} />
+                      </span>
+                      <span className="svc-highlight__label">{item.label}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <ServicePillCta
+                  href={primaryCta.href}
+                  label={primaryCta.label}
+                  variant="lava"
+                  rings
+                  direction={primaryCta.href.startsWith("#") ? "down" : "forward"}
+                />
+                <ServicePillCta
+                  href={secondaryCta.href}
+                  label={secondaryCta.label}
+                  variant="dark-glass"
+                />
+              </div>
             </div>
 
-            {stats ? (
-              <div className="relative mt-5 grid grid-cols-2 gap-3">
-                <div className="rounded-[var(--radius-md)] border border-line bg-white/[0.04] p-3.5">
-                  <div className="flex items-center gap-2 text-xs text-muted">
-                    <BookOpen aria-hidden="true" className="size-3.5 text-lava-400" />
-                    <span className="truncate">{stats.articleLabel}</span>
-                  </div>
-                  <p className="mt-2 font-display text-2xl font-bold text-text tabular-nums">
-                    {stats.articleCount}
-                  </p>
-                </div>
-                <div className="rounded-[var(--radius-md)] border border-line bg-white/[0.04] p-3.5">
-                  <div className="flex items-center gap-2 text-xs text-muted">
-                    <Layers aria-hidden="true" className="size-3.5 text-syntax-cyan" />
-                    <span className="truncate">{stats.topicLabel}</span>
-                  </div>
-                  <p className="mt-2 font-display text-2xl font-bold text-text tabular-nums">
-                    {stats.topicCount}
-                  </p>
-                </div>
-              </div>
-            ) : null}
+            {/* End Column: Obsidian Editorial Dispatch Desk */}
+            <Reveal mode="block" immediate className="min-w-0 lg:col-span-5">
+              <aside className="blg-hero-desk" aria-label={badgeTag}>
+                <VolcanicFissureArt className="opacity-70" />
 
-            {stats?.topTopics && stats.topTopics.length > 0 ? (
-              <div className="relative mt-4 flex flex-wrap gap-1.5 border-t border-line pt-4">
-                {stats.topTopics.slice(0, 4).map((topic) => (
-                  <span
-                    key={topic}
-                    className="inline-flex items-center rounded-pill border border-line bg-white/[0.05] px-2.5 py-1 text-[11px] font-medium text-muted"
-                  >
-                    {topic}
-                  </span>
-                ))}
-              </div>
-            ) : null}
+                <div className="relative z-10 space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-4">
+                    <ServiceCodeTag label={badgeTag} />
+                    <span aria-hidden="true" className="hs-work-dots">
+                      <span className="hs-work-dot hs-work-dot--hot" />
+                      <span className="hs-work-dot" />
+                      <span className="hs-work-dot" />
+                    </span>
+                  </div>
+
+                  {stats ? (
+                    <dl
+                      className={
+                        stats.avgMinutes
+                          ? "grid grid-cols-3 gap-2.5"
+                          : "grid grid-cols-2 gap-3"
+                      }
+                    >
+                      <div className="blg-hero-kpi">
+                        <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#d8cbc2]/85">
+                          <BookOpen aria-hidden="true" className="size-3.5 shrink-0 text-[#ff9638]" />
+                          <dt className="truncate">{stats.articleLabel}</dt>
+                        </div>
+                        <dd dir="ltr" className="blg-hero-kpi__value tabular-nums">
+                          {stats.articleCount}
+                        </dd>
+                      </div>
+
+                      <div className="blg-hero-kpi">
+                        <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#d8cbc2]/85">
+                          <Layers aria-hidden="true" className="size-3.5 shrink-0 text-[#ff9638]" />
+                          <dt className="truncate">{stats.topicLabel}</dt>
+                        </div>
+                        <dd dir="ltr" className="blg-hero-kpi__value tabular-nums">
+                          {stats.topicCount}
+                        </dd>
+                      </div>
+
+                      {stats.avgMinutes && stats.avgMinutesLabel ? (
+                        <div className="blg-hero-kpi">
+                          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#d8cbc2]/85">
+                            <Clock aria-hidden="true" className="size-3.5 shrink-0 text-[#ff9638]" />
+                            <dt className="truncate">{stats.avgMinutesLabel}</dt>
+                          </div>
+                          <dd className="blg-hero-kpi__value tabular-nums">
+                            {stats.avgMinutes}
+                          </dd>
+                        </div>
+                      ) : null}
+                    </dl>
+                  ) : null}
+
+                  {stats?.topTopics && stats.topTopics.length > 0 ? (
+                    <div className="border-t border-white/10 pt-4">
+                      {stats.topTopicsLabel ? (
+                        <p className="mb-2.5 text-[11px] font-semibold tracking-[0.14em] text-[#d6c9bf]/75 uppercase rtl:tracking-normal rtl:normal-case">
+                          {stats.topTopicsLabel}
+                        </p>
+                      ) : null}
+                      <ul className="flex flex-wrap gap-2">
+                        {stats.topTopics.slice(0, 5).map((topic) => (
+                          <li key={topic.name}>
+                            <Link
+                              href={topic.href}
+                              data-cursor="pointer"
+                              className="blg-hero-topic-chip"
+                            >
+                              <span
+                                aria-hidden="true"
+                                className="size-1.5 rounded-full bg-[#ff8a1f]"
+                              />
+                              <span>{topic.name}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+                </div>
+              </aside>
+            </Reveal>
           </div>
-        </Reveal>
-      </div>
-    </PageHero>
+        </div>
+      </section>
+
+      {/* Luminous Wave Transition with </> Emblem: Dark Hero -> Warm Pearl */}
+      <ServiceWaveEdge position="bottom" emblem outerBg="#f7f3f1" innerBg="#0c080d" />
+    </>
   );
 }

@@ -1,0 +1,639 @@
+/*
+ * Blog Index & Article Detail — Volcanic Magma Editorial Design System
+ * Scoped to /blog and /blog/[slug] (src/components/sections/blog/**).
+ * Harmonized with HomePrimitives (home-sections.css) and ServicesPrimitives (services.css):
+ * #ff8a1f -> #f26a00 lava gradients, heavy two-tone display headlines with italic orange
+ * second line + calligraphic brush swoosh, alternating dark volcanic obsidian and warm
+ * pearl/ivory editorial surfaces, sculpted cards, and full EN/AR RTL parity.
+ */
+
+/* ================================================================ 01. DARK VOLCANIC HEROES */
+
+.blg-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: calc(var(--header-h) + clamp(2.5rem, 1.8rem + 2.4vw, 4.4rem))
+    clamp(3.25rem, 2.3rem + 2.8vw, 5.25rem);
+  background-color: #100b10;
+  background-image:
+    radial-gradient(54% 68% at 88% 20%, rgba(255, 118, 22, 0.24) 0%, rgba(212, 62, 0, 0.08) 46%, transparent 72%),
+    radial-gradient(46% 58% at 10% 84%, rgba(255, 134, 38, 0.14) 0%, transparent 66%),
+    linear-gradient(165deg, #161019 0%, #100b11 52%, #0c080d 100%);
+  color: #fbf7f2;
+}
+
+[dir="rtl"] .blg-hero {
+  background-image:
+    radial-gradient(54% 68% at 12% 20%, rgba(255, 118, 22, 0.24) 0%, rgba(212, 62, 0, 0.08) 46%, transparent 72%),
+    radial-gradient(46% 58% at 90% 84%, rgba(255, 134, 38, 0.14) 0%, transparent 66%),
+    linear-gradient(195deg, #161019 0%, #100b11 52%, #0c080d 100%);
+}
+
+.blg-hero--article {
+  padding-block: calc(var(--header-h) + clamp(1.85rem, 1.35rem + 1.8vw, 3.1rem))
+    clamp(2.75rem, 2rem + 2.2vw, 4.25rem);
+}
+
+.blg-hero__volcano {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("/media/hero/calm.webp");
+  background-size: cover;
+  background-position: 78% 42%;
+  opacity: 0.22;
+  -webkit-mask-image: radial-gradient(72% 84% at 82% 52%, black 0%, rgba(0, 0, 0, 0.45) 48%, transparent 82%);
+  mask-image: radial-gradient(72% 84% at 82% 52%, black 0%, rgba(0, 0, 0, 0.45) 48%, transparent 82%);
+}
+
+[dir="rtl"] .blg-hero__volcano {
+  transform: scaleX(-1);
+}
+
+.blg-hero__grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 84% 72% at 50% 35%, black 15%, transparent 82%);
+  mask-image: radial-gradient(ellipse 84% 72% at 50% 35%, black 15%, transparent 82%);
+}
+
+/* Obsidian Editorial Dispatch Desk Card (Blog Index Hero) */
+.blg-hero-desk {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 134, 38, 0.42);
+  padding: clamp(1.25rem, 1rem + 0.9vw, 1.75rem);
+  background:
+    radial-gradient(85% 60% at 88% 0%, rgba(255, 122, 24, 0.24) 0%, transparent 66%),
+    linear-gradient(155deg, rgba(35, 21, 16, 0.92) 0%, rgba(19, 13, 16, 0.96) 56%, rgba(12, 8, 10, 0.98) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 210, 156, 0.22),
+    0 28px 64px -24px rgba(0, 0, 0, 0.72),
+    0 0 34px -12px rgba(255, 114, 20, 0.36);
+}
+
+[dir="rtl"] .blg-hero-desk {
+  background:
+    radial-gradient(85% 60% at 12% 0%, rgba(255, 122, 24, 0.24) 0%, transparent 66%),
+    linear-gradient(205deg, rgba(35, 21, 16, 0.92) 0%, rgba(19, 13, 16, 0.96) 56%, rgba(12, 8, 10, 0.98) 100%);
+}
+
+.blg-hero-desk::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 10%;
+  block-size: 2px;
+  background: var(--gradient-heat-seam);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.blg-hero-kpi {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 0.9rem 0.95rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 146, 56, 0.22);
+  background: rgba(255, 255, 255, 0.045);
+  min-inline-size: 0;
+}
+
+.blg-hero-kpi__value {
+  font-family: var(--font-hero-display);
+  font-size: clamp(1.35rem, 1.05rem + 0.6vw, 1.8rem);
+  font-weight: 800;
+  line-height: 1.05;
+  background-image: linear-gradient(96deg, #ffb86c 0%, #ff821a 55%, #f55900 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.blg-hero-topic-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.055);
+  padding: 0.42rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #efe5de;
+  text-decoration: none;
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease,
+    color 220ms ease,
+    transform 240ms var(--ease-out-expo);
+}
+
+.blg-hero-topic-chip:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 138, 36, 0.65);
+  background: rgba(255, 122, 24, 0.18);
+  color: #ffffff;
+}
+
+/* ================================================================ 02. TOPIC FILTER CONSOLE */
+
+.blg-filter-console {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  background: linear-gradient(180deg, #ffffff 0%, #fdf9f6 100%);
+  box-shadow:
+    0 14px 36px -18px rgba(32, 20, 18, 0.1),
+    0 2px 6px rgba(32, 20, 18, 0.035);
+}
+
+.blg-filter-console::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 14%;
+  block-size: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 130, 32, 0.52) 50%, transparent);
+  pointer-events: none;
+}
+
+.blg-filter-rail {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: 0.125rem;
+  max-inline-size: 100%;
+}
+
+.blg-filter-rail::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .blg-filter-rail {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+.blg-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 2.5rem;
+  padding-inline: 1rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(21, 28, 44, 0.12);
+  background: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #444b5d;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    box-shadow 260ms ease,
+    transform 240ms var(--ease-out-expo);
+}
+
+.blg-filter-pill:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 122, 24, 0.52);
+  color: #151c2c;
+  box-shadow: 0 10px 22px -14px rgba(242, 92, 5, 0.35);
+}
+
+.blg-filter-pill--active {
+  border-color: rgba(255, 138, 36, 0.65);
+  background:
+    radial-gradient(80% 110% at 88% 85%, rgba(255, 112, 20, 0.28) 0%, transparent 70%),
+    linear-gradient(135deg, #241612 0%, #150f12 60%, #0e090c 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 212, 160, 0.22),
+    0 12px 24px -14px rgba(242, 82, 0, 0.55);
+}
+
+.blg-filter-pill--active:hover {
+  color: #ffffff;
+  border-color: #ff9c3c;
+}
+
+/* ================================================================ 03. EDITORIAL ARTICLE CARDS */
+
+.blg-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  border-radius: 24px;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  background: linear-gradient(180deg, #ffffff 0%, #fdfaf7 100%);
+  box-shadow:
+    0 14px 34px -18px rgba(32, 20, 18, 0.1),
+    0 2px 6px rgba(32, 20, 18, 0.03);
+  transition:
+    transform 360ms var(--ease-out-expo),
+    border-color 280ms ease,
+    box-shadow 360ms var(--ease-out-expo);
+}
+
+.blg-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 16%;
+  z-index: 2;
+  block-size: 2px;
+  border-radius: 0 0 9999px 9999px;
+  background: linear-gradient(90deg, transparent, #ff8a1f 35%, #f25500 65%, transparent);
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+
+.blg-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 134, 38, 0.45);
+  box-shadow:
+    0 26px 52px -22px rgba(32, 20, 18, 0.16),
+    0 10px 26px -14px rgba(242, 92, 5, 0.22);
+}
+
+.blg-card:hover::before {
+  opacity: 1;
+}
+
+.blg-card:hover .hs-card-index {
+  color: #e45500;
+}
+
+.blg-card:hover .hs-card-rule {
+  inline-size: 3.6rem;
+  background: linear-gradient(90deg, rgba(255, 130, 32, 0.75) 0%, rgba(255, 130, 32, 0.08) 100%);
+}
+
+[dir="rtl"] .blg-card:hover .hs-card-rule {
+  background: linear-gradient(270deg, rgba(255, 130, 32, 0.75) 0%, rgba(255, 130, 32, 0.08) 100%);
+}
+
+.blg-card:hover .hs-round-arrow {
+  border-color: transparent;
+  background: linear-gradient(135deg, #ff8f26 0%, #f55900 100%);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(255, 114, 20, 0.58);
+}
+
+.blg-card__media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 17px;
+  border: 1px solid rgba(21, 28, 44, 0.08);
+  background: #140f15;
+}
+
+/* ================================================================ 04. NEWSLETTER / DISPATCH BAND */
+
+.blg-newsletter-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 134, 38, 0.46);
+  padding: clamp(1.5rem, 1.15rem + 1.1vw, 2.25rem);
+  background:
+    radial-gradient(76% 52% at 88% 0%, rgba(255, 126, 26, 0.24) 0%, transparent 70%),
+    linear-gradient(155deg, rgba(37, 21, 15, 0.94) 0%, rgba(20, 14, 17, 0.97) 54%, rgba(13, 8, 10, 0.99) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 214, 162, 0.24),
+    0 28px 64px -24px rgba(0, 0, 0, 0.7),
+    0 0 32px -12px rgba(255, 114, 20, 0.36);
+}
+
+[dir="rtl"] .blg-newsletter-card {
+  background:
+    radial-gradient(76% 52% at 12% 0%, rgba(255, 126, 26, 0.24) 0%, transparent 70%),
+    linear-gradient(205deg, rgba(37, 21, 15, 0.94) 0%, rgba(20, 14, 17, 0.97) 54%, rgba(13, 8, 10, 0.99) 100%);
+}
+
+.blg-newsletter-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 12%;
+  z-index: 2;
+  block-size: 2px;
+  background: var(--gradient-heat-seam);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.blg-newsletter-input {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 3.35rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.065);
+  padding-inline: 1.25rem;
+  font-size: 0.94rem;
+  color: #ffffff;
+  transition: border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+}
+
+.blg-newsletter-input::placeholder {
+  color: rgba(226, 214, 206, 0.55);
+}
+
+.blg-newsletter-input:focus {
+  outline: none;
+  border-color: #ff8a1f;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 3px rgba(255, 138, 31, 0.26);
+}
+
+.blg-newsletter-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-block-size: 3.35rem;
+  padding-inline: 1.6rem 0.65rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 214, 158, 0.45);
+  background: linear-gradient(100deg, #ff8a1f 0%, #f25c00 62%, #d94600 100%);
+  color: #ffffff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 206, 0.48),
+    0 0 22px -4px rgba(255, 118, 22, 0.55),
+    0 14px 30px -12px rgba(242, 82, 0, 0.55);
+  transition: transform 280ms var(--ease-out-expo), box-shadow 280ms ease;
+}
+
+.blg-newsletter-submit:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 242, 220, 0.62),
+    0 0 32px 0 rgba(255, 134, 34, 0.72),
+    0 18px 36px -10px rgba(242, 82, 0, 0.64);
+}
+
+/* ================================================================ 05. ARTICLE DETAIL HERO & MEDIA */
+
+.blg-article-title {
+  font-family: var(--font-hero-display);
+  font-size: clamp(1.95rem, 1.3rem + 2.15vw, 3.45rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.blg-article-title__accent {
+  display: inline;
+  font-style: italic;
+  background-image: linear-gradient(96deg, #ff9d3b 0%, #ff7a18 52%, #f25800 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(255, 130, 28, 0.28));
+}
+
+:is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .blg-article-title {
+  font-size: clamp(1.75rem, 1.15rem + 1.7vw, 2.95rem);
+  line-height: 1.34;
+  letter-spacing: 0;
+}
+
+:is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .blg-article-title__accent {
+  font-style: normal;
+  padding-block: 0.12em;
+}
+
+.blg-cover-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 134, 38, 0.36);
+  background: linear-gradient(155deg, #211512 0%, #140e12 52%, #0d090d 100%);
+  padding: 0.65rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 214, 168, 0.22),
+    0 32px 72px -28px rgba(0, 0, 0, 0.78),
+    0 12px 32px -16px rgba(242, 92, 5, 0.28);
+}
+
+.blg-cover-stage::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 12%;
+  z-index: 2;
+  block-size: 2px;
+  background: var(--gradient-heat-seam);
+  opacity: 0.88;
+  pointer-events: none;
+}
+
+/* ================================================================ 06. SIDEBAR RAIL, TOC & AUTHOR CARD */
+
+.blg-rail-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  background: linear-gradient(180deg, #ffffff 0%, #fdf9f6 100%);
+  padding: 1.35rem;
+  box-shadow:
+    0 14px 34px -18px rgba(32, 20, 18, 0.095),
+    0 2px 6px rgba(32, 20, 18, 0.03);
+}
+
+.blg-rail-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 14%;
+  block-size: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 130, 32, 0.55) 50%, transparent);
+  pointer-events: none;
+}
+
+.blg-rail-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1.5px solid rgba(255, 134, 38, 0.44);
+  padding: 1.4rem;
+  background:
+    radial-gradient(80% 56% at 88% 0%, rgba(255, 122, 24, 0.26) 0%, transparent 70%),
+    linear-gradient(155deg, #24140e 0%, #150e11 56%, #0d080a 100%);
+  color: #fbf7f2;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 210, 158, 0.22),
+    0 22px 48px -22px rgba(18, 10, 8, 0.55);
+}
+
+.blg-rail-cta::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 14%;
+  z-index: 2;
+  block-size: 2px;
+  background: var(--gradient-heat-seam);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* Author Card — Sculpted Volcanic Obsidian Editorial Bio */
+.blg-author-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 134, 38, 0.46);
+  padding: clamp(1.4rem, 1.1rem + 1vw, 2.15rem);
+  background:
+    radial-gradient(72% 52% at 88% 0%, rgba(255, 126, 26, 0.25) 0%, transparent 68%),
+    linear-gradient(155deg, #25150f 0%, #150e11 54%, #0d080a 100%);
+  color: #fbf7f2;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 210, 158, 0.24),
+    0 26px 56px -24px rgba(18, 10, 8, 0.55),
+    0 0 28px -12px rgba(255, 114, 20, 0.34);
+}
+
+[dir="rtl"] .blg-author-card {
+  background:
+    radial-gradient(72% 52% at 12% 0%, rgba(255, 126, 26, 0.25) 0%, transparent 68%),
+    linear-gradient(205deg, #25150f 0%, #150e11 54%, #0d080a 100%);
+}
+
+.blg-author-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 12%;
+  z-index: 2;
+  block-size: 2px;
+  background: var(--gradient-heat-seam);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.blg-author-avatar {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1.5px solid rgba(255, 146, 56, 0.35);
+  background: #171015;
+  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.72);
+}
+
+.blg-author-social {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.35rem;
+  block-size: 2.35rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f6ede6;
+  transition:
+    transform 240ms var(--ease-out-expo),
+    border-color 220ms ease,
+    background 220ms ease,
+    color 220ms ease,
+    box-shadow 240ms ease;
+}
+
+.blg-author-social:hover {
+  transform: translateY(-2px);
+  border-color: transparent;
+  background: linear-gradient(135deg, #ff8f26 0%, #f55900 100%);
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(255, 114, 20, 0.58);
+}
+
+/* ================================================================ 07. PAGINATION & EMPTY STATE */
+
+.blg-page-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-block-size: 2.85rem;
+  padding-inline: 1.25rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(21, 28, 44, 0.14);
+  background: linear-gradient(180deg, #ffffff 0%, #fbf7f4 100%);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #151c2c;
+  text-decoration: none;
+  box-shadow: 0 8px 20px -14px rgba(21, 28, 44, 0.18);
+  transition:
+    transform 240ms var(--ease-out-expo),
+    border-color 220ms ease,
+    color 220ms ease,
+    box-shadow 260ms ease;
+}
+
+.blg-page-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 122, 24, 0.58);
+  color: #d44d00;
+  box-shadow: 0 12px 26px -14px rgba(242, 92, 5, 0.28);
+}
+
+/* ================================================================ 08. MOTION & RESPONSIVE GUARDS */
+
+@media (prefers-reduced-motion: reduce) {
+  .blg-card,
+  .blg-filter-pill,
+  .blg-hero-topic-chip,
+  .blg-newsletter-submit,
+  .blg-author-social,
+  .blg-page-btn {
+    transition: none;
+  }
+
+  .blg-card:hover,
+  .blg-filter-pill:hover,
+  .blg-hero-topic-chip:hover,
+  .blg-newsletter-submit:hover,
+  .blg-author-social:hover,
+  .blg-page-btn:hover {
+    transform: none;
+  }
+}

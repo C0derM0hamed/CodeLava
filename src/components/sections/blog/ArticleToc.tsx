@@ -10,7 +10,7 @@ export interface TocItem {
   level: number;
 }
 
-/** "In this article" navigation with scroll-spy. Falls back to plain anchors without JS. */
+/** "In this article" scroll-spy navigation. Falls back cleanly to plain anchors without JS. */
 export function ArticleToc({
   items,
   label,
@@ -32,23 +32,36 @@ export function ArticleToc({
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActive(visible[0].target.id);
+        if (visible[0]) {
+          setActive(visible[0].target.id);
+        } else if (headings[0] && headings[0].getBoundingClientRect().top > window.innerHeight * 0.35) {
+          setActive(headings[0].id);
+        }
       },
       { rootMargin: "-18% 0px -68% 0px", threshold: 0 },
     );
     for (const heading of headings) observer.observe(heading);
-    return () => observer.disconnect();
+    const onScrollTop = () => {
+      if (headings[0] && headings[0].getBoundingClientRect().top > window.innerHeight * 0.35) {
+        setActive(headings[0].id);
+      }
+    };
+    window.addEventListener("scroll", onScrollTop, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScrollTop);
+    };
   }, [items]);
 
   return (
     <nav aria-label={label}>
       {!hideHeading ? (
-        <p className="mb-4 inline-flex items-center gap-2 text-sm font-semibold text-text">
-          <List aria-hidden="true" className="size-4 text-accent-text" />
+        <p className="mb-4 inline-flex items-center gap-2 font-display text-sm font-bold text-[#151c2c]">
+          <List aria-hidden="true" className="size-4 text-[#e45500]" />
           <span>{label}</span>
         </p>
       ) : null}
-      <ol className="space-y-1 border-s border-line">
+      <ol className="space-y-1 border-s border-[#151c2c]/10">
         {items.map((item) => {
           const selected = item.id === active;
           return (
@@ -58,11 +71,11 @@ export function ArticleToc({
                 aria-current={selected ? "location" : undefined}
                 data-cursor="pointer"
                 className={cn(
-                  "-ms-px block rounded-e-[8px] border-s-2 py-1.5 pe-2 text-sm leading-snug transition-[color,border-color,background-color] duration-200",
+                  "-ms-px block rounded-e-[10px] border-s-2 py-2 pe-2.5 text-sm leading-snug rtl:leading-relaxed transition-[color,border-color,background-color] duration-200",
                   item.level >= 3 ? "ps-6" : "ps-4",
                   selected
-                    ? "border-accent bg-accent-soft/75 font-semibold text-accent-text"
-                    : "border-transparent text-muted hover:bg-bg/80 hover:text-text",
+                    ? "border-[#ff7a18] bg-[#fff4eb] font-semibold text-[#c84600]"
+                    : "border-transparent text-[#52596a] hover:bg-[#f8f3ef] hover:text-[#151c2c]",
                 )}
               >
                 {item.text}

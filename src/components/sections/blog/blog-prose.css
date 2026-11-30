@@ -1,69 +1,139 @@
-/* Editorial refinements scoped strictly to blog articles (augments .work-prose without mutating it). */
+/* Editorial prose refinements scoped strictly to blog articles (augments .work-prose). */
+/* Tuned for long-form EN and Arabic RTL legibility on warm ivory/porcelain reading surfaces. */
 
 .article-prose {
-  max-width: 68ch;
-  font-size: clamp(1rem, 0.96rem + 0.16vw, 1.09375rem);
-  line-height: 1.8;
+  max-width: 66ch;
+  font-size: clamp(1.015rem, 0.97rem + 0.18vw, 1.11rem);
+  line-height: 1.84;
+  color: #363d4f;
+  overflow-wrap: break-word;
 }
 
 [dir="rtl"] .article-prose {
-  line-height: 1.94;
+  font-size: clamp(1.03rem, 0.99rem + 0.18vw, 1.125rem);
+  line-height: 1.98;
+  letter-spacing: 0;
+}
+
+.article-prose > * + * {
+  margin-top: 1.28em;
+}
+
+[dir="rtl"] .article-prose > * + * {
+  margin-top: 1.38em;
 }
 
 .article-prose > p:first-of-type {
-  font-size: clamp(1.0625rem, 1.02rem + 0.22vw, 1.2rem);
-  line-height: 1.72;
-  color: var(--text);
+  font-size: clamp(1.08rem, 1.03rem + 0.22vw, 1.22rem);
+  line-height: 1.76;
+  color: #151c2c;
+  font-weight: 500;
 }
 
 [dir="rtl"] .article-prose > p:first-of-type {
-  line-height: 1.88;
+  line-height: 1.94;
 }
 
 .article-prose h2 {
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--line);
+  position: relative;
+  margin-top: 2.3em;
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(21, 28, 44, 0.1);
+  font-size: clamp(1.38rem, 1.12rem + 0.8vw, 1.8rem);
+  line-height: 1.24;
+  color: #151c2c;
 }
 
-.article-prose h2:first-child {
+.article-prose h2::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline-start: 0;
+  inline-size: 3rem;
+  block-size: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #ff8a1f 0%, #f25500 100%);
+}
+
+[dir="rtl"] .article-prose h2::before {
+  background: linear-gradient(270deg, #ff8a1f 0%, #f25500 100%);
+}
+
+.article-prose > h2:first-child {
   margin-top: 0;
   padding-top: 0;
   border-top: 0;
 }
 
+.article-prose > h2:first-child::before {
+  display: none;
+}
+
+[dir="rtl"] .article-prose h2 {
+  font-size: clamp(1.32rem, 1.08rem + 0.72vw, 1.72rem);
+  line-height: 1.46;
+  letter-spacing: 0;
+}
+
+.article-prose h3 {
+  margin-top: 1.9em;
+  font-size: clamp(1.16rem, 1.02rem + 0.45vw, 1.42rem);
+  color: #151c2c;
+}
+
+[dir="rtl"] .article-prose h3 {
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
 .article-prose blockquote {
-  border-inline-start-width: 3px;
-  border-inline-start-color: var(--lava-500);
-  background: linear-gradient(
-    135deg,
-    color-mix(in oklab, var(--lava-100) 44%, var(--surface)) 0%,
-    var(--surface) 100%
-  );
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  border-inline-end: 1px solid var(--line);
-  padding: 1.35rem 1.6rem;
-  font-family: var(--font-display);
+  position: relative;
+  margin-block: 2rem;
+  border-inline-start: 3.5px solid #ff7a18;
+  border-top: 1px solid rgba(255, 134, 38, 0.22);
+  border-bottom: 1px solid rgba(255, 134, 38, 0.18);
+  border-inline-end: 1px solid rgba(255, 134, 38, 0.18);
+  background: linear-gradient(135deg, #fff5ec 0%, #ffffff 100%);
+  padding: 1.45rem 1.7rem;
+  border-radius: 0 20px 20px 0;
+  font-family: var(--font-hero-display);
   font-size: 1.08em;
-  font-weight: 500;
-  box-shadow: var(--shadow-xs);
+  font-weight: 600;
+  line-height: 1.68;
+  color: #151c2c;
+  box-shadow: 0 14px 32px -20px rgba(242, 92, 5, 0.24);
+}
+
+[dir="rtl"] .article-prose blockquote {
+  border-radius: 20px 0 0 20px;
+  line-height: 1.88;
 }
 
 .article-prose pre {
   position: relative;
-  border: 1px solid color-mix(in oklab, var(--ash-50) 12%, var(--ink-800));
-  background: linear-gradient(180deg, var(--ink-800) 0%, var(--ink-900) 100%);
-  padding: 1.25rem 1.45rem;
-  box-shadow: var(--shadow-lift);
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 134, 38, 0.28);
+  background:
+    radial-gradient(65% 40% at 92% 0%, rgba(255, 122, 24, 0.14) 0%, transparent 70%),
+    linear-gradient(180deg, #171117 0%, #100c11 100%);
+  padding: 1.35rem 1.5rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 214, 162, 0.14),
+    0 20px 44px -22px rgba(14, 9, 14, 0.62);
 }
 
 .article-prose table {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  overflow: hidden;
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid rgba(21, 28, 44, 0.1);
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 10px 26px -18px rgba(21, 28, 44, 0.16);
 }
 
 .article-prose thead {
-  background: var(--surface-2);
+  background: #f8f3ef;
 }

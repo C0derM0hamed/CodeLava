@@ -9,7 +9,7 @@ export interface ShareLinksProps {
 }
 
 const chip =
-  "inline-flex h-10 items-center justify-center gap-2 rounded-pill border border-line-strong/80 bg-bg/60 px-3.5 text-xs font-semibold text-text shadow-[var(--shadow-xs)] transition-[border-color,box-shadow,color,background-color,transform] duration-200 hover:-translate-y-px hover:border-line-lava-strong hover:bg-surface hover:text-accent-text hover:shadow-card motion-reduce:hover:translate-y-0";
+  "inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[#151c2c]/12 bg-[#fbf8f5] px-3.5 text-xs font-semibold text-[#151c2c] shadow-[0_6px_16px_-12px_rgba(21,28,44,0.2)] transition-[border-color,box-shadow,color,background-color,transform] duration-200 hover:-translate-y-px hover:border-[#ff8a24]/65 hover:bg-white hover:text-[#d44d00] motion-reduce:hover:translate-y-0";
 
 export function ShareLinks({ url, title, labels }: ShareLinksProps) {
   const u = encodeURIComponent(url);
@@ -33,8 +33,8 @@ export function ShareLinks({ url, title, labels }: ShareLinksProps) {
   ];
   return (
     <div>
-      <p className="mb-3.5 inline-flex items-center gap-2 text-sm font-semibold text-text">
-        <Share2 aria-hidden="true" className="size-4 text-accent-text" />
+      <p className="mb-3.5 inline-flex items-center gap-2 font-display text-sm font-bold text-[#151c2c]">
+        <Share2 aria-hidden="true" className="size-4 text-[#e45500]" />
         <span>{labels.share}</span>
       </p>
       <ul className="grid grid-cols-2 gap-2">
@@ -54,7 +54,12 @@ export function ShareLinks({ url, title, labels }: ShareLinksProps) {
           </li>
         ))}
         <li>
-          <CopyLinkButton url={url} copyLabel={labels.copy} copiedLabel={labels.copied} className={`${chip} w-full`} />
+          <CopyLinkButton
+            url={url}
+            copyLabel={labels.copy}
+            copiedLabel={labels.copied}
+            className={`${chip} w-full`}
+          />
         </li>
       </ul>
     </div>

@@ -9,16 +9,29 @@ import { renderMarkdown } from "@/lib/markdown";
 import { publicQuery } from "./cache";
 import { mediaView, published, seoView } from "./shared";
 
+type AuthorRow = typeof teamMembers.$inferSelect & {
+  photo?: typeof media.$inferSelect | null;
+};
+
 type ArticleRow = typeof articles.$inferSelect & {
   cover: typeof media.$inferSelect | null;
-  author: typeof teamMembers.$inferSelect | null;
+  author: AuthorRow | null;
 };
 
 function articleView(row: ArticleRow, locale: AppLocale, draft: boolean) {
   const author = row.author && fixtureContentAllowed(row.author.id, draft) && (draft || row.author.visible) ? row.author : null;
   return {
     id: row.id, slug: row.slug, title: t(row.title, locale) ?? "", excerpt: t(row.excerpt, locale) ?? "",
-    author: author ? { slug: author.slug, name: t(author.name, locale) ?? "", role: t(author.role, locale) ?? "" } : null,
+    author: author
+      ? {
+          slug: author.slug,
+          name: t(author.name, locale) ?? "",
+          role: t(author.role, locale) ?? "",
+          bio: t(author.bio, locale) ?? "",
+          photo: mediaView(author.photo ?? null, locale),
+          socials: author.socials ?? {},
+        }
+      : null,
     tags: row.tags, readingMinutes: row.readingMinutes, featured: row.featured,
     cover: mediaView(row.cover, locale), publishedAt: row.publishedAt?.toISOString() ?? null,
   };
@@ -33,7 +46,7 @@ const readArticles = publicQuery("public-articles", ["articles", "team", "media"
     tag ? sql`${articles.tags} @> ${JSON.stringify([tag])}::jsonb` : undefined);
   const [rows, totals] = await Promise.all([
     db.query.articles.findMany({
-      where: filter, with: { cover: true, author: true },
+      where: filter, with: { cover: true, author: { with: { photo: true } } },
       orderBy: (table, { asc }) => [sql`${table.publishedAt} desc nulls last`, asc(table.slug)],
       offset: (page - 1) * pageSize, limit: pageSize,
     }),
@@ -54,13 +67,13 @@ export const getArticleBySlug = publicQuery("public-article", ["articles", "team
 ) => {
   const row = await db.query.articles.findFirst({
     where: (table) => and(eq(table.slug, slug), published(table, draft)),
-    with: { cover: true, author: true },
+    with: { cover: true, author: { with: { photo: true } } },
   });
   if (!row) return null;
   const [related, seoImage] = await Promise.all([
     db.query.articles.findMany({
       where: (table) => and(ne(table.id, row.id), published(table, draft)),
-      with: { cover: true, author: true },
+      with: { cover: true, author: { with: { photo: true } } },
       orderBy: (table, { asc }) => [
         ...(row.tags.length ? [desc(sql`${table.tags} ?| array[${sql.join(row.tags.map((tag) => sql`${tag}`), sql`, `)}]::text[]`)] : []),
         sql`${table.publishedAt} desc nulls last`, asc(table.slug),
