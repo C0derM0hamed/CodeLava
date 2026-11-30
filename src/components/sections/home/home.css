@@ -1214,12 +1214,39 @@
 /* ------------------------------------------------------------ trust strip */
 
 .home-clients-band {
+  --clients-overlap: 0px;
   position: relative;
-  isolation: isolate;
+  z-index: 2;
   overflow: clip;
-  background-color: #131119;
-  padding-block-start: clamp(1.9rem, 3.7vw, 4rem);
+  background-color: var(--obsidian-950);
+  padding-block-start: clamp(2.75rem, 4.5vw, 4.75rem);
   padding-block-end: 0;
+}
+
+/* When directly following the dark hero stage, extend the feathered volcanic atmosphere up into
+   the hero's empty obsidian bottom while keeping the base transparent above the fold boundary so
+   the hero's IDENTITY rail stays crisp and zero light-surface gap can ever appear. */
+.dl-end + .home-clients-band,
+.dl-stage + .home-clients-band {
+  --clients-overlap: clamp(7rem, 15svh, 11rem);
+  margin-block-start: calc(var(--clients-overlap) * -1);
+  padding-block-start: calc(var(--clients-overlap) + clamp(0.35rem, 1vw, 1.15rem));
+  background-color: transparent;
+  background-image: linear-gradient(
+    180deg,
+    transparent 0,
+    transparent calc(var(--clients-overlap) - 2px),
+    var(--obsidian-950) calc(var(--clients-overlap) - 2px),
+    var(--obsidian-950) 100%
+  );
+}
+
+@media (max-width: 900px) {
+  .dl-end + .home-clients-band,
+  .dl-stage + .home-clients-band {
+    --clients-overlap: 2.5rem;
+    padding-block-start: calc(var(--clients-overlap) + 1.85rem);
+  }
 }
 
 .home-clients__backdrop {
@@ -1232,13 +1259,30 @@
 
 .home-clients__volcano {
   position: absolute;
-  inset: -14% -4% 0;
+  inset: 0;
   background-image: url("/media/hero/calm.webp");
   background-repeat: no-repeat;
-  background-size: 132% auto;
-  background-position: 18% 48%;
-  opacity: 0.86;
-  filter: saturate(1.32) contrast(1.08);
+  background-size: cover;
+  background-position: center 44%;
+  opacity: 0.84;
+  mix-blend-mode: lighten;
+  filter: saturate(1.18) contrast(1.06) brightness(0.84);
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.06) 14%,
+    rgba(0, 0, 0, 0.28) 32%,
+    rgba(0, 0, 0, 0.72) 54%,
+    #000 74%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.06) 14%,
+    rgba(0, 0, 0, 0.28) 32%,
+    rgba(0, 0, 0, 0.72) 54%,
+    #000 74%
+  );
 }
 
 [dir="rtl"] .home-clients__volcano {
@@ -1249,39 +1293,73 @@
   position: absolute;
   inset: 0;
   background:
+    radial-gradient(
+      56% 62% at 50% 66%,
+      rgba(255, 118, 22, 0.14) 0%,
+      rgba(196, 66, 12, 0.05) 48%,
+      transparent 76%
+    ),
+    radial-gradient(
+      70% 52% at 50% 96%,
+      rgba(68, 44, 40, 0.42) 0%,
+      transparent 74%
+    ),
     linear-gradient(
       90deg,
-      rgba(16, 17, 29, 0.92) 0%,
-      rgba(22, 20, 34, 0.76) 36%,
-      rgba(24, 17, 24, 0.34) 68%,
-      rgba(16, 12, 20, 0.42) 100%
+      rgba(7, 6, 10, 0.82) 0%,
+      rgba(7, 6, 10, 0.42) 24%,
+      transparent 48%,
+      rgba(7, 6, 10, 0.22) 78%,
+      rgba(7, 6, 10, 0.68) 100%
     ),
-    radial-gradient(64% 62% at 50% 94%, rgba(74, 64, 72, 0.52) 0%, transparent 72%),
     linear-gradient(
       180deg,
-      rgba(10, 10, 18, 0.34) 0%,
-      rgba(20, 18, 28, 0.44) 48%,
-      rgba(56, 48, 56, 0.68) 82%,
-      rgba(116, 104, 106, 0.42) 100%
+      transparent 0%,
+      rgba(7, 6, 10, 0.12) 48%,
+      rgba(36, 24, 24, 0.36) 84%,
+      rgba(72, 52, 48, 0.32) 100%
     );
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0,
+    transparent calc(var(--clients-overlap) * 0.35),
+    #000 calc(var(--clients-overlap) + 2.5rem)
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0,
+    transparent calc(var(--clients-overlap) * 0.35),
+    #000 calc(var(--clients-overlap) + 2.5rem)
+  );
 }
 
 [dir="rtl"] .home-clients__scrim {
   background:
+    radial-gradient(
+      56% 62% at 50% 66%,
+      rgba(255, 118, 22, 0.14) 0%,
+      rgba(196, 66, 12, 0.05) 48%,
+      transparent 76%
+    ),
+    radial-gradient(
+      70% 52% at 50% 96%,
+      rgba(68, 44, 40, 0.42) 0%,
+      transparent 74%
+    ),
     linear-gradient(
       270deg,
-      rgba(16, 17, 29, 0.92) 0%,
-      rgba(22, 20, 34, 0.76) 36%,
-      rgba(24, 17, 24, 0.34) 68%,
-      rgba(16, 12, 20, 0.42) 100%
+      rgba(7, 6, 10, 0.82) 0%,
+      rgba(7, 6, 10, 0.42) 24%,
+      transparent 48%,
+      rgba(7, 6, 10, 0.22) 78%,
+      rgba(7, 6, 10, 0.68) 100%
     ),
-    radial-gradient(64% 62% at 50% 94%, rgba(74, 64, 72, 0.52) 0%, transparent 72%),
     linear-gradient(
       180deg,
-      rgba(10, 10, 18, 0.34) 0%,
-      rgba(20, 18, 28, 0.44) 48%,
-      rgba(56, 48, 56, 0.68) 82%,
-      rgba(116, 104, 106, 0.42) 100%
+      transparent 0%,
+      rgba(7, 6, 10, 0.12) 48%,
+      rgba(36, 24, 24, 0.36) 84%,
+      rgba(72, 52, 48, 0.32) 100%
     );
 }
 

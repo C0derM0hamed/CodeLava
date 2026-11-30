@@ -85,8 +85,9 @@
       color-mix(in oklab, var(--obsidian-950) 72%, transparent) 0%,
       color-mix(in oklab, var(--obsidian-950) 28%, transparent) 16%,
       transparent 34%,
-      transparent 72%,
-      color-mix(in oklab, var(--obsidian-950) 78%, transparent) 100%
+      transparent 68%,
+      color-mix(in oklab, var(--obsidian-950) 64%, transparent) 88%,
+      var(--obsidian-950) 100%
     ),
     linear-gradient(
       96deg,
@@ -105,8 +106,9 @@
       color-mix(in oklab, var(--obsidian-950) 72%, transparent) 0%,
       color-mix(in oklab, var(--obsidian-950) 28%, transparent) 16%,
       transparent 34%,
-      transparent 72%,
-      color-mix(in oklab, var(--obsidian-950) 78%, transparent) 100%
+      transparent 68%,
+      color-mix(in oklab, var(--obsidian-950) 64%, transparent) 88%,
+      var(--obsidian-950) 100%
     ),
     linear-gradient(
       264deg,
@@ -139,18 +141,6 @@
 .dl-copy [data-hero-hidden="true"],
 .dl-copy [data-hero-hidden="true"] * {
   pointer-events: none;
-}
-
-/* Glowing bottom horizon seam separating the dark cinematic volcano from the pearl daylight canvas */
-.dl-horizon-rim {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  z-index: 4;
-  height: 2px;
-  pointer-events: none;
-  background: var(--gradient-heat-seam);
-  opacity: 0.75;
 }
 
 /* Skip link */
@@ -319,7 +309,7 @@
       color-mix(in oklab, var(--obsidian-950) 25%, transparent) 20%,
       color-mix(in oklab, var(--obsidian-950) 42%, transparent) 48%,
       color-mix(in oklab, var(--obsidian-950) 86%, transparent) 80%,
-      color-mix(in oklab, var(--obsidian-950) 94%, transparent) 100%
+      var(--obsidian-950) 100%
     );
   }
 

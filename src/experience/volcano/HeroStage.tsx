@@ -240,8 +240,6 @@ export function HeroStage({ locale, children, className, titleId, soundLabels }:
               </div>
             </div>
           </div>
-
-          <div className="dl-horizon-rim" aria-hidden="true" />
         </div>
       </section>
       <div id={after} tabIndex={-1} className="dl-end" />
