@@ -80,7 +80,7 @@ export default async function AccessPage() {
                 key={member.id}
                 className="group rounded-xl border border-line bg-surface-2/50 p-3.5 transition-colors hover:border-line-strong"
               >
-                <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2 text-sm font-medium text-ash-50">
+                <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2 text-sm font-medium text-text">
                   <div className="flex min-w-0 flex-wrap items-center gap-2">
                     <span className="break-all font-semibold">{member.name}</span>
                     <Badge tone={member.active ? "lava" : "neutral"}>
@@ -123,7 +123,7 @@ export default async function AccessPage() {
                 key={role.id}
                 className="group rounded-xl border border-line bg-surface-2/50 p-3.5 transition-colors hover:border-line-strong"
               >
-                <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2 text-sm font-medium text-ash-50">
+                <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2 text-sm font-medium text-text">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-semibold">{role.name}</span>
                     <Badge tone={role.system ? "info" : "neutral"}>
@@ -134,7 +134,7 @@ export default async function AccessPage() {
                 </summary>
                 <div className="mt-4 grid gap-3 border-t border-line pt-4">
                   {role.system || !manageable.some((item) => item.id === role.id) ? (
-                    <p className="break-words rounded-lg border border-line bg-obsidian-950/70 p-3 font-mono text-xs leading-relaxed text-muted" dir="ltr">
+                    <p className="break-words rounded-lg border border-line-strong bg-surface-2 p-3 font-mono text-xs leading-relaxed text-muted" dir="ltr">
                       {role.permissions.includes("*")
                         ? t("access.allPermissions")
                         : role.permissions.join(", ") || t("access.noPermissions")}
@@ -217,7 +217,7 @@ function UserForm({ member, roles, t }: { member?: Member; roles: Role[]; t: Adm
           </select>
         </Label>
       </div>
-      <label className="flex items-center gap-2.5 text-sm text-ash-200">
+      <label className="flex items-center gap-2.5 text-sm text-text">
         <input
           type="checkbox"
           name="active"
@@ -259,10 +259,10 @@ function RoleForm({ role, permissions, t }: { role?: Role; permissions: string[]
           required
         />
       </Label>
-      <fieldset className="grid max-h-52 gap-1.5 overflow-y-auto rounded-xl border border-line bg-obsidian-950/75 p-3">
-        <legend className="px-1.5 text-xs font-semibold text-ash-200">{t("access.permissions")}</legend>
+      <fieldset className="grid max-h-52 gap-1.5 overflow-y-auto rounded-xl border border-line-strong bg-surface-2 p-3">
+        <legend className="px-1.5 text-xs font-semibold text-text">{t("access.permissions")}</legend>
         {permissions.map((permission) => (
-          <label key={permission} className="flex items-center gap-2.5 rounded-lg px-2 py-1 font-mono text-xs text-ash-200 hover:bg-obsidian-800/70" dir="ltr">
+          <label key={permission} className="flex items-center gap-2.5 rounded-lg px-2 py-1 font-mono text-xs text-text hover:bg-surface" dir="ltr">
             <input
               type="checkbox"
               className="size-4 accent-lava-500"

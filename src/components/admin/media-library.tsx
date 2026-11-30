@@ -118,10 +118,10 @@ export function MediaLibrary({
         <section className={`${paneClass} grid gap-4`} aria-label={t("media.uploadAria")}>
           <div className="grid gap-4 sm:grid-cols-[1fr_14rem] sm:items-end">
             <label
-              className={`group flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed px-4 py-5 text-center text-sm transition-all focus-within:ring-2 focus-within:ring-lava-400/70 ${
+              className={`group flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed px-4 py-5 text-center text-sm transition-all focus-within:ring-2 focus-within:ring-lava-500/60 ${
                 dragging
-                  ? "border-lava-400 bg-accent-soft shadow-lava"
-                  : "border-line-strong bg-obsidian-900/70 hover:border-line-lava hover:bg-obsidian-900"
+                  ? "border-lava-500 bg-orange-50 shadow-lava"
+                  : "border-line-input bg-surface-2 hover:border-line-lava-strong hover:bg-orange-50/40"
               }`}
               onDragOver={(event) => {
                 event.preventDefault();
@@ -134,10 +134,10 @@ export function MediaLibrary({
                 void upload(event.dataTransfer.files);
               }}
             >
-              <span className="flex size-10 items-center justify-center rounded-xl border border-lava-500/30 bg-lava-500/12 text-lava-400 transition-transform group-hover:scale-105">
+              <span className="flex size-10 items-center justify-center rounded-xl border border-orange-200 bg-orange-50 text-accent-text transition-transform group-hover:scale-105">
                 <Upload size={19} aria-hidden />
               </span>
-              <span className="font-medium text-ash-50">{t("media.dropPrompt")}</span>
+              <span className="font-medium text-text">{t("media.dropPrompt")}</span>
               <span className="text-xs text-muted">{t("media.formatsHint")}</span>
               <input
                 type="file"
@@ -174,11 +174,11 @@ export function MediaLibrary({
               {jobs.map((job) => (
                 <li
                   key={job.id}
-                  className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-obsidian-900/75 px-3.5 py-2"
+                  className="flex flex-wrap items-center gap-3 rounded-xl border border-line-strong bg-surface-2 px-3.5 py-2"
                 >
-                  <span className="max-w-[20rem] truncate font-medium text-ash-50">{job.name}</span>
+                  <span className="max-w-[20rem] truncate font-medium text-text">{job.name}</span>
                   {job.error ? (
-                    <span role="status" className="text-xs text-red-400">
+                    <span role="status" className="text-xs text-red-600">
                       {job.error}
                     </span>
                   ) : (
@@ -235,8 +235,8 @@ export function MediaLibrary({
             <article key={asset.id} className={`${paneClass} flex min-w-0 flex-col gap-3 p-4!`}>
               <MediaThumbnail asset={asset} className="aspect-[5/3] w-full rounded-xl border border-line" />
               <div className="min-w-0 space-y-1">
-                <h2 className="break-all text-sm font-semibold text-ash-50">
-                  <a href={asset.url} target="_blank" rel="noreferrer" className="hover:text-lava-300">
+                <h2 className="break-all text-sm font-semibold text-text">
+                  <a href={asset.url} target="_blank" rel="noreferrer" className="hover:text-accent-text">
                     {asset.name}
                   </a>
                 </h2>
@@ -256,7 +256,7 @@ export function MediaLibrary({
                         aria-hidden
                       />
                     </summary>
-                    <div className="mt-3 rounded-xl border border-line bg-obsidian-900/75 p-3.5">
+                    <div className="mt-3 rounded-xl border border-line-strong bg-surface-2 p-3.5">
                       <MutationForm
                         success={t("media.mediaUpdated")}
                         action={(form) =>

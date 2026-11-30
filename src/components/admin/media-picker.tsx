@@ -12,7 +12,7 @@ export type MediaOption = { id: string; url: string; name: string; kind: string;
 export function MediaThumbnail({ asset, className = "h-12 w-16" }: { asset: MediaOption; className?: string }) {
   return (
     <div
-      className={`relative grid shrink-0 place-items-center overflow-hidden rounded-lg bg-obsidian-900 ${className}`}
+      className={`relative grid shrink-0 place-items-center overflow-hidden rounded-lg border border-line bg-surface-3 ${className}`}
     >
       {asset.kind === "image" ? (
         <Image src={asset.url} alt="" fill unoptimized className="object-cover" />
@@ -58,9 +58,9 @@ export function MediaPicker({
   function renderItem(id: string) {
     const asset = byId.get(id);
     return (
-      <div className="flex min-w-0 items-center gap-2.5 rounded-xl border border-line bg-obsidian-900/75 p-2 text-sm">
+      <div className="flex min-w-0 items-center gap-2.5 rounded-xl border border-line-strong bg-surface-2 p-2 text-sm">
         {asset && <MediaThumbnail asset={asset} />}
-        <span className="min-w-0 flex-1 truncate text-ash-50">{asset?.name ?? t("unavailableAsset")}</span>
+        <span className="min-w-0 flex-1 truncate text-text">{asset?.name ?? t("unavailableAsset")}</span>
         <button
           className={`${buttonClass} size-9 shrink-0 rounded-lg p-0!`}
           type="button"
@@ -100,10 +100,10 @@ export function MediaPicker({
       <dialog
         ref={ref}
         aria-labelledby={titleId}
-        className="fixed inset-0 m-auto max-h-[85dvh] w-[min(48rem,calc(100%-2rem))] overflow-y-auto rounded-2xl border border-line-strong bg-obsidian-850 p-5 text-text shadow-pop backdrop:bg-obsidian-950/80 backdrop:backdrop-blur-xs sm:p-6"
+        className="fixed inset-0 m-auto max-h-[85dvh] w-[min(48rem,calc(100%-2rem))] overflow-y-auto rounded-2xl border border-line-strong bg-surface p-5 text-text shadow-pop backdrop:bg-black/45 backdrop:backdrop-blur-xs sm:p-6"
       >
         <div className="flex items-center justify-between gap-3 border-b border-line pb-4">
-          <h2 id={titleId} className="font-display text-xl font-semibold text-ash-50">
+          <h2 id={titleId} className="font-display text-xl font-semibold text-text">
             {t("choose", { label })}
           </h2>
           <button
@@ -160,8 +160,8 @@ export function MediaPicker({
                   }}
                   className={`min-w-0 rounded-xl border p-2 text-start text-sm transition-all ${
                     isSelected
-                      ? "border-lava-400 bg-accent-soft text-ash-50"
-                      : "border-line bg-obsidian-900/75 text-ash-200 hover:border-line-lava"
+                      ? "border-lava-500 bg-orange-50 text-text ring-1 ring-lava-500/30"
+                      : "border-line-strong bg-surface-2 text-text hover:border-line-lava-strong hover:bg-surface"
                   }`}
                 >
                   <MediaThumbnail asset={asset} className="aspect-video w-full" />

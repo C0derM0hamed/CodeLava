@@ -58,10 +58,10 @@ export default async function PageBuilderRoute({ params }: { params: Promise<{ p
               key={key}
               href={`/admin/pages/${key}`}
               aria-current={active ? "page" : undefined}
-              className={`inline-flex min-h-9 items-center rounded-xl border px-3.5 py-1.5 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lava-400/70 ${
+              className={`inline-flex min-h-9 items-center rounded-xl border px-3.5 py-1.5 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lava-500/60 ${
                 active
-                  ? "border-lava-500/60 bg-accent-soft text-lava-300 shadow-[inset_0_0_0_1px_var(--line-lava)]"
-                  : "border-line bg-obsidian-900/80 text-muted hover:border-line-strong hover:text-ash-50"
+                  ? "border-line-lava-strong bg-accent-soft font-semibold text-accent-text shadow-[inset_0_0_0_1px_var(--line-lava)]"
+                  : "border-line-strong bg-surface text-muted shadow-xs hover:border-line-lava hover:text-text"
               }`}
             >
               {key === "home" ? t("pages.homepageTab") : t(`pages.names.${key}`)}

@@ -102,16 +102,16 @@ export default async function Dashboard() {
             value: newLeadTotals[0]?.total ?? 0,
             icon: Inbox,
             href: "/admin/leads?status=new",
-            accent: "from-lava-400/25 via-lava-500/10 to-transparent",
-            iconTone: "border-lava-500/35 bg-lava-500/15 text-lava-300",
+            accent: "from-orange-100/75 via-orange-50/25 to-transparent",
+            iconTone: "border-orange-200 bg-orange-50 text-accent-text",
           },
           {
             label: t("overview.totalLeads"),
             value: allLeadTotals[0]?.total ?? 0,
             icon: Sparkles,
             href: "/admin/leads",
-            accent: "from-amber-400/20 via-amber-500/5 to-transparent",
-            iconTone: "border-amber-400/30 bg-amber-400/12 text-amber-200",
+            accent: "from-amber-100/75 via-amber-50/25 to-transparent",
+            iconTone: "border-amber-200 bg-amber-50 text-amber-700",
           },
         ]
       : []),
@@ -122,8 +122,8 @@ export default async function Dashboard() {
             value: totalDrafts,
             icon: Layers2,
             href: "#drafts",
-            accent: "from-orange-400/20 via-orange-500/5 to-transparent",
-            iconTone: "border-lava-400/30 bg-lava-400/12 text-lava-300",
+            accent: "from-orange-100/65 via-orange-50/20 to-transparent",
+            iconTone: "border-orange-200 bg-orange-50 text-accent-text",
           },
         ]
       : []),
@@ -134,8 +134,8 @@ export default async function Dashboard() {
             value: assetTotal[0]?.total ?? 0,
             icon: ImageIcon,
             href: "/admin/media",
-            accent: "from-cyan-400/20 via-cyan-500/5 to-transparent",
-            iconTone: "border-cyan-400/30 bg-cyan-400/12 text-cyan-200",
+            accent: "from-sky-100/75 via-sky-50/25 to-transparent",
+            iconTone: "border-sky-200 bg-sky-50 text-sky-700",
           },
         ]
       : canReadProjects
@@ -145,8 +145,8 @@ export default async function Dashboard() {
               value: publishedProjectsTotal[0]?.total ?? 0,
               icon: FolderKanban,
               href: "/admin/content/projects",
-              accent: "from-emerald-400/20 via-emerald-500/5 to-transparent",
-              iconTone: "border-emerald-400/30 bg-emerald-400/12 text-emerald-300",
+              accent: "from-emerald-100/75 via-emerald-50/25 to-transparent",
+              iconTone: "border-emerald-200 bg-emerald-50 text-emerald-700",
             },
           ]
         : []),
@@ -234,16 +234,16 @@ export default async function Dashboard() {
             <Link
               key={label}
               href={href}
-              className="group relative overflow-hidden rounded-2xl border border-line-strong/80 bg-surface p-5 shadow-card transition-all hover:-translate-y-0.5 hover:border-line-lava hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lava-400/70"
+              className="group relative overflow-hidden rounded-2xl border border-line-strong bg-surface p-5 shadow-card transition-all hover:-translate-y-0.5 hover:border-line-lava-strong hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lava-500/60"
             >
               <div
-                className={`pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b ${accent} opacity-70 transition-opacity group-hover:opacity-100`}
+                className={`pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b ${accent} opacity-75 transition-opacity group-hover:opacity-100`}
                 aria-hidden
               />
               <div className="relative flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <span className="block text-xs font-medium text-muted">{label}</span>
-                  <span className="mt-2 block font-display text-3xl font-bold tracking-tight text-ash-50 tabular-nums sm:text-4xl">
+                  <span className="mt-2 block font-display text-3xl font-bold tracking-tight text-text tabular-nums sm:text-4xl">
                     {value}
                   </span>
                 </div>
@@ -251,7 +251,7 @@ export default async function Dashboard() {
                   <Icon size={19} aria-hidden />
                 </span>
               </div>
-              <div className="relative mt-4 flex items-center gap-1 text-xs font-medium text-muted transition-colors group-hover:text-lava-300">
+              <div className="relative mt-4 flex items-center gap-1 text-xs font-medium text-muted transition-colors group-hover:text-accent-text">
                 <span>{t("common.view")}</span>
                 <ArrowUpRight size={13} className="rtl-flip" aria-hidden />
               </div>
@@ -282,13 +282,13 @@ export default async function Dashboard() {
                       key={lead.id}
                     >
                       <div className="flex min-w-0 items-center gap-3">
-                        <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-line-strong bg-obsidian-800 text-xs font-semibold text-ash-200">
+                        <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-line-strong bg-surface-2 text-xs font-semibold text-muted">
                           {initials}
                         </span>
                         <div className="min-w-0">
                           <Link
                             href={`/admin/leads/${lead.id}`}
-                            className={`${linkClass} block truncate text-sm text-ash-50 hover:text-lava-300`}
+                            className={`${linkClass} block truncate text-sm text-text hover:text-accent-text`}
                           >
                             {lead.name}
                           </Link>
@@ -311,7 +311,7 @@ export default async function Dashboard() {
               </ul>
             ) : (
               <div className="flex flex-col items-center gap-2 py-8 text-center">
-                <span className="flex size-10 items-center justify-center rounded-xl border border-line bg-obsidian-800 text-muted">
+                <span className="flex size-10 items-center justify-center rounded-xl border border-line-strong bg-surface-2 text-muted">
                   <Inbox size={18} aria-hidden />
                 </span>
                 <p className="text-sm text-muted">{t("overview.noLeads")}</p>
@@ -344,7 +344,7 @@ export default async function Dashboard() {
                 </ul>
               ) : (
                 <div className="flex flex-col items-center gap-2 py-8 text-center">
-                  <span className="flex size-10 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-300">
+                  <span className="flex size-10 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700">
                     <CheckCircle2 size={18} aria-hidden />
                   </span>
                   <p className="text-sm text-muted">{t("overview.noDrafts")}</p>
@@ -362,20 +362,20 @@ export default async function Dashboard() {
               <Link
                 key={href}
                 href={href}
-                className="group flex flex-col justify-between gap-3 rounded-xl border border-line bg-surface-2/60 p-4 transition-all hover:border-line-lava hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lava-400/70"
+                className="group flex flex-col justify-between gap-3 rounded-xl border border-line-strong bg-surface-2/80 p-4 transition-all hover:border-line-lava-strong hover:bg-accent-soft/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lava-500/60"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="flex size-9 items-center justify-center rounded-xl border border-line-strong bg-surface text-lava-400 transition-colors group-hover:border-lava-400/50 group-hover:bg-lava-500/18">
+                  <span className="flex size-9 items-center justify-center rounded-xl border border-line-strong bg-surface text-accent-text shadow-xs transition-colors group-hover:border-line-lava-strong group-hover:bg-accent-soft">
                     <Icon size={17} aria-hidden />
                   </span>
                   <ArrowUpRight
                     size={15}
-                    className="rtl-flip text-faint transition-colors group-hover:text-lava-300"
+                    className="rtl-flip text-faint transition-colors group-hover:text-accent-text"
                     aria-hidden
                   />
                 </div>
                 <div>
-                  <span className="block text-sm font-semibold text-ash-50 group-hover:text-lava-300">
+                  <span className="block text-sm font-semibold text-text group-hover:text-accent-text">
                     {label}
                   </span>
                   <span className="mt-0.5 block text-xs text-muted">{desc}</span>

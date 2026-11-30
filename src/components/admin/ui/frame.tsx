@@ -14,7 +14,7 @@ export function PageHeading({
   eyebrow?: string;
 }) {
   return (
-    <header className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+    <header className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-line-strong pb-5">
       <div className="min-w-0">
         {eyebrow && (
           <p className="mb-1.5 inline-flex items-center gap-2 text-xs font-semibold text-accent-text">
@@ -22,7 +22,7 @@ export function PageHeading({
             {eyebrow}
           </p>
         )}
-        <h1 className="font-display text-2xl font-bold tracking-tight text-ash-50 sm:text-3xl">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-text sm:text-3xl">
           {title}
         </h1>
         {detail && <p className="mt-1.5 max-w-4xl text-sm text-muted">{detail}</p>}
@@ -43,7 +43,7 @@ export function Empty({
 }) {
   return (
     <div className={`${paneClass} flex flex-col items-center justify-center gap-3 py-12 text-center`}>
-      <span className="flex size-11 items-center justify-center rounded-2xl border border-line-strong bg-obsidian-800 text-muted">
+      <span className="flex size-11 items-center justify-center rounded-2xl border border-line-strong bg-surface-2 text-muted">
         {icon ?? <Inbox size={20} aria-hidden />}
       </span>
       <p className="max-w-md text-sm text-muted">{children}</p>
@@ -55,7 +55,7 @@ export function Empty({
 export function Label({ title, children }: { title: string; children: ReactNode }) {
   return (
     <label className="flex min-w-0 flex-col gap-1.5 text-xs font-medium text-muted">
-      <span className="text-ash-200">{title}</span>
+      <span className="font-semibold text-text">{title}</span>
       {children}
     </label>
   );
@@ -64,23 +64,23 @@ export function Label({ title, children }: { title: string; children: ReactNode 
 export type BadgeTone = "lava" | "success" | "warning" | "danger" | "info" | "violet" | "neutral";
 
 const TONE_STYLES: Record<BadgeTone, string> = {
-  lava: "border-lava-400/45 bg-lava-500/18 text-lava-300",
-  success: "border-emerald-400/40 bg-emerald-500/16 text-emerald-300",
-  warning: "border-amber-400/40 bg-amber-400/16 text-amber-200",
-  danger: "border-red-400/40 bg-red-500/16 text-red-200",
-  info: "border-cyan-400/40 bg-cyan-400/16 text-cyan-200",
-  violet: "border-violet-400/40 bg-violet-400/16 text-violet-200",
-  neutral: "border-line-strong bg-surface-2 text-ash-200",
+  lava: "border-orange-200 bg-orange-50 text-orange-800",
+  success: "border-emerald-200 bg-emerald-50 text-emerald-800",
+  warning: "border-amber-200 bg-amber-50 text-amber-800",
+  danger: "border-red-200 bg-red-50 text-red-700",
+  info: "border-sky-200 bg-sky-50 text-sky-800",
+  violet: "border-violet-200 bg-violet-50 text-violet-800",
+  neutral: "border-line-strong bg-surface-2 text-muted",
 };
 
 const DOT_STYLES: Record<BadgeTone, string> = {
-  lava: "bg-lava-400",
-  success: "bg-emerald-400",
-  warning: "bg-amber-300",
-  danger: "bg-red-400",
-  info: "bg-cyan-300",
-  violet: "bg-violet-300",
-  neutral: "bg-ash-500",
+  lava: "bg-lava-500",
+  success: "bg-emerald-500",
+  warning: "bg-amber-500",
+  danger: "bg-red-500",
+  info: "bg-sky-500",
+  violet: "bg-violet-500",
+  neutral: "bg-faint",
 };
 
 function inferTone(raw: string): BadgeTone {
@@ -129,7 +129,7 @@ export function Panel({
   return (
     <section className={paneClass}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3.5">
-        <h2 className="font-display text-lg font-semibold text-ash-50">{title}</h2>
+        <h2 className="font-display text-lg font-semibold text-text">{title}</h2>
         {action}
       </div>
       {children}

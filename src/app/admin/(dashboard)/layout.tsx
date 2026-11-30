@@ -117,6 +117,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
       roleLabel={roleLabel}
       preview={preview}
       accountActions={accountActions}
+      signOutAction={logout.bind(null, false)}
     >
       {children}
     </AdminShell>

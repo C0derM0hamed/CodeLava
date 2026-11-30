@@ -53,8 +53,8 @@ export function LoginForm() {
       </Label>
       <div role="status" aria-live="polite" className="min-h-1">
         {state && (
-          <div className="flex items-start gap-2.5 rounded-xl border border-red-500/35 bg-red-500/10 px-3.5 py-2.5 text-sm text-red-200">
-            <AlertCircle size={16} className="mt-0.5 shrink-0 text-red-400" aria-hidden />
+          <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-800">
+            <AlertCircle size={16} className="mt-0.5 shrink-0 text-red-600" aria-hidden />
             <span>{state}</span>
           </div>
         )}

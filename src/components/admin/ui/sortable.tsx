@@ -121,12 +121,12 @@ function SortableRow({
     <li
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform), transition }}
-      className={`relative flex flex-wrap items-center gap-2.5 rounded-xl border bg-surface-2/65 p-3 transition-colors ${
-        isDragging ? "z-10 border-lava-400 shadow-lava" : "border-line hover:border-line-strong"
+      className={`relative flex flex-wrap items-center gap-2.5 rounded-xl border bg-surface-2 p-3 transition-colors ${
+        isDragging ? "z-10 border-lava-500 bg-surface shadow-lava" : "border-line-strong/80 hover:border-line-strong"
       }`}
     >
       <button
-        className={`${iconButton} touch-none cursor-grab text-muted hover:text-ash-50 active:cursor-grabbing`}
+        className={`${iconButton} touch-none cursor-grab text-muted hover:text-text active:cursor-grabbing`}
         type="button"
         ref={setActivatorNodeRef}
         {...attributes}

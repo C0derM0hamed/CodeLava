@@ -98,14 +98,14 @@ export default async function AuditPage({
                   <td className={`${cellClass} whitespace-nowrap font-mono text-xs text-muted tabular-nums`} dir="ltr">
                     {log.createdAt.toISOString().slice(0, 19).replace("T", " ")}
                   </td>
-                  <td className={`${cellClass} text-ash-200`} dir={actor ? "ltr" : undefined}>
+                  <td className={`${cellClass} text-text`} dir={actor ? "ltr" : undefined}>
                     {actor ?? t("audit.systemPublic")}
                   </td>
                   <td className={cellClass}>
                     <Badge status={log.action}>{log.action.replaceAll("_", " ")}</Badge>
                   </td>
                   <td className={cellClass}>
-                    <span className="font-medium text-ash-50" dir="ltr">
+                    <span className="font-medium text-text" dir="ltr">
                       {log.entity}
                     </span>
                     {log.entityId && (
@@ -122,7 +122,7 @@ export default async function AuditPage({
                         </summary>
                         <pre
                           dir="ltr"
-                          className="mt-2 max-w-64 overflow-auto rounded-lg border border-line bg-obsidian-950 p-2.5 font-mono text-xs text-ash-200"
+                          className="mt-2 max-w-64 overflow-auto rounded-lg border border-line-strong bg-surface-2 p-2.5 font-mono text-xs text-text"
                         >
                           {JSON.stringify(log.meta, null, 2)}
                         </pre>

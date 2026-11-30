@@ -145,7 +145,7 @@ function FieldControl({
       return <Bilingual field={field} fieldLabel={fieldLabel} value={objectValue(value)} change={change} />;
     case "boolean":
       return (
-        <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-line-input bg-[var(--admin-input)] px-3.5 py-2 text-sm font-medium text-ash-50 transition-colors hover:border-ash-50/40 hover:bg-[var(--admin-input-hover)]">
+        <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-line-input bg-[var(--admin-input)] px-3.5 py-2 text-sm font-medium text-text shadow-xs transition-colors hover:border-[#b9b3a8] hover:bg-[var(--admin-input-hover)]">
           <input
             type="checkbox"
             className="size-4 accent-lava-500"
@@ -190,13 +190,13 @@ function FieldControl({
       );
     case "multi":
       return (
-        <fieldset className="min-w-0 rounded-xl border border-line-strong bg-surface-2/55 p-3.5">
-          <legend className="px-1.5 text-xs font-semibold text-ash-200">{fieldLabel}</legend>
+        <fieldset className="min-w-0 rounded-xl border border-line-strong bg-surface-2 p-3.5">
+          <legend className="px-1.5 text-xs font-semibold text-text">{fieldLabel}</legend>
           <div className="max-h-44 overflow-y-auto">
             {(field.choices ?? []).map(({ value: id, label }) => (
               <label
                 key={id}
-                className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-ash-200 hover:bg-surface-2"
+                className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-text hover:bg-surface"
               >
                 <input
                   type="checkbox"
@@ -221,8 +221,8 @@ function FieldControl({
       );
     case "group":
       return (
-        <fieldset className="w-full min-w-0 rounded-2xl border border-line-strong bg-surface-2/40 p-4 sm:p-5">
-          <legend className="px-2 font-display text-base font-semibold text-ash-50">{fieldLabel}</legend>
+        <fieldset className="w-full min-w-0 rounded-2xl border border-line-strong bg-surface-2/60 p-4 sm:p-5">
+          <legend className="px-2 font-display text-base font-semibold text-text">{fieldLabel}</legend>
           <ContentFields
             fields={field.fields ?? []}
             assets={assets}
@@ -332,7 +332,7 @@ function Bilingual({
 
   return (
     <fieldset className="w-full min-w-0">
-      <legend className="mb-2.5 text-sm font-semibold text-ash-50">{fieldLabel}</legend>
+      <legend className="mb-2.5 text-sm font-semibold text-text">{fieldLabel}</legend>
       <div className="grid gap-4 md:grid-cols-2">
         {(["en", "ar"] as const).map((locale) => {
           const language = locale === "en" ? t("common.english") : t("common.arabic");
@@ -344,13 +344,13 @@ function Bilingual({
           return (
             <div
               key={locale}
-              className="grid min-w-0 content-start gap-2.5 rounded-xl border border-line bg-surface-2/55 p-3.5 sm:p-4"
+              className="grid min-w-0 content-start gap-2.5 rounded-xl border border-line-strong bg-surface-2 p-3.5 sm:p-4"
             >
               <label
                 htmlFor={fieldId}
-                className="flex items-center gap-2 text-xs font-medium text-ash-200"
+                className="flex items-center gap-2 text-xs font-medium text-text"
               >
-                <span className="rounded-md border border-lava-400/35 bg-lava-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-lava-300">
+                <span className="rounded-md border border-orange-200 bg-orange-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-accent-text">
                   {locale.toUpperCase()}
                 </span>
                 <span>{language}</span>
@@ -430,7 +430,7 @@ function MarkdownInput({
         <div
           lang={lang}
           dir={dir}
-          className="min-h-12 overflow-auto rounded-xl border border-line-strong bg-bg-elevated p-3.5 text-sm text-ash-200 [&_a]:text-accent-text [&_h1]:text-xl [&_h1]:font-bold [&_h1]:text-ash-50 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-ash-50 [&_li]:ms-5 [&_li]:list-disc [&_p]:mb-2"
+          className="min-h-12 overflow-auto rounded-xl border border-line-strong bg-surface p-3.5 text-sm text-text [&_a]:text-accent-text [&_h1]:text-xl [&_h1]:font-bold [&_h1]:text-text [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-text [&_li]:ms-5 [&_li]:list-disc [&_p]:mb-2"
           dangerouslySetInnerHTML={{ __html: renderMarkdown(value).html }}
         />
       )}
@@ -453,8 +453,8 @@ function RepeatFields({
 }) {
   const t = useTranslations("admin.content");
   return (
-    <fieldset className="grid w-full min-w-0 gap-3.5 rounded-2xl border border-line-strong bg-surface-2/40 p-4">
-      <legend className="px-2 font-display text-base font-semibold text-ash-50">{fieldLabel}</legend>
+    <fieldset className="grid w-full min-w-0 gap-3.5 rounded-2xl border border-line-strong bg-surface-2/60 p-4">
+      <legend className="px-2 font-display text-base font-semibold text-text">{fieldLabel}</legend>
       {value.map((item, index) => {
         const record = objectValue(item);
         return (
@@ -518,8 +518,8 @@ function SectionFields({
   }
 
   return (
-    <fieldset className="grid w-full min-w-0 gap-5 rounded-2xl border border-line-strong bg-surface-2/40 p-4 sm:p-5">
-      <legend className="px-2 font-display text-base font-semibold text-ash-50">{fieldLabel}</legend>
+    <fieldset className="grid w-full min-w-0 gap-5 rounded-2xl border border-line-strong bg-surface-2/60 p-4 sm:p-5">
+      <legend className="px-2 font-display text-base font-semibold text-text">{fieldLabel}</legend>
       {keys.map((key) => {
         const current = record[key];
         const copy = objectValue(current);
@@ -626,7 +626,7 @@ function JsonValue({
           }
         }}
       />
-      {invalid && <span className="text-xs text-red-400">{t("invalidJson")}</span>}
+      {invalid && <span className="text-xs text-red-600">{t("invalidJson")}</span>}
     </Label>
   );
 }

@@ -77,10 +77,10 @@ export function SettingsEditor({
             <div className="mb-4 grid gap-2">
               {flagEntries.map(([key, value]) => (
                 <div
-                  className="flex items-center justify-between gap-3 rounded-xl border border-line bg-obsidian-900/70 px-3.5 py-2.5"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-line-strong bg-surface-2 px-3.5 py-2.5"
                   key={key}
                 >
-                  <label className="flex flex-1 cursor-pointer items-center gap-2.5 font-mono text-xs text-ash-50" dir="ltr">
+                  <label className="flex flex-1 cursor-pointer items-center gap-2.5 font-mono text-xs text-text" dir="ltr">
                     <input
                       type="checkbox"
                       className="size-4 accent-lava-500"
@@ -138,7 +138,7 @@ export function SettingsEditor({
         </Panel>
       </fieldset>
 
-      <div className="sticky bottom-0 z-10 flex rounded-2xl border border-line-strong bg-obsidian-900/90 px-4 py-3 shadow-pop backdrop-blur-md">
+      <div className="sticky bottom-0 z-10 flex rounded-2xl border border-line-strong bg-surface/95 px-4 py-3 shadow-pop backdrop-blur-md">
         <button className={primaryClass} disabled={pending}>
           {pending ? t("common.saving") : t("settings.saveSettings")}
         </button>

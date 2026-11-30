@@ -303,10 +303,10 @@ async function ContentList({
                     </td>
                     {translations ? (
                       <>
-                        <td className={`${cellClass} max-w-sm truncate text-ash-200 xl:max-w-md`} dir="ltr">
+                        <td className={`${cellClass} max-w-sm truncate text-text xl:max-w-md`} dir="ltr">
                           {String(row.en ?? translations.en[id] ?? "—")}
                         </td>
-                        <td dir="rtl" lang="ar" className={`${cellClass} max-w-sm truncate text-ash-200 xl:max-w-md`}>
+                        <td dir="rtl" lang="ar" className={`${cellClass} max-w-sm truncate text-text xl:max-w-md`}>
                           {String(row.ar ?? translations.ar[id] ?? "—")}
                         </td>
                       </>
@@ -488,7 +488,7 @@ async function Edit({ entity, user, id }: { entity: Entity; user: CurrentUser; i
     <>
       <Link
         href={basePath(entity)}
-        className={`${linkClass} mb-4 inline-flex items-center gap-2 text-sm text-muted hover:text-lava-300`}
+        className={`${linkClass} mb-4 inline-flex items-center gap-2 text-sm text-muted hover:text-accent-text`}
       >
         <ArrowLeft size={16} className="rtl-flip" aria-hidden />
         {entityLabel}
@@ -530,15 +530,15 @@ async function Edit({ entity, user, id }: { entity: Entity; user: CurrentUser; i
 
       {defaultStrings && (
         <div className={`${paneClass} mb-5 grid gap-4 text-sm sm:grid-cols-2`}>
-          <div className="rounded-xl border border-line bg-obsidian-900/70 p-3.5">
+          <div className="rounded-xl border border-line-strong bg-surface-2 p-3.5">
             <h2 className="text-xs font-semibold text-muted">{t("content.englishDefault")}</h2>
-            <p className="mt-1.5 text-ash-50" dir="ltr">
+            <p className="mt-1.5 text-text" dir="ltr">
               {defaultStrings[0] ?? "—"}
             </p>
           </div>
-          <div className="rounded-xl border border-line bg-obsidian-900/70 p-3.5">
+          <div className="rounded-xl border border-line-strong bg-surface-2 p-3.5">
             <h2 className="text-xs font-semibold text-muted">{t("content.arabicDefault")}</h2>
-            <p className="mt-1.5 text-ash-50" lang="ar" dir="rtl">
+            <p className="mt-1.5 text-text" lang="ar" dir="rtl">
               {defaultStrings[1] ?? "—"}
             </p>
           </div>

@@ -1,81 +1,80 @@
 /*
- * CodeLava Admin — Warm Charcoal & Magma dark theme.
- * Scoped strictly to [data-admin="true"] so public light-first routes are untouched.
+ * CodeLava Admin — Daylight Workspace + Deep Charcoal Sidebar.
+ * Scoped strictly to [data-admin="true"] so public routes are untouched.
  */
 
 [data-admin="true"] {
-  /* Lifted warm-charcoal obsidian scale — comfortable dark theme, never pitch black */
-  --obsidian-950: #1a1820;
-  --obsidian-900: #211e28;
-  --obsidian-850: #26232e;
-  --obsidian-800: #2f2b39;
-  --obsidian-700: #3a3546;
-  --obsidian-600: #4c465b;
-  --obsidian-500: #635c75;
+  /* Light workspace surfaces — crisp warm near-white canvas with pure white cards */
+  --bg: #f7f6f4;
+  --bg-elevated: #f1efeb;
+  --surface: #ffffff;
+  --surface-2: #f8f7f5;
+  --surface-3: #efede9;
+  --admin-input: #ffffff;
+  --admin-input-hover: #fcfbfa;
+  --admin-input-focus: #ffffff;
+  --surface-glass: color-mix(in oklab, #ffffff 88%, transparent);
 
-  /* Higher-contrast warm ash text scale (WCAG AA verified across all surfaces) */
-  --ash-50: #fbf7f2;
-  --ash-200: #ebe4dc;
-  --ash-400: #cbc3ba;
-  --ash-500: #b2a9a0;
-  --ash-600: #8e867e;
+  /* Subtle warm borders with clear input contrast (WCAG 1.4.11) */
+  --line: #ece9e4;
+  --line-strong: #e2dfd9;
+  --line-input: #d2cec6;
+  --line-lava: color-mix(in oklab, var(--lava-500) 32%, transparent);
+  --line-lava-strong: color-mix(in oklab, var(--lava-500) 58%, transparent);
 
-  /* Semantic surface ladder: page -> sidebar -> card -> raised/subcard -> input */
-  --bg: var(--obsidian-950);
-  --bg-elevated: var(--obsidian-900);
-  --surface: var(--obsidian-850);
-  --surface-2: var(--obsidian-800);
-  --surface-3: var(--obsidian-700);
-  --admin-input: #322e3d;
-  --admin-input-hover: #373344;
-  --admin-input-focus: #3c374a;
-  --surface-glass: color-mix(in oklab, var(--obsidian-900) 90%, transparent);
+  /* High-contrast warm ink text scale (WCAG AA+ on white & pearl surfaces) */
+  --text: #16141b;
+  --text-muted: #565260;
+  --text-faint: #736f7d;
 
-  /* Crisp, clearly visible borders */
-  --line: color-mix(in oklab, var(--ash-50) 14%, transparent);
-  --line-strong: color-mix(in oklab, var(--ash-50) 24%, transparent);
-  --line-input: color-mix(in oklab, var(--ash-50) 30%, transparent);
-  --line-lava: color-mix(in oklab, var(--lava-500) 44%, transparent);
-  --line-lava-strong: color-mix(in oklab, var(--lava-400) 74%, transparent);
-
-  --text: var(--ash-50);
-  --text-muted: var(--ash-400);
-  --text-faint: var(--ash-500);
-
+  /* Lava orange accent */
   --accent: var(--lava-500);
   --accent-hot: var(--lava-400);
-  --accent-text: #ff9b42;
-  --accent-soft: color-mix(in oklab, var(--lava-500) 18%, transparent);
-  --accent-soft-strong: color-mix(in oklab, var(--lava-500) 28%, transparent);
+  --accent-text: #c2470a;
+  --accent-soft: color-mix(in oklab, var(--lava-500) 10%, transparent);
+  --accent-soft-strong: color-mix(in oklab, var(--lava-500) 16%, transparent);
   --on-accent: #ffffff;
-  --focus: var(--lava-400);
+  --focus: var(--lava-500);
 
-  --danger: #fca5a5;
-  --success: #6ee7b7;
-  --code-cyan: var(--syntax-cyan);
-  --code-blue: var(--syntax-blue);
-  --code-green: var(--syntax-green);
-  --code-amber: var(--syntax-yellow);
+  --danger: #dc2626;
+  --success: #15803d;
+  --code-cyan: #0e7490;
+  --code-blue: #1d4ed8;
+  --code-green: #15803d;
+  --code-amber: #b45309;
 
-  --logo-rock: var(--obsidian-600);
-  --logo-rock-edge: var(--ash-400);
-  --logo-word: var(--ash-50);
-  --gradient-lava-wordmark: var(--gradient-lava-wordmark-bright);
+  --logo-rock: #1e2436;
+  --logo-rock-edge: #4a5165;
+  --logo-word: var(--text);
+  --gradient-lava-wordmark: var(--gradient-lava-wordmark-deep);
   --gradient-admin-cta: linear-gradient(135deg, #ee6212 0%, #db4c08 52%, #c63e06 100%);
   --gradient-admin-cta-hover: linear-gradient(135deg, #ff761e 0%, #eb580d 50%, #d44708 100%);
 
-  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.28);
+  /* Deep charcoal sidebar palette */
+  --sidebar-bg: #17151c;
+  --sidebar-surface: #211e28;
+  --sidebar-hover: #292533;
+  --sidebar-border: rgb(255 255 255 / 0.08);
+  --sidebar-border-strong: rgb(255 255 255 / 0.14);
+  --sidebar-text: #f7f4ef;
+  --sidebar-muted: #aba5b7;
+  --sidebar-faint: #847e92;
+  --sidebar-active-bg: color-mix(in oklab, var(--lava-500) 15%, transparent);
+  --sidebar-active-border: color-mix(in oklab, var(--lava-500) 32%, transparent);
+
+  /* Soft light-mode elevation shadows */
+  --shadow-xs: 0 1px 2px rgb(22 20 27 / 0.05);
   --shadow-card:
-    inset 0 1px 0 color-mix(in oklab, var(--ash-50) 8%, transparent),
-    0 12px 32px -18px rgb(0 0 0 / 0.55);
+    0 1px 2px rgb(22 20 27 / 0.04),
+    0 8px 24px -16px rgb(22 20 27 / 0.12);
   --shadow-lift:
-    inset 0 1px 0 color-mix(in oklab, var(--ash-50) 11%, transparent),
-    0 18px 44px -16px rgb(0 0 0 / 0.62);
-  --shadow-lava: 0 8px 24px -10px color-mix(in oklab, var(--lava-500) 58%, transparent);
-  --shadow-lava-hover: 0 12px 30px -8px color-mix(in oklab, var(--lava-400) 68%, transparent);
+    0 2px 6px rgb(22 20 27 / 0.06),
+    0 16px 36px -16px rgb(22 20 27 / 0.16);
+  --shadow-lava: 0 6px 18px -8px color-mix(in oklab, var(--lava-600) 52%, transparent);
+  --shadow-lava-hover: 0 10px 24px -8px color-mix(in oklab, var(--lava-500) 60%, transparent);
   --shadow-pop:
-    0 0 0 1px color-mix(in oklab, var(--ash-50) 16%, transparent),
-    0 20px 52px -14px rgb(0 0 0 / 0.68);
+    0 0 0 1px rgb(22 20 27 / 0.06),
+    0 18px 48px -14px rgb(22 20 27 / 0.18);
 
   /* Crisp geometric radii for admin controls (overrides marketing site's 28px --radius-xl) */
   --radius-sm: 6px;
@@ -83,7 +82,7 @@
   --radius-lg: 10px;
   --radius-xl: 12px;
 
-  color-scheme: dark;
+  color-scheme: light;
   background-color: var(--bg);
   color: var(--text);
 }
@@ -91,8 +90,8 @@
 [data-admin="true"] body {
   background-color: var(--bg);
   background-image:
-    radial-gradient(ellipse 65% 42% at 50% -12%, color-mix(in oklab, var(--lava-500) 13%, transparent) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 35% at 100% 0%, color-mix(in oklab, var(--lava-400) 7%, transparent) 0%, transparent 65%);
+    radial-gradient(ellipse 60% 38% at 85% -8%, color-mix(in oklab, var(--lava-100) 38%, transparent) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 32% at 15% 0%, color-mix(in oklab, var(--mist) 55%, transparent) 0%, transparent 65%);
   background-attachment: fixed;
   color: var(--text);
 }
@@ -102,17 +101,18 @@
   min-inline-size: 0;
 }
 
-/* Login volcanic backdrop */
+/* Login light volcanic backdrop */
 .admin-login-backdrop {
+  background-color: var(--bg);
   background-image:
-    radial-gradient(ellipse 58% 55% at 22% 45%, color-mix(in oklab, var(--lava-500) 16%, transparent) 0%, transparent 72%),
-    radial-gradient(ellipse 48% 50% at 82% 85%, color-mix(in oklab, var(--lava-700) 24%, transparent) 0%, transparent 70%);
+    radial-gradient(ellipse 56% 52% at 18% 18%, color-mix(in oklab, var(--lava-100) 65%, transparent) 0%, transparent 70%),
+    radial-gradient(ellipse 48% 50% at 86% 85%, color-mix(in oklab, var(--mist) 90%, transparent) 0%, transparent 70%);
 }
 
 [dir="rtl"] .admin-login-backdrop {
   background-image:
-    radial-gradient(ellipse 58% 55% at 78% 45%, color-mix(in oklab, var(--lava-500) 16%, transparent) 0%, transparent 72%),
-    radial-gradient(ellipse 48% 50% at 18% 85%, color-mix(in oklab, var(--lava-700) 24%, transparent) 0%, transparent 70%);
+    radial-gradient(ellipse 56% 52% at 82% 18%, color-mix(in oklab, var(--lava-100) 65%, transparent) 0%, transparent 70%),
+    radial-gradient(ellipse 48% 50% at 14% 85%, color-mix(in oklab, var(--mist) 90%, transparent) 0%, transparent 70%);
 }
 
 /* Molten top accent seam */
@@ -120,15 +120,14 @@
   background: linear-gradient(90deg, transparent 0%, var(--lava-600) 20%, var(--lava-400) 50%, var(--ember) 56%, var(--lava-500) 80%, transparent 100%);
 }
 
-/* Native form control polish on warm charcoal dark */
+/* Native form control polish on light surfaces */
 [data-admin="true"] select option {
-  background-color: var(--surface-2);
-  color: var(--ash-50);
+  background-color: #ffffff;
+  color: var(--text);
 }
 
 [data-admin="true"] input[type="date"]::-webkit-calendar-picker-indicator {
-  filter: invert(0.88) sepia(0.15) saturate(2) hue-rotate(340deg);
-  opacity: 0.85;
+  opacity: 0.72;
   cursor: pointer;
 }
 
@@ -145,7 +144,7 @@
   display: none;
 }
 
-/* Subtle charcoal scrollbar */
+/* Subtle light scrollbar for workspace */
 [data-admin="true"] ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -156,17 +155,32 @@
 }
 
 [data-admin="true"] ::-webkit-scrollbar-thumb {
-  background: color-mix(in oklab, var(--ash-50) 22%, transparent);
+  background: rgb(22 20 27 / 0.16);
   border-radius: 999px;
 }
 
 [data-admin="true"] ::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--lava-500) 55%, transparent);
+}
+
+/* Dark charcoal sidebar scope & scrollbar */
+[data-admin="true"] .admin-sidebar {
+  color-scheme: dark;
+}
+
+[data-admin="true"] .admin-sidebar ::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 0.14);
+}
+
+[data-admin="true"] .admin-sidebar ::-webkit-scrollbar-thumb:hover {
   background: color-mix(in oklab, var(--lava-400) 55%, transparent);
 }
 
 /* Arabic typography adjustments inside admin */
 [data-admin="true"]:lang(ar) .admin-table-head,
-[data-admin="true"][dir="rtl"] .admin-table-head {
+[data-admin="true"][dir="rtl"] .admin-table-head,
+[data-admin="true"]:lang(ar) .admin-nav-group-label,
+[data-admin="true"][dir="rtl"] .admin-nav-group-label {
   letter-spacing: 0;
   text-transform: none;
 }

@@ -61,8 +61,8 @@ export default async function LeadsPage({
           href="/admin/leads"
           className={`inline-flex min-h-8 items-center rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
             !filters.status
-              ? "border-lava-500/50 bg-accent-soft text-lava-300"
-              : "border-line bg-obsidian-900/70 text-muted hover:border-line-strong hover:text-ash-50"
+              ? "border-line-lava-strong bg-accent-soft font-semibold text-accent-text"
+              : "border-line-strong bg-surface text-muted shadow-xs hover:border-line-lava hover:text-text"
           }`}
         >
           {t("leads.allStatuses")}
@@ -77,8 +77,8 @@ export default async function LeadsPage({
               href={`/admin/leads?${next}`}
               className={`inline-flex min-h-8 items-center rounded-full border px-3 py-1 text-xs font-medium capitalize transition-colors ${
                 active
-                  ? "border-lava-500/50 bg-accent-soft text-lava-300"
-                  : "border-line bg-obsidian-900/70 text-muted hover:border-line-strong hover:text-ash-50"
+                  ? "border-line-lava-strong bg-accent-soft font-semibold text-accent-text"
+                  : "border-line-strong bg-surface text-muted shadow-xs hover:border-line-lava hover:text-text"
               }`}
             >
               {t(`leadStatus.${status}`)}
@@ -185,7 +185,7 @@ export default async function LeadsPage({
                   <tr className={rowClass} key={lead.id}>
                     <td className={cellClass}>
                       <div className="flex items-center gap-3">
-                        <span className="hidden size-9 shrink-0 items-center justify-center rounded-xl border border-line-strong bg-obsidian-800 text-xs font-semibold text-ash-200 sm:flex">
+                        <span className="hidden size-9 shrink-0 items-center justify-center rounded-xl border border-line-strong bg-surface-2 text-xs font-semibold text-muted sm:flex">
                           {initials}
                         </span>
                         <div className="min-w-0">
@@ -199,7 +199,7 @@ export default async function LeadsPage({
                       </div>
                     </td>
                     <td className={cellClass}>
-                      <span className="inline-flex rounded-lg border border-line bg-obsidian-900 px-2.5 py-0.5 text-xs font-medium text-ash-200">
+                      <span className="inline-flex rounded-lg border border-line-strong bg-surface-2 px-2.5 py-0.5 text-xs font-medium text-muted">
                         {lead.type === "quote" ? t("leadType.quote") : t("leadType.contact")}
                       </span>
                     </td>

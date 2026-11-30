@@ -78,7 +78,7 @@ export default async function LeadDetail({ params }: { params: Promise<{ id: str
   return (
     <>
       <Link
-        className={`${linkClass} mb-4 inline-flex items-center gap-2 text-sm text-muted hover:text-lava-300`}
+        className={`${linkClass} mb-4 inline-flex items-center gap-2 text-sm text-muted hover:text-accent-text`}
         href="/admin/leads"
       >
         <ArrowLeft size={16} className="rtl-flip" aria-hidden />
@@ -98,8 +98,8 @@ export default async function LeadDetail({ params }: { params: Promise<{ id: str
       <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(20rem,28rem)]">
         <div className="grid gap-5">
           <Panel title={t("leads.detail.message")}>
-            <div className="rounded-xl border border-line bg-surface-2/65 p-4">
-              <p className="whitespace-pre-wrap break-words text-sm leading-7 text-ash-50" dir="auto">
+            <div className="rounded-xl border border-line-strong bg-surface-2 p-4">
+              <p className="whitespace-pre-wrap break-words text-sm leading-7 text-text" dir="auto">
                 {lead.message}
               </p>
             </div>
@@ -109,11 +109,11 @@ export default async function LeadDetail({ params }: { params: Promise<{ id: str
             <dl className="grid gap-4 sm:grid-cols-2">
               {fields.map(({ label, value, ltr }, index) => (
                 <div
-                  className="rounded-xl border border-line bg-surface-2/55 px-3.5 py-2.5 text-sm break-all"
+                  className="rounded-xl border border-line-strong bg-surface-2 px-3.5 py-2.5 text-sm break-all"
                   key={`${label}-${index}`}
                 >
                   <dt className="text-xs font-medium text-muted">{label}</dt>
-                  <dd className="mt-1 font-medium text-ash-50" dir={ltr ? "ltr" : "auto"}>
+                  <dd className="mt-1 font-medium text-text" dir={ltr ? "ltr" : "auto"}>
                     {value}
                   </dd>
                 </div>
@@ -122,9 +122,9 @@ export default async function LeadDetail({ params }: { params: Promise<{ id: str
             {!!Object.keys(lead.details).length && (
               <dl className="mt-4 grid gap-3 border-t border-line pt-4">
                 {Object.entries(lead.details).map(([key, value]) => (
-                  <div key={key} className="min-w-0 break-words rounded-xl border border-line bg-obsidian-900/55 px-3.5 py-2.5 text-sm">
+                  <div key={key} className="min-w-0 break-words rounded-xl border border-line-strong bg-surface-2 px-3.5 py-2.5 text-sm">
                     <dt className="text-xs font-medium text-muted">{key}</dt>
-                    <dd className="mt-1 text-ash-50" dir="auto">
+                    <dd className="mt-1 text-text" dir="auto">
                       {typeof value === "string" ? value : JSON.stringify(value)}
                     </dd>
                   </div>
@@ -139,20 +139,20 @@ export default async function LeadDetail({ params }: { params: Promise<{ id: str
                 {attachments.map((file) => (
                   <li
                     key={file.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-obsidian-900/75 px-3.5 py-2.5 text-sm"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line-strong bg-surface-2 px-3.5 py-2.5 text-sm"
                   >
                     <a
                       download
                       href={`/api/admin/leads/attachments/${file.id}`}
                       className={`${linkClass} flex min-w-0 items-center gap-2.5 break-all`}
                     >
-                      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-lava-500/30 bg-lava-500/12 text-lava-300">
+                      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-orange-200 bg-orange-50 text-accent-text">
                         <FileText size={15} aria-hidden />
                       </span>
                       <span className="truncate">{file.name}</span>
                       <Download size={14} className="shrink-0 text-muted" aria-hidden />
                     </a>
-                    <span className="rounded-md border border-line bg-obsidian-800 px-2 py-0.5 font-mono text-xs text-muted" dir="ltr">
+                    <span className="rounded-md border border-line-strong bg-surface px-2 py-0.5 font-mono text-xs text-muted" dir="ltr">
                       {Math.max(1, Math.round(file.size / 1024))} KB
                     </span>
                   </li>
@@ -236,10 +236,10 @@ export default async function LeadDetail({ params }: { params: Promise<{ id: str
                 {notes.map((note) => (
                   <li
                     key={note.id}
-                    className="rounded-xl border border-line border-s-2 border-s-lava-500/70 bg-obsidian-900/70 px-3.5 py-3"
+                    className="rounded-xl border border-line-strong border-s-2 border-s-lava-500 bg-surface-2 px-3.5 py-3"
                   >
                     <p className="text-xs text-muted">
-                      <span className="font-semibold text-ash-200">
+                      <span className="font-semibold text-text">
                         {note.author ?? t("leads.detail.formerTeammate")}
                       </span>
                       {" · "}
@@ -247,7 +247,7 @@ export default async function LeadDetail({ params }: { params: Promise<{ id: str
                         {note.createdAt.toISOString().slice(0, 16).replace("T", " ")} {t("common.utc")}
                       </span>
                     </p>
-                    <p className="mt-1.5 whitespace-pre-wrap break-words text-sm text-ash-50" dir="auto">
+                    <p className="mt-1.5 whitespace-pre-wrap break-words text-sm text-text" dir="auto">
                       {note.text}
                     </p>
                   </li>

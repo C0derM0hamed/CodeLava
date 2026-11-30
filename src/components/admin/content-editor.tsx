@@ -183,7 +183,7 @@ export function ContentEditor({
       )}
 
       {canWrite && (
-        <div className="sticky bottom-0 z-10 flex flex-wrap items-center gap-2.5 rounded-2xl border border-line-strong bg-obsidian-900/90 px-4 py-3 shadow-pop backdrop-blur-md">
+        <div className="sticky bottom-0 z-10 flex flex-wrap items-center gap-2.5 rounded-2xl border border-line-strong bg-surface/95 px-4 py-3 shadow-pop backdrop-blur-md">
           <button className={primaryClass} disabled={!ready}>
             {pending ? t("common.saving") : t("common.saveChanges")}
           </button>

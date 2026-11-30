@@ -69,7 +69,7 @@ export function PageBuilder({
       <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 px-1">
         <div className="min-w-0">
           <Link
-            className="block wrap-anywhere text-sm font-semibold text-ash-50 underline-offset-4 transition-colors hover:text-lava-300 hover:underline"
+            className="block wrap-anywhere text-sm font-semibold text-text underline-offset-4 transition-colors hover:text-accent-text hover:underline"
             href={`/admin/pages/${page}/${encodeURIComponent(id)}`}
           >
             {label}
@@ -91,7 +91,7 @@ export function PageBuilder({
           </div>
         </div>
         {canEditLayout && (
-          <label className="flex min-h-9 cursor-pointer items-center gap-2 rounded-lg border border-line-strong bg-surface-2 px-3 py-1.5 text-xs font-medium text-ash-50 hover:border-line-lava">
+          <label className="flex min-h-9 cursor-pointer items-center gap-2 rounded-lg border border-line-strong bg-surface px-3 py-1.5 text-xs font-medium text-text shadow-xs hover:border-line-lava-strong">
             <input
               type="checkbox"
               aria-label={t("pages.showSectionAria", { label })}
@@ -115,7 +115,7 @@ export function PageBuilder({
     <div className="grid gap-5">
       <section aria-label={t("pages.layoutAria")} className={paneClass}>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3.5">
-          <h2 className="font-display text-lg font-semibold text-ash-50">
+          <h2 className="font-display text-lg font-semibold text-text">
             {page === "home" ? t("pages.sectionOrder") : t("pages.pageCopy")}
           </h2>
           {hasLayoutDraft && (
@@ -234,7 +234,7 @@ export function PageCopyEditor({
           change={(key, value) => setCopy((current) => ({ ...current, [key]: value }))}
         />
       </fieldset>
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line-strong/80 bg-surface px-5 py-4 shadow-card">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line-strong bg-surface px-5 py-4 shadow-card">
         <div className="flex flex-wrap items-center gap-2.5">
           {canWrite && (
             <button className={primaryClass} disabled={pending || !edited}>
