@@ -897,7 +897,91 @@
     "general": "General",
     "stillHaveQuestions": "Still have a question?",
     "empty": "Answers will appear here as they’re published.",
-    "stillBody": "Send us a message and our team will answer you personally."
+    "stillBody": "Send us a message and our team will answer you personally.",
+    "heroEyebrow": "Knowledge Base",
+    "heroTitle": "Clear Answers\nBefore We Build.",
+    "heroDescription": "Everything you need to know about scoping, milestones, code ownership, bilingual engineering, and post-launch support—answered directly by our leads.",
+    "heroStatus": "{answers} answers · {topics} topics",
+    "searchLabel": "Search frequently asked questions",
+    "searchPlaceholder": "Search pricing, NDA, Flutter, AI, timelines…",
+    "searchAction": "Search",
+    "quickSearchLabel": "Popular searches",
+    "quickSearches": {
+      "pricing": { "label": "Pricing", "query": "pricing" },
+      "ip": { "label": "Code & IP", "query": "source code" },
+      "bilingual": { "label": "Bilingual", "query": "bilingual" },
+      "ai": { "label": "AI Privacy", "query": "AI" },
+      "launch": { "label": "Post-launch", "query": "launch" }
+    },
+    "console": {
+      "badge": "Topic Index",
+      "subtitle": "Jump straight to any discipline",
+      "answersLabel": "Answers",
+      "topicsLabel": "Topics",
+      "directoryLabel": "Browse by category",
+      "footnote": "Every answer is written and maintained directly by CodeLava’s senior engineering & product leads."
+    },
+    "browser": {
+      "eyebrow": "Browse Questions",
+      "title": "Every Detail,\nUp Front.",
+      "description": "Filter by service line or search any keyword. Open a question to read the full answer or copy a direct link to share with your team.",
+      "sidebarTag": "Topics",
+      "sidebarHint": "Choose a topic to narrow the answers.",
+      "sidebarHelpPrompt": "Can’t find your question?",
+      "sidebarHelpCta": "Ask our team directly",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "copyLink": "Copy link",
+      "copiedLink": "Link copied",
+      "showingCount": "Showing {visible} of {total} answers",
+      "searchingFor": "Matching “{query}”",
+      "noMatchesTitle": "No matching answers found",
+      "noMatchesBody": "Try a broader keyword, clear your topic filter, or send your question directly to our engineering team.",
+      "askDirectly": "Ask us directly"
+    },
+    "assurances": {
+      "eyebrow": "How We Work",
+      "title": "Clear Terms,\nZero Surprises.",
+      "description": "The working standards behind every CodeLava engagement—whether you are launching a new product or modernizing a core system.",
+      "cta": "Explore our process",
+      "items": {
+        "ownership": {
+          "title": "100% Source Code & IP",
+          "body": "Every repository, design system, and cloud account is registered in your name from day one—zero vendor lock-in.",
+          "tag": "Full ownership"
+        },
+        "milestones": {
+          "title": "Milestone-Based Delivery",
+          "body": "Clear deliverables, fixed milestone sign-offs, and weekly staging demos so you always review working software.",
+          "tag": "Predictable scope"
+        },
+        "privacy": {
+          "title": "Mutual NDA & Private AI",
+          "body": "We sign a mutual NDA before discovery and keep your proprietary data isolated inside private infrastructure.",
+          "tag": "Security first"
+        },
+        "bilingual": {
+          "title": "Native Arabic & English",
+          "body": "True RTL and LTR layouts, typography, and localized workflows engineered natively—never bolted on later.",
+          "tag": "True RTL / LTR"
+        }
+      }
+    },
+    "still": {
+      "eyebrow": "Direct Access",
+      "title": "Still Have\na Question?",
+      "description": "If your question depends on your architecture, compliance requirements, or target launch date, write to our team and a senior engineer will reply personally.",
+      "highlights": {
+        "reply": "Replies within 1 business day",
+        "leads": "Answered by senior engineers",
+        "nda": "Mutual NDA on request"
+      },
+      "cardTag": "Talk to CodeLava",
+      "cardTitle": "Get a tailored answer or a scoped project estimate",
+      "cardBody": "Send a quick note through our contact desk, or walk through our 3-minute guided quote brief if you already have a scope in mind.",
+      "directEmailLabel": "Email us",
+      "directWhatsappLabel": "WhatsApp"
+    }
   },
   "contact": {
     "title": "Contact us",

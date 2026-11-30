@@ -1,19 +1,36 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { MessageCircleQuestion } from "lucide-react";
-import { ActionLink } from "@/components/ui/ActionLink";
-import { FaqGroups } from "@/components/sections/faq/FaqGroups";
-import { conversionMetadata } from "@/components/sections/forms/page-data";
-import { PageSection } from "@/components/sections/forms/page-kit";
-import { HighlightTitle } from "@/components/sections/process/kit";
-import { Reveal } from "@/experience/fx/Reveal";
+import {
+  FaqAssurances,
+  FaqExperience,
+  FaqStillQuestions,
+  type FaqAssuranceItem,
+  type FaqAssuranceKey,
+  type FaqCategoryGroup,
+  type FaqDirectChannel,
+  type FaqQuickSearch,
+} from "@/components/sections/faq";
+import { conversionMetadata, publicHttpLink } from "@/components/sections/forms/page-data";
+import { sectionRegistry } from "@/content/sections";
 import type { AppLocale } from "@/i18n/routing";
 import { formatNumber } from "@/lib/i18n-content";
-import { JsonLd, faqPageJsonLd } from "@/lib/jsonld";
-import { getFaqs, getPageSections, getServices, type Faq } from "@/server/queries";
-import "@/components/sections/forms/conversion.css";
+import { breadcrumbListJsonLd, faqPageJsonLd, JsonLd } from "@/lib/jsonld";
+import { localizedPath } from "@/lib/seo";
+import {
+  getFaqs,
+  getPageSections,
+  getServices,
+  getSiteSettings,
+  type Faq,
+} from "@/server/queries";
+import "@/components/sections/home/home-sections.css";
+import "@/components/sections/services/services.css";
+import "@/components/sections/work/work-prose.css";
 import "@/components/sections/faq/faq.css";
 
 type Props = { params: Promise<{ locale: AppLocale }> };
+
+const QUICK_SEARCH_KEYS = ["pricing", "ip", "bilingual", "ai", "launch"] as const;
+const ASSURANCE_KEYS: FaqAssuranceKey[] = ["ownership", "milestones", "privacy", "bilingual"];
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
@@ -21,120 +38,226 @@ export async function generateMetadata({ params }: Props) {
     getTranslations({ locale, namespace: "faq" }),
     getPageSections("faq", locale),
   ]);
-  return conversionMetadata(
-    locale,
-    "faq",
-    t("title"),
-    sections.find(({ sectionKey }) => sectionKey === "hero")?.content.description,
-  );
+  const hero = sections.find(({ sectionKey }) => sectionKey === "hero")?.content;
+  const heroDefaults = sectionRegistry.faq.hero.defaults;
+  const customDescription =
+    hero?.description && hero.description !== heroDefaults.description[locale]
+      ? hero.description
+      : t("heroDescription");
+  return conversionMetadata(locale, "faq", t("title"), customDescription);
 }
 
+/**
+ * FAQ Page — Volcanic Magma Editorial Architecture (alternating dark/light):
+ * 1. Dark volcanic hero with integrated live search, popular search chips & Obsidian Topic Index Console
+ * 2. Warm pearl knowledge browser: mobile category tabs, sticky desktop obsidian sidebar & numbered volcanic accordions
+ * 3. Dark volcanic obsidian wave band: 4 engagement assurance cards ("Clear Terms, Zero Surprises")
+ * 4. Warm ivory footer-blended band: Sculpted obsidian "Still Have Questions?" card linking to /contact & /quote
+ * Note: Shared CtaBanner renders directly below in SiteFooter on var(--bg).
+ */
 export default async function FaqPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, common, sections, faqs, services] = await Promise.all([
+
+  const [t, tNav, common, sections, faqs, services, settings] = await Promise.all([
     getTranslations("faq"),
+    getTranslations("nav"),
     getTranslations("common"),
     getPageSections("faq", locale),
     getFaqs({}, locale),
     getServices(locale),
+    getSiteSettings(locale),
   ]);
+
   const hero = sections.find(({ sectionKey }) => sectionKey === "hero")?.content;
+  const intro = sections.find(({ sectionKey }) => sectionKey === "intro")?.content;
+  const heroDefaults = sectionRegistry.faq.hero.defaults;
+  const introDefaults = sectionRegistry.faq.intro.defaults;
+
+  const customHeroEyebrow =
+    hero?.eyebrow && hero.eyebrow !== heroDefaults.eyebrow[locale] ? hero.eyebrow : undefined;
+  const customHeroTitle =
+    hero?.title && hero.title !== heroDefaults.title[locale] ? hero.title : undefined;
+  const customHeroDescription =
+    hero?.description && hero.description !== heroDefaults.description[locale]
+      ? hero.description
+      : undefined;
+  const customIntroTitle =
+    intro?.title && intro.title !== introDefaults.title[locale] ? intro.title : undefined;
+  const customIntroDescription =
+    intro?.description && intro.description !== introDefaults.description[locale]
+      ? intro.description
+      : undefined;
+
   const questions = faqs.filter(({ question, answerHtml }) => question.trim() && answerHtml.trim());
+
   const categories = new Map<string, Faq[]>();
   for (const item of questions) {
     const category = item.category?.trim() || "general";
-    const group = categories.get(category) ?? [];
-    group.push(item);
-    categories.set(category, group);
+    const list = categories.get(category) ?? [];
+    list.push(item);
+    categories.set(category, list);
   }
-  const groups = [...categories].map(([id, items]) => ({
+
+  const groups: FaqCategoryGroup[] = [...categories].map(([id, items]) => ({
     id,
-    items,
     title:
-      categories.size === 1
-        ? ""
-        : id === "general"
-          ? t("general")
-          : services.find(({ slug }) => slug === id)?.title ??
-            id.replace(/[-_]+/g, " ").replace(/^./, (letter) => letter.toLocaleUpperCase(locale)),
+      id === "general"
+        ? t("general")
+        : services.find(({ slug }) => slug === id)?.title ??
+          id.replace(/[-_]+/g, " ").replace(/^./, (letter) => letter.toLocaleUpperCase(locale)),
+    items: items.map(({ id: itemId, question, answerHtml }) => ({
+      id: itemId,
+      question,
+      answerHtml,
+    })),
   }));
 
-  const questionCountFormatted = formatNumber(questions.length, locale, { useGrouping: false });
+  const formatOrdinal = (num: number) =>
+    formatNumber(num, locale, { minimumIntegerDigits: 2, useGrouping: false });
+
+  const answersCount = formatNumber(questions.length, locale, { useGrouping: false });
+  const topicsCount = formatOrdinal(groups.length);
+  const topicsPlain = formatNumber(groups.length, locale, { useGrouping: false });
+
+  const quickSearches: FaqQuickSearch[] = QUICK_SEARCH_KEYS.map((key) => ({
+    key,
+    label: t(`quickSearches.${key}.label`),
+    query: t(`quickSearches.${key}.query`),
+  }));
+
+  const assurances: FaqAssuranceItem[] = ASSURANCE_KEYS.map((key, idx) => ({
+    key,
+    number: formatOrdinal(idx + 1),
+    title: t(`assurances.items.${key}.title`),
+    body: t(`assurances.items.${key}.body`),
+    tag: t(`assurances.items.${key}.tag`),
+  }));
+
+  const contact = settings.contact;
+  const email = contact.email?.trim();
+  const whatsapp = contact.whatsapp?.trim();
+  const phone = contact.phone?.trim();
+  const whatsappNumber =
+    whatsapp && /^\+?[\d\s().-]+$/.test(whatsapp) ? whatsapp.replace(/\D/g, "") : "";
+  const whatsappDisplay =
+    whatsappNumber && phone && phone.replace(/\D/g, "") === whatsappNumber
+      ? phone
+      : whatsappNumber
+        ? whatsapp!
+        : t("still.directWhatsappLabel");
+  const whatsappUrl =
+    publicHttpLink(whatsapp) ?? (whatsappNumber ? `https://wa.me/${whatsappNumber}` : undefined);
+
+  const directChannels: FaqDirectChannel[] = (
+    [
+      email
+        ? {
+            key: "email",
+            label: t("still.directEmailLabel"),
+            value: email,
+            href: `mailto:${email}`,
+            ltr: true,
+          }
+        : null,
+      whatsappUrl
+        ? {
+            key: "whatsapp",
+            label: t("still.directWhatsappLabel"),
+            value: whatsappDisplay,
+            href: whatsappUrl,
+            ltr: Boolean(whatsappNumber),
+          }
+        : null,
+    ] as (FaqDirectChannel | null)[]
+  ).filter((item): item is FaqDirectChannel => item !== null);
 
   return (
-    <main id="main-content" className="relative bg-bg text-text">
-      {questions.length ? <JsonLd data={faqPageJsonLd(questions)} /> : null}
+    <main id="main-content" className="relative overflow-x-clip bg-[#f7f3f1] text-[#151c2c]">
+      <JsonLd
+        data={breadcrumbListJsonLd([
+          { name: tNav("home"), url: localizedPath(locale, "/") },
+          { name: tNav("faq"), url: localizedPath(locale, "/faq") },
+        ])}
+      />
+      {questions.length > 0 ? <JsonLd data={faqPageJsonLd(questions)} /> : null}
 
-      {/* Distinctive Daylight Magma Hero */}
-      <section className="faq-hero">
-        <div className="container-lava relative">
-          <div className="grid items-end gap-[var(--space-split)] lg:grid-cols-12">
-            <div className="flex flex-col items-start gap-[var(--space-copy)] lg:col-span-8">
-              <div className="flex flex-wrap items-center gap-3">
-                <p className="kicker-rule">{hero?.eyebrow || t("title")}</p>
-                {questions.length > 0 ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-pill)] border border-line-lava bg-accent-soft px-3 py-1 text-xs font-semibold text-accent-text tabular-nums">
-                    <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
-                    <span>
-                      {locale === "ar"
-                        ? `${questionCountFormatted} ${questions.length === 1 ? "سؤال" : questions.length <= 10 ? "أسئلة" : "سؤالًا"}`
-                        : `${questionCountFormatted} ${questions.length === 1 ? "question" : "questions"}`}
-                    </span>
-                  </span>
-                ) : null}
-              </div>
-              <h1 className="text-display-xl max-w-[16ch] text-text">
-                <HighlightTitle text={hero?.title || t("title")} />
-              </h1>
-              {hero?.description ? (
-                <p className="text-lead max-w-[54ch]">{hero.description}</p>
-              ) : null}
-            </div>
+      {/* 1. DARK VOLCANIC HERO WITH SEARCH + 2. WARM PEARL CATEGORY SIDEBAR & NUMBERED ACCORDIONS */}
+      <FaqExperience
+        locale={locale}
+        groups={groups}
+        hero={{
+          eyebrow: customHeroEyebrow || t("heroEyebrow"),
+          statusBadge: t("heroStatus", { answers: answersCount, topics: topicsPlain }),
+          title: customHeroTitle || t("heroTitle"),
+          description: customHeroDescription || t("heroDescription"),
+          searchLabel: t("searchLabel"),
+          searchPlaceholder: t("searchPlaceholder"),
+          searchAction: t("searchAction"),
+          quickSearchLabel: t("quickSearchLabel"),
+          quickSearches,
+          console: {
+            badge: t("console.badge"),
+            subtitle: t("console.subtitle"),
+            answersLabel: t("console.answersLabel"),
+            answersCount: formatOrdinal(questions.length),
+            topicsLabel: t("console.topicsLabel"),
+            topicsCount,
+            directoryLabel: t("console.directoryLabel"),
+            footnote: t("console.footnote"),
+          },
+        }}
+        browser={{
+          eyebrow: t("browser.eyebrow"),
+          title: customIntroTitle || t("browser.title"),
+          description: customIntroDescription || t("browser.description"),
+          allTopicsLabel: t("allTopics"),
+          sidebarTag: t("browser.sidebarTag"),
+          sidebarHint: t("browser.sidebarHint"),
+          sidebarHelpPrompt: t("browser.sidebarHelpPrompt"),
+          sidebarHelpCta: t("browser.sidebarHelpCta"),
+          expandAll: t("browser.expandAll"),
+          collapseAll: t("browser.collapseAll"),
+          copyLink: t("browser.copyLink"),
+          copiedLink: t("browser.copiedLink"),
+          clearFilters: common("clearFilters"),
+          emptyDb: t("empty"),
+          noMatchesTitle: t("browser.noMatchesTitle"),
+          noMatchesBody: t("browser.noMatchesBody"),
+          askDirectly: t("browser.askDirectly"),
+          showingTemplate: t.raw("browser.showingCount") as string,
+          searchingTemplate: t.raw("browser.searchingFor") as string,
+        }}
+      />
 
-            <div className="flex flex-wrap items-center gap-3 lg:col-span-4 lg:justify-end">
-              <ActionLink href="/contact" variant="secondary" size="md">
-                {common("getInTouch")}
-              </ActionLink>
-              <ActionLink href="/quote" size="md">
-                {common("requestQuote")}
-              </ActionLink>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 3. DARK VOLCANIC OBSIDIAN WAVE BAND — CLEAR TERMS & ENGAGEMENT ASSURANCES */}
+      <FaqAssurances
+        eyebrow={t("assurances.eyebrow")}
+        title={t("assurances.title")}
+        description={t("assurances.description")}
+        ctaLabel={t("assurances.cta")}
+        items={assurances}
+        topOuterBg="#f7f3f1"
+        bottomOuterBg="#fbf9f7"
+      />
 
-      {/* Search + Questions FIRST (for immediate mobile access), sticky obsidian Help Card beside on desktop */}
-      <PageSection>
-        <div className="grid items-start gap-[var(--space-split)] lg:grid-cols-12">
-          <div className="min-w-0 lg:col-span-8">
-            <FaqGroups groups={groups} locale={locale} />
-          </div>
-
-          <Reveal mode="block" className="lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:col-span-4">
-            <aside className="faq-help-card surface-dark flex flex-col items-start gap-5">
-              <span
-                aria-hidden="true"
-                className="grid size-12 place-items-center rounded-[14px] border border-lava-400/35 bg-lava-500/20 text-lava-300"
-              >
-                <MessageCircleQuestion size={23} strokeWidth={1.65} />
-              </span>
-              <div className="space-y-2">
-                <h2 className="font-display text-xl font-semibold text-ash-50">{t("stillHaveQuestions")}</h2>
-                <p className="text-sm leading-relaxed text-ink-200">{t("stillBody")}</p>
-              </div>
-              <div className="flex w-full flex-col gap-2.5 pt-1 sm:flex-row lg:flex-col">
-                <ActionLink href="/contact" variant="inverse" size="md" fullWidth>
-                  {common("getInTouch")}
-                </ActionLink>
-                <ActionLink href="/quote" variant="outline" size="md" fullWidth>
-                  {common("requestQuote")}
-                </ActionLink>
-              </div>
-            </aside>
-          </Reveal>
-        </div>
-      </PageSection>
+      {/* 4. WARM IVORY FOOTER-BLENDED BAND — STILL HAVE QUESTIONS CARD (CONTACT + QUOTE) */}
+      <FaqStillQuestions
+        eyebrow={t("still.eyebrow")}
+        title={t("still.title")}
+        description={t("still.description")}
+        highlights={[
+          t("still.highlights.reply"),
+          t("still.highlights.leads"),
+          t("still.highlights.nda"),
+        ]}
+        cardTag={t("still.cardTag")}
+        cardTitle={t("still.cardTitle")}
+        cardBody={t("still.cardBody")}
+        contactLabel={common("getInTouch")}
+        quoteLabel={common("requestQuote")}
+        directChannels={directChannels}
+      />
     </main>
   );
 }

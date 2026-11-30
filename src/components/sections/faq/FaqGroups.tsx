@@ -7,6 +7,8 @@ import { Accordion } from "@/components/ui/Accordion";
 import { cn } from "@/components/ui/cn";
 import type { AppLocale } from "@/i18n/routing";
 import { formatNumber } from "@/lib/i18n-content";
+import "@/components/sections/work/work-prose.css";
+import "@/components/sections/home/home-sections.css";
 import "./faq.css";
 
 type Question = { id: string; question: string; answerHtml: string };
@@ -20,7 +22,13 @@ const hashSnapshot = () => window.location.hash.slice(1);
 const initialHash = () => "";
 
 function searchText(text: string, locale: AppLocale) {
-  return text.normalize("NFKD").toLocaleLowerCase(locale).replace(/[\p{M}\u0640]/gu, "").replaceAll("ى", "ي");
+  return text
+    .normalize("NFKD")
+    .toLocaleLowerCase(locale)
+    .replace(/[\p{M}\u0640]/gu, "")
+    .replace(/[أإآ]/g, "ا")
+    .replaceAll("ى", "ي")
+    .replaceAll("ة", "ه");
 }
 
 function handleKeys(event: KeyboardEvent<HTMLDivElement>) {
@@ -40,6 +48,10 @@ function handleKeys(event: KeyboardEvent<HTMLDivElement>) {
   triggers[next]?.focus();
 }
 
+/**
+ * Reusable FAQ Accordion list (also embedded on /services/[slug] with searchable={false}).
+ * Renders numbered volcanic porcelain cards harmonized with the CodeLava design system.
+ */
 export function FaqGroups({
   groups,
   locale,
@@ -77,7 +89,6 @@ export function FaqGroups({
 
   const totalQuestions = groups.reduce((count, group) => count + group.items.length, 0);
   const resultCount = visible.reduce((count, group) => count + group.items.length, 0);
-  const formattedCount = formatNumber(resultCount, locale, { useGrouping: false });
   const formattedTotal = formatNumber(totalQuestions, locale, { useGrouping: false });
 
   useEffect(() => {
@@ -106,66 +117,46 @@ export function FaqGroups({
   return (
     <div className="faq-browser">
       {searchable && groups.length ? (
-        <div className="faq-controls">
-          <div className="faq-search-row">
-            <div className="faq-search-shell">
-              <label htmlFor="faq-search" className="sr-only">
-                {searchLabel}
-              </label>
-              <Search
-                size={18}
-                aria-hidden="true"
-                className="pointer-events-none absolute start-3.5 text-muted"
-              />
-              <input
-                id="faq-search"
-                type="search"
-                autoComplete="off"
-                dir="auto"
-                placeholder={searchPlaceholder}
-                value={query}
-                onChange={(event) => setFilter({ query: event.target.value, topic: activeTopic, hash })}
-                className="faq-search-input"
-              />
-              {query ? (
-                <button
-                  type="button"
-                  onClick={() => setFilter({ query: "", topic: activeTopic, hash })}
-                  aria-label={c("clearFilters")}
-                  data-cursor="pointer"
-                  className="absolute end-2.5 grid size-7 place-items-center rounded-full text-muted transition-colors hover:bg-surface hover:text-text"
-                >
-                  <X size={15} aria-hidden="true" />
-                </button>
-              ) : null}
-            </div>
-            <p className="faq-count-pill" role="status" aria-live="polite">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
-              <span>
-                {locale === "ar"
-                  ? `${formattedCount} ${resultCount === 1 ? "سؤال" : resultCount === 2 ? "سؤالان" : resultCount <= 10 ? "أسئلة" : "سؤالًا"}`
-                  : `${formattedCount} ${resultCount === 1 ? "question" : "questions"}`}
-              </span>
-            </p>
+        <div className="space-y-4 rounded-[22px] border border-white/95 bg-white p-4 shadow-[0_14px_34px_-18px_rgba(32,20,18,0.1)] sm:p-5">
+          <div className="relative flex items-center">
+            <label htmlFor="faq-inline-search" className="sr-only">
+              {searchLabel}
+            </label>
+            <Search size={17} aria-hidden="true" className="pointer-events-none absolute start-3.5 text-[#7a8194]" />
+            <input
+              id="faq-inline-search"
+              type="search"
+              autoComplete="off"
+              dir="auto"
+              placeholder={searchPlaceholder}
+              value={query}
+              onChange={(event) => setFilter({ query: event.target.value, topic: activeTopic, hash })}
+              className="min-h-12 w-full rounded-[14px] border border-[#151c2c]/12 bg-[#fbf9f7] py-2.5 ps-11 pe-11 text-sm text-[#151c2c] transition-colors placeholder:text-[#7a8194] focus:border-[#f26a00] focus:bg-white focus:outline-none"
+            />
+            {query ? (
+              <button
+                type="button"
+                onClick={() => setFilter({ query: "", topic: activeTopic, hash })}
+                aria-label={c("clearFilters")}
+                data-cursor="pointer"
+                className="absolute end-2.5 grid size-7 place-items-center rounded-full text-[#5c6375] transition-colors hover:bg-[#f7f3f1] hover:text-[#151c2c]"
+              >
+                <X size={15} aria-hidden="true" />
+              </button>
+            ) : null}
           </div>
 
           {groups.length > 1 ? (
-            <div role="group" aria-label={t("allTopics")} className="faq-topic-pills">
+            <div role="group" aria-label={t("allTopics")} className="flex flex-wrap gap-2">
               <button
                 type="button"
                 aria-pressed={activeTopic === ""}
                 onClick={() => setFilter({ query, topic: "", hash })}
                 data-cursor="pointer"
-                className="faq-topic-pill"
+                className={cn("faq-tab-pill", activeTopic === "" && "faq-tab-pill--active")}
               >
                 <span>{t("allTopics")}</span>
-                <span
-                  dir="ltr"
-                  className={cn(
-                    "text-[0.7rem] font-semibold tabular-nums",
-                    activeTopic === "" ? "text-on-accent/80" : "text-faint",
-                  )}
-                >
+                <span dir="ltr" className="font-mono text-[0.7rem] tabular-nums opacity-80">
                   {formattedTotal}
                 </span>
               </button>
@@ -179,16 +170,10 @@ export function FaqGroups({
                     aria-pressed={selected}
                     onClick={() => setFilter({ query, topic: selected ? "" : group.id, hash })}
                     data-cursor="pointer"
-                    className="faq-topic-pill"
+                    className={cn("faq-tab-pill", selected && "faq-tab-pill--active")}
                   >
                     <span>{group.title}</span>
-                    <span
-                      dir="ltr"
-                      className={cn(
-                        "text-[0.7rem] font-semibold tabular-nums",
-                        selected ? "text-on-accent/80" : "text-faint",
-                      )}
-                    >
+                    <span dir="ltr" className="font-mono text-[0.7rem] tabular-nums opacity-80">
                       {formatNumber(group.items.length, locale, { useGrouping: false })}
                     </span>
                   </button>
@@ -200,14 +185,14 @@ export function FaqGroups({
       ) : null}
 
       {!resultCount ? (
-        <div className="flex flex-col items-center gap-3 rounded-[var(--radius-lg)] border border-line bg-surface p-10 text-center shadow-card">
-          <p className="text-muted">{groups.length ? c("noResults") : t("empty")}</p>
+        <div className="faq-empty-card">
+          <p className="text-sm font-medium text-[#52596b]">{groups.length ? c("noResults") : t("empty")}</p>
           {query || activeTopic ? (
             <button
               type="button"
               onClick={() => setFilter({ query: "", topic: "", hash })}
               data-cursor="pointer"
-              className="inline-flex items-center rounded-[var(--radius-pill)] border border-line-lava bg-accent-soft px-4 py-1.5 text-sm font-semibold text-accent-text transition-colors hover:bg-accent-soft-strong"
+              className="mt-4 inline-flex items-center rounded-full border border-[#ff8a1f]/40 bg-[#fff3ea] px-4 py-1.5 text-xs font-semibold text-[#c2470a] transition-colors hover:bg-[#ffe6d3]"
             >
               {c("clearFilters")}
             </button>
@@ -218,7 +203,7 @@ export function FaqGroups({
       {visible.map(({ title, id, items }) => (
         <div
           key={id}
-          className={searchable ? "faq-group" : "faq-group faq-group-inline"}
+          className="faq-group"
           onKeyDownCapture={handleKeys}
         >
           {title ? (
@@ -226,57 +211,55 @@ export function FaqGroups({
               <h2 className="faq-group-title">{title}</h2>
               <span
                 dir="ltr"
-                className="rounded-[var(--radius-pill)] border border-line bg-surface px-2.5 py-0.5 font-mono text-xs font-medium text-faint tabular-nums"
+                className="rounded-full border border-[#151c2c]/10 bg-white px-2.5 py-0.5 font-mono text-xs font-semibold text-[#5c6375] tabular-nums"
               >
                 {formatNumber(items.length, locale, { minimumIntegerDigits: locale === "ar" ? 1 : 2, useGrouping: false })}
               </span>
             </div>
           ) : null}
-          <div className="faq-list">
-            {items.map(({ id: questionId, question, answerHtml }) => {
-              const open = questionId === hash;
-              const isCopied = copiedId === questionId;
-              return (
-                <div className="faq-question" id={questionId} key={questionId}>
-                  <Accordion
-                    key={String(open)}
-                    variant="cards"
-                    className="faq-accordion"
-                    numbered={false}
-                    defaultOpenIds={open ? [questionId] : []}
-                    items={[
-                      {
-                        id: questionId,
-                        question,
-                        answer: (
+          <div className="hs-faq-stack">
+            <Accordion
+              key={`${id}-${hash}`}
+              variant="cards"
+              numbered
+              defaultOpenIds={
+                items.some((item) => item.id === hash)
+                  ? [hash]
+                  : items[0]
+                    ? [items[0].id]
+                    : []
+              }
+              items={items.map(({ id: questionId, question, answerHtml }) => {
+                const isCopied = copiedId === questionId;
+                return {
+                  id: questionId,
+                  question,
+                  answer: (
+                    <div id={questionId} className="faq-question">
+                      <div className="work-prose" dangerouslySetInnerHTML={{ __html: answerHtml }} />
+                      <a
+                        className="faq-permalink mt-3.5"
+                        href={`#${questionId}`}
+                        onClick={() => copyPermalink(questionId)}
+                        aria-label={`${deepLink} · ${question}`}
+                      >
+                        {isCopied ? (
                           <>
-                            <div className="conversion-prose" dangerouslySetInnerHTML={{ __html: answerHtml }} />
-                            <a
-                              className="faq-permalink"
-                              href={`#${questionId}`}
-                              onClick={() => copyPermalink(questionId)}
-                              aria-label={`${deepLink} · ${question}`}
-                            >
-                              {isCopied ? (
-                                <>
-                                  <Check size={13} aria-hidden="true" />
-                                  <span>{copiedLabel}</span>
-                                </>
-                              ) : (
-                                <>
-                                  <Link2 size={13} aria-hidden="true" />
-                                  <span>{deepLink}</span>
-                                </>
-                              )}
-                            </a>
+                            <Check size={13} aria-hidden="true" />
+                            <span>{copiedLabel}</span>
                           </>
-                        ),
-                      },
-                    ]}
-                  />
-                </div>
-              );
-            })}
+                        ) : (
+                          <>
+                            <Link2 size={13} aria-hidden="true" />
+                            <span>{deepLink}</span>
+                          </>
+                        )}
+                      </a>
+                    </div>
+                  ),
+                };
+              })}
+            />
           </div>
         </div>
       ))}
