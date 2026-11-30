@@ -1,5 +1,5 @@
 import { BracketOrnament } from "../blog/ArticleCover";
-import { PillLink } from "../process/kit";
+import { SilkContourArt, VolcanicPillCta } from "../home/HomePrimitives";
 import type { AppLocale } from "@/i18n/routing";
 
 export interface WorkEmptyStateProps {
@@ -30,26 +30,27 @@ export function WorkEmptyState({
         : "We’re preparing our detailed case studies. Planning a build now? Let’s talk through your scope.";
 
   return (
-    <div className="work-spotlight-card mx-auto flex max-w-2xl flex-col items-center gap-5 px-6 py-14 text-center sm:px-12 sm:py-20">
-      <span className="grid size-20 place-items-center rounded-2xl border border-line-lava bg-[color-mix(in_oklab,var(--lava-100)_45%,white)] shadow-xs">
+    <div className="wk-card mx-auto flex max-w-2xl flex-col items-center gap-5 px-6 py-14 text-center sm:px-12 sm:py-20">
+      <SilkContourArt />
+      <span className="relative z-10 grid size-20 place-items-center rounded-2xl border border-[#ff8a24]/25 bg-gradient-to-br from-[#fff4eb] to-[#ffe6d4] shadow-xs">
         <BracketOrnament className="w-12" />
       </span>
-      <h2 className="text-display-sm text-text">{message}</h2>
-      <p className="max-w-[46ch] text-body text-muted">{subCopy}</p>
-      <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
+      <h2 className="relative z-10 font-display text-2xl font-bold text-[#151c2c] sm:text-3xl">
+        {message}
+      </h2>
+      <p className="relative z-10 max-w-[46ch] text-base leading-relaxed text-[#4e5568]">
+        {subCopy}
+      </p>
+      <div className="relative z-10 mt-3 flex flex-wrap items-center justify-center gap-3.5">
         {mode === "filtered" ? (
           <>
-            <PillLink href="/work">{clearFiltersLabel}</PillLink>
-            <PillLink href="/quote" variant="outline" arrow={false}>
-              {discussProjectLabel}
-            </PillLink>
+            <VolcanicPillCta href="/work" label={clearFiltersLabel} variant="obsidian" />
+            <VolcanicPillCta href="/quote" label={discussProjectLabel} variant="glass" />
           </>
         ) : (
           <>
-            <PillLink href="/quote">{discussProjectLabel}</PillLink>
-            <PillLink href="/contact" variant="outline" arrow={false}>
-              {contactLabel}
-            </PillLink>
+            <VolcanicPillCta href="/quote" label={discussProjectLabel} variant="obsidian" />
+            <VolcanicPillCta href="/contact" label={contactLabel} variant="glass" />
           </>
         )}
       </div>

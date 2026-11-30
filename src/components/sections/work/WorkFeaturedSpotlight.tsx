@@ -4,24 +4,39 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowRightIcon } from "@/components/ui/Icons";
+import { Reveal } from "@/experience/fx/Reveal";
 import { Link } from "@/i18n/navigation";
-import { ArrowUpRight } from "lucide-react";
-import { cn } from "@/components/ui/cn";
 import type { AppLocale } from "@/i18n/routing";
 import { formatNumber } from "@/lib/i18n-content";
-import { Chip, Kicker } from "../process/kit";
+import {
+  CodeEmblemTag,
+  VolcanicFissureArt,
+  VolcanicHeading,
+  VolcanicPillCta,
+} from "../home/HomePrimitives";
 import type { WorkIndexItem } from "./types";
 
 export interface WorkFeaturedSpotlightProps {
   locale: AppLocale;
   projects: WorkIndexItem[];
   openLabel: string;
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  featuredBadgeLabel?: string;
+  technologiesLabel?: string;
 }
 
 export function WorkFeaturedSpotlight({
   locale,
   projects,
   openLabel,
+  eyebrow,
+  title,
+  description,
+  featuredBadgeLabel,
+  technologiesLabel,
 }: WorkFeaturedSpotlightProps) {
   const rootRef = useRef<HTMLElement | null>(null);
   const isRtl = locale === "ar";
@@ -60,189 +75,248 @@ export function WorkFeaturedSpotlight({
   if (projects.length === 0) return null;
 
   return (
-    <section ref={rootRef} className="py-12 sm:py-16 lg:py-20">
-      <div className="container-lava space-y-[var(--space-heading)]">
-        <div className="grid gap-[var(--space-grid)] lg:grid-cols-12 lg:items-end lg:gap-[var(--space-split)]">
-          <div className="flex flex-col items-start gap-[var(--space-copy)] lg:col-span-7">
-            <Kicker>{isRtl ? "دراسات مميزة" : "Featured projects"}</Kicker>
-            <h2 className="text-display-md text-text">
-              {isRtl ? "مشاريع محورية بأثر ملموس." : "Flagship work, in depth."}
-            </h2>
-          </div>
-          <p className="text-lead text-muted lg:col-span-5">
-            {isRtl
-              ? "منصات وحلول ذكاء اصطناعي ومنتجات ثنائية اللغة بُنيت لتدوم."
-              : "Platforms, AI systems and bilingual products built to last."}
-          </p>
+    <section
+      ref={rootRef}
+      aria-labelledby="work-featured-title"
+      className="hs-band hs-band--ivory !pt-10 !pb-16 sm:!pt-14 sm:!pb-20"
+    >
+      <div className="container-lava relative z-10 space-y-10 sm:space-y-12">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <VolcanicHeading
+            eyebrow={eyebrow || (isRtl ? "دراسة حالة مميزة" : "Featured case study")}
+            title={title || (isRtl ? "عمل رائد،\nبكل تفاصيله." : "Flagship Work,\nin Depth.")}
+            description={
+              description ||
+              (isRtl
+                ? "منصات إنتاجية وأنظمة ذكاء اصطناعي ومنتجات ثنائية اللغة صُممت لتحقيق نتائج أعمال قابلة للقياس."
+                : "Production platforms, applied AI systems and bilingual products engineered for measurable outcomes.")
+            }
+            titleId="work-featured-title"
+            className="max-w-2xl"
+          />
         </div>
 
-        <ul className="space-y-[var(--space-grid-lg)]">
+        <ul className="space-y-10">
           {projects.map((project, idx) => {
-            const isFlipped = idx % 2 === 1;
+            const href = `/work/${project.slug}`;
             const yearText = project.year
               ? formatNumber(project.year, locale, { useGrouping: false })
               : null;
-            const highlightMetric = project.metrics?.[0];
-            const meta = [yearText, project.clientCountryName, project.industry].filter(Boolean);
-            const cardIndex = formatNumber(idx + 1, locale, { minimumIntegerDigits: 2 });
+            const metaParts = [project.clientName, project.industry, yearText].filter(Boolean);
+            const metrics = project.metrics?.slice(0, 3) ?? [];
+            const technologies = project.technologies ?? [];
+            const cardIndex = formatNumber(idx + 1, locale, {
+              minimumIntegerDigits: 2,
+              useGrouping: false,
+            });
 
             return (
               <li key={project.id}>
-                <article className="group relative">
-                  <Link
-                    href={`/work/${project.slug}`}
-                    data-cursor="view"
-                    className="work-spotlight-card grid grid-cols-1 gap-6 p-3.5 sm:p-5 lg:grid-cols-12 lg:items-center lg:gap-8"
-                  >
-                    <div
-                      className={cn(
-                        "relative overflow-hidden rounded-[calc(var(--radius-xl)-8px)] border border-line bg-pearl-300 lg:col-span-7",
-                        isFlipped ? "lg:order-2" : "lg:order-1",
-                      )}
+                <article className="hs-work-showcase">
+                  {/* Start: Framed Obsidian Showcase Stage */}
+                  <Reveal mode="block" className="hs-work-stage">
+                    <Link
+                      href={href}
+                      data-cursor="view"
+                      aria-label={`${project.title} — ${openLabel}`}
+                      className="hs-work-frame group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
                     >
-                      <div className="relative aspect-[16/10] w-full overflow-hidden">
+                      <div className="hs-work-chrome">
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <span aria-hidden="true" className="hs-work-dots">
+                            <span className="hs-work-dot hs-work-dot--hot" />
+                            <span className="hs-work-dot" />
+                            <span className="hs-work-dot" />
+                          </span>
+                          {metaParts.length > 0 ? (
+                            <span className="truncate font-mono text-[0.72rem] text-white/60">
+                              {metaParts.join(" · ")}
+                            </span>
+                          ) : null}
+                        </div>
+
+                        {project.category ? (
+                          <CodeEmblemTag label={project.category.name} className="shrink-0" />
+                        ) : (
+                          <CodeEmblemTag className="shrink-0" />
+                        )}
+                      </div>
+
+                      <div className="hs-work-media">
                         {project.cover ? (
                           <div data-work-parallax className="h-full w-full will-change-transform">
                             <Image
                               src={project.cover.url}
                               alt={project.cover.alt || project.title}
-                              width={project.cover.width ?? 1600}
-                              height={project.cover.height ?? 1000}
-                              sizes="(max-width: 1024px) 100vw, 56vw"
+                              fill
                               priority={idx === 0}
+                              sizes="(max-width: 1023px) 92vw, 860px"
                               placeholder={project.cover.blurDataUrl ? "blur" : "empty"}
                               blurDataURL={project.cover.blurDataUrl ?? undefined}
-                              className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
+                              className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.035] motion-reduce:group-hover:scale-100"
                             />
                           </div>
                         ) : (
-                          <div className="grid h-full w-full place-items-center">
-                            <span dir="ltr" className="font-mono text-xs text-faint">
-                              {project.slug}
+                          <div className="flex size-full flex-col justify-end gap-1.5 bg-[#140e14] p-8">
+                            {project.clientName ? (
+                              <span className="text-sm text-white/65">{project.clientName}</span>
+                            ) : null}
+                            <span className="font-display text-2xl font-bold text-white">
+                              {project.title}
                             </span>
                           </div>
                         )}
 
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/30 via-transparent to-ink-950/15"
-                        />
-
-                        <div className="pointer-events-none absolute inset-x-3.5 top-3.5 flex flex-wrap items-center justify-between gap-2 sm:inset-x-4 sm:top-4">
-                          <Chip tone="ink" className="shadow-xs">
-                            <span aria-hidden="true" className="size-1.5 rounded-full bg-lava-400" />
-                            <span>{isRtl ? "مشروع مميز" : "Featured"}</span>
-                          </Chip>
-                          {project.category ? (
-                            <Chip className="border-white/40 bg-white/92 text-text shadow-xs backdrop-blur-md">
-                              {project.category.name}
-                            </Chip>
-                          ) : null}
-                        </div>
-
-                        {/* Floating telemetry badge on sm+ only so 390px mobile images stay clean & unobstructed */}
-                        {highlightMetric ? (
-                          <div className="pointer-events-none absolute start-4 bottom-4 hidden sm:block">
-                            <div className="rounded-[var(--radius-md)] border border-white/60 bg-white/94 px-4 py-2.5 shadow-lift backdrop-blur-md">
-                              <p
-                                dir="ltr"
-                                className="font-display text-2xl font-bold text-accent-text tabular-nums"
-                              >
-                                {highlightMetric.value}
-                              </p>
-                              <p className="text-[11px] font-medium text-muted">
-                                {highlightMetric.label}
-                              </p>
-                            </div>
-                          </div>
-                        ) : null}
-                      </div>
-                    </div>
-
-                    <div
-                      className={cn(
-                        "flex flex-col justify-between gap-5 px-2 pb-2 lg:col-span-5 lg:py-4",
-                        isFlipped ? "lg:order-1 lg:ps-5 lg:pe-2" : "lg:order-2 lg:pe-5 lg:ps-2",
-                      )}
-                    >
-                      <div className="space-y-4">
-                        <div className="flex items-center justify-between gap-3">
-                          {meta.length > 0 ? (
-                            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-accent-text sm:text-sm">
-                              {meta.map((item, i) => (
-                                <span
-                                  key={`${item}-${i}`}
-                                  className="inline-flex items-center gap-2"
-                                >
-                                  {i > 0 ? (
-                                    <span aria-hidden="true" className="text-line-strong">
-                                      ·
-                                    </span>
-                                  ) : null}
-                                  <span className="tabular-nums">{item}</span>
-                                </span>
-                              ))}
-                            </p>
-                          ) : null}
-                          <span
-                            dir="ltr"
-                            className="shrink-0 font-mono text-xs font-semibold text-faint tabular-nums"
-                          >
-                            {cardIndex}
+                        {/* Top Featured Badge */}
+                        <div className="pointer-events-none absolute start-3.5 top-3.5 z-10">
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff8a24]/45 bg-[#160e0d]/82 px-3 py-1 text-[0.72rem] font-semibold text-[#ffe8d4] backdrop-blur-md">
+                            <span
+                              aria-hidden="true"
+                              className="size-1.5 rounded-full bg-[#ff8a1f] shadow-[0_0_8px_#ff8a1f]"
+                            />
+                            <span>{featuredBadgeLabel || (isRtl ? "مميز" : "Featured")}</span>
                           </span>
                         </div>
 
-                        <h3 className="text-display-md text-text transition-colors duration-300 group-hover:text-accent-text">
-                          {project.title}
-                        </h3>
-
-                        {project.clientName ? (
-                          <p className="text-sm font-semibold text-faint">{project.clientName}</p>
-                        ) : null}
-
-                        <p className="text-body text-muted">{project.summary}</p>
-
-                        {/* Clean inline metric strip on mobile (< sm) */}
-                        {highlightMetric ? (
-                          <div className="flex items-baseline gap-3 rounded-[var(--radius-md)] border border-line-lava bg-[color-mix(in_oklab,var(--lava-100)_30%,white)] px-3.5 py-2.5 sm:hidden">
-                            <span
-                              dir="ltr"
-                              className="font-display text-xl font-bold text-accent-text tabular-nums"
-                            >
-                              {highlightMetric.value}
-                            </span>
-                            <span className="text-xs font-medium text-muted">
-                              {highlightMetric.label}
-                            </span>
+                        {/* Bottom Glass KPI Ribbon */}
+                        <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl border border-white/14 bg-[#120c10]/84 px-4 py-2.5 backdrop-blur-md">
+                          <div className="min-w-0">
+                            {project.highlightMetric ? (
+                              <div className="flex items-baseline gap-2 truncate">
+                                <span
+                                  dir="ltr"
+                                  className="font-mono text-sm font-bold text-[#ff9638] tabular-nums"
+                                >
+                                  {project.highlightMetric.value}
+                                </span>
+                                <span className="truncate text-xs font-medium text-white/82">
+                                  {project.highlightMetric.label}
+                                </span>
+                              </div>
+                            ) : (
+                              <span className="block truncate text-xs font-semibold text-white/90">
+                                {project.title}
+                              </span>
+                            )}
                           </div>
+
+                          <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] text-white shadow-[0_0_14px_rgba(255,114,20,0.65)] transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-108">
+                            <ArrowRightIcon size={14} strokeWidth={2.2} />
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
+                  </Reveal>
+
+                  {/* End: Dark Obsidian Brief Dossier */}
+                  <Reveal mode="block" delay={90} className="flex">
+                    <div className="hs-work-brief w-full">
+                      <VolcanicFissureArt className="opacity-85" />
+
+                      <div className="relative z-10 flex items-center justify-between gap-3">
+                        <span aria-hidden="true" className="hs-card-index-wrap">
+                          <span dir="ltr" className="hs-card-index !text-[#ff922e]">
+                            {cardIndex}
+                          </span>
+                          <span className="hs-card-rule !bg-[linear-gradient(90deg,rgba(255,138,36,0.75),rgba(255,138,36,0.1))] rtl:!bg-[linear-gradient(270deg,rgba(255,138,36,0.75),rgba(255,138,36,0.1))]" />
+                        </span>
+
+                        <div className="flex flex-wrap items-center gap-2">
+                          {project.clientCountryName ? (
+                            <span className="rounded-full border border-white/14 bg-white/[0.06] px-2.5 py-0.5 text-[0.72rem] font-medium text-[#e9ddd5]">
+                              {project.clientCountryName}
+                            </span>
+                          ) : null}
+                          {project.duration ? (
+                            <span className="rounded-full border border-[#ff8a24]/35 bg-[#3a1d0f]/70 px-3 py-0.5 font-mono text-[0.72rem] font-medium text-[#ffe6d2]">
+                              {project.duration}
+                            </span>
+                          ) : null}
+                        </div>
+                      </div>
+
+                      <div className="relative z-10 space-y-2.5">
+                        {project.industry ? (
+                          <p className="text-xs font-semibold tracking-[0.12em] text-[#ff9b3d] uppercase rtl:tracking-normal rtl:normal-case">
+                            {project.industry}
+                          </p>
+                        ) : null}
+                        <h3 className="font-display text-2xl font-bold leading-snug tracking-tight text-white rtl:tracking-normal sm:text-[1.7rem]">
+                          <Link
+                            href={href}
+                            data-cursor="view"
+                            className="transition-colors hover:text-[#ff9b3d]"
+                          >
+                            {project.title}
+                          </Link>
+                        </h3>
+                        {project.summary ? (
+                          <p className="text-sm leading-relaxed text-[#dfd5ce]/85 sm:text-[0.95rem]">
+                            {project.summary}
+                          </p>
                         ) : null}
                       </div>
 
-                      {project.technologies && project.technologies.length > 0 ? (
-                        <ul className="flex flex-wrap items-center gap-1.5">
-                          {project.technologies.slice(0, 5).map((tech) => (
+                      {metrics.length > 0 ? (
+                        <div
+                          className={
+                            metrics.length === 1
+                              ? "relative z-10 grid grid-cols-1 gap-2.5"
+                              : metrics.length === 2
+                                ? "relative z-10 grid grid-cols-2 gap-2.5"
+                                : "relative z-10 grid grid-cols-2 gap-2.5 sm:grid-cols-3"
+                          }
+                        >
+                          {metrics.map((m, mIdx) => (
+                            <div
+                              key={`${m.value}-${m.label}`}
+                              className={`hs-work-kpi ${metrics.length === 3 && mIdx === 2 ? "col-span-2 sm:col-span-1" : ""}`}
+                            >
+                              <span dir="ltr" className="hs-work-kpi__value tabular-nums">
+                                {m.value}
+                              </span>
+                              <span className="text-[0.75rem] leading-snug text-[#d4c8c0]">
+                                {m.label}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      ) : null}
+
+                      {technologies.length > 0 ? (
+                        <ul
+                          className="relative z-10 flex flex-wrap gap-2"
+                          aria-label={technologiesLabel}
+                        >
+                          {technologies.slice(0, 6).map((tech) => (
                             <li key={tech.slug}>
-                              <Chip className="bg-pearl-100">
-                                <span dir="ltr">{tech.name}</span>
-                              </Chip>
+                              <span
+                                dir="ltr"
+                                className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.06] px-3 py-1 text-xs font-medium text-[#f5ece6] backdrop-blur-sm"
+                              >
+                                {tech.icon ? (
+                                  <Image
+                                    src={tech.icon.url}
+                                    alt=""
+                                    width={13}
+                                    height={13}
+                                    className="size-3.5 object-contain"
+                                  />
+                                ) : (
+                                  <span aria-hidden="true" className="size-1.5 rounded-full bg-[#ff8a1f]" />
+                                )}
+                                <span>{tech.name}</span>
+                              </span>
                             </li>
                           ))}
                         </ul>
                       ) : null}
 
-                      <div className="flex items-center justify-between border-t border-line pt-4">
-                        <span className="inline-flex items-center gap-2 text-[0.95rem] font-semibold text-accent-text">
-                          <span>{openLabel}</span>
-                        </span>
-                        <span
-                          aria-hidden="true"
-                          className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-line-strong bg-surface text-text transition-all duration-300 ease-[var(--ease-out-expo)] group-hover:border-transparent group-hover:bg-[image:var(--gradient-cta)] group-hover:text-white group-hover:shadow-lava"
-                        >
-                          <ArrowUpRight className="rtl-flip size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5" />
-                        </span>
+                      <div className="relative z-10 mt-auto flex flex-wrap items-center gap-3 pt-2">
+                        <VolcanicPillCta href={href} label={openLabel} variant="lava" />
                       </div>
                     </div>
-                  </Link>
+                  </Reveal>
                 </article>
               </li>
             );

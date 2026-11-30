@@ -1,5 +1,4 @@
-import { Reveal } from "@/experience/fx/Reveal";
-import { Kicker, PillLink } from "../process/kit";
+import { VolcanicFissureArt, VolcanicHeading, VolcanicPillCta } from "../home/HomePrimitives";
 import type { WorkSectionCopy } from "./types";
 
 export interface WorkCtaBandProps {
@@ -9,19 +8,26 @@ export interface WorkCtaBandProps {
 
 export function WorkCtaBand({ cta, fallbackCtaLabel }: WorkCtaBandProps) {
   return (
-    <section className="py-16 sm:py-24">
+    <section className="hs-band hs-band--ivory">
       <div className="container-lava">
-        <div className="page-wash flex flex-col items-start justify-between gap-8 rounded-[var(--radius-xl)] border border-line bg-surface px-6 py-12 shadow-card sm:px-12 sm:py-16 lg:flex-row lg:items-end">
-          <div className="max-w-3xl space-y-4">
-            {cta.eyebrow ? <Kicker>{cta.eyebrow}</Kicker> : null}
-            <Reveal as="h2" mode="words" className="text-display-md text-text">
-              {cta.title || fallbackCtaLabel}
-            </Reveal>
-            {cta.description ? <p className="text-lead max-w-2xl">{cta.description}</p> : null}
+        <div className="hs-cta-banner relative flex flex-col items-start justify-between gap-8 px-6 py-12 sm:px-12 sm:py-16 lg:flex-row lg:items-center">
+          <VolcanicFissureArt className="opacity-75" />
+          <div className="relative z-10 max-w-2xl">
+            <VolcanicHeading
+              eyebrow={cta.eyebrow}
+              title={cta.title || fallbackCtaLabel}
+              description={cta.description}
+              surface="dark"
+            />
           </div>
-          <PillLink href="/quote" size="lg">
-            {cta.ctaLabel || fallbackCtaLabel}
-          </PillLink>
+          <div className="relative z-10 shrink-0">
+            <VolcanicPillCta
+              href="/quote"
+              label={cta.ctaLabel || fallbackCtaLabel}
+              variant="lava"
+              rings
+            />
+          </div>
         </div>
       </div>
     </section>

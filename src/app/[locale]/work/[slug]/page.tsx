@@ -23,6 +23,7 @@ import {
 } from "@/lib/jsonld";
 import { buildMetadata, localizedPath } from "@/lib/seo";
 import { getAllSlugs, getPageSections, getProjectBySlug } from "@/server/queries";
+import "@/components/sections/home/home-sections.css";
 import "@/components/sections/work/work.css";
 
 type CaseStudyParams = {
@@ -127,7 +128,6 @@ export default async function CaseStudyPage({ params }: CaseStudyParams) {
     { name: project.title, url: pageUrl },
   ]);
 
-  // Dynamic section index numbers based on rendered chapters
   let nextIdx = chapters.length + 1;
   const formatIdx = (n: number) => String(n).padStart(2, "0");
 
@@ -136,7 +136,7 @@ export default async function CaseStudyPage({ params }: CaseStudyParams) {
   const testimonialIdx = project.testimonial ? formatIdx(nextIdx++) : undefined;
 
   return (
-    <main id="main-content" className="relative bg-bg text-text">
+    <main id="main-content" className="relative bg-[#fbf9f7] text-text">
       <JsonLd data={creativeWorkLd} />
       <JsonLd data={breadcrumbLd} />
 
@@ -151,6 +151,9 @@ export default async function CaseStudyPage({ params }: CaseStudyParams) {
           breadcrumbsAria: tA11y("breadcrumbs"),
           playVideo: tA11y("playVideo"),
           pauseVideo: tA11y("pauseVideo"),
+          draftPreview: tCase("draftPreview"),
+          visitSite: tCase("visitSite"),
+          openInNewTab: tA11y("openInNewTab"),
         }}
       />
 
@@ -169,23 +172,35 @@ export default async function CaseStudyPage({ params }: CaseStudyParams) {
           visitSite: tCase("visitSite"),
           appStore: tCase("appStore"),
           playStore: tCase("playStore"),
+          liveLinks: tCase("liveLinks"),
           openInNewTab: tA11y("openInNewTab"),
         }}
       />
 
-      <CaseStudyMetricsBand locale={locale} metrics={project.metrics} />
+      <CaseStudyMetricsBand
+        locale={locale}
+        metrics={project.metrics}
+        eyebrowLabel={tCase("measuredOutcomes")}
+      />
 
       <CaseStudyNarrative
         locale={locale}
         chapters={chapters}
         secondaryChapters={secondaryChapters}
         ctaLabel={ctaContent.ctaLabel || tCommon("discussProject")}
+        labels={{
+          indexTitle: tCase("indexTitle"),
+          chapterLabelTemplate: tCase.raw("chapterLabel") as string,
+          sidebarCtaTitle: tCase("sidebarCtaTitle"),
+          sidebarCtaBody: tCase("sidebarCtaBody"),
+        }}
       />
 
       <CaseStudyFeatures
         locale={locale}
         features={project.features}
-        headingTitle={tCase("features")}
+        headingTitle={tCase("featuresHeading")}
+        eyebrowLabel={tCase("capabilitiesEyebrow")}
         sectionIndex={featuresIdx}
       />
 
@@ -193,7 +208,9 @@ export default async function CaseStudyPage({ params }: CaseStudyParams) {
         locale={locale}
         projectTitle={project.title}
         gallery={project.gallery}
-        headingTitle={tCase("gallery")}
+        headingTitle={tCase("galleryHeading")}
+        eyebrowLabel={tCase("galleryEyebrow")}
+        hintLabel={tCase("galleryHint")}
         sectionIndex={galleryIdx}
         labels={{
           close: tCommon("close"),
@@ -207,6 +224,7 @@ export default async function CaseStudyPage({ params }: CaseStudyParams) {
         locale={locale}
         testimonial={project.testimonial}
         headingTitle={tCase("testimonial")}
+        eyebrowLabel={tCase("testimonialEyebrow")}
         sectionIndex={testimonialIdx}
         openInNewTabLabel={tA11y("openInNewTab")}
       />
@@ -217,13 +235,14 @@ export default async function CaseStudyPage({ params }: CaseStudyParams) {
         prev={project.prev}
         next={project.next}
         labels={{
+          relatedEyebrow: tCase("relatedEyebrow"),
           relatedTitle: tCase("related"),
           previousLabel: tCase("previous"),
           nextLabel: tCase("next"),
           openCaseStudy: tWork("openCaseStudy"),
+          sequenceNavAria: tCase("sequenceNav"),
         }}
       />
-
     </main>
   );
 }

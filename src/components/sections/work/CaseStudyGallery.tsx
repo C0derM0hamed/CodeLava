@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight, Maximize2 } from "lucide-react";
 import { cn } from "@/components/ui/cn";
 import type { AppLocale } from "@/i18n/routing";
 import { formatNumber } from "@/lib/i18n-content";
-import { Chip, Kicker } from "../process/kit";
+import { CodeEmblemTag, VolcanicHeading, VolcanicWaveEdge } from "../home/HomePrimitives";
 import type { CaseStudyGalleryItem } from "./types";
 
 export interface CaseStudyGalleryProps {
@@ -15,6 +15,8 @@ export interface CaseStudyGalleryProps {
   projectTitle: string;
   gallery: CaseStudyGalleryItem[];
   headingTitle: string;
+  eyebrowLabel?: string;
+  hintLabel?: string;
   sectionIndex?: string;
   labels: {
     close: string;
@@ -27,7 +29,7 @@ export interface CaseStudyGalleryProps {
 /**
  * Keeps widescreen UI screenshots & mockups uncropped on their horizontal edges.
  * - 1 item: full-width 16:9
- * - 2 items: balanced 6/6 split at 16:10 (never squashes widescreen interfaces into a square)
+ * - 2 items: balanced 6/6 split at 16:10
  * - 3+ odd items: lead hero 12-col 16:9 followed by balanced 6/6 16:10 pairs
  * - 4+ even items: balanced 6/6 16:10 pairs
  */
@@ -44,6 +46,8 @@ export function CaseStudyGallery({
   projectTitle,
   gallery,
   headingTitle,
+  eyebrowLabel,
+  hintLabel,
   labels,
 }: CaseStudyGalleryProps) {
   const isRtl = locale === "ar";
@@ -97,87 +101,104 @@ export function CaseStudyGallery({
   return (
     <section
       id="gallery"
-      className="scroll-mt-[calc(var(--header-h)+2.5rem)] py-10 sm:py-14"
+      aria-labelledby="case-gallery-title"
+      className="hs-volcanic-band scroll-mt-[calc(var(--header-h)+2.5rem)]"
     >
-      <div className="container-lava space-y-8 sm:space-y-10">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="flex flex-col items-start gap-3">
-            <Kicker>{isRtl ? "لقطات ونماذج" : "Visuals & mockups"}</Kicker>
-            <h2 className="text-display-md text-text">{headingTitle}</h2>
+      <VolcanicWaveEdge position="top" outerBg="#fbf9f7" innerBg="#130e14" />
+
+      <div className="hs-volcanic-band__body">
+        <div aria-hidden="true" className="hs-volcanic-band__grid" />
+
+        <div className="container-lava relative z-10 space-y-10 sm:space-y-12">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <VolcanicHeading
+              eyebrow={eyebrowLabel || (isRtl ? "لقطات ونماذج" : "Visuals & mockups")}
+              title={headingTitle}
+              titleId="case-gallery-title"
+              surface="dark"
+            />
+            <p className="text-xs font-medium text-[#d4c8c0]/75 sm:pb-1">
+              {hintLabel || (isRtl ? "اضغط على أي لقطة للتكبير" : "Select any visual to inspect")}
+            </p>
           </div>
-          <p className="text-xs font-medium text-faint">
-            {isRtl ? "اضغط على أي لقطة للتكبير" : "Select any visual to inspect"}
-          </p>
-        </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
-          {gallery.map((item, idx) => {
-            const { colClass, aspectClass } = getGridItemLayout(idx, count);
-            const roleText = roleLabels[item.role]?.[locale] ?? item.role;
-            const altText = item.media.alt || item.caption || `${projectTitle} — ${idx + 1}`;
-            const numLabel = formatNumber(idx + 1, locale, { minimumIntegerDigits: 2 });
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-12 lg:gap-7">
+            {gallery.map((item, idx) => {
+              const { colClass, aspectClass } = getGridItemLayout(idx, count);
+              const roleText = roleLabels[item.role]?.[locale] ?? item.role;
+              const altText = item.media.alt || item.caption || `${projectTitle} — ${idx + 1}`;
+              const numLabel = formatNumber(idx + 1, locale, {
+                minimumIntegerDigits: 2,
+                useGrouping: false,
+              });
 
-            return (
-              <figure key={`${item.media.id}-${idx}`} className={cn("space-y-3", colClass)}>
-                <button
-                  type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  data-cursor="view"
-                  aria-label={`${altText} — ${numLabel}`}
-                  className="group relative block w-full overflow-hidden rounded-[var(--radius-lg)] border border-line bg-surface p-2 text-start shadow-card transition-[box-shadow,transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-line-lava hover:shadow-lift"
-                >
-                  <div
-                    className={cn(
-                      "relative w-full overflow-hidden rounded-[calc(var(--radius-lg)-8px)] border border-line bg-pearl-200",
-                      aspectClass,
-                    )}
+              return (
+                <figure key={`${item.media.id}-${idx}`} className={cn("space-y-3", colClass)}>
+                  <button
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    data-cursor="view"
+                    aria-label={`${altText} — ${numLabel}`}
+                    className="wk-gallery-tile group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
                   >
-                    <Image
-                      src={item.media.url}
-                      alt={altText}
-                      width={item.media.width ?? 1600}
-                      height={item.media.height ?? 1000}
-                      sizes={
-                        colClass.includes("col-span-12")
-                          ? "(max-width: 768px) 100vw, 1360px"
-                          : "(max-width: 768px) 100vw, 48vw"
-                      }
-                      placeholder={item.media.blurDataUrl ? "blur" : "empty"}
-                      blurDataURL={item.media.blurDataUrl ?? undefined}
-                      className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
-                    />
-                  </div>
-
-                  <div className="pointer-events-none absolute inset-x-4 top-4 flex items-center justify-between gap-2">
-                    <Chip className="border-white/50 bg-white/92 text-text shadow-xs backdrop-blur-md">
-                      {roleText}
-                    </Chip>
-                    <span
-                      dir="ltr"
-                      className="rounded-pill border border-white/50 bg-white/92 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-muted tabular-nums shadow-xs backdrop-blur-md"
+                    <div
+                      className={cn(
+                        "relative w-full overflow-hidden rounded-[17px] bg-[#0e0a0e]",
+                        aspectClass,
+                      )}
                     >
-                      {numLabel}
+                      <Image
+                        src={item.media.url}
+                        alt={altText}
+                        width={item.media.width ?? 1600}
+                        height={item.media.height ?? 1000}
+                        sizes={
+                          colClass.includes("col-span-12")
+                            ? "(max-width: 768px) 100vw, 1360px"
+                            : "(max-width: 768px) 100vw, 48vw"
+                        }
+                        placeholder={item.media.blurDataUrl ? "blur" : "empty"}
+                        blurDataURL={item.media.blurDataUrl ?? undefined}
+                        className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.035] motion-reduce:group-hover:scale-100"
+                      />
+
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#100a0e]/55 via-transparent to-[#100a0e]/25"
+                      />
+                    </div>
+
+                    <div className="pointer-events-none absolute inset-x-5 top-5 flex items-center justify-between gap-2">
+                      <CodeEmblemTag label={roleText} />
+                      <span
+                        dir="ltr"
+                        className="rounded-full border border-white/15 bg-black/55 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#ff9b3d] tabular-nums backdrop-blur-md"
+                      >
+                        {numLabel}
+                      </span>
+                    </div>
+
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute end-5 bottom-5 grid size-10 place-items-center rounded-full border border-[#ff8a24]/55 bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] text-white opacity-0 shadow-[0_0_18px_rgba(255,114,20,0.65)] transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+                    >
+                      <Maximize2 className="size-4" />
                     </span>
-                  </div>
+                  </button>
 
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute end-4 bottom-4 grid size-9 place-items-center rounded-full border border-white/60 bg-ink-900/80 text-white opacity-0 shadow-card backdrop-blur-md transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
-                  >
-                    <Maximize2 className="size-4" />
-                  </span>
-                </button>
-
-                {item.caption ? (
-                  <figcaption className="px-1 text-xs font-medium leading-relaxed text-muted">
-                    {item.caption}
-                  </figcaption>
-                ) : null}
-              </figure>
-            );
-          })}
+                  {item.caption ? (
+                    <figcaption className="px-1 text-xs font-medium leading-relaxed text-[#dfd5ce]/78">
+                      {item.caption}
+                    </figcaption>
+                  ) : null}
+                </figure>
+              );
+            })}
+          </div>
         </div>
       </div>
+
+      <VolcanicWaveEdge position="bottom" emblem outerBg="#fbf9f7" innerBg="#120d13" />
 
       {/* Accessible Lightbox Dialog */}
       <Dialog
@@ -186,7 +207,7 @@ export function CaseStudyGallery({
         title={activeItem?.caption || projectTitle}
         description={
           activeIndex !== null
-            ? `${formatNumber(activeIndex + 1, locale, { minimumIntegerDigits: 2 })} / ${formatNumber(count, locale, { minimumIntegerDigits: 2 })}`
+            ? `${formatNumber(activeIndex + 1, locale, { minimumIntegerDigits: 2, useGrouping: false })} / ${formatNumber(count, locale, { minimumIntegerDigits: 2, useGrouping: false })}`
             : undefined
         }
         closeLabel={labels.close}
@@ -197,7 +218,10 @@ export function CaseStudyGallery({
               <div className="flex flex-wrap items-center gap-2">
                 {gallery.map((thumb, idx) => {
                   const selected = idx === activeIndex;
-                  const slideNo = formatNumber(idx + 1, locale, { minimumIntegerDigits: 2 });
+                  const slideNo = formatNumber(idx + 1, locale, {
+                    minimumIntegerDigits: 2,
+                    useGrouping: false,
+                  });
                   return (
                     <button
                       key={`thumb-${thumb.media.id}-${idx}`}
@@ -207,9 +231,9 @@ export function CaseStudyGallery({
                       aria-label={labels.goToSlidePrefix.replace("{number}", slideNo)}
                       data-cursor="pointer"
                       className={cn(
-                        "relative h-10 w-16 overflow-hidden rounded-[var(--radius-sm)] border transition-all",
+                        "relative h-10 w-16 overflow-hidden rounded-lg border transition-all",
                         selected
-                          ? "border-accent ring-1 ring-accent"
+                          ? "border-[#ff7a18] ring-2 ring-[#ff7a18]/50"
                           : "border-line opacity-60 hover:opacity-100",
                       )}
                     >
@@ -232,7 +256,7 @@ export function CaseStudyGallery({
                   onClick={goPrev}
                   aria-label={labels.previousSlide}
                   data-cursor="pointer"
-                  className="inline-flex size-10 items-center justify-center rounded-full border border-line-strong bg-surface text-text transition-colors hover:border-line-lava-strong hover:text-accent-text"
+                  className="inline-flex size-10 items-center justify-center rounded-full border border-line-strong bg-surface text-text transition-colors hover:border-[#ff7a18] hover:text-[#e45500]"
                 >
                   <ArrowLeft aria-hidden="true" className="rtl-flip size-4" />
                 </button>
@@ -241,7 +265,7 @@ export function CaseStudyGallery({
                   onClick={goNext}
                   aria-label={labels.nextSlide}
                   data-cursor="pointer"
-                  className="inline-flex size-10 items-center justify-center rounded-full border border-line-strong bg-surface text-text transition-colors hover:border-line-lava-strong hover:text-accent-text"
+                  className="inline-flex size-10 items-center justify-center rounded-full border border-line-strong bg-surface text-text transition-colors hover:border-[#ff7a18] hover:text-[#e45500]"
                 >
                   <ArrowRight aria-hidden="true" className="rtl-flip size-4" />
                 </button>
@@ -251,7 +275,7 @@ export function CaseStudyGallery({
         }
       >
         {activeItem ? (
-          <div className="relative overflow-hidden rounded-[var(--radius-md)] border border-line bg-pearl-300">
+          <div className="relative overflow-hidden rounded-2xl border border-line bg-[#130e14]">
             <Image
               src={activeItem.media.url}
               alt={activeItem.media.alt || activeItem.caption || projectTitle}

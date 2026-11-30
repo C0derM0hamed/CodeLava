@@ -1,14 +1,15 @@
 import Image from "next/image";
-import { Quote } from "lucide-react";
-import { Chip, Kicker, TextLink } from "../process/kit";
+import { ArrowUpRight, Quote } from "lucide-react";
 import type { AppLocale } from "@/i18n/routing";
 import { formatNumber } from "@/lib/i18n-content";
+import { VolcanicFissureArt, VolcanicHeading } from "../home/HomePrimitives";
 import type { CaseStudyTestimonialData } from "./types";
 
 export interface CaseStudyTestimonialProps {
   locale: AppLocale;
   testimonial: CaseStudyTestimonialData;
   headingTitle: string;
+  eyebrowLabel?: string;
   sectionIndex?: string;
   openInNewTabLabel: string;
 }
@@ -17,6 +18,7 @@ export function CaseStudyTestimonial({
   locale,
   testimonial,
   headingTitle,
+  eyebrowLabel,
   openInNewTabLabel,
 }: CaseStudyTestimonialProps) {
   if (!testimonial) return null;
@@ -45,6 +47,7 @@ export function CaseStudyTestimonial({
         direct: "Direct client",
         other: "Other source",
       };
+
   const sourceName = sourceLabels[testimonial.source] ?? testimonial.source;
   const ratingText =
     typeof testimonial.rating === "number"
@@ -54,62 +57,68 @@ export function CaseStudyTestimonial({
   return (
     <section
       id="testimonial"
-      className="scroll-mt-[calc(var(--header-h)+2.5rem)] py-10 sm:py-14"
+      aria-labelledby="case-testimonial-title"
+      className="hs-band hs-band--ivory scroll-mt-[calc(var(--header-h)+2.5rem)]"
     >
-      <div className="container-lava space-y-8 sm:space-y-10">
-        <div className="flex flex-col items-start gap-3">
-          <Kicker>{isRtl ? "رأي العميل" : "Client voice"}</Kicker>
-          <h2 className="text-display-md text-text">{headingTitle}</h2>
-        </div>
+      <div className="container-lava relative z-10 space-y-10 sm:space-y-12">
+        <VolcanicHeading
+          eyebrow={eyebrowLabel || (isRtl ? "رأي العميل" : "Client voice")}
+          title={headingTitle}
+          titleId="case-testimonial-title"
+        />
 
-        <div className="page-wash relative overflow-hidden rounded-[var(--radius-xl)] border border-line-lava bg-surface p-6 shadow-card sm:p-10 lg:p-12">
-          <div aria-hidden="true" className="work-heat-seam absolute inset-x-0 top-0" />
+        <div className="hs-reviews-spotlight p-7 sm:p-10 lg:p-12">
+          <VolcanicFissureArt className="opacity-75" />
 
-          <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-            <blockquote className="space-y-5 lg:col-span-8">
+          <div className="relative z-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+            <blockquote className="space-y-6 lg:col-span-8">
               <span
                 aria-hidden="true"
-                className="inline-grid size-11 place-items-center rounded-[12px] border border-line-lava bg-[color-mix(in_oklab,var(--lava-500)_9%,white)] text-accent-text"
+                className="inline-grid size-12 place-items-center rounded-2xl border border-[#ff8a24]/40 bg-gradient-to-br from-[#3a1d0f] to-[#1e100a] text-[#ff9638] shadow-[0_0_20px_-4px_rgba(255,118,22,0.55)]"
               >
                 <Quote className="rtl-flip size-5" />
               </span>
+
               <p
                 lang={testimonial.quoteLocale}
                 dir="auto"
-                className="text-display-sm leading-relaxed text-text"
+                className="font-display text-xl font-semibold leading-relaxed text-white sm:text-2xl lg:text-[1.65rem] lg:leading-[1.5]"
               >
                 {testimonial.quote}
               </p>
             </blockquote>
 
-            <div className="flex flex-col justify-between gap-5 border-t border-line pt-6 lg:col-span-4 lg:border-s lg:border-t-0 lg:ps-8 lg:pt-0">
+            <div className="flex flex-col justify-between gap-6 border-t border-white/12 pt-6 lg:col-span-4 lg:border-s lg:border-t-0 lg:ps-8 lg:pt-0">
               <div className="flex items-center gap-3.5">
                 {testimonial.avatar ? (
                   <Image
                     src={testimonial.avatar.url}
                     alt={testimonial.authorName}
-                    width={52}
-                    height={52}
-                    sizes="52px"
-                    className="size-13 shrink-0 rounded-full border border-line object-cover"
+                    width={56}
+                    height={56}
+                    sizes="56px"
+                    className="size-14 shrink-0 rounded-full border-2 border-[#ff8a24]/50 object-cover"
                   />
                 ) : (
                   <div
                     aria-hidden="true"
-                    className="grid size-13 shrink-0 place-items-center rounded-full border border-line-lava bg-[color-mix(in_oklab,var(--lava-500)_10%,white)] font-display text-base font-bold text-accent-text"
+                    className="grid size-14 shrink-0 place-items-center rounded-full border border-[#ff8a24]/45 bg-gradient-to-br from-[#3a1d0f] to-[#1b0e0a] font-display text-lg font-bold text-[#ff9b3d]"
                   >
                     {testimonial.authorName.slice(0, 1).toUpperCase()}
                   </div>
                 )}
+
                 <div className="min-w-0 space-y-0.5">
-                  <p className="truncate font-display text-base font-bold text-text">
+                  <p className="truncate font-display text-base font-bold text-white">
                     {testimonial.authorName}
                   </p>
                   {testimonial.authorRole ? (
-                    <p className="text-xs font-medium text-muted">{testimonial.authorRole}</p>
+                    <p className="text-xs font-medium text-[#e2d7cf]/82">
+                      {testimonial.authorRole}
+                    </p>
                   ) : null}
                   {testimonial.company || testimonial.countryName ? (
-                    <p className="text-xs text-faint">
+                    <p className="text-xs text-[#d4c8c0]/65">
                       {[testimonial.company, testimonial.countryName].filter(Boolean).join(" · ")}
                     </p>
                   ) : null}
@@ -118,20 +127,28 @@ export function CaseStudyTestimonial({
 
               <div className="flex flex-wrap items-center gap-3">
                 {ratingText ? (
-                  <Chip tone="accent">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff8a24]/45 bg-[#3a1d0f]/75 px-3.5 py-1 text-xs font-bold text-[#ffbe6b]">
                     <span dir="ltr" className="tabular-nums">
                       ★ {ratingText}
                     </span>
-                  </Chip>
+                  </span>
                 ) : null}
+
                 {testimonial.sourceUrl ? (
-                  <TextLink
+                  <a
                     href={testimonial.sourceUrl}
-                    icon="up-right"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor="pointer"
                     aria-label={`${sourceName} (${openInNewTabLabel})`}
+                    className="group inline-flex items-center gap-1.5 rounded-full border border-white/16 bg-white/[0.06] px-3.5 py-1 text-xs font-semibold text-white/90 transition-colors hover:border-[#ff8a24]/60 hover:bg-[#ff8a24]/15 hover:text-white"
                   >
-                    {sourceName}
-                  </TextLink>
+                    <span>{sourceName}</span>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="rtl-flip size-3.5 text-[#ff9638] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5"
+                    />
+                  </a>
                 ) : null}
               </div>
             </div>

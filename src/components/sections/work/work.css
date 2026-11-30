@@ -1,121 +1,199 @@
 /*
- * Work index & Case Study detail styles — Daylight Magma v2.
- * Scoped exclusively to web/src/components/sections/work/** and work pages.
- * Token-only colors from globals.css; logical properties for full EN/AR RTL parity;
- * strict prefers-reduced-motion compliance.
+ * Work Index & Case Study Detail — Volcanic Lava Editorial System
+ * Cohesive with HomePrimitives & home-sections.css (#ff8a1f -> #f26a00 lava gradients,
+ * warm ivory/pearl surfaces alternating with deep obsidian volcanic bands, glassy cards,
+ * numbered items, glowing circular arrow discs, and wavy </> section transitions).
+ * Logical CSS properties throughout for 100% EN/AR RTL parity; prefers-reduced-motion safe.
  */
 
-/* ------------------------------------------------------------------ hero atmosphere */
+/* ================================================================ DARK VOLCANIC HEROES */
 
-.work-hero-stage {
+.wk-hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  background-color: #100c11;
   background-image:
-    radial-gradient(64% 60% at 88% 0%, color-mix(in oklab, var(--lava-300) 26%, transparent) 0%, transparent 62%),
-    radial-gradient(56% 52% at 6% 18%, color-mix(in oklab, var(--mist) 85%, transparent) 0%, transparent 68%),
-    var(--gradient-page-wash);
+    radial-gradient(54% 62% at 86% 18%, rgba(255, 118, 22, 0.22) 0%, transparent 66%),
+    radial-gradient(48% 58% at 12% 88%, rgba(242, 82, 0, 0.16) 0%, transparent 68%),
+    linear-gradient(180deg, #130e15 0%, #0f0b11 58%, #100c11 100%);
+  color: #ffffff;
 }
 
-[dir="rtl"] .work-hero-stage {
+[dir="rtl"] .wk-hero {
   background-image:
-    radial-gradient(64% 60% at 12% 0%, color-mix(in oklab, var(--lava-300) 26%, transparent) 0%, transparent 62%),
-    radial-gradient(56% 52% at 94% 18%, color-mix(in oklab, var(--mist) 85%, transparent) 0%, transparent 68%),
-    var(--gradient-page-wash);
+    radial-gradient(54% 62% at 14% 18%, rgba(255, 118, 22, 0.22) 0%, transparent 66%),
+    radial-gradient(48% 58% at 88% 88%, rgba(242, 82, 0, 0.16) 0%, transparent 68%),
+    linear-gradient(180deg, #130e15 0%, #0f0b11 58%, #100c11 100%);
 }
 
-.work-hero-grid {
-  pointer-events: none;
+.wk-hero__grid {
   position: absolute;
   inset: 0;
-  z-index: -1;
-  opacity: 0.42;
+  z-index: 0;
+  pointer-events: none;
   background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--ink-900) 5.5%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--ink-900) 5.5%, transparent) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(78% 72% at 50% 24%, black 28%, transparent 86%);
-  mask-image: radial-gradient(78% 72% at 50% 24%, black 28%, transparent 86%);
+    linear-gradient(to right, rgba(255, 255, 255, 0.036) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.036) 1px, transparent 1px);
+  background-size: 60px 60px;
+  -webkit-mask-image: radial-gradient(ellipse 84% 78% at 50% 35%, black 18%, transparent 84%);
+  mask-image: radial-gradient(ellipse 84% 78% at 50% 35%, black 18%, transparent 84%);
 }
 
-.work-heat-seam {
-  height: 1px;
-  width: 100%;
-  background: var(--gradient-heat-seam);
-  opacity: 0.72;
+.wk-hero__photo {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: min(68%, 60rem);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.32;
+  -webkit-mask-image: linear-gradient(to left, black 12%, transparent 86%);
+  mask-image: linear-gradient(to left, black 12%, transparent 86%);
 }
 
-/* Precision frosted-glass eyebrow pill (consistent with Daylight Magma identity) */
-.work-eyebrow-pill {
+[dir="rtl"] .wk-hero__photo {
+  -webkit-mask-image: linear-gradient(to right, black 12%, transparent 86%);
+  mask-image: linear-gradient(to right, black 12%, transparent 86%);
+}
+
+.wk-hero__bracket {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding-block: 0.42rem;
-  padding-inline: 0.85rem 1.05rem;
-  border-radius: var(--radius-pill);
-  background: var(--surface-glass);
-  backdrop-filter: blur(14px) saturate(145%);
-  -webkit-backdrop-filter: blur(14px) saturate(145%);
-  border: 1px solid color-mix(in oklab, var(--ink-900) 10%, transparent);
-  box-shadow:
-    inset 0 1px 0 var(--pearl-50),
-    var(--shadow-xs);
+  padding-inline-start: clamp(1.35rem, 1rem + 1.8vw, 2.75rem);
 }
 
-.work-eyebrow-pill__glyph {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--accent-text);
-  line-height: 1;
+.wk-hero__bracket-svg {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.15rem;
+  inline-size: clamp(1.15rem, 0.9rem + 1.4vw, 2.35rem);
+  block-size: min(88%, 16rem);
+  pointer-events: none;
+  user-select: none;
+  filter:
+    drop-shadow(0 0 8px rgba(255, 138, 31, 0.85))
+    drop-shadow(0 0 18px rgba(242, 106, 0, 0.45));
 }
 
-.work-eyebrow-pill__text {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: var(--text);
+[dir="rtl"] .wk-hero__bracket-svg {
+  transform: scaleX(-1);
 }
 
-:is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .work-eyebrow-pill__text {
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  letter-spacing: 0;
-  text-transform: none;
+.wk-hero__title {
+  font-family: var(--font-hero-display);
+  font-size: clamp(2.35rem, 1.55rem + 2.75vw, 4.35rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.028em;
+  margin: 0;
+  color: #ffffff;
+  text-wrap: balance;
 }
 
-/* Hero display headline — preserves Arabic harakat headroom & crisp word rise */
-.work-display-line {
-  display: block;
+.wk-hero__title--case {
+  font-size: clamp(2.1rem, 1.4rem + 2.3vw, 3.75rem);
+  line-height: 1.08;
 }
 
-.work-display-line--accent {
-  background-image: var(--gradient-lava-wordmark-deep);
+.wk-hero__title-accent {
+  display: inline-block;
+  font-style: italic;
+  padding-inline-end: 0.14em;
+  margin-inline-end: -0.14em;
+  background-image: linear-gradient(96deg, #ff9d3b 0%, #ff7a18 52%, #f25800 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  padding-block-end: 0.08em;
+  filter: drop-shadow(0 0 24px rgba(255, 130, 28, 0.3));
 }
 
-:is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .work-display-line--accent {
-  padding-block: 0.12em 0.18em;
-  margin-block: -0.12em -0.06em;
+:is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .wk-hero__title {
+  font-size: clamp(2rem, 1.3rem + 2vw, 3.45rem);
+  line-height: 1.28;
+  letter-spacing: 0;
 }
 
+:is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .wk-hero__title--case {
+  font-size: clamp(1.85rem, 1.2rem + 1.8vw, 3.1rem);
+  line-height: 1.32;
+}
+
+:is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .wk-hero__title-accent {
+  font-style: normal;
+  padding-inline-end: 0;
+  margin-inline-end: 0;
+  padding-block: 0.14em;
+  margin-block: -0.14em;
+}
+
+/* Dark Obsidian Hero Dossier Card */
+.wk-hero-dossier {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 134, 38, 0.36);
+  background:
+    radial-gradient(66% 48% at 88% 0%, rgba(255, 126, 26, 0.22) 0%, transparent 72%),
+    linear-gradient(155deg, rgba(36, 21, 15, 0.92) 0%, rgba(20, 14, 17, 0.95) 58%, rgba(13, 9, 12, 0.98) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 214, 162, 0.22),
+    0 28px 64px -26px rgba(0, 0, 0, 0.72),
+    0 0 32px -12px rgba(255, 114, 20, 0.32);
+}
+
+[dir="rtl"] .wk-hero-dossier {
+  background:
+    radial-gradient(66% 48% at 12% 0%, rgba(255, 126, 26, 0.22) 0%, transparent 72%),
+    linear-gradient(205deg, rgba(36, 21, 15, 0.92) 0%, rgba(20, 14, 17, 0.95) 58%, rgba(13, 9, 12, 0.98) 100%);
+}
+
+.wk-hero-dossier::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 12%;
+  block-size: 1.5px;
+  background: var(--gradient-heat-seam);
+  opacity: 0.88;
+  pointer-events: none;
+}
+
+.wk-hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.9rem 0.95rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.wk-hero-stat__val {
+  font-family: var(--font-hero-display);
+  font-size: clamp(1.45rem, 1.15rem + 0.7vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.05;
+  background-image: linear-gradient(96deg, #ffb35c 0%, #ff821a 56%, #f55900 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Entrance choreography */
 @media (prefers-reduced-motion: no-preference) {
-  .work-hero-enter {
-    animation: work-rise 680ms var(--ease-out-expo) both;
-    animation-delay: var(--work-delay, 0ms);
+  .wk-enter {
+    animation: wk-rise 680ms var(--ease-out-expo) both;
+    animation-delay: var(--wk-delay, 0ms);
   }
 }
 
-@keyframes work-rise {
+@keyframes wk-rise {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, 16px, 0);
   }
   to {
     opacity: 1;
@@ -123,75 +201,32 @@
   }
 }
 
-/* Tactile CTA button with magma sheen & sliding arrow well */
-.work-cta-btn {
+/* ================================================================ FILTER CONSOLE */
+
+.wk-filter-console {
   position: relative;
-  isolation: isolate;
   overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.85rem;
-  min-block-size: 3.15rem;
-  padding-block: 0.35rem;
-  padding-inline: 1.4rem 0.45rem;
-  border-radius: var(--radius-pill);
-  background-image: var(--gradient-cta);
-  color: var(--on-accent);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  white-space: nowrap;
+  border-radius: 24px;
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(253, 249, 246, 0.94) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   box-shadow:
-    inset 0 1px 0 color-mix(in oklab, var(--lava-100) 45%, transparent),
-    var(--shadow-lava);
-  transition:
-    transform 300ms var(--ease-out-expo),
-    box-shadow 300ms var(--ease-out-expo);
+    0 18px 44px -20px rgba(32, 20, 18, 0.12),
+    0 2px 6px rgba(32, 20, 18, 0.035);
 }
 
-.work-cta-btn:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    inset 0 1px 0 color-mix(in oklab, var(--lava-100) 62%, transparent),
-    var(--shadow-lava-hover);
+.wk-filter-console::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 10%;
+  block-size: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 138, 31, 0.55) 35%, rgba(242, 85, 0, 0.55) 65%, transparent);
+  pointer-events: none;
 }
 
-.work-cta-btn:active {
-  transform: translateY(0);
-}
-
-.work-cta-btn__well {
-  display: grid;
-  place-items: center;
-  inline-size: 2.15rem;
-  block-size: 2.15rem;
-  border-radius: var(--radius-pill);
-  background: color-mix(in oklab, var(--obsidian-950) 22%, transparent);
-  border: 1px solid color-mix(in oklab, var(--pearl-50) 20%, transparent);
-  transition: transform 300ms var(--ease-out-expo), background-color 260ms ease;
-}
-
-.work-cta-btn:hover .work-cta-btn__well {
-  background: color-mix(in oklab, var(--obsidian-950) 10%, var(--pearl-50) 16%);
-  transform: translateX(2px);
-}
-
-[dir="rtl"] .work-cta-btn:hover .work-cta-btn__well {
-  transform: translateX(-2px);
-}
-
-/* ------------------------------------------------------------------ filter bar */
-
-.work-filter-shell {
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--line);
-  background: color-mix(in oklab, var(--pearl-50) 88%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: var(--shadow-card);
-}
-
-.work-filter-rail {
+.wk-filter-rail {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -202,273 +237,441 @@
   -webkit-overflow-scrolling: touch;
 }
 
-.work-filter-rail::-webkit-scrollbar {
+.wk-filter-rail::-webkit-scrollbar {
   display: none;
 }
 
 @media (min-width: 1024px) {
-  .work-filter-rail {
+  .wk-filter-rail {
     flex-wrap: wrap;
     overflow-x: visible;
   }
 }
 
-.work-filter-pill {
+.wk-filter-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  height: 2.35rem;
-  padding-inline: 0.9rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text-muted);
-  font-size: 0.84rem;
-  font-weight: 500;
+  min-block-size: 2.4rem;
+  padding-inline: 0.95rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(21, 28, 44, 0.11);
+  background: #ffffff;
+  color: #444b5d;
+  font-size: 0.835rem;
+  font-weight: 600;
   white-space: nowrap;
   flex-shrink: 0;
   transition:
-    background-color 220ms var(--ease-out-expo),
-    border-color 220ms var(--ease-out-expo),
-    color 220ms var(--ease-out-expo),
-    box-shadow 220ms var(--ease-out-expo),
-    transform 220ms var(--ease-out-expo);
+    background 240ms var(--ease-out-expo),
+    border-color 240ms ease,
+    color 220ms ease,
+    box-shadow 260ms var(--ease-out-expo),
+    transform 240ms var(--ease-out-expo);
 }
 
-.work-filter-pill:hover {
-  border-color: var(--line-lava-strong);
-  color: var(--text);
-  background: color-mix(in oklab, var(--lava-100) 24%, var(--pearl-50));
+.wk-filter-pill:hover {
+  border-color: rgba(255, 126, 28, 0.52);
+  background: #fff7f1;
+  color: #151c2c;
 }
 
-.work-filter-pill--active-primary {
-  border-color: transparent;
-  background: var(--ink-900);
-  color: var(--pearl-50);
-  box-shadow: var(--shadow-card);
+.wk-filter-pill--active-obsidian {
+  border-color: rgba(255, 134, 38, 0.78);
+  background:
+    radial-gradient(75% 110% at 88% 85%, rgba(255, 108, 18, 0.28) 0%, transparent 65%),
+    linear-gradient(135deg, #271710 0%, #161012 58%, #0f0a0b 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 206, 148, 0.24),
+    0 10px 22px -10px rgba(242, 92, 5, 0.48);
 }
 
-.work-filter-pill--active-primary:hover {
-  background: var(--ink-800);
-  color: var(--pearl-50);
-  border-color: transparent;
+.wk-filter-pill--active-obsidian:hover {
+  border-color: #ff9c3c;
+  background:
+    radial-gradient(75% 110% at 88% 85%, rgba(255, 108, 18, 0.34) 0%, transparent 65%),
+    linear-gradient(135deg, #2c1a12 0%, #1a1214 58%, #120c0d 100%);
+  color: #ffffff;
 }
 
-.work-filter-pill--active-accent {
-  border-color: var(--line-lava-strong);
-  background: color-mix(in oklab, var(--lava-500) 11%, var(--pearl-50));
-  color: var(--accent-text);
-  font-weight: 600;
-  box-shadow: 0 6px 18px -10px color-mix(in oklab, var(--lava-500) 45%, transparent);
+.wk-filter-pill--active-ember {
+  border-color: rgba(255, 130, 32, 0.55);
+  background: linear-gradient(135deg, #fff3e8 0%, #ffe6d2 100%);
+  color: #c84600;
+  box-shadow: 0 8px 18px -10px rgba(242, 92, 5, 0.34);
 }
 
-.work-filter-pill--active-accent:hover {
-  background: color-mix(in oklab, var(--lava-500) 15%, var(--pearl-50));
-  color: var(--accent-text);
+.wk-filter-pill--active-ember:hover {
+  background: linear-gradient(135deg, #ffeddd 0%, #ffddc2 100%);
+  color: #b53d00;
 }
 
-/* ------------------------------------------------------------------ spotlight cards */
+/* ================================================================ ASYMMETRIC PORTFOLIO CARDS */
 
-.work-spotlight-card {
+/* Light Porcelain Glass Card */
+.wk-card {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--line);
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  background: linear-gradient(180deg, #ffffff 0%, #fdfaf7 100%);
+  color: #151c2c;
+  box-shadow:
+    0 14px 34px -16px rgba(32, 20, 18, 0.095),
+    0 2px 6px rgba(32, 20, 18, 0.03);
   transition:
-    transform 420ms var(--ease-out-expo),
-    box-shadow 420ms var(--ease-out-expo),
-    border-color 320ms var(--ease-out-expo);
+    transform 380ms var(--ease-out-expo),
+    border-color 280ms ease,
+    box-shadow 380ms var(--ease-out-expo);
 }
 
-.work-spotlight-card::before {
+.wk-card::before {
   content: "";
   position: absolute;
   inset-block-start: 0;
-  inset-inline: 10%;
-  height: 2px;
-  background: var(--gradient-heat-seam);
+  inset-inline: 14%;
+  z-index: 3;
+  block-size: 2px;
+  border-radius: 0 0 9999px 9999px;
+  background: linear-gradient(90deg, transparent, #ff8a1f 35%, #f25500 65%, transparent);
   opacity: 0;
-  transition: opacity 360ms var(--ease-out-expo);
-  pointer-events: none;
+  transition: opacity 280ms ease, inset-inline 320ms var(--ease-out-expo);
 }
 
-.work-spotlight-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--line-lava);
+.wk-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 134, 38, 0.48);
   box-shadow:
-    var(--shadow-lift),
-    0 18px 48px -28px color-mix(in oklab, var(--lava-500) 32%, transparent);
+    0 28px 56px -22px rgba(32, 20, 18, 0.16),
+    0 12px 28px -14px rgba(242, 92, 5, 0.24);
 }
 
-.work-spotlight-card:hover::before {
+.wk-card:hover::before {
   opacity: 1;
+  inset-inline: 8%;
 }
 
-/* ------------------------------------------------------------------ work ledger */
-
-.work-ledger-row {
-  position: relative;
-  transition: background-color 280ms var(--ease-out-expo);
+.wk-card:hover .hs-round-arrow {
+  border-color: transparent;
+  background: linear-gradient(135deg, #ff8f26 0%, #f55900 100%);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(255, 114, 20, 0.6);
+  transform: scale(1.06);
 }
 
-.work-ledger-row:hover,
-.work-ledger-row:focus-visible {
-  background-color: color-mix(in oklab, var(--lava-100) 24%, var(--pearl-50));
+.wk-card:hover .hs-card-index {
+  color: #e45500;
 }
 
-.work-ledger-thumb {
+.wk-card:hover .hs-card-rule {
+  inline-size: 3.6rem;
+  background: linear-gradient(90deg, rgba(255, 122, 24, 0.72) 0%, rgba(255, 122, 24, 0.1) 100%);
+}
+
+[dir="rtl"] .wk-card:hover .hs-card-rule {
+  background: linear-gradient(270deg, rgba(255, 122, 24, 0.72) 0%, rgba(255, 122, 24, 0.1) 100%);
+}
+
+/* Dark Volcanic Obsidian Featured Grid Card */
+.wk-card--dark {
+  border: 1.5px solid rgba(255, 134, 38, 0.44);
+  background:
+    radial-gradient(66% 42% at 50% 0%, rgba(255, 126, 26, 0.2) 0%, transparent 72%),
+    linear-gradient(155deg, #24140e 0%, #150e10 52%, #0d080a 100%);
+  color: #fbf7f2;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 210, 158, 0.22),
+    0 24px 52px -22px rgba(18, 10, 8, 0.54),
+    0 0 26px -10px rgba(255, 114, 20, 0.3);
+}
+
+.wk-card--dark::before {
+  opacity: 0.75;
+}
+
+.wk-card--dark:hover {
+  border-color: rgba(255, 156, 60, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 180, 0.32),
+    0 32px 64px -22px rgba(18, 10, 8, 0.65),
+    0 0 36px -6px rgba(255, 122, 24, 0.46);
+}
+
+.wk-card--dark .hs-card-index {
+  color: #ff9838;
+}
+
+.wk-card--dark .hs-card-rule {
+  background: linear-gradient(90deg, rgba(255, 138, 36, 0.65) 0%, rgba(255, 138, 36, 0.1) 100%);
+}
+
+[dir="rtl"] .wk-card--dark .hs-card-rule {
+  background: linear-gradient(270deg, rgba(255, 138, 36, 0.65) 0%, rgba(255, 138, 36, 0.1) 100%);
+}
+
+.wk-card--dark .hs-round-arrow {
+  border-color: rgba(255, 146, 56, 0.42);
+  background: rgba(255, 134, 38, 0.14);
+  color: #ffffff;
+}
+
+.wk-card__media {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--line);
-  background: var(--pearl-300);
-  transition:
-    border-color 300ms var(--ease-out-expo),
-    box-shadow 300ms var(--ease-out-expo);
+  border-radius: 19px;
+  background: #140f14;
 }
 
-.work-ledger-row:hover .work-ledger-thumb {
-  border-color: var(--line-lava);
-  box-shadow: 0 10px 24px -14px color-mix(in oklab, var(--lava-600) 42%, transparent);
-}
+/* ================================================================ CASE STUDY SECTIONS */
 
-/* ------------------------------------------------------------------ case study showcase & bands */
-
-.case-media-stage {
+/* Case study dark obsidian media frame (cinema stage) */
+.wk-case-stage {
   position: relative;
   isolation: isolate;
 }
 
-.case-media-stage::before {
+.wk-case-stage::before {
   content: "";
   position: absolute;
-  inset: 14% 6% -6%;
+  inset: 14% 5% -8%;
   z-index: -1;
-  border-radius: 999px;
-  background: radial-gradient(
-    ellipse at 50% 60%,
-    color-mix(in oklab, var(--lava-400) 22%, transparent) 0%,
-    transparent 70%
-  );
-  filter: blur(36px);
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(255, 118, 22, 0.36), transparent 72%);
+  filter: blur(42px);
   pointer-events: none;
 }
 
-.case-metrics-band {
+.wk-case-frame {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius-xl);
-  border: 1px solid color-mix(in oklab, var(--ash-50) 10%, transparent);
-  background:
-    radial-gradient(62% 95% at 92% 0%, color-mix(in oklab, var(--lava-500) 32%, transparent) 0%, transparent 66%),
-    radial-gradient(48% 85% at 8% 100%, color-mix(in oklab, var(--lava-700) 18%, transparent) 0%, transparent 64%),
-    linear-gradient(155deg, var(--ink-800) 0%, var(--ink-900) 56%, var(--ink-950) 100%);
-  box-shadow: var(--shadow-lift);
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 134, 38, 0.4);
+  background: linear-gradient(155deg, #211512 0%, #140e12 52%, #0c080c 100%);
+  padding: 0.65rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 214, 168, 0.24),
+    0 34px 76px -28px rgba(0, 0, 0, 0.78),
+    0 0 38px -12px rgba(255, 114, 20, 0.32);
 }
 
-[dir="rtl"] .case-metrics-band {
-  background:
-    radial-gradient(62% 95% at 8% 0%, color-mix(in oklab, var(--lava-500) 32%, transparent) 0%, transparent 66%),
-    radial-gradient(48% 85% at 92% 100%, color-mix(in oklab, var(--lava-700) 18%, transparent) 0%, transparent 64%),
-    linear-gradient(205deg, var(--ink-800) 0%, var(--ink-900) 56%, var(--ink-950) 100%);
-}
-
-.case-feature-card {
+/* Case Study Dossier Bar (Porcelain Glass) */
+.wk-dossier {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--line);
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
-  transition:
-    transform 340ms var(--ease-out-expo),
-    box-shadow 340ms var(--ease-out-expo),
-    border-color 280ms var(--ease-out-expo);
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  background: linear-gradient(180deg, #ffffff 0%, #fdfaf7 100%);
+  box-shadow:
+    0 18px 44px -20px rgba(32, 20, 18, 0.1),
+    0 2px 6px rgba(32, 20, 18, 0.03);
 }
 
-.case-feature-card::before {
+/* Case Study KPI Monolith (Dark Obsidian) */
+.wk-metrics-slab {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1.5px solid rgba(255, 134, 38, 0.45);
+  background:
+    radial-gradient(64% 92% at 90% 0%, rgba(255, 122, 24, 0.26) 0%, transparent 66%),
+    radial-gradient(50% 80% at 8% 100%, rgba(242, 82, 0, 0.18) 0%, transparent 66%),
+    linear-gradient(155deg, #23140e 0%, #140e13 54%, #0c080d 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 214, 162, 0.24),
+    0 34px 72px -28px rgba(14, 9, 14, 0.65),
+    0 0 36px -14px rgba(255, 114, 20, 0.36);
+}
+
+[dir="rtl"] .wk-metrics-slab {
+  background:
+    radial-gradient(64% 92% at 10% 0%, rgba(255, 122, 24, 0.26) 0%, transparent 66%),
+    radial-gradient(50% 80% at 92% 100%, rgba(242, 82, 0, 0.18) 0%, transparent 66%),
+    linear-gradient(205deg, #23140e 0%, #140e13 54%, #0c080d 100%);
+}
+
+.wk-metrics-slab::before {
   content: "";
   position: absolute;
   inset-block-start: 0;
-  inset-inline: 0;
-  height: 2px;
-  background: var(--gradient-lava);
-  opacity: 0;
-  transform: scaleX(0.3);
-  transform-origin: left center;
-  transition:
-    opacity 320ms var(--ease-out-expo),
-    transform 420ms var(--ease-out-expo);
+  inset-inline: 10%;
+  block-size: 2px;
+  background: var(--gradient-heat-seam);
+  opacity: 0.9;
+  pointer-events: none;
 }
 
-[dir="rtl"] .case-feature-card::before {
-  transform-origin: right center;
+.wk-metric-num {
+  font-family: var(--font-hero-display);
+  font-size: clamp(2.25rem, 1.65rem + 1.8vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  background-image: linear-gradient(96deg, #ffbe6b 0%, #ff8a1f 52%, #f25500 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(255, 126, 28, 0.26));
 }
 
-.case-feature-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--line-lava);
-  box-shadow: var(--shadow-lift);
-}
-
-.case-feature-card:hover::before {
-  opacity: 1;
-  transform: scaleX(1);
-}
-
-/* Dramatic obsidian "Up Next" card */
-.case-next-card {
+/* Editorial Narrative Cards & Sticky Index */
+.wk-index-card {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius-lg);
-  border: 1px solid color-mix(in oklab, var(--lava-500) 34%, transparent);
-  background:
-    radial-gradient(74% 110% at 94% 6%, color-mix(in oklab, var(--lava-500) 42%, transparent) 0%, color-mix(in oklab, var(--lava-600) 14%, transparent) 44%, transparent 72%),
-    linear-gradient(155deg, var(--ink-800) 0%, var(--ink-900) 60%, var(--ink-950) 100%);
+  border-radius: 24px;
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  background: linear-gradient(180deg, #ffffff 0%, #fdfaf7 100%);
   box-shadow:
-    0 20px 44px -18px color-mix(in oklab, var(--lava-600) 38%, transparent),
-    var(--shadow-lift);
+    0 16px 38px -18px rgba(32, 20, 18, 0.1),
+    0 2px 6px rgba(32, 20, 18, 0.03);
+}
+
+.wk-chapter-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  background: linear-gradient(180deg, #ffffff 0%, #fdfaf8 100%);
+  box-shadow:
+    0 16px 38px -18px rgba(32, 20, 18, 0.09),
+    0 2px 6px rgba(32, 20, 18, 0.03);
+}
+
+.wk-chapter-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 14%;
+  block-size: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 138, 31, 0.45) 35%, rgba(242, 85, 0, 0.45) 65%, transparent);
+  pointer-events: none;
+}
+
+/* Feature Capability Card */
+.wk-feature-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  background: linear-gradient(180deg, #ffffff 0%, #fdfaf7 100%);
+  box-shadow:
+    0 14px 32px -16px rgba(32, 20, 18, 0.085),
+    0 2px 6px rgba(32, 20, 18, 0.03);
+  transition:
+    transform 340ms var(--ease-out-expo),
+    border-color 280ms ease,
+    box-shadow 340ms var(--ease-out-expo);
+}
+
+.wk-feature-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 18%;
+  block-size: 2px;
+  border-radius: 0 0 9999px 9999px;
+  background: linear-gradient(90deg, transparent, #ff8a1f 35%, #f25500 65%, transparent);
+  opacity: 0;
+  transition: opacity 280ms ease, inset-inline 320ms var(--ease-out-expo);
+}
+
+.wk-feature-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 134, 38, 0.48);
+  box-shadow:
+    0 24px 48px -18px rgba(32, 20, 18, 0.14),
+    0 10px 24px -14px rgba(242, 92, 5, 0.2);
+}
+
+.wk-feature-card:hover::before {
+  opacity: 1;
+  inset-inline: 8%;
+}
+
+/* Dark Obsidian Gallery Tile */
+.wk-gallery-tile {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(160deg, rgba(31, 22, 26, 0.94) 0%, rgba(18, 13, 18, 0.98) 100%);
+  padding: 0.6rem;
+  text-align: start;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 24px 52px -24px rgba(0, 0, 0, 0.72);
+  transition:
+    transform 380ms var(--ease-out-expo),
+    border-color 280ms ease,
+    box-shadow 380ms var(--ease-out-expo);
+}
+
+.wk-gallery-tile:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 140, 42, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 214, 162, 0.24),
+    0 30px 64px -24px rgba(0, 0, 0, 0.8),
+    0 0 32px -10px rgba(255, 114, 20, 0.36);
+}
+
+/* Case Study Up Next Obsidian Card */
+.wk-next-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 134, 38, 0.5);
+  background:
+    radial-gradient(72% 105% at 92% 8%, rgba(255, 122, 24, 0.36) 0%, rgba(242, 82, 0, 0.14) 44%, transparent 72%),
+    linear-gradient(155deg, #25150e 0%, #150e12 56%, #0c080d 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 214, 162, 0.26),
+    0 26px 56px -22px rgba(18, 10, 8, 0.56),
+    0 0 32px -10px rgba(255, 114, 20, 0.38);
   transition:
     transform 360ms var(--ease-out-expo),
-    border-color 300ms var(--ease-out-expo),
+    border-color 280ms ease,
     box-shadow 360ms var(--ease-out-expo);
 }
 
-[dir="rtl"] .case-next-card {
+[dir="rtl"] .wk-next-card {
   background:
-    radial-gradient(74% 110% at 6% 6%, color-mix(in oklab, var(--lava-500) 42%, transparent) 0%, color-mix(in oklab, var(--lava-600) 14%, transparent) 44%, transparent 72%),
-    linear-gradient(205deg, var(--ink-800) 0%, var(--ink-900) 60%, var(--ink-950) 100%);
+    radial-gradient(72% 105% at 8% 8%, rgba(255, 122, 24, 0.36) 0%, rgba(242, 82, 0, 0.14) 44%, transparent 72%),
+    linear-gradient(205deg, #25150e 0%, #150e12 56%, #0c080d 100%);
 }
 
-.case-next-card:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in oklab, var(--lava-400) 58%, transparent);
+.wk-next-card:hover {
+  transform: translateY(-4px);
+  border-color: #ff9c3c;
   box-shadow:
-    0 26px 56px -18px color-mix(in oklab, var(--lava-600) 52%, transparent),
-    var(--shadow-lift);
+    inset 0 1px 0 rgba(255, 224, 180, 0.36),
+    0 32px 66px -22px rgba(18, 10, 8, 0.66),
+    0 0 42px -6px rgba(255, 122, 24, 0.52);
 }
 
-/* Narrative chapter surface */
-.case-chapter-card {
-  position: relative;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--line);
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
-}
+/* ================================================================ REDUCED MOTION */
 
-/* Reduced motion guard */
 @media (prefers-reduced-motion: reduce) {
-  .work-hero-enter {
+  .wk-enter {
     animation: none;
   }
 
-  .work-cta-btn:hover,
-  .work-spotlight-card:hover,
-  .case-feature-card:hover,
-  .case-next-card:hover {
+  .wk-card:hover,
+  .wk-card:hover .hs-round-arrow,
+  .wk-feature-card:hover,
+  .wk-gallery-tile:hover,
+  .wk-next-card:hover {
     transform: none;
   }
 }

@@ -1,10 +1,13 @@
 import { Counter } from "@/experience/fx/Counter";
 import type { AppLocale } from "@/i18n/routing";
+import { formatNumber } from "@/lib/i18n-content";
+import { CodeEmblemTag, VolcanicFissureArt } from "../home/HomePrimitives";
 import type { WorkMetricItem } from "./types";
 
 export interface CaseStudyMetricsBandProps {
   locale: AppLocale;
   metrics: WorkMetricItem[];
+  eyebrowLabel?: string;
 }
 
 type ParsedMetric =
@@ -30,10 +33,16 @@ function parseMetricValue(raw: string): ParsedMetric {
   return { kind: "numeric", prefix, value, decimals, suffix };
 }
 
-export function CaseStudyMetricsBand({ locale, metrics }: CaseStudyMetricsBandProps) {
+export function CaseStudyMetricsBand({
+  locale,
+  metrics,
+  eyebrowLabel,
+}: CaseStudyMetricsBandProps) {
   if (metrics.length === 0) return null;
 
   const isRtl = locale === "ar";
+  const label = eyebrowLabel || (isRtl ? "نتائج قابلة للقياس" : "Measured outcomes");
+
   const gridColsClass =
     metrics.length === 1
       ? "sm:grid-cols-1"
@@ -44,38 +53,43 @@ export function CaseStudyMetricsBand({ locale, metrics }: CaseStudyMetricsBandPr
           : "sm:grid-cols-2 lg:grid-cols-4";
 
   return (
-    <section
-      aria-label={isRtl ? "نتائج قابلة للقياس" : "Measured outcomes"}
-      className="py-6 sm:py-10"
-    >
+    <section aria-label={label} className="bg-[#fbf9f7] pt-4 pb-14 sm:pt-6 sm:pb-20">
       <div className="container-lava">
-        <div className="surface-dark case-metrics-band px-6 pt-5 pb-6 sm:px-10 sm:pt-6 sm:pb-8">
-          <div aria-hidden="true" className="work-heat-seam absolute inset-x-0 top-0" />
+        <div className="wk-metrics-slab px-6 pt-6 pb-7 sm:px-10 sm:pt-8 sm:pb-10">
+          <VolcanicFissureArt className="opacity-70" />
 
-          <div className="relative mb-2 flex items-center justify-between border-b border-line pb-4">
-            <p className="kicker-rule">
-              {isRtl ? "نتائج قابلة للقياس" : "Measured outcomes"}
+          <div className="relative z-10 mb-2 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
+            <p className="hs-eyebrow !mb-0">
+              <span aria-hidden="true" className="hs-eyebrow__rule" />
+              <span className="hs-eyebrow__text !text-white/85">{label}</span>
             </p>
-            <span
-              dir="ltr"
-              className="hidden font-mono text-[11px] font-medium tracking-[0.12em] text-ink-300 uppercase sm:inline"
-            >
-              KPI · IMPACT
-            </span>
+            <CodeEmblemTag label="KPI · IMPACT" className="hidden sm:inline-flex" />
           </div>
 
           <div
-            className={`relative grid grid-cols-1 divide-y divide-line sm:divide-x sm:divide-y-0 rtl:sm:divide-x-reverse ${gridColsClass}`}
+            className={`relative z-10 grid grid-cols-1 divide-y divide-white/10 sm:divide-x sm:divide-y-0 rtl:sm:divide-x-reverse ${gridColsClass}`}
           >
             {metrics.map((metric, idx) => {
               const parsed = parseMetricValue(metric.value);
+              const idxLabel = formatNumber(idx + 1, locale, {
+                minimumIntegerDigits: 2,
+                useGrouping: false,
+              });
               return (
                 <div
                   key={`${metric.label}-${idx}`}
-                  className="flex flex-col justify-between gap-2.5 py-6 sm:px-8 sm:first:ps-0 sm:last:pe-0 sm:py-8"
+                  className="flex flex-col justify-between gap-3 py-6 sm:px-8 sm:py-8 sm:first:ps-0 sm:last:pe-0"
                 >
-                  {/* Always isolate LTR around mathematical signs/units (+31%, 2.4x, 0.7s) so RTL bidi never scrambles them */}
-                  <div className="font-display text-4xl font-bold text-lava-gradient sm:text-5xl lg:text-[3.5rem] lg:leading-none">
+                  <span
+                    aria-hidden="true"
+                    dir="ltr"
+                    className="font-mono text-xs font-semibold text-[#ff922e]/85 tabular-nums"
+                  >
+                    {idxLabel}
+                  </span>
+
+                  {/* Isolate LTR around mathematical signs/units (+31%, 2.4x, 0.7s) */}
+                  <div className="wk-metric-num">
                     <span dir="ltr" className="inline-block tabular-nums">
                       {parsed.kind === "numeric" ? (
                         <Counter
@@ -91,7 +105,8 @@ export function CaseStudyMetricsBand({ locale, metrics }: CaseStudyMetricsBandPr
                       )}
                     </span>
                   </div>
-                  <p className="max-w-[26ch] text-sm font-medium leading-relaxed text-ink-200">
+
+                  <p className="max-w-[26ch] text-sm font-medium leading-relaxed text-[#e6dbd3]/85">
                     {metric.label}
                   </p>
                 </div>

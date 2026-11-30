@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { Chip } from "../process/kit";
 import type { AppLocale } from "@/i18n/routing";
 import { formatNumber } from "@/lib/i18n-content";
 import type { ProjectDetail } from "@/server/queries";
+import { SilkContourArt } from "../home/HomePrimitives";
 
 export interface CaseStudyFactsRailProps {
   locale: AppLocale;
@@ -21,6 +21,7 @@ export interface CaseStudyFactsRailProps {
     visitSite: string;
     appStore: string;
     playStore: string;
+    liveLinks?: string;
     openInNewTab: string;
   };
 }
@@ -72,25 +73,29 @@ export function CaseStudyFactsRail({ locale, project, labels }: CaseStudyFactsRa
           : "grid-cols-1 sm:grid-cols-2";
 
   return (
-    <section aria-label={labels.overview} className="py-6 sm:py-8">
+    <section aria-label={labels.overview} className="bg-[#fbf9f7] pt-8 pb-6 sm:pt-12 sm:pb-8">
       <div className="container-lava">
-        <div className="overflow-hidden rounded-[var(--radius-xl)] border border-line bg-surface shadow-card">
-          {/* Tier 1: Balanced horizontal project dossier bar — zero orphan empty cells */}
+        <div className="wk-dossier">
+          <SilkContourArt className="opacity-70" />
+
+          {/* Tier 1: Balanced horizontal project dossier bar */}
           {facts.length > 0 ? (
-            <dl className={`grid ${factsColsClass} divide-y divide-line sm:divide-y-0 lg:divide-x rtl:lg:divide-x-reverse`}>
+            <dl
+              className={`relative z-10 grid ${factsColsClass} divide-y divide-[rgba(21,28,44,0.08)] sm:divide-y-0 lg:divide-x rtl:lg:divide-x-reverse`}
+            >
               {facts.map((fact) => (
                 <div
                   key={fact.label}
                   className="flex flex-col gap-1.5 px-5 py-4 sm:px-6 sm:py-5 [&:last-child:nth-child(odd)]:col-span-2 sm:[&:last-child:nth-child(odd)]:col-span-1"
                 >
-                  <dt className="text-[11px] font-semibold tracking-[0.1em] text-faint uppercase rtl:tracking-normal rtl:normal-case">
+                  <dt className="text-[11px] font-bold tracking-[0.14em] text-[#6d7384] uppercase rtl:tracking-normal rtl:normal-case">
                     {fact.label}
                   </dt>
                   <dd
                     className={
                       fact.mono
-                        ? "font-display text-base font-bold text-text tabular-nums sm:text-lg"
-                        : "text-sm font-semibold text-text sm:text-[0.95rem]"
+                        ? "font-display text-base font-extrabold text-[#151c2c] tabular-nums sm:text-lg"
+                        : "text-sm font-bold text-[#151c2c] sm:text-[0.95rem]"
                     }
                   >
                     {fact.value}
@@ -102,11 +107,11 @@ export function CaseStudyFactsRail({ locale, project, labels }: CaseStudyFactsRa
 
           {/* Tier 2: Services, Technologies & Live Links */}
           {hasLowerTier ? (
-            <div className="grid grid-cols-1 gap-6 border-t border-line bg-pearl-100/70 px-5 py-5 sm:px-6 sm:py-6 lg:grid-cols-12 lg:items-center">
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-9">
+            <div className="relative z-10 grid grid-cols-1 gap-6 border-t border-[rgba(21,28,44,0.08)] bg-[#f7f2ee]/70 px-5 py-5 sm:px-6 sm:py-6 lg:grid-cols-12 lg:items-center">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-9">
                 {project.services.length > 0 ? (
                   <div className="space-y-2.5">
-                    <h2 className="text-[11px] font-semibold tracking-[0.1em] text-faint uppercase rtl:tracking-normal rtl:normal-case">
+                    <h2 className="text-[11px] font-bold tracking-[0.14em] text-[#6d7384] uppercase rtl:tracking-normal rtl:normal-case">
                       {labels.services}
                     </h2>
                     <div className="flex flex-wrap gap-2">
@@ -115,12 +120,12 @@ export function CaseStudyFactsRail({ locale, project, labels }: CaseStudyFactsRa
                           key={service.id}
                           href={`/services/${service.slug}`}
                           data-cursor="pointer"
-                          className="group inline-flex items-center gap-1.5 rounded-pill border border-line-strong bg-surface px-3.5 py-1.5 text-xs font-semibold text-text transition-colors hover:border-line-lava-strong hover:text-accent-text"
+                          className="group inline-flex items-center gap-1.5 rounded-full border border-[rgba(21,28,44,0.12)] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#151c2c] shadow-xs transition-all hover:border-[#ff8a24]/60 hover:bg-[#fff6ef] hover:text-[#d94c00]"
                         >
                           <span>{service.title}</span>
                           <ArrowUpRight
                             aria-hidden="true"
-                            className="rtl-flip size-3 text-faint transition-colors group-hover:text-accent-text"
+                            className="rtl-flip size-3.5 text-[#8a90a0] transition-colors group-hover:text-[#e45500]"
                           />
                         </Link>
                       ))}
@@ -130,35 +135,40 @@ export function CaseStudyFactsRail({ locale, project, labels }: CaseStudyFactsRa
 
                 {project.technologies.length > 0 ? (
                   <div className="space-y-2.5">
-                    <h2 className="text-[11px] font-semibold tracking-[0.1em] text-faint uppercase rtl:tracking-normal rtl:normal-case">
+                    <h2 className="text-[11px] font-bold tracking-[0.14em] text-[#6d7384] uppercase rtl:tracking-normal rtl:normal-case">
                       {labels.technologies}
                     </h2>
-                    <div className="flex flex-wrap gap-1.5">
+                    <ul className="flex flex-wrap gap-1.5">
                       {project.technologies.map((tech) => (
-                        <Chip key={tech.slug} className="bg-surface">
-                          <span dir="ltr" className="inline-flex items-center gap-1.5">
+                        <li key={tech.slug}>
+                          <span
+                            dir="ltr"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(21,28,44,0.1)] bg-white px-3 py-1 text-xs font-semibold text-[#2a3142]"
+                          >
                             {tech.icon ? (
                               <Image
                                 src={tech.icon.url}
                                 alt=""
                                 width={14}
                                 height={14}
-                                className="h-3.5 w-3.5 object-contain"
+                                className="size-3.5 object-contain"
                               />
-                            ) : null}
+                            ) : (
+                              <span aria-hidden="true" className="size-1.5 rounded-full bg-[#ff8a1f]" />
+                            )}
                             <span>{tech.name}</span>
                           </span>
-                        </Chip>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 ) : null}
               </div>
 
               {externalLinks.length > 0 ? (
-                <div className="flex flex-col items-start gap-2.5 border-t border-line pt-4 lg:col-span-3 lg:items-end lg:border-s lg:border-t-0 lg:ps-6 lg:pt-0">
-                  <span className="text-[11px] font-semibold tracking-[0.1em] text-faint uppercase rtl:tracking-normal rtl:normal-case">
-                    {isRtl ? "روابط مباشرة" : "Live links"}
+                <div className="flex flex-col items-start gap-2.5 border-t border-[rgba(21,28,44,0.08)] pt-4 lg:col-span-3 lg:items-end lg:border-s lg:border-t-0 lg:ps-6 lg:pt-0">
+                  <span className="text-[11px] font-bold tracking-[0.14em] text-[#6d7384] uppercase rtl:tracking-normal rtl:normal-case">
+                    {labels.liveLinks || (isRtl ? "روابط مباشرة" : "Live links")}
                   </span>
                   <div className="flex flex-wrap items-center gap-2 lg:justify-end">
                     {externalLinks.map((link) => (
@@ -169,12 +179,12 @@ export function CaseStudyFactsRail({ locale, project, labels }: CaseStudyFactsRa
                         rel="noopener noreferrer"
                         data-cursor="pointer"
                         aria-label={`${link.label} (${labels.openInNewTab})`}
-                        className="group inline-flex h-10 items-center gap-2 rounded-pill border border-line-lava bg-surface px-4 text-xs font-semibold text-accent-text shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-line-lava-strong hover:bg-[color-mix(in_oklab,var(--lava-500)_8%,white)] hover:shadow-card sm:text-sm"
+                        className="group inline-flex h-10 items-center gap-2 rounded-full border border-[#ff8a24]/50 bg-[#19100d] px-4 text-xs font-semibold text-white shadow-[0_10px_22px_-12px_rgba(242,92,5,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ff9c3c] hover:bg-[#ff6e0a] sm:text-sm"
                       >
                         <span>{link.label}</span>
                         <ArrowUpRight
                           aria-hidden="true"
-                          className="rtl-flip size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5"
+                          className="rtl-flip size-3.5 text-[#ff9638] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white rtl:group-hover:-translate-x-0.5"
                         />
                       </a>
                     ))}
