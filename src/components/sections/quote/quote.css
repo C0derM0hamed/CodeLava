@@ -1,0 +1,915 @@
+/*
+ * Quote Page — Volcanic Magma Editorial Design System
+ * Scoped to /quote (src/components/sections/quote/**).
+ * Harmonized with HomePrimitives (home-sections.css), ServicesPrimitives (services.css),
+ * and Contact form styling (contact.css): #ff8a1f -> #f26a00 lava gradients, heavy two-tone
+ * display headlines with italic orange second line + calligraphic brush swoosh, alternating
+ * dark volcanic obsidian and warm pearl bands, sculpted porcelain multi-step wizard,
+ * obsidian trust dossier, and full EN/AR RTL parity.
+ */
+
+/* ================================================================ 01. DARK VOLCANIC HERO */
+
+.qt-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: calc(var(--header-h) + clamp(2.5rem, 1.8rem + 2.4vw, 4.4rem))
+    clamp(3.25rem, 2.3rem + 2.8vw, 5.25rem);
+  background-color: #100b10;
+  background-image:
+    radial-gradient(54% 68% at 88% 20%, rgba(255, 118, 22, 0.25) 0%, rgba(212, 62, 0, 0.08) 46%, transparent 72%),
+    radial-gradient(46% 58% at 10% 84%, rgba(255, 134, 38, 0.14) 0%, transparent 66%),
+    linear-gradient(165deg, #161019 0%, #100b11 52%, #0c080d 100%);
+  color: #fbf7f2;
+}
+
+[dir="rtl"] .qt-hero {
+  background-image:
+    radial-gradient(54% 68% at 12% 20%, rgba(255, 118, 22, 0.25) 0%, rgba(212, 62, 0, 0.08) 46%, transparent 72%),
+    radial-gradient(46% 58% at 90% 84%, rgba(255, 134, 38, 0.14) 0%, transparent 66%),
+    linear-gradient(195deg, #161019 0%, #100b11 52%, #0c080d 100%);
+}
+
+.qt-hero__volcano {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("/media/hero/calm.webp");
+  background-size: cover;
+  background-position: 78% 42%;
+  opacity: 0.22;
+  -webkit-mask-image: radial-gradient(72% 84% at 82% 52%, black 0%, rgba(0, 0, 0, 0.45) 48%, transparent 82%);
+  mask-image: radial-gradient(72% 84% at 82% 52%, black 0%, rgba(0, 0, 0, 0.45) 48%, transparent 82%);
+}
+
+[dir="rtl"] .qt-hero__volcano {
+  transform: scaleX(-1);
+}
+
+.qt-hero__grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 84% 72% at 50% 35%, black 15%, transparent 82%);
+  mask-image: radial-gradient(ellipse 84% 72% at 50% 35%, black 15%, transparent 82%);
+}
+
+.qt-hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 138, 36, 0.38);
+  background: rgba(58, 29, 15, 0.72);
+  padding: 0.28rem 0.78rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #ffe6d2;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.qt-hero-status__dot {
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  border-radius: 9999px;
+  background: #ff8a1f;
+  box-shadow: 0 0 0 3px rgba(255, 138, 31, 0.25), 0 0 10px #ff8a1f;
+  flex: none;
+}
+
+/* End-column Obsidian Proposal Blueprint Console */
+.qt-hero-console {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 134, 38, 0.42);
+  padding: clamp(1.2rem, 0.95rem + 0.85vw, 1.7rem);
+  background:
+    radial-gradient(85% 60% at 88% 0%, rgba(255, 122, 24, 0.24) 0%, transparent 66%),
+    linear-gradient(155deg, rgba(35, 21, 16, 0.92) 0%, rgba(19, 13, 16, 0.96) 56%, rgba(12, 8, 10, 0.98) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 210, 156, 0.22),
+    0 28px 64px -24px rgba(0, 0, 0, 0.72),
+    0 0 34px -12px rgba(255, 114, 20, 0.36);
+}
+
+[dir="rtl"] .qt-hero-console {
+  background:
+    radial-gradient(85% 60% at 12% 0%, rgba(255, 122, 24, 0.24) 0%, transparent 66%),
+    linear-gradient(205deg, rgba(35, 21, 16, 0.92) 0%, rgba(19, 13, 16, 0.96) 56%, rgba(12, 8, 10, 0.98) 100%);
+}
+
+.qt-hero-console::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 10%;
+  block-size: 2px;
+  background: var(--gradient-heat-seam);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.qt-hero-kpi {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 146, 56, 0.22);
+  background: rgba(255, 255, 255, 0.045);
+  min-inline-size: 0;
+}
+
+.qt-hero-kpi__value {
+  font-family: var(--font-hero-display);
+  font-size: clamp(1.02rem, 0.88rem + 0.45vw, 1.42rem);
+  font-weight: 800;
+  line-height: 1.2;
+  background-image: linear-gradient(96deg, #ffb86c 0%, #ff821a 55%, #f55900 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.qt-console-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.68rem 0.85rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.038);
+  min-inline-size: 0;
+}
+
+.qt-console-item__check {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.45rem;
+  block-size: 1.45rem;
+  margin-block-start: 0.05rem;
+  flex: none;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 138, 36, 0.45);
+  background: linear-gradient(135deg, rgba(255, 138, 31, 0.25) 0%, rgba(242, 106, 0, 0.16) 100%);
+  color: #ffa24a;
+}
+
+/* ================================================================ 02. QUOTE WIZARD + TRUST WORKSPACE */
+
+.qt-wizard-card {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border-radius: 28px;
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  background: linear-gradient(180deg, #ffffff 0%, #fdfaf7 100%);
+  padding: clamp(1.25rem, 0.95rem + 1.4vw, 2.6rem);
+  box-shadow:
+    0 22px 54px -22px rgba(32, 20, 18, 0.14),
+    0 4px 12px rgba(32, 20, 18, 0.04);
+}
+
+.qt-wizard-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 10%;
+  z-index: 2;
+  block-size: 2.5px;
+  border-radius: 0 0 9999px 9999px;
+  background: linear-gradient(90deg, transparent, #ff8a1f 28%, #ffcf4a 50%, #f25500 72%, transparent);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+/* Seamlessly integrate the embedded QuoteForm without double-boxing or touching any logic */
+.qt-wizard-card .quote-form {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  overflow: visible;
+}
+
+.qt-wizard-card .quote-form > .lava-seam-hairline {
+  display: none;
+}
+
+/* ---- Enhanced Volcanic Step Progress Indicator ---- */
+
+.qt-wizard-card .quote-progress {
+  margin-block-end: 2rem;
+  padding: clamp(1rem, 0.85rem + 0.65vw, 1.4rem);
+  border: 1px solid rgba(21, 28, 44, 0.085);
+  border-radius: 20px;
+  background:
+    radial-gradient(65% 110% at 90% 0%, rgba(255, 138, 31, 0.09) 0%, transparent 70%),
+    linear-gradient(180deg, #faf6f3 0%, #f5efea 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+[dir="rtl"] .qt-wizard-card .quote-progress {
+  background:
+    radial-gradient(65% 110% at 10% 0%, rgba(255, 138, 31, 0.09) 0%, transparent 70%),
+    linear-gradient(180deg, #faf6f3 0%, #f5efea 100%);
+}
+
+/* Keep the top progress bar visible on desktop too for instant progress clarity */
+.qt-wizard-card .quote-progress > div[aria-hidden="true"] {
+  display: block;
+  margin-block-end: 1.25rem;
+}
+
+.qt-wizard-card .quote-progress > div[aria-hidden="true"] > div:last-child {
+  height: 0.42rem;
+  background: rgba(21, 28, 44, 0.09);
+  box-shadow: inset 0 1px 2px rgba(21, 28, 44, 0.08);
+}
+
+.qt-wizard-card .quote-progress > div[aria-hidden="true"] > div:last-child > div {
+  background: linear-gradient(95deg, #ff8a1f 0%, #f26a00 62%, #d94600 100%) !important;
+  box-shadow: 0 0 10px rgba(255, 122, 24, 0.55);
+}
+
+[dir="rtl"] .qt-wizard-card .quote-progress > div[aria-hidden="true"] > div:last-child > div {
+  background: linear-gradient(265deg, #ff8a1f 0%, #f26a00 62%, #d94600 100%) !important;
+}
+
+.qt-wizard-card .quote-steps > li:not(:last-child)::after {
+  inset-block-start: 1.15rem;
+  inset-inline: calc(50% + 1.45rem) calc(-50% + 1.45rem);
+  block-size: 2px;
+  background: rgba(21, 28, 44, 0.13);
+}
+
+.qt-wizard-card .quote-steps > li[data-state="done"]:not(:last-child)::after {
+  background: linear-gradient(90deg, #ff8a1f 0%, #f26a00 100%);
+}
+
+.qt-wizard-card .quote-step-dot {
+  inline-size: 2.35rem;
+  block-size: 2.35rem;
+  border: 1.5px solid rgba(21, 28, 44, 0.16);
+  background: #ffffff;
+  color: #5a6174;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(32, 20, 18, 0.06);
+}
+
+.qt-wizard-card .quote-steps > li[data-state="current"] .quote-step-dot {
+  border: 2px solid #f26a00;
+  background: linear-gradient(145deg, #271710 0%, #140d11 100%);
+  color: #ff9c3c;
+  box-shadow:
+    0 0 0 4px rgba(255, 138, 31, 0.2),
+    0 8px 18px -6px rgba(242, 106, 0, 0.45);
+}
+
+.qt-wizard-card .quote-steps > li[data-state="done"] .quote-step-dot {
+  border-color: transparent;
+  background-image: linear-gradient(135deg, #ff8a1f 0%, #f26a00 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 198, 0.45),
+    0 6px 14px -6px rgba(242, 92, 5, 0.55);
+}
+
+.qt-wizard-card .quote-step-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #5b6275;
+}
+
+.qt-wizard-card .quote-steps > li[data-state="current"] .quote-step-label {
+  color: #151c2c;
+  font-weight: 700;
+}
+
+.qt-wizard-card .quote-steps > li[data-state="done"] .quote-step-label {
+  color: #2f3647;
+  font-weight: 600;
+}
+
+@media (max-width: 47.99rem) {
+  .qt-wizard-card .quote-progress {
+    margin-block-end: 1.5rem;
+    padding: 0.95rem 0.9rem 1rem;
+  }
+
+  .qt-wizard-card .quote-progress > div[aria-hidden="true"] {
+    margin-block-end: 0.85rem;
+  }
+
+  .qt-wizard-card .quote-step-dot {
+    inline-size: 1.9rem;
+    block-size: 1.9rem;
+    font-size: 0.72rem;
+  }
+
+  .qt-wizard-card .quote-steps > li:not(:last-child)::after {
+    inset-block-start: 0.9rem;
+    inset-inline: calc(50% + 1.1rem) calc(-50% + 1.1rem);
+  }
+}
+
+/* ---- Step Panel Headings ---- */
+
+.qt-wizard-card .quote-panel {
+  gap: 1.4rem;
+}
+
+.qt-wizard-card .quote-panel > h2 {
+  font-family: var(--font-hero-display);
+  font-size: clamp(1.3rem, 1.08rem + 0.72vw, 1.7rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #151c2c;
+}
+
+:is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .qt-wizard-card .quote-panel > h2 {
+  letter-spacing: 0;
+  line-height: 1.38;
+}
+
+/* ---- Polished Service Option Cards (Step 0) ---- */
+
+.qt-wizard-card .quote-service-grid {
+  gap: 0.95rem;
+}
+
+.qt-wizard-card .quote-service {
+  padding: 1.2rem 3.1rem 1.2rem 1.2rem;
+  border-radius: 18px;
+  border: 1.5px solid rgba(21, 28, 44, 0.1);
+  background: linear-gradient(180deg, #ffffff 0%, #fcf9f6 100%);
+  box-shadow:
+    0 6px 18px -12px rgba(32, 20, 18, 0.12),
+    0 1px 3px rgba(32, 20, 18, 0.04);
+  transition:
+    transform 280ms var(--ease-out-expo),
+    border-color 220ms ease,
+    box-shadow 280ms var(--ease-out-expo),
+    background 240ms ease;
+}
+
+[dir="rtl"] .qt-wizard-card .quote-service {
+  padding: 1.2rem 1.2rem 1.2rem 3.1rem;
+}
+
+.qt-wizard-card .quote-service:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 134, 38, 0.56);
+  background: #ffffff;
+  box-shadow:
+    0 16px 32px -16px rgba(32, 20, 18, 0.16),
+    0 6px 18px -10px rgba(242, 92, 5, 0.22);
+}
+
+.qt-wizard-card .quote-service:has(input:checked) {
+  border-color: #f26a00;
+  background:
+    radial-gradient(85% 95% at 92% 0%, rgba(255, 138, 31, 0.14) 0%, transparent 66%),
+    linear-gradient(180deg, #fffaf6 0%, #ffffff 100%);
+  box-shadow:
+    0 0 0 3px rgba(255, 138, 31, 0.16),
+    0 16px 34px -16px rgba(242, 92, 5, 0.28);
+}
+
+[dir="rtl"] .qt-wizard-card .quote-service:has(input:checked) {
+  background:
+    radial-gradient(85% 95% at 8% 0%, rgba(255, 138, 31, 0.14) 0%, transparent 66%),
+    linear-gradient(180deg, #fffaf6 0%, #ffffff 100%);
+}
+
+.qt-wizard-card .quote-service-icon {
+  inline-size: 3rem;
+  block-size: 3rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 130, 34, 0.24);
+  background: linear-gradient(145deg, #fff5ed 0%, #ffe6d3 100%);
+  color: #d94e04;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.qt-wizard-card .quote-service:hover .quote-service-icon {
+  border-color: rgba(255, 130, 34, 0.45);
+}
+
+.qt-wizard-card .quote-service:has(input:checked) .quote-service-icon {
+  border-color: transparent;
+  background-image: linear-gradient(135deg, #ff8f26 0%, #f55900 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 18px -6px rgba(242, 88, 0, 0.58);
+}
+
+.qt-wizard-card .quote-service-tick {
+  inset-block-start: 1.05rem;
+  inset-inline-end: 1.05rem;
+  inline-size: 1.45rem;
+  block-size: 1.45rem;
+  border: 1.5px solid rgba(21, 28, 44, 0.2);
+  background: #ffffff;
+}
+
+.qt-wizard-card .quote-service:has(input:checked) .quote-service-tick {
+  border-color: transparent;
+  background-image: linear-gradient(135deg, #ff8f26 0%, #f55900 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 10px -3px rgba(242, 88, 0, 0.55);
+}
+
+.qt-wizard-card .quote-service-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #151c2c;
+}
+
+.qt-wizard-card .quote-service-tagline {
+  color: #545b6e;
+  font-size: 0.825rem;
+  line-height: 1.52;
+}
+
+.qt-wizard-card .quote-service--unsure {
+  border-style: dashed;
+  border-color: rgba(21, 28, 44, 0.2);
+  background: rgba(247, 243, 241, 0.6);
+}
+
+.qt-wizard-card .quote-service--unsure:hover {
+  border-color: rgba(255, 134, 38, 0.62);
+  background: #fffaf6;
+}
+
+.qt-wizard-card .quote-service--unsure:has(input:checked) {
+  border-style: solid;
+  border-color: #f26a00;
+}
+
+/* ---- Polished Form Fields (matching Contact volcanic form tokens) ---- */
+
+.qt-wizard-card .quote-form input:not([type="checkbox"]):not([type="file"]),
+.qt-wizard-card .quote-form textarea,
+.qt-wizard-card .quote-form select {
+  border-radius: 14px;
+  border-color: rgba(21, 28, 44, 0.2);
+  background-color: #ffffff;
+  color: #151c2c;
+  box-shadow: 0 2px 6px rgba(32, 20, 18, 0.035);
+}
+
+.qt-wizard-card .quote-form input:not([type="checkbox"]):not([type="file"]):hover,
+.qt-wizard-card .quote-form textarea:hover,
+.qt-wizard-card .quote-form select:hover {
+  border-color: rgba(242, 106, 0, 0.52);
+}
+
+.qt-wizard-card .quote-form input:not([type="checkbox"]):not([type="file"]):focus,
+.qt-wizard-card .quote-form textarea:focus,
+.qt-wizard-card .quote-form select:focus {
+  border-color: #f26a00;
+  box-shadow: 0 0 0 4px rgba(255, 138, 31, 0.16);
+}
+
+/* ---- Feature Chips (Step 1) ---- */
+
+.qt-wizard-card .quote-chip {
+  min-block-size: 2.6rem;
+  padding: 0.48rem 1.05rem;
+  border-color: rgba(21, 28, 44, 0.16);
+  background: #ffffff;
+  color: #3a4154;
+  font-weight: 600;
+  box-shadow: 0 2px 6px -2px rgba(32, 20, 18, 0.08);
+}
+
+.qt-wizard-card .quote-chip:hover {
+  border-color: #f26a00;
+  color: #151c2c;
+  box-shadow: 0 8px 18px -10px rgba(242, 92, 5, 0.28);
+}
+
+.qt-wizard-card .quote-chip:has(input:checked) {
+  border-color: #f26a00;
+  background: linear-gradient(135deg, #fff3e8 0%, #ffe6d2 100%);
+  color: #b83d06;
+  box-shadow:
+    0 0 0 2px rgba(255, 138, 31, 0.18),
+    0 6px 14px -8px rgba(242, 92, 5, 0.35);
+}
+
+/* ---- File Dropzone (Step 4) ---- */
+
+.qt-wizard-card .quote-drop {
+  border-radius: 18px;
+  border: 1.5px dashed rgba(21, 28, 44, 0.22);
+  background: linear-gradient(180deg, rgba(247, 243, 241, 0.72) 0%, #ffffff 100%);
+}
+
+.qt-wizard-card .quote-drop:is(:hover, [data-dragging="true"]) {
+  border-color: #f26a00;
+  background:
+    radial-gradient(70% 85% at 50% 0%, rgba(255, 138, 31, 0.12) 0%, transparent 72%),
+    #fffaf6;
+}
+
+.qt-wizard-card .quote-drop[data-dragging="true"] {
+  box-shadow: 0 0 0 4px rgba(255, 138, 31, 0.18);
+}
+
+/* ---- Executive Dossier Review Step (Step 5) ---- */
+
+.qt-wizard-card .quote-review {
+  gap: 1rem;
+}
+
+.qt-wizard-card .quote-review-row {
+  gap: 0.85rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: 18px;
+  border: 1px solid rgba(21, 28, 44, 0.095);
+  background: linear-gradient(180deg, #faf7f4 0%, #ffffff 100%);
+  box-shadow: 0 6px 18px -14px rgba(32, 20, 18, 0.12);
+  transition: border-color 220ms ease, box-shadow 240ms ease;
+}
+
+.qt-wizard-card .quote-review-row:hover {
+  border-color: rgba(255, 134, 38, 0.45);
+  box-shadow: 0 12px 26px -16px rgba(32, 20, 18, 0.14);
+}
+
+.qt-wizard-card .quote-review-values {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .qt-wizard-card .quote-review-values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .qt-wizard-card .quote-review-values > div:first-child:has(dd) {
+    grid-column: 1 / -1;
+  }
+}
+
+.qt-wizard-card .quote-review-values dt {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b7285;
+  margin-block-end: 0.2rem;
+}
+
+:is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .qt-wizard-card .quote-review-values dt {
+  font-size: 0.78rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.qt-wizard-card .quote-review-values dd {
+  color: #151c2c;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+/* ---- Wizard Action Bar & Receipt ---- */
+
+.qt-wizard-card .conversion-form-actions {
+  border-block-start-color: rgba(21, 28, 44, 0.09);
+  padding-block-start: 1.5rem;
+}
+
+@media (max-width: 47.99rem) {
+  .qt-wizard-card .quote-form .conversion-form-actions {
+    position: static;
+    inset-block-end: auto;
+    z-index: auto;
+    margin-inline: 0;
+    margin-block-end: 0;
+    padding: 1.35rem 0 0;
+    border-radius: 0;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+  }
+}
+
+.qt-wizard-card .conversion-receipt {
+  border: 1.5px solid rgba(255, 134, 38, 0.38);
+  border-radius: 22px;
+  box-shadow: 0 18px 40px -22px rgba(242, 92, 5, 0.24);
+}
+
+/* ================================================================ 03. SIDE TRUST PANEL */
+
+/* Dark Obsidian "What You Get / Response / NDA" Dossier Card */
+.qt-trust-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 134, 38, 0.46);
+  padding: clamp(1.35rem, 1.05rem + 0.85vw, 1.85rem);
+  background:
+    radial-gradient(82% 52% at 88% 0%, rgba(255, 126, 26, 0.28) 0%, transparent 70%),
+    linear-gradient(155deg, #25150f 0%, #150e11 54%, #0d080a 100%);
+  color: #fbf7f2;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 210, 158, 0.24),
+    0 24px 54px -22px rgba(18, 10, 8, 0.56),
+    0 0 28px -10px rgba(255, 114, 20, 0.34);
+}
+
+[dir="rtl"] .qt-trust-card {
+  background:
+    radial-gradient(82% 52% at 12% 0%, rgba(255, 126, 26, 0.28) 0%, transparent 70%),
+    linear-gradient(205deg, #25150f 0%, #150e11 54%, #0d080a 100%);
+}
+
+.qt-trust-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 12%;
+  z-index: 2;
+  block-size: 2px;
+  background: var(--gradient-heat-seam);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.qt-trust-deliverable {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.qt-trust-deliverable__icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.2rem;
+  block-size: 2.2rem;
+  flex: none;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 138, 36, 0.38);
+  background: rgba(255, 122, 24, 0.16);
+  color: #ff9c3c;
+}
+
+.qt-trust-pillar {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 0.9rem 0.95rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 146, 56, 0.26);
+  background:
+    radial-gradient(70% 90% at 100% 0%, rgba(255, 122, 24, 0.14) 0%, transparent 70%),
+    rgba(255, 255, 255, 0.045);
+}
+
+[dir="rtl"] .qt-trust-pillar {
+  background:
+    radial-gradient(70% 90% at 0% 0%, rgba(255, 122, 24, 0.14) 0%, transparent 70%),
+    rgba(255, 255, 255, 0.045);
+}
+
+/* Light Porcelain Quick Contact Helper Card */
+.qt-contact-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  background: linear-gradient(180deg, #ffffff 0%, #fdfaf7 100%);
+  padding: clamp(1.25rem, 1rem + 0.7vw, 1.65rem);
+  box-shadow:
+    0 14px 36px -18px rgba(32, 20, 18, 0.1),
+    0 2px 6px rgba(32, 20, 18, 0.03);
+}
+
+.qt-contact-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 16%;
+  z-index: 2;
+  block-size: 2px;
+  border-radius: 0 0 9999px 9999px;
+  background: linear-gradient(90deg, transparent, rgba(255, 130, 32, 0.58) 50%, transparent);
+  pointer-events: none;
+}
+
+.qt-quick-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.72rem 0.85rem;
+  border-radius: 14px;
+  border: 1px solid rgba(21, 28, 44, 0.09);
+  background: rgba(247, 243, 241, 0.62);
+  color: #151c2c;
+  text-decoration: none;
+  min-inline-size: 0;
+  transition:
+    transform 260ms var(--ease-out-expo),
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 260ms ease;
+}
+
+.qt-quick-link:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 134, 38, 0.52);
+  background: #ffffff;
+  box-shadow: 0 10px 24px -14px rgba(242, 92, 5, 0.22);
+}
+
+.qt-quick-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.qt-quick-link__icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.2rem;
+  block-size: 2.2rem;
+  flex: none;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 130, 34, 0.24);
+  background: linear-gradient(145deg, #fff5ed 0%, #ffe6d3 100%);
+  color: #d94e04;
+  transition: background 220ms ease, color 220ms ease, border-color 220ms ease;
+}
+
+.qt-quick-link:hover .qt-quick-link__icon {
+  border-color: transparent;
+  background: linear-gradient(135deg, #ff8f26 0%, #f55900 100%);
+  color: #ffffff;
+}
+
+/* ================================================================ 04. WHAT HAPPENS NEXT (DARK BAND) */
+
+.qt-next-band .hs-volcanic-band__body {
+  background-image:
+    radial-gradient(48% 58% at 78% 18%, rgba(255, 114, 20, 0.16) 0%, transparent 66%),
+    radial-gradient(44% 52% at 14% 86%, rgba(242, 82, 0, 0.13) 0%, transparent 68%),
+    linear-gradient(180deg, #130e14 0%, #0e0a0f 55%, #151a29 100%);
+  padding-block-end: clamp(4rem, 3rem + 3vw, 6rem);
+}
+
+[dir="rtl"] .qt-next-band .hs-volcanic-band__body {
+  background-image:
+    radial-gradient(48% 58% at 22% 18%, rgba(255, 114, 20, 0.16) 0%, transparent 66%),
+    radial-gradient(44% 52% at 86% 86%, rgba(242, 82, 0, 0.13) 0%, transparent 68%),
+    linear-gradient(180deg, #130e14 0%, #0e0a0f 55%, #151a29 100%);
+}
+
+.qt-step-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  block-size: 100%;
+  padding: clamp(1.35rem, 1.1rem + 0.75vw, 1.8rem);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background:
+    radial-gradient(66% 52% at 88% 0%, rgba(255, 122, 24, 0.16) 0%, transparent 66%),
+    linear-gradient(155deg, rgba(31, 22, 27, 0.92) 0%, rgba(18, 13, 19, 0.96) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 212, 160, 0.12),
+    0 20px 44px -22px rgba(0, 0, 0, 0.65);
+  transition:
+    transform 340ms var(--ease-out-expo),
+    border-color 280ms ease,
+    box-shadow 340ms var(--ease-out-expo);
+}
+
+[dir="rtl"] .qt-step-card {
+  background:
+    radial-gradient(66% 52% at 12% 0%, rgba(255, 122, 24, 0.16) 0%, transparent 66%),
+    linear-gradient(205deg, rgba(31, 22, 27, 0.92) 0%, rgba(18, 13, 19, 0.96) 100%);
+}
+
+.qt-step-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 18%;
+  z-index: 2;
+  block-size: 1.5px;
+  background: var(--gradient-heat-seam);
+  opacity: 0.42;
+  transition: opacity 260ms ease, inset-inline 300ms var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.qt-step-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 138, 36, 0.56);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 218, 174, 0.24),
+    0 26px 52px -20px rgba(0, 0, 0, 0.72),
+    0 0 28px -10px rgba(255, 118, 22, 0.36);
+}
+
+.qt-step-card:hover::before {
+  opacity: 0.95;
+  inset-inline: 8%;
+}
+
+.qt-step-card__icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.95rem;
+  block-size: 2.95rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 138, 36, 0.38);
+  background: rgba(255, 122, 24, 0.15);
+  color: #ff9838;
+  transition:
+    background 260ms ease,
+    border-color 260ms ease,
+    color 240ms ease,
+    box-shadow 260ms ease,
+    transform 280ms var(--ease-out-expo);
+}
+
+.qt-step-card:hover .qt-step-card__icon {
+  transform: scale(1.06);
+  border-color: rgba(255, 208, 152, 0.6);
+  background: linear-gradient(135deg, #ff8f26 0%, #f55900 100%);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(255, 114, 20, 0.62);
+}
+
+.qt-commit-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.95rem 1.75rem;
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  list-style: none;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 146, 56, 0.24);
+  background:
+    radial-gradient(60% 100% at 50% 0%, rgba(255, 122, 24, 0.12) 0%, transparent 72%),
+    rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+@media (min-width: 640px) {
+  .qt-commit-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .qt-commit-bar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ================================================================ REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .qt-wizard-card .quote-service:hover,
+  .qt-quick-link:hover,
+  .qt-step-card:hover,
+  .qt-step-card:hover .qt-step-card__icon {
+    transform: none;
+  }
+}

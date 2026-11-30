@@ -1064,7 +1064,92 @@
       "flexible": "Flexible"
     },
     "progressLabel": "Quote request progress",
-    "stepDone": "completed"
+    "stepDone": "completed",
+    "heroEyebrow": "Project Quote",
+    "heroStatus": "Tailored proposal in 2–4 business days",
+    "heroTitle": "Scope your project\nwith zero guesswork.",
+    "heroDescription": "Walk through six quick steps covering your goals, timeline, and target range. A senior engineering lead reviews every brief personally and replies with a clear plan.",
+    "heroPrimaryCta": "Start the brief",
+    "heroSecondaryCta": "Prefer a quick message?",
+    "heroHighlights": {
+      "reply": "< 24h first reply",
+      "nda": "Mutual NDA upfront",
+      "noObligation": "Free, zero obligation"
+    },
+    "console": {
+      "badge": "Proposal Blueprint",
+      "subtitle": "What your guided brief unlocks",
+      "timeLabel": "Takes about",
+      "timeValue": "~3 min",
+      "replyLabel": "First reply",
+      "replyValue": "< 24h",
+      "includesLabel": "Every proposal covers",
+      "includes": {
+        "scope": "Recommended architecture & phased scope",
+        "timeline": "Realistic milestones & delivery schedule",
+        "budget": "Transparent investment range in your currency"
+      },
+      "autosave": "6 guided steps · Progress saves automatically in your browser"
+    },
+    "workspace": {
+      "eyebrow": "Guided brief",
+      "title": "Tell us what\nyou’re building.",
+      "description": "An outline is enough to get started. Share what you know today and attach any specs, decks, or references if you have them.",
+      "autosaveBadge": "Draft saved automatically",
+      "formTag": "Interactive Quote Wizard",
+      "formTitle": "Project scoping brief",
+      "formDescription": "Complete the steps below — you can jump back to any completed step before submitting.",
+      "formSla": "Reply < 24h"
+    },
+    "trust": {
+      "badge": "What You Get",
+      "title": "A real engineering estimate, not a sales template.",
+      "deliverables": {
+        "d1Title": "Tailored scope & architecture",
+        "d1Body": "Key modules, recommended stack, and technical trade-offs matched to your goals.",
+        "d2Title": "Phased timeline & milestones",
+        "d2Body": "Clear MVP vs. phase-two priorities with a realistic weekly delivery cadence.",
+        "d3Title": "Transparent cost range",
+        "d3Body": "Structured investment estimate in USD, SAR, AED, KWD, QAR, or EGP."
+      },
+      "responseLabel": "Response time",
+      "responseTitle": "Under 1 business day",
+      "responseBody": "A senior engineer or product lead reviews your brief personally and replies within 24 hours.",
+      "ndaLabel": "Confidentiality",
+      "ndaTitle": "NDA before sensitive details",
+      "ndaBody": "Files you upload stay strictly private. Need a mutual NDA signed first? Just note it in your brief.",
+      "quickTitle": "Have a quick question instead?",
+      "quickBody": "Not ready for a full brief yet? Send us a short note or reach the team directly.",
+      "quickCta": "Go to Contact"
+    },
+    "nextSteps": {
+      "eyebrow": "What happens next",
+      "title": "From your brief\nto a clear proposal.",
+      "description": "Every quote request follows a transparent, senior-led sequence — no endless intake calls or boilerplate PDFs.",
+      "cta": "See our full process",
+      "steps": {
+        "s1": {
+          "timing": "Within 4–12 hours",
+          "title": "Technical brief review",
+          "body": "An engineering lead reviews your goals, selected services, and attached files to spot key questions."
+        },
+        "s2": {
+          "timing": "Within 1 business day",
+          "title": "Clarifying call or direct reply",
+          "body": "We reach out on your preferred channel to align on priorities — or sign an NDA before diving deeper."
+        },
+        "s3": {
+          "timing": "2–4 business days",
+          "title": "Tailored proposal & estimate",
+          "body": "You receive a structured scope breakdown, phased timeline, team composition, and transparent budget range."
+        },
+        "s4": {
+          "timing": "When you’re ready",
+          "title": "Kickoff & weekly demos",
+          "body": "Once approved, we finalize the roadmap, spin up your dedicated squad, and ship working demos every week."
+        }
+      }
+    }
   },
   "forms": {
     "name": "Full name",
