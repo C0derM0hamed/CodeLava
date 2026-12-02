@@ -68,7 +68,7 @@ export function AboutWhyUs({
 
   return (
     <section aria-labelledby="about-why-title" className="hs-volcanic-band">
-      <VolcanicWaveEdge position="top" emblem outerBg="#f7f3f1" innerBg="#130e14" />
+      <VolcanicWaveEdge position="top" emblem outerBg="#f7f3f1" innerBg="#1d1310" />
 
       <div className="hs-volcanic-band__body surface-dark">
         <div aria-hidden="true" className="hs-volcanic-band__grid" />
@@ -224,7 +224,7 @@ export function AboutWhyUs({
         </div>
       </div>
 
-      <VolcanicWaveEdge position="bottom" outerBg={bottomOuterBg} innerBg="#120d13" />
+      <VolcanicWaveEdge position="bottom" outerBg={bottomOuterBg} innerBg="#1a110e" />
     </section>
   );
 }

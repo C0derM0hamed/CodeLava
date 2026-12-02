@@ -44,7 +44,7 @@ export function PrivacyCommitments({
 }: PrivacyCommitmentsProps) {
   return (
     <section aria-labelledby="privacy-rights-title" className="hs-volcanic-band">
-      <ServiceWaveEdge position="top" outerBg={topOuterBg} innerBg="#130e14" />
+      <ServiceWaveEdge position="top" outerBg={topOuterBg} innerBg="#1d1310" />
 
       <div className="hs-volcanic-band__body">
         <div aria-hidden="true" className="hs-volcanic-band__grid" />
@@ -99,7 +99,7 @@ export function PrivacyCommitments({
         </div>
       </div>
 
-      <ServiceWaveEdge position="bottom" emblem outerBg={bottomOuterBg} innerBg="#120d13" />
+      <ServiceWaveEdge position="bottom" emblem outerBg={bottomOuterBg} innerBg="#1a110e" />
     </section>
   );
 }

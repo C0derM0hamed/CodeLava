@@ -66,7 +66,7 @@ export function ContactNextSteps({
 }: ContactNextStepsProps) {
   return (
     <section aria-labelledby="contact-next-title" className="hs-volcanic-band">
-      <VolcanicWaveEdge position="top" emblem outerBg={topOuterBg} innerBg="#130e14" />
+      <VolcanicWaveEdge position="top" emblem outerBg={topOuterBg} innerBg="#1d1310" />
 
       <div className="hs-volcanic-band__body surface-dark">
         <div aria-hidden="true" className="hs-volcanic-band__grid" />
@@ -150,7 +150,7 @@ export function ContactNextSteps({
         </div>
       </div>
 
-      <VolcanicWaveEdge position="bottom" outerBg={bottomOuterBg} innerBg="#120d13" />
+      <VolcanicWaveEdge position="bottom" outerBg={bottomOuterBg} innerBg="#1a110e" />
     </section>
   );
 }

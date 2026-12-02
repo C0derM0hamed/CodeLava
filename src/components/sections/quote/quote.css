@@ -781,7 +781,7 @@
   background-image:
     radial-gradient(48% 58% at 78% 18%, rgba(255, 114, 20, 0.16) 0%, transparent 66%),
     radial-gradient(44% 52% at 14% 86%, rgba(242, 82, 0, 0.13) 0%, transparent 68%),
-    linear-gradient(180deg, #130e14 0%, #0e0a0f 55%, #151a29 100%);
+    linear-gradient(180deg, #1d1310 0%, #2a1712 55%, #151a29 100%);
   padding-block-end: clamp(4rem, 3rem + 3vw, 6rem);
 }
 
@@ -789,7 +789,7 @@
   background-image:
     radial-gradient(48% 58% at 22% 18%, rgba(255, 114, 20, 0.16) 0%, transparent 66%),
     radial-gradient(44% 52% at 86% 86%, rgba(242, 82, 0, 0.13) 0%, transparent 68%),
-    linear-gradient(180deg, #130e14 0%, #0e0a0f 55%, #151a29 100%);
+    linear-gradient(180deg, #1d1310 0%, #2a1712 55%, #151a29 100%);
 }
 
 .qt-step-card {

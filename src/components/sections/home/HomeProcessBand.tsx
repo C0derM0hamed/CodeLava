@@ -59,7 +59,7 @@ export function HomeProcessBand({
 
   return (
     <section aria-labelledby="home-process-title" className="hs-volcanic-band">
-      <VolcanicWaveEdge position="top" emblem outerBg="#fbf9f7" innerBg="#130e14" />
+      <VolcanicWaveEdge position="top" emblem outerBg="#fbf9f7" innerBg="#1d1310" />
 
       <div className="hs-volcanic-band__body surface-dark">
         <div aria-hidden="true" className="hs-volcanic-band__grid" />
@@ -203,7 +203,7 @@ export function HomeProcessBand({
         </div>
       </div>
 
-      <VolcanicWaveEdge position="bottom" outerBg="#f7f3f1" innerBg="#120d13" />
+      <VolcanicWaveEdge position="bottom" outerBg="#f7f3f1" innerBg="#1a110e" />
     </section>
   );
 }

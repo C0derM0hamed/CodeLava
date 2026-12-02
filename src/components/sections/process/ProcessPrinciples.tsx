@@ -41,7 +41,7 @@ export function ProcessPrinciples({
 }: ProcessPrinciplesProps) {
   return (
     <section aria-labelledby="process-principles-title" className="hs-volcanic-band">
-      <VolcanicWaveEdge position="top" emblem outerBg="#f7f3f1" innerBg="#130e14" />
+      <VolcanicWaveEdge position="top" emblem outerBg="#f7f3f1" innerBg="#1d1310" />
 
       <div className="hs-volcanic-band__body surface-dark">
         <div aria-hidden="true" className="hs-volcanic-band__grid" />
@@ -127,7 +127,7 @@ export function ProcessPrinciples({
         </div>
       </div>
 
-      <VolcanicWaveEdge position="bottom" outerBg="#fbf9f7" innerBg="#120d13" />
+      <VolcanicWaveEdge position="bottom" outerBg="#fbf9f7" innerBg="#1a110e" />
     </section>
   );
 }

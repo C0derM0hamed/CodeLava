@@ -72,7 +72,7 @@ export function BlogNewsletter({
 
   return (
     <div className="hs-volcanic-band">
-      <VolcanicWaveEdge position="top" outerBg={topOuterBg} innerBg="#100c11" />
+      <VolcanicWaveEdge position="top" outerBg={topOuterBg} innerBg="#1a110e" />
 
       <section aria-labelledby="blog-newsletter-title" className="hs-volcanic-band__body">
         <div aria-hidden="true" className="hs-volcanic-band__grid" />
@@ -214,7 +214,7 @@ export function BlogNewsletter({
         </div>
       </section>
 
-      <VolcanicWaveEdge position="bottom" emblem outerBg={bottomOuterBg} innerBg="#100c11" />
+      <VolcanicWaveEdge position="bottom" emblem outerBg={bottomOuterBg} innerBg="#1a110e" />
     </div>
   );
 }

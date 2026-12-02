@@ -45,7 +45,7 @@ export function HomeAboutTeaser({
   const locale = useLocale() as AppLocale;
   return (
     <section aria-labelledby="home-about-title" className="hs-volcanic-band">
-      <VolcanicWaveEdge position="top" emblem outerBg="#f3eeeb" innerBg="#130e14" />
+      <VolcanicWaveEdge position="top" emblem outerBg="#f3eeeb" innerBg="#1d1310" />
 
       <div className="hs-volcanic-band__body surface-dark">
         <div aria-hidden="true" className="hs-volcanic-band__grid" />
@@ -117,7 +117,7 @@ export function HomeAboutTeaser({
         </div>
       </div>
 
-      <VolcanicWaveEdge position="bottom" outerBg="#f7f3f1" innerBg="#120d13" />
+      <VolcanicWaveEdge position="bottom" outerBg="#f7f3f1" innerBg="#1a110e" />
     </section>
   );
 }

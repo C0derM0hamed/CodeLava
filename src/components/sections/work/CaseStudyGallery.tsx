@@ -104,7 +104,7 @@ export function CaseStudyGallery({
       aria-labelledby="case-gallery-title"
       className="hs-volcanic-band scroll-mt-[calc(var(--header-h)+2.5rem)]"
     >
-      <VolcanicWaveEdge position="top" outerBg="#fbf9f7" innerBg="#130e14" />
+      <VolcanicWaveEdge position="top" outerBg="#fbf9f7" innerBg="#1d1310" />
 
       <div className="hs-volcanic-band__body">
         <div aria-hidden="true" className="hs-volcanic-band__grid" />
@@ -187,7 +187,7 @@ export function CaseStudyGallery({
         </div>
       </div>
 
-      <VolcanicWaveEdge position="bottom" emblem outerBg="#fbf9f7" innerBg="#120d13" />
+      <VolcanicWaveEdge position="bottom" emblem outerBg="#fbf9f7" innerBg="#1a110e" />
 
       {/* Accessible Lightbox Dialog */}
       <Dialog
@@ -264,7 +264,7 @@ export function CaseStudyGallery({
         }
       >
         {activeItem ? (
-          <div className="relative overflow-hidden rounded-2xl border border-line bg-[#130e14]">
+          <div className="relative overflow-hidden rounded-2xl border border-line bg-[#1d1310]">
             <Image
               src={activeItem.media.url}
               alt={activeItem.media.alt || activeItem.caption || projectTitle}
