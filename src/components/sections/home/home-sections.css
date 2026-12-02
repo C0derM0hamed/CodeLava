@@ -1625,3 +1625,9 @@
 .hs-about-light .hs-about-value__icon { border-color: rgba(255, 150, 77, 0.35); background: linear-gradient(145deg, #fff1e6 0%, #ffe2cc 100%); color: #f07a2a; box-shadow: 0 6px 16px -8px rgba(255, 150, 77, 0.6); }
 .hs-about-light .hs-about-value .hs-card-index-wrap { display: none; }
 .hs-about-light .hs-about-value > div:first-child { justify-content: center; }
+
+/* About teaser — exact reference background artwork */
+.hs-about-light .hs-volcanic-band__body { background: #fbf1ea; }
+.hs-about-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: url("/brand/about-waves-bg.webp") center / 100% 100% no-repeat; }
+@media (max-width: 767px) { .hs-about-bg { background-size: auto 100%; } }

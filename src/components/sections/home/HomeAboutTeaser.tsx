@@ -10,7 +10,6 @@ import {
   VolcanicPillCta,
   VolcanicWaveEdge,
 } from "./HomePrimitives";
-import { FlowWaves } from "./FlowWaves";
 import "./home-sections.css";
 
 export interface ValueProp {
@@ -48,7 +47,7 @@ export function HomeAboutTeaser({
       <VolcanicWaveEdge position="top" emblem outerBg="#f3eeeb" innerBg="#fbf1ea" />
 
       <div className="hs-volcanic-band__body">
-        <FlowWaves />
+        <div className="hs-about-bg" aria-hidden="true" />
 
         <div className="container-lava relative z-10 space-y-12 sm:space-y-14">
           {/* Top 12-col Asymmetric Story Split */}
