@@ -1558,132 +1558,37 @@
   filter: drop-shadow(0 8px 14px rgba(21, 28, 44, 0.18));
 }
 
-/* ── Process section: cream page + contained obsidian panel (matches CTA / featured cards) ── */
-.hs-proc-section {
-  position: relative;
-  background-color: #f7f3f1;
-  background-image: radial-gradient(40% 50% at 85% 10%, rgba(255, 148, 76, 0.12) 0%, transparent 70%);
-  padding-block: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
+/* Process band — warm taupe palette (#59483E / #403633 / #51443D, accent #FF964D) */
+.hs-volcanic-band--warm .hs-volcanic-band__body {
+  background-color: #403633;
+  background-image:
+    radial-gradient(32% 42% at 0% 50%, rgba(214, 138, 88, 0.2) 0%, transparent 100%),
+    radial-gradient(32% 42% at 100% 50%, rgba(214, 138, 88, 0.2) 0%, transparent 100%),
+    linear-gradient(180deg, #59483e 0%, #403633 52%, #51443d 100%);
 }
-[dir="rtl"] .hs-proc-section {
-  background-image: radial-gradient(40% 50% at 15% 10%, rgba(255, 148, 76, 0.12) 0%, transparent 70%);
-}
-.hs-proc-panel {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  margin-block-start: clamp(2.25rem, 1.8rem + 1.6vw, 3.25rem);
-  border-radius: 28px;
+.hs-volcanic-band--warm .hs-volcanic-band__grid { opacity: 0.6; }
+.hs-volcanic-band--warm .hs-proc-card {
+  border-color: rgba(255, 220, 190, 0.12);
   background:
-    radial-gradient(60% 80% at 100% 100%, rgba(255, 106, 0, 0.16) 0%, transparent 60%),
-    linear-gradient(160deg, #1b1416 0%, #110d0f 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 40px 80px -40px rgba(60, 25, 5, 0.55);
+    radial-gradient(70% 45% at 50% 0%, rgba(255, 150, 77, 0.07) 0%, transparent 72%),
+    linear-gradient(160deg, rgba(92, 76, 67, 0.82) 0%, rgba(70, 59, 54, 0.88) 100%);
 }
-[dir="rtl"] .hs-proc-panel {
-  background:
-    radial-gradient(60% 80% at 0% 100%, rgba(255, 106, 0, 0.16) 0%, transparent 60%),
-    linear-gradient(200deg, #1b1416 0%, #110d0f 100%);
+.hs-volcanic-band--warm .hs-proc-card::before { background: linear-gradient(90deg, transparent, #ff964d 50%, transparent); opacity: 0.3; }
+.hs-volcanic-band--warm .hs-proc-card:hover {
+  border-color: rgba(255, 150, 77, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 220, 190, 0.18), 0 0 18px -8px rgba(255, 150, 77, 0.3), 0 22px 44px -22px rgba(0, 0, 0, 0.5);
 }
-.hs-proc-panel__streak { opacity: 0.3; z-index: 0; }
-.hs-proc-panel .hs-proc-stage {
-  position: relative;
-  z-index: 1;
-  margin: 0;
-  padding: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+.hs-volcanic-band--warm .hs-proc-card__tile {
+  border-color: rgba(255, 150, 77, 0.3);
+  background: linear-gradient(145deg, rgba(110, 86, 72, 0.85) 0%, rgba(80, 66, 59, 0.9) 100%);
+  color: #ff964d;
+  box-shadow: inset 0 1px 0 rgba(255, 220, 190, 0.18), 0 0 12px -6px rgba(255, 150, 77, 0.3);
 }
-.hs-ember-spot {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 500ms ease;
-  background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 122, 24, 0.14), transparent 62%);
+.hs-volcanic-band--warm .hs-proc-card:hover .hs-proc-card__tile {
+  background: linear-gradient(135deg, #ff964d 0%, #e9783a 100%);
+  box-shadow: 0 0 14px rgba(255, 150, 77, 0.4);
 }
-.is-pointer > .hs-ember-spot { opacity: 1; }
-
-/* Steps: open columns on desktop, divided by hairlines; light up with the pointer */
-.hs-proc-panel .hs-proc-card {
-  position: relative;
-  block-size: 100%;
-  padding: 0.25rem clamp(1rem, 0.5rem + 1.2vw, 1.75rem) 0.5rem;
-  border: 0;
-  border-radius: 18px;
-  background: radial-gradient(300px circle at var(--cx, -999px) var(--cy, -999px), rgba(255, 140, 40, 0.09), transparent 65%);
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  transition: background 300ms ease;
-}
-.hs-proc-panel .hs-proc-card::before { display: none; }
-.hs-proc-panel .hs-proc-card:hover { transform: none; box-shadow: none; }
-@media (min-width: 1024px) {
-  .hs-proc-panel li + li .hs-proc-card { border-inline-start: 1px solid rgba(255, 255, 255, 0.07); border-radius: 0; }
-}
-@media (max-width: 1023.98px) {
-  .hs-proc-panel .hs-proc-card {
-    padding: 1.25rem 1.25rem 1.4rem;
-    padding-inline-start: 3.5rem;
-    background-color: rgba(255, 255, 255, 0.025);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-  }
-  .hs-proc-panel .hs-proc-card > .flex { margin-inline-start: -2.6rem; }
-}
-.hs-proc-panel .hs-proc-card__tile {
-  position: relative;
-  z-index: 1;
-  inline-size: 2.6rem;
-  block-size: 2.6rem;
-  border-radius: 12px;
-  background: #1d1517;
-  border: 1px solid rgba(255, 138, 42, 0.3);
-  color: #ff922e;
-  box-shadow: 0 0 0 6px #140f11;
-  transition: background 500ms ease, color 500ms ease, box-shadow 500ms ease, border-color 500ms ease;
-}
-.hs-proc-panel .hs-proc-card.is-lit .hs-proc-card__tile {
-  background: linear-gradient(135deg, #ff8f26 0%, #f55900 100%);
-  border-color: transparent;
-  color: #fff;
-  box-shadow: 0 0 0 6px #140f11, 0 0 22px rgba(255, 114, 20, 0.55);
-}
-.hs-proc-panel .hs-proc-card__num {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  background: none;
-  color: rgba(255, 200, 150, 0.55);
-  filter: none;
-}
-
-/* Conduit: quiet track, lava fill driven by scroll */
-.hs-proc-track { stroke: rgba(255, 255, 255, 0.08); stroke-width: 1.5; }
-.hs-proc-fill {
-  stroke: #ff8a1f;
-  stroke-width: 2;
-  stroke-dasharray: 1;
-  stroke-dashoffset: calc(1 - var(--fill, 0));
-  filter: drop-shadow(0 0 6px #ff7a18);
-}
-[dir="rtl"] .hs-proc-panel svg { transform: scaleX(-1); }
-.hs-proc-spine {
-  position: absolute;
-  inset-block: 2.5rem;
-  inset-inline-start: calc(clamp(1.5rem, 1rem + 2vw, 2.75rem) + 1.95rem);
-  inline-size: 2px;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.07);
-  overflow: hidden;
-  pointer-events: none;
-}
-.hs-proc-spine__fill {
-  position: absolute;
-  inset: 0;
-  transform-origin: top;
-  transform: scaleY(var(--fill, 0));
-  background: linear-gradient(to bottom, #ffcf4a, #ff7a18 70%, #f25500);
-  box-shadow: 0 0 12px #ff7a18;
-}
+.hs-volcanic-band--warm .hs-proc-card__num { background-image: linear-gradient(180deg, rgba(255, 150, 77, 0.85) 0%, rgba(255, 150, 77, 0.3) 100%); }
+.hs-volcanic-band--warm .hs-proc-card:hover .hs-proc-card__num { filter: drop-shadow(0 0 6px rgba(255, 150, 77, 0.35)); }
+.hs-volcanic-band--warm .hs-proc-card .hs-fissure-art,
+.hs-volcanic-band--warm .hs-proc-card [class*="fissure"] { opacity: 0.18; }
