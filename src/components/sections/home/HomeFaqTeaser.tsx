@@ -69,14 +69,14 @@ export function HomeFaqTeaser({
             <VolcanicFissureArt className="opacity-65" />
             <div className="relative z-10 flex flex-col items-start gap-3">
               <CodeEmblemTag label={tFaq("general")} />
-              <h3 className="font-display text-lg font-bold leading-snug text-white">
+              <h3 className="font-display text-lg font-bold leading-snug text-[#241b18]">
                 {tFaq("stillHaveQuestions")}
               </h3>
-              <p className="text-sm leading-relaxed text-[#dfd5ce]/82">{tFaq("stillBody")}</p>
+              <p className="text-sm leading-relaxed text-[#6b5a52]">{tFaq("stillBody")}</p>
               <Link
                 href="/contact"
                 data-cursor="pointer"
-                className="group mt-1 inline-flex items-center gap-2 text-sm font-semibold text-[#ff9b3d] transition-colors hover:text-[#ffc27a]"
+                className="group mt-1 inline-flex items-center gap-2 text-sm font-semibold text-[#e0661a] transition-colors hover:text-[#c2551a]"
               >
                 <span>{tCommon("getInTouch")}</span>
                 <span

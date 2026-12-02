@@ -51,10 +51,10 @@ export function FaqAssurances({
 }: FaqAssurancesProps) {
   return (
     <section aria-labelledby="faq-assurances-title" className="hs-volcanic-band">
-      <VolcanicWaveEdge position="top" emblem outerBg={topOuterBg} innerBg="#130e14" />
+      <VolcanicWaveEdge position="top" emblem outerBg={topOuterBg} innerBg="#fbf1ea" />
 
       <div className="hs-volcanic-band__body">
-        <div aria-hidden="true" className="hs-volcanic-band__grid" />
+        <div aria-hidden="true" className="hs-about-bg" />
 
         <div className="container-lava relative z-10 space-y-11 sm:space-y-14">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -63,11 +63,11 @@ export function FaqAssurances({
               title={title}
               description={description}
               titleId="faq-assurances-title"
-              surface="dark"
+              surface="light"
               size="lg"
               className="max-w-2xl"
             />
-            <VolcanicPillCta href="/process" label={ctaLabel} variant="dark-glass" />
+            <VolcanicPillCta href="/process" label={ctaLabel} variant="obsidian" />
           </div>
 
           <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -92,14 +92,14 @@ export function FaqAssurances({
                       </div>
 
                       <div className="relative z-10 space-y-2">
-                        <h3 className="font-display text-lg font-extrabold leading-snug text-white">
+                        <h3 className="font-display text-lg font-extrabold leading-snug text-[#241b18]">
                           {item.title}
                         </h3>
-                        <p className="text-sm leading-relaxed text-[#e0d4cb]/82">{item.body}</p>
+                        <p className="text-sm leading-relaxed text-[#6b5a52]">{item.body}</p>
                       </div>
 
                       <div className="relative z-10 mt-auto pt-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff8a1f]/32 bg-[#ff7a14]/14 px-3 py-1 text-[0.72rem] font-semibold text-[#ffd8b3]">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff8a1f]/32 bg-[#ff7a14]/14 px-3 py-1 text-[0.72rem] font-semibold text-[#c2551a]">
                           <span
                             aria-hidden="true"
                             className="size-1.5 rounded-full bg-[#ff8a1f]"
@@ -116,7 +116,7 @@ export function FaqAssurances({
         </div>
       </div>
 
-      <VolcanicWaveEdge position="bottom" outerBg={bottomOuterBg} innerBg="#130e14" />
+      <VolcanicWaveEdge position="bottom" outerBg={bottomOuterBg} innerBg="#fbf1ea" />
     </section>
   );
 }

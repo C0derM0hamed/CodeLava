@@ -46,10 +46,10 @@ export function AboutValues({
 
   return (
     <section aria-labelledby="about-values-title" className="hs-volcanic-band">
-      <VolcanicWaveEdge position="top" emblem outerBg="#f7f3f1" innerBg="#130e14" />
+      <VolcanicWaveEdge position="top" emblem outerBg="#f7f3f1" innerBg="#fbf1ea" />
 
-      <div className="hs-volcanic-band__body surface-dark">
-        <div aria-hidden="true" className="hs-volcanic-band__grid" />
+      <div className="hs-volcanic-band__body">
+        <div aria-hidden="true" className="hs-about-bg" />
 
         <div className="container-lava relative z-10 space-y-10 sm:space-y-12">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -58,11 +58,11 @@ export function AboutValues({
               title={title}
               description={lead}
               titleId="about-values-title"
-              surface="dark"
+              surface="light"
               size="lg"
               className="max-w-2xl"
             />
-            <VolcanicPillCta href="/process" label={ctaLabel} variant="dark-glass" />
+            <VolcanicPillCta href="/process" label={ctaLabel} variant="obsidian" />
           </div>
 
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -90,14 +90,14 @@ export function AboutValues({
                   </div>
 
                   <div className="relative z-10 space-y-2.5">
-                    <h3 className="font-display text-lg font-bold leading-snug text-white sm:text-[1.15rem]">
+                    <h3 className="font-display text-lg font-bold leading-snug text-[#241b18] sm:text-[1.15rem]">
                       {value.title}
                     </h3>
-                    <p className="text-sm leading-relaxed text-[#dfd3ca]/82">{value.body}</p>
+                    <p className="text-sm leading-relaxed text-[#6b5a52]">{value.body}</p>
                   </div>
 
                   <div className="relative z-10 mt-auto pt-3">
-                    <span className="inline-flex items-center rounded-full border border-[#ff8a1f]/32 bg-[#ff7a14]/14 px-3 py-1 text-xs font-semibold text-[#ffd8b3]">
+                    <span className="inline-flex items-center rounded-full border border-[#ff8a1f]/32 bg-[#ff7a14]/14 px-3 py-1 text-xs font-semibold text-[#c2551a]">
                       {value.tag}
                     </span>
                   </div>
@@ -111,7 +111,7 @@ export function AboutValues({
               {commitments.map((item, idx) => (
                 <li
                   key={idx}
-                  className="inline-flex items-center gap-2.5 text-sm font-medium text-[#f7ece4]"
+                  className="inline-flex items-center gap-2.5 text-sm font-medium text-[#3a2c26]"
                 >
                   <CheckCircle2
                     size={17}
@@ -127,7 +127,7 @@ export function AboutValues({
         </div>
       </div>
 
-      <VolcanicWaveEdge position="bottom" outerBg="#fbf9f7" innerBg="#120d13" />
+      <VolcanicWaveEdge position="bottom" outerBg="#fbf9f7" innerBg="#fbf1ea" />
     </section>
   );
 }

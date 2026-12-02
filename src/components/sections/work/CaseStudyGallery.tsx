@@ -104,10 +104,10 @@ export function CaseStudyGallery({
       aria-labelledby="case-gallery-title"
       className="hs-volcanic-band scroll-mt-[calc(var(--header-h)+2.5rem)]"
     >
-      <VolcanicWaveEdge position="top" outerBg="#fbf9f7" innerBg="#130e14" />
+      <VolcanicWaveEdge position="top" outerBg="#fbf9f7" innerBg="#fbf1ea" />
 
       <div className="hs-volcanic-band__body">
-        <div aria-hidden="true" className="hs-volcanic-band__grid" />
+        <div aria-hidden="true" className="hs-about-bg" />
 
         <div className="container-lava relative z-10 space-y-10 sm:space-y-12">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -115,9 +115,9 @@ export function CaseStudyGallery({
               eyebrow={eyebrowLabel || (isRtl ? "لقطات ونماذج" : "Visuals & mockups")}
               title={headingTitle}
               titleId="case-gallery-title"
-              surface="dark"
+              surface="light"
             />
-            <p className="text-xs font-medium text-[#d4c8c0]/75 sm:pb-1">
+            <p className="text-xs font-medium text-[#6b5a52] sm:pb-1">
               {hintLabel || (isRtl ? "اضغط على أي لقطة للتكبير" : "Select any visual to inspect")}
             </p>
           </div>
@@ -176,7 +176,7 @@ export function CaseStudyGallery({
                   </button>
 
                   {item.caption ? (
-                    <figcaption className="px-1 text-xs font-medium leading-relaxed text-[#dfd5ce]/78">
+                    <figcaption className="px-1 text-xs font-medium leading-relaxed text-[#6b5a52]">
                       {item.caption}
                     </figcaption>
                   ) : null}
@@ -187,7 +187,7 @@ export function CaseStudyGallery({
         </div>
       </div>
 
-      <VolcanicWaveEdge position="bottom" emblem outerBg="#fbf9f7" innerBg="#120d13" />
+      <VolcanicWaveEdge position="bottom" emblem outerBg="#fbf9f7" innerBg="#fbf1ea" />
 
       {/* Accessible Lightbox Dialog */}
       <Dialog
@@ -245,7 +245,7 @@ export function CaseStudyGallery({
                   onClick={goPrev}
                   aria-label={labels.previousSlide}
                   data-cursor="pointer"
-                  className="inline-flex size-10 items-center justify-center rounded-full border border-line-strong bg-surface text-text transition-colors hover:border-[#ff7a18] hover:text-[#e45500]"
+                  className="inline-flex size-10 items-center justify-center rounded-full border border-line-strong bg-surface text-text transition-colors hover:border-[#ff7a18] hover:text-[#6b5a52]"
                 >
                   <ArrowLeft aria-hidden="true" className="rtl-flip size-4" />
                 </button>
@@ -254,7 +254,7 @@ export function CaseStudyGallery({
                   onClick={goNext}
                   aria-label={labels.nextSlide}
                   data-cursor="pointer"
-                  className="inline-flex size-10 items-center justify-center rounded-full border border-line-strong bg-surface text-text transition-colors hover:border-[#ff7a18] hover:text-[#e45500]"
+                  className="inline-flex size-10 items-center justify-center rounded-full border border-line-strong bg-surface text-text transition-colors hover:border-[#ff7a18] hover:text-[#6b5a52]"
                 >
                   <ArrowRight aria-hidden="true" className="rtl-flip size-4" />
                 </button>

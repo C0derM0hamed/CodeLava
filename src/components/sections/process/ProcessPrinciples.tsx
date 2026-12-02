@@ -41,10 +41,10 @@ export function ProcessPrinciples({
 }: ProcessPrinciplesProps) {
   return (
     <section aria-labelledby="process-principles-title" className="hs-volcanic-band">
-      <VolcanicWaveEdge position="top" emblem outerBg="#f7f3f1" innerBg="#130e14" />
+      <VolcanicWaveEdge position="top" emblem outerBg="#f7f3f1" innerBg="#fbf1ea" />
 
-      <div className="hs-volcanic-band__body surface-dark">
-        <div aria-hidden="true" className="hs-volcanic-band__grid" />
+      <div className="hs-volcanic-band__body">
+        <div aria-hidden="true" className="hs-about-bg" />
 
         <div className="container-lava relative z-10 space-y-[var(--space-heading)]">
           {/* Split Header */}
@@ -54,12 +54,12 @@ export function ProcessPrinciples({
               title={title}
               description={description}
               titleId="process-principles-title"
-              surface="dark"
+              surface="light"
               size="lg"
               className="max-w-2xl"
             />
             <div className="shrink-0 lg:pb-1">
-              <VolcanicPillCta href="/work" label={ctaLabel} variant="dark-glass" />
+              <VolcanicPillCta href="/work" label={ctaLabel} variant="obsidian" />
             </div>
           </div>
 
@@ -82,10 +82,10 @@ export function ProcessPrinciples({
                     </div>
 
                     <div className="relative z-10 space-y-2">
-                      <h3 className="font-display text-lg font-bold leading-snug text-white">
+                      <h3 className="font-display text-lg font-bold leading-snug text-[#241b18]">
                         {item.title}
                       </h3>
-                      <p className="text-[0.9rem] leading-relaxed text-[#e0d4cb]/80">
+                      <p className="text-[0.9rem] leading-relaxed text-[#6b5a52]">
                         {item.body}
                       </p>
                     </div>
@@ -95,7 +95,7 @@ export function ProcessPrinciples({
                         aria-hidden="true"
                         className="h-px flex-1 bg-gradient-to-r from-[#ff8a1f]/55 to-transparent rtl:bg-gradient-to-l"
                       />
-                      <span className="shrink-0 rounded-full border border-[#ff8a24]/30 bg-[#3a1d0f]/65 px-3 py-1 text-[0.72rem] font-semibold text-[#ffddb8]">
+                      <span className="shrink-0 rounded-full border border-[#ff8a24]/30 bg-[#fff1e6] px-3 py-1 text-[0.72rem] font-semibold text-[#c2551a]">
                         {item.tag}
                       </span>
                     </div>
@@ -111,7 +111,7 @@ export function ProcessPrinciples({
               {commitments.map((commitment, idx) => (
                 <li
                   key={idx}
-                  className="inline-flex items-center gap-2.5 text-sm font-medium text-[#f7ece4]"
+                  className="inline-flex items-center gap-2.5 text-sm font-medium text-[#3a2c26]"
                 >
                   <CheckCircle2
                     size={17}
@@ -127,7 +127,7 @@ export function ProcessPrinciples({
         </div>
       </div>
 
-      <VolcanicWaveEdge position="bottom" outerBg="#fbf9f7" innerBg="#120d13" />
+      <VolcanicWaveEdge position="bottom" outerBg="#fbf9f7" innerBg="#fbf1ea" />
     </section>
   );
 }

@@ -1626,11 +1626,6 @@
 .hs-about-light .hs-about-value .hs-card-index-wrap { display: none; }
 .hs-about-light .hs-about-value > div:first-child { justify-content: center; }
 
-/* About teaser — exact reference background artwork */
-.hs-about-light .hs-volcanic-band__body { background: #fbf1ea; }
-.hs-about-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background: url("/brand/about-waves-bg.webp") center / 100% 100% no-repeat; }
-@media (max-width: 767px) { .hs-about-bg { background-size: auto 100%; } }
 
 /* Process band — light reference-wave surface */
 .hs-proc-light .hs-volcanic-band__body { background: #fbf1ea; }
@@ -1643,3 +1638,30 @@
 .hs-proc-light .hs-proc-card:hover .hs-proc-card__tile { background: linear-gradient(145deg, #ffe8d6, #ffd4b3); color: #e0661a; }
 .hs-proc-light .hs-proc-card .hs-fissure-art,
 .hs-proc-light .hs-proc-card [class*="fissure"] { opacity: 0.08; }
+
+/* ── Light reference-wave bands (site-wide, heroes excluded) ── */
+.hs-volcanic-band:has(> div > .hs-about-bg) .hs-volcanic-band__body,
+.hs-volcanic-band:has(> section > .hs-about-bg) .hs-volcanic-band__body { background: #fbf1ea !important; }
+.hs-about-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: url("/brand/about-waves-bg.webp") center / 100% 100% no-repeat; }
+@media (max-width: 767px) { .hs-about-bg { background-size: auto 100%; } }
+.hs-volcanic-band :is(.faq-pillar-card,.abt-value-card,.abt-why-card,.abt-compare-card,.qt-step-card,.cnt-step-card,.tech-why-card,.proc-principle-card,.prv-right-card,.blg-newsletter-card) {
+  background: rgba(255,255,255,.84) !important; border-color: rgba(255,150,77,.28) !important;
+  box-shadow: 0 20px 44px -26px rgba(150,80,30,.35) !important; backdrop-filter: blur(6px); color: #241b18;
+}
+.hs-volcanic-band :is(.faq-pillar-card,.abt-value-card,.abt-why-card,.abt-compare-card,.qt-step-card,.cnt-step-card,.tech-why-card,.proc-principle-card,.prv-right-card,.blg-newsletter-card)::before, .hs-volcanic-band :is(.faq-pillar-card,.abt-value-card,.abt-why-card,.abt-compare-card,.qt-step-card,.cnt-step-card,.tech-why-card,.proc-principle-card,.prv-right-card,.blg-newsletter-card)::after { opacity: .25; }
+.hs-volcanic-band :is(.faq-pillar-card:hover,.abt-value-card:hover,.abt-why-card:hover,.abt-compare-card:hover,.qt-step-card:hover,.cnt-step-card:hover,.tech-why-card:hover,.proc-principle-card:hover,.prv-right-card:hover,.blg-newsletter-card:hover) { border-color: rgba(255,150,77,.55) !important; box-shadow: 0 0 22px -8px rgba(255,150,77,.45), 0 22px 44px -22px rgba(150,80,30,.4) !important; }
+.hs-volcanic-band :is(.faq-pillar-card__icon,.abt-value-card__icon,.qt-step-card__icon,.cnt-step-card__icon,.tech-why-card__icon,.proc-principle-card__icon,.prv-right-card__icon) { background: linear-gradient(145deg,#fff1e6,#ffe2cc) !important; border-color: rgba(255,150,77,.35) !important; color: #f07a2a !important; }
+.hs-volcanic-band .proc-principle-card__num { color: #ff964d; -webkit-text-fill-color: currentColor; }
+.hs-volcanic-band [class*="fissure"] { opacity: .08 !important; }
+.hs-volcanic-band :is(.abt-commit-bar,.cnt-commit-bar,.proc-commit-bar,.qt-commit-bar,.tech-commit-bar),
+.hs-volcanic-band .hs-about-value, .hs-faq-help-card {
+  background: rgba(255,255,255,.84) !important; border-color: rgba(255,150,77,.3) !important;
+  box-shadow: 0 20px 44px -26px rgba(150,80,30,.35) !important; color: #241b18;
+}
+.hs-faq-help-card .hs-fissure-art, .hs-faq-help-card [class*="fissure"] { opacity: .1 !important; }
+.hs-volcanic-band .hs-about-value .text-\[\#241b18\] { color: #241b18; }
+.hs-cta-banner--light { background: #fbf1ea !important; box-shadow: 0 30px 70px -34px rgba(150,80,30,.4), 0 0 30px -14px rgba(255,150,77,.4) !important; }
+.hs-cta-banner--light .hs-cta-title { color: #241b18 !important; }
+.hs-cta-banner--light > div[class*="bg-[linear-gradient"] { display: none; }
+.hs-volcanic-band .hs-about-value__icon { background: linear-gradient(145deg,#fff1e6,#ffe2cc) !important; border-color: rgba(255,150,77,.35) !important; color: #f07a2a !important; }

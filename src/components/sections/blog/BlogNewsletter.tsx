@@ -72,10 +72,10 @@ export function BlogNewsletter({
 
   return (
     <div className="hs-volcanic-band">
-      <VolcanicWaveEdge position="top" outerBg={topOuterBg} innerBg="#100c11" />
+      <VolcanicWaveEdge position="top" outerBg={topOuterBg} innerBg="#fbf1ea" />
 
       <section aria-labelledby="blog-newsletter-title" className="hs-volcanic-band__body">
-        <div aria-hidden="true" className="hs-volcanic-band__grid" />
+        <div aria-hidden="true" className="hs-about-bg" />
 
         <div className="container-lava relative z-10">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -86,7 +86,7 @@ export function BlogNewsletter({
                 title={title}
                 description={description}
                 titleId="blog-newsletter-title"
-                surface="dark"
+                surface="light"
                 size="lg"
               />
 
@@ -95,7 +95,7 @@ export function BlogNewsletter({
                   {promises.map((promise) => (
                     <li
                       key={promise}
-                      className="inline-flex items-center gap-2 rounded-full border border-white/14 bg-white/[0.055] px-3.5 py-1.5 text-xs font-medium text-[#efe5de] backdrop-blur-sm"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#ff8a24]/25 bg-white/70 px-3.5 py-1.5 text-xs font-medium text-[#6b5a52] backdrop-blur-sm"
                     >
                       <Sparkles aria-hidden="true" className="size-3.5 text-[#ff9638]" />
                       <span>{promise}</span>
@@ -111,7 +111,7 @@ export function BlogNewsletter({
                 <VolcanicFissureArt className="opacity-75" />
 
                 <div className="relative z-10 space-y-5">
-                  <div className="flex items-center justify-between gap-3 border-b border-white/12 pb-4">
+                  <div className="flex items-center justify-between gap-3 border-b border-[#ff8a24]/25 pb-4">
                     <ServiceCodeTag label={badgeTag} />
                     <span className="inline-flex size-9 items-center justify-center rounded-full border border-[#ff8a24]/35 bg-[#ff7a14]/15 text-[#ff9b3d]">
                       <Mail aria-hidden="true" className="size-4" />
@@ -121,7 +121,7 @@ export function BlogNewsletter({
                   {subscribedEmail ? (
                     <div
                       role="status"
-                      className="rounded-2xl border border-[#ff8a24]/40 bg-[#ff7a14]/14 p-5 text-[#fff4ea]"
+                      className="rounded-2xl border border-[#ff8a24]/40 bg-[#ff7a14]/14 p-5 text-[#3a2c26]"
                     >
                       <div className="flex items-start gap-3">
                         <CheckCircle2
@@ -129,10 +129,10 @@ export function BlogNewsletter({
                           className="mt-0.5 size-5 shrink-0 text-[#ff9c3c]"
                         />
                         <div className="space-y-1">
-                          <p className="font-display text-base font-bold text-white">
+                          <p className="font-display text-base font-bold text-[#241b18]">
                             {successTitle}
                           </p>
-                          <p className="text-sm leading-relaxed text-[#efe4dc]/90">
+                          <p className="text-sm leading-relaxed text-[#6b5a52]">
                             {successBodyTemplate.replace("{email}", subscribedEmail)}
                           </p>
                         </div>
@@ -169,7 +169,7 @@ export function BlogNewsletter({
                           <span>{submitLabel}</span>
                           <span
                             aria-hidden="true"
-                            className="grid size-9 place-items-center rounded-full bg-[#190e0a] text-[#ff9c3c] transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-105"
+                            className="grid size-9 place-items-center rounded-full bg-[#ff7a14] text-white transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-105"
                           >
                             <ArrowRightIcon
                               size={16}
@@ -184,7 +184,7 @@ export function BlogNewsletter({
                         <p
                           id="blog-newsletter-error"
                           role="alert"
-                          className="px-2 text-xs font-medium text-[#ffb085]"
+                          className="px-2 text-xs font-medium text-[#c2551a]"
                         >
                           {error}
                         </p>
@@ -192,12 +192,12 @@ export function BlogNewsletter({
                     </form>
                   )}
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 text-xs text-[#d6c9bf]/85 sm:text-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#ff8a24]/25 pt-4 text-xs text-[#6b5a52] sm:text-sm">
                     <span>{orQuoteLabel}</span>
                     <Link
                       href="/quote"
                       data-cursor="pointer"
-                      className="group inline-flex items-center gap-1.5 font-semibold text-[#ff9b3d] transition-colors hover:text-[#ffc07a]"
+                      className="group inline-flex items-center gap-1.5 font-semibold text-[#ff9b3d] transition-colors hover:text-[#c2551a]"
                     >
                       <span>{quoteLinkLabel}</span>
                       <ArrowRightIcon
@@ -214,7 +214,7 @@ export function BlogNewsletter({
         </div>
       </section>
 
-      <VolcanicWaveEdge position="bottom" emblem outerBg={bottomOuterBg} innerBg="#100c11" />
+      <VolcanicWaveEdge position="bottom" emblem outerBg={bottomOuterBg} innerBg="#fbf1ea" />
     </div>
   );
 }

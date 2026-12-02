@@ -44,10 +44,10 @@ export function PrivacyCommitments({
 }: PrivacyCommitmentsProps) {
   return (
     <section aria-labelledby="privacy-rights-title" className="hs-volcanic-band">
-      <ServiceWaveEdge position="top" outerBg={topOuterBg} innerBg="#130e14" />
+      <ServiceWaveEdge position="top" outerBg={topOuterBg} innerBg="#fbf1ea" />
 
       <div className="hs-volcanic-band__body">
-        <div aria-hidden="true" className="hs-volcanic-band__grid" />
+        <div aria-hidden="true" className="hs-about-bg" />
 
         <div className="container-lava relative z-10 space-y-10 sm:space-y-12">
           <VolcanicHeading
@@ -55,7 +55,7 @@ export function PrivacyCommitments({
             title={title}
             description={description}
             titleId="privacy-rights-title"
-            surface="dark"
+            surface="light"
             size="lg"
           />
 
@@ -71,23 +71,23 @@ export function PrivacyCommitments({
                       </span>
                       <span
                         dir="ltr"
-                        className="font-mono text-xs font-semibold tracking-wider text-white/42 tabular-nums"
+                        className="font-mono text-xs font-semibold tracking-wider text-[#241b18]/42 tabular-nums"
                       >
                         {item.number}
                       </span>
                     </div>
 
                     <div className="space-y-2">
-                      <h3 className="font-display text-lg font-bold leading-snug text-white">
+                      <h3 className="font-display text-lg font-bold leading-snug text-[#241b18]">
                         {item.title}
                       </h3>
-                      <p className="text-sm leading-relaxed text-[#e2d6cd]/80 rtl:leading-[1.88]">
+                      <p className="text-sm leading-relaxed text-[#6b5a52] rtl:leading-[1.88]">
                         {item.body}
                       </p>
                     </div>
 
                     <div className="mt-auto pt-2">
-                      <span className="inline-flex items-center rounded-full border border-[#ff8a1f]/32 bg-[#ff7a14]/14 px-3 py-1 text-[11px] font-semibold text-[#ffd8b3]">
+                      <span className="inline-flex items-center rounded-full border border-[#ff8a1f]/32 bg-[#ff7a14]/14 px-3 py-1 text-[11px] font-semibold text-[#c2551a]">
                         {item.tag}
                       </span>
                     </div>
@@ -99,7 +99,7 @@ export function PrivacyCommitments({
         </div>
       </div>
 
-      <ServiceWaveEdge position="bottom" emblem outerBg={bottomOuterBg} innerBg="#120d13" />
+      <ServiceWaveEdge position="bottom" emblem outerBg={bottomOuterBg} innerBg="#fbf1ea" />
     </section>
   );
 }
