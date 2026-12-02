@@ -106,7 +106,7 @@ export function AboutTeam({
                       ) : (
                         <span
                           aria-hidden="true"
-                          className="grid size-full place-items-center font-display text-5xl font-extrabold text-[#ff9c3c]/90"
+                          className="grid size-full place-items-center font-display text-5xl font-extrabold text-[#ac4715]"
                         >
                           {initials(member.name)}
                         </span>
@@ -115,7 +115,7 @@ export function AboutTeam({
                       <span
                         dir="ltr"
                         aria-hidden="true"
-                        className="absolute start-3 top-3 z-10 inline-flex items-center rounded-full border border-white/15 bg-black/55 px-2.5 py-0.5 font-mono text-[0.7rem] font-semibold text-[#ffbe7a] backdrop-blur-md tabular-nums"
+                        className="absolute start-3 top-3 z-10 inline-flex items-center rounded-full border border-[#ad7254]/15 bg-[#fff8f2]/95 px-2.5 py-0.5 font-mono text-[0.7rem] font-semibold text-[#ac4715] backdrop-blur-md tabular-nums"
                       >
                         {formatIdx(index + 1)}
                       </span>

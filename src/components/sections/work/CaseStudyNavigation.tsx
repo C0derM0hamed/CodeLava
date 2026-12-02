@@ -239,7 +239,7 @@ export function CaseStudyNavigation({
                   <span className="relative z-10 flex items-center justify-between gap-4">
                     <span className="hs-eyebrow !mb-0">
                       <span aria-hidden="true" className="hs-eyebrow__rule" />
-                      <span className="hs-eyebrow__text !text-white/85">{labels.nextLabel}</span>
+                      <span className="hs-eyebrow__text !text-[#241b18]">{labels.nextLabel}</span>
                     </span>
 
                     <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] text-white shadow-[0_0_20px_rgba(255,114,20,0.65)] transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-108">
@@ -251,7 +251,7 @@ export function CaseStudyNavigation({
                     </span>
                   </span>
 
-                  <span className="relative z-10 font-display text-2xl font-extrabold leading-tight text-white transition-colors duration-300 group-hover:text-[#ff9b3d] sm:text-3xl">
+                  <span className="relative z-10 font-display text-2xl font-extrabold leading-tight text-[#241b18] transition-colors duration-300 group-hover:text-[#ac4715] sm:text-3xl">
                     {next.title}
                   </span>
                 </Link>

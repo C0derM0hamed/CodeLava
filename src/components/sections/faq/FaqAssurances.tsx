@@ -67,7 +67,7 @@ export function FaqAssurances({
               size="lg"
               className="max-w-2xl"
             />
-            <VolcanicPillCta href="/process" label={ctaLabel} variant="obsidian" />
+            <VolcanicPillCta href="/process" label={ctaLabel} variant="glass" />
           </div>
 
           <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

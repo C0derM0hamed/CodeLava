@@ -137,7 +137,7 @@ export function TechnologyExplorer({
                     aria-hidden="true"
                     className={cn(
                       "size-3.5 shrink-0",
-                      selected ? "text-[#ff9c3c]" : "text-[#c2470a]",
+                      selected ? "text-[#ac4715]" : "text-[#c2470a]",
                     )}
                   />
                   <span>{label}</span>
@@ -146,7 +146,7 @@ export function TechnologyExplorer({
                     className={cn(
                       "inline-flex min-w-[1.35rem] items-center justify-center rounded-full px-1.5 py-0.5 font-mono text-[0.7rem] font-semibold tabular-nums",
                       selected
-                        ? "bg-white/16 text-[#ffe2c7]"
+                        ? "bg-white/16 text-[#ac4715]"
                         : "bg-[#f5efeb] text-[#5c6375]",
                     )}
                   >

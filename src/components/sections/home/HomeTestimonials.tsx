@@ -66,7 +66,7 @@ function PlatformIcon({ source, size = 20 }: { source: SourceKey; size?: number 
 function Stars({ rating, label, size = "sm" }: { rating: number; label: string; size?: "sm" | "md" }) {
   const rounded = Math.round(Math.min(5, Math.max(0, rating)) * 2) / 2;
   return (
-    <span role="img" aria-label={label} className="inline-flex items-center gap-0.5 text-[#ffaa33]">
+    <span role="img" aria-label={label} className="inline-flex items-center gap-0.5 text-[#ac4715]">
       {Array.from({ length: 5 }, (_, i) => {
         const fill = Math.max(0, Math.min(1, rounded - i));
         return (
@@ -110,7 +110,7 @@ function SourcePill({
   );
 
   const cls =
-    "inline-flex h-8 items-center gap-2 rounded-full border border-white/15 bg-white/8 ps-1.5 pe-3 text-xs font-semibold text-ash-50 backdrop-blur-sm transition-colors hover:border-[#ff8f26]/60 hover:bg-white/12";
+    "inline-flex h-8 items-center gap-2 rounded-full border border-[#ad7254]/15 bg-white/8 ps-1.5 pe-3 text-xs font-semibold text-[#241b18] backdrop-blur-sm transition-colors hover:border-[#ff8f26]/60 hover:bg-white/12";
 
   return isSafeHttpUrl(testimonial.sourceUrl) ? (
     <a
@@ -191,7 +191,7 @@ function StreamCard({
               dir="ltr"
               className={cn(
                 "font-mono text-xs font-semibold tabular-nums",
-                active ? "text-[#ffe6d2]" : "text-[#151c2c]",
+                active ? "text-[#ac4715]" : "text-[#151c2c]",
               )}
             >
               {formatRating(testimonial.rating)}
@@ -205,7 +205,7 @@ function StreamCard({
         dir="auto"
         className={cn(
           "relative z-10 line-clamp-3 text-[0.9rem] leading-relaxed",
-          active ? "text-[#f2e8e1]/90" : "text-[#2c3345]",
+          active ? "text-[#6b5a52]" : "text-[#2c3345]",
         )}
       >
         “{testimonial.quote}”
@@ -214,7 +214,7 @@ function StreamCard({
       <div
         className={cn(
           "relative z-10 mt-auto flex items-center justify-between gap-3 border-t pt-3.5",
-          active ? "border-white/12" : "border-[#151c2c]/8",
+          active ? "border-[#ad7254]/12" : "border-[#151c2c]/8",
         )}
       >
         <div className="flex min-w-0 items-center gap-2.5">
@@ -222,7 +222,7 @@ function StreamCard({
             className={cn(
               "relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-full font-display text-xs font-bold",
               active
-                ? "bg-[#ff8a1f]/20 text-[#ffcf9e] ring-2 ring-[#ff8a1f]/40"
+                ? "bg-[#ff8a1f]/20 text-[#ac4715] ring-2 ring-[#ff8a1f]/40"
                 : "bg-[#fff1e6] text-[#c2470a] ring-2 ring-white",
             )}
           >
@@ -236,13 +236,13 @@ function StreamCard({
             <p
               className={cn(
                 "truncate font-display text-sm font-semibold",
-                active ? "text-white" : "text-[#151c2c]",
+                active ? "text-[#241b18]" : "text-[#151c2c]",
               )}
             >
               {testimonial.authorName}
             </p>
             {role ? (
-              <p className={cn("truncate text-xs", active ? "text-[#d5c9c1]/78" : "text-[#5f6678]")}>
+              <p className={cn("truncate text-xs", active ? "text-[#6b5a52]" : "text-[#5f6678]")}>
                 {role}
               </p>
             ) : null}
@@ -254,7 +254,7 @@ function StreamCard({
             className={cn(
               "shrink-0 rounded-md border px-1.5 py-0.5 font-mono text-[0.68rem] font-semibold",
               active
-                ? "border-white/15 bg-white/8 text-[#ffcf9e]"
+                ? "border-[#ad7254]/15 bg-white/8 text-[#ac4715]"
                 : "border-[#151c2c]/10 bg-[#f6f3f1] text-[#5c6375]",
             )}
           >
@@ -370,7 +370,7 @@ export function HomeTestimonials({
                 <span dir="ltr" className="hs-score-badge__num tabular-nums">
                   {displayRating(aggregateRating)}
                 </span>
-                <span dir="ltr" className="text-xs font-bold text-[#ff9d42] sm:text-sm">
+                <span dir="ltr" className="text-xs font-bold text-[#ac4715] sm:text-sm">
                   / {maxFive}
                 </span>
               </div>
@@ -381,7 +381,7 @@ export function HomeTestimonials({
                   label={labels.rating.replace("{value}", displayRating(aggregateRating))}
                   size="md"
                 />
-                <span className="truncate text-[0.72rem] font-medium text-[#e0d4cc]/85 sm:text-xs">
+                <span className="truncate text-[0.72rem] font-medium text-[#6b5a52] sm:text-xs">
                   {labels.ratedReviewsLabel.replace("{count}", formatNumber(ratedCount, locale))}
                 </span>
               </div>
@@ -400,7 +400,7 @@ export function HomeTestimonials({
               className={cn(
                 "inline-flex h-10 items-center gap-2 rounded-full border px-4 text-[0.8125rem] font-semibold transition-all duration-300",
                 selectedPlatform === "all"
-                  ? "border-[#ff8a24]/70 bg-[linear-gradient(135deg,#25150e_0%,#120b0c_100%)] text-white shadow-[0_10px_24px_-10px_rgba(242,92,5,0.45)]"
+                  ? "border-[#ff8a24]/70 bg-[#ffe8d7] text-[#241b18] shadow-[0_10px_24px_-10px_rgba(242,92,5,0.45)]"
                   : "border-[#151c2c]/12 bg-white/90 text-[#444b5d] shadow-xs hover:border-[#ff8a24]/45 hover:text-[#151c2c]",
               )}
             >
@@ -409,7 +409,7 @@ export function HomeTestimonials({
                 dir="ltr"
                 className={cn(
                   "rounded-full px-1.5 py-0.5 font-mono text-[0.72rem] tabular-nums",
-                  selectedPlatform === "all" ? "bg-[#ff8a1f]/20 text-[#ffbe7a]" : "bg-[#f4efec] text-[#5c6375]",
+                  selectedPlatform === "all" ? "bg-[#ff8a1f]/20 text-[#ac4715]" : "bg-[#f4efec] text-[#5c6375]",
                 )}
               >
                 {formatNumber(testimonials.length, locale, { useGrouping: false })}
@@ -433,7 +433,7 @@ export function HomeTestimonials({
                   className={cn(
                     "inline-flex h-10 items-center gap-1.5 rounded-full border ps-1.5 pe-3 text-[0.8125rem] font-semibold transition-all duration-300",
                     active
-                      ? "border-[#ff8a24]/70 bg-[linear-gradient(135deg,#25150e_0%,#120b0c_100%)] text-white shadow-[0_10px_24px_-10px_rgba(242,92,5,0.45)]"
+                      ? "border-[#ff8a24]/70 bg-[#ffe8d7] text-[#241b18] shadow-[0_10px_24px_-10px_rgba(242,92,5,0.45)]"
                       : "border-[#151c2c]/12 bg-white/90 text-[#151c2c] shadow-xs hover:-translate-y-0.5 hover:border-[#ff8a24]/45 hover:shadow-card",
                   )}
                 >
@@ -444,7 +444,7 @@ export function HomeTestimonials({
                       dir="ltr"
                       className={cn(
                         "inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 font-mono text-[0.72rem] tabular-nums",
-                        active ? "bg-white/14 text-[#ffba52]" : "bg-[#f6f1ee] text-[#52596a]",
+                        active ? "bg-white/14 text-[#ac4715]" : "bg-[#f6f1ee] text-[#52596a]",
                       )}
                     >
                       ★ {avg}
@@ -458,7 +458,7 @@ export function HomeTestimonials({
 
         {/* Centerpiece Volcanic Obsidian Spotlight */}
         <div
-          className="surface-dark hs-reviews-spotlight p-6 sm:p-10 lg:p-14"
+          className="hs-reviews-spotlight p-6 sm:p-10 lg:p-14"
           style={{ "--platform-glow": activeMeta.accent } as CSSProperties}
         >
           <VolcanicFissureArt className="opacity-70" />
@@ -466,7 +466,7 @@ export function HomeTestimonials({
           {/* Decorative code + quote watermark */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -top-3 end-8 select-none font-mono text-[5.5rem] font-bold leading-none text-white/[0.04] sm:text-[8.5rem]"
+            className="pointer-events-none absolute -top-3 end-8 select-none font-mono text-[5.5rem] font-bold leading-none text-[#c2551a]/10 sm:text-[8.5rem]"
           >
             &lt;/&gt;
           </span>
@@ -476,13 +476,13 @@ export function HomeTestimonials({
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <SourcePill testimonial={activeItem} labels={labels} />
                 {activeItem.rating !== null ? (
-                  <div className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/6 px-3 py-1.5">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[#ad7254]/12 bg-white/6 px-3 py-1.5">
                     <Stars
                       rating={activeItem.rating}
                       label={labels.rating.replace("{value}", displayRating(activeItem.rating))}
                       size="md"
                     />
-                    <span dir="ltr" className="font-mono text-xs font-bold text-ash-50 tabular-nums">
+                    <span dir="ltr" className="font-mono text-xs font-bold text-[#241b18] tabular-nums">
                       {displayRating(activeItem.rating)}
                     </span>
                   </div>
@@ -493,9 +493,9 @@ export function HomeTestimonials({
                 <Link
                   href={`/work/${activeItem.project.slug}`}
                   data-cursor="pointer"
-                  className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#ff8a24]/42 bg-[#ff6a00]/14 px-3.5 py-1.5 text-xs font-semibold text-[#ffe8d4] transition-colors hover:border-[#ff9c3c]/80 hover:bg-[#ff6a00]/24"
+                  className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#ff8a24]/42 bg-[#ff6a00]/14 px-3.5 py-1.5 text-xs font-semibold text-[#ac4715] transition-colors hover:border-[#ff9c3c]/80 hover:bg-[#ff6a00]/24"
                 >
-                  <span className="shrink-0 text-[#ffa048]">{labels.deliveredProject}:</span>
+                  <span className="shrink-0 text-[#ac4715]">{labels.deliveredProject}:</span>
                   <span className="truncate">{activeItem.project.title}</span>
                   <ArrowUpRightIcon size={12} className="shrink-0" />
                 </Link>
@@ -506,14 +506,14 @@ export function HomeTestimonials({
               aria-live="polite"
               lang={activeItem.quoteLocale}
               dir="auto"
-              className="max-w-4xl break-words font-display text-lg font-medium leading-[1.6] text-[#fbf7f2] sm:text-2xl lg:text-[1.8rem]"
+              className="max-w-4xl break-words font-display text-lg font-medium leading-[1.6] text-[#6b5a52] sm:text-2xl lg:text-[1.8rem]"
             >
               “{activeItem.quote}”
             </blockquote>
 
-            <div className="flex min-w-0 flex-col gap-5 border-t border-white/12 pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex min-w-0 flex-col gap-5 border-t border-[#ad7254]/12 pt-6 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex min-w-0 items-center gap-3.5 sm:gap-4">
-                <span className="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-full bg-[#ff8a1f]/20 font-display text-sm font-bold text-[#ffe2c4] ring-2 ring-[#ff8a1f]/45 sm:size-13 sm:text-base">
+                <span className="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-full bg-[#ff8a1f]/20 font-display text-sm font-bold text-[#ac4715] ring-2 ring-[#ff8a1f]/45 sm:size-13 sm:text-base">
                   {activeItem.avatar ? (
                     <Image src={activeItem.avatar.url} alt="" fill sizes="52px" className="object-cover" />
                   ) : (
@@ -521,8 +521,8 @@ export function HomeTestimonials({
                   )}
                 </span>
                 <div className="min-w-0">
-                  <p className="font-display text-base font-semibold text-white">{activeItem.authorName}</p>
-                  <p className="text-sm leading-snug text-[#d8ccc4]/82">
+                  <p className="font-display text-base font-semibold text-[#241b18]">{activeItem.authorName}</p>
+                  <p className="text-sm leading-snug text-[#6b5a52]">
                     {[activeRole, activeItem.countryName].filter(Boolean).join(" · ")}
                   </p>
                 </div>
@@ -548,7 +548,7 @@ export function HomeTestimonials({
                       );
                     })}
                   </div>
-                  <span dir="ltr" className="font-mono text-xs text-[#cfc3ba] tabular-nums">
+                  <span dir="ltr" className="font-mono text-xs text-[#6b5a52] tabular-nums">
                     {slideCurrent} / {slideTotal}
                   </span>
                   <button
@@ -556,7 +556,7 @@ export function HomeTestimonials({
                     onClick={() => stepSpotlight(-1)}
                     aria-label={labels.previous}
                     data-cursor="pointer"
-                    className="grid size-10 place-items-center rounded-full border border-white/16 bg-white/6 text-ash-50 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ff8f26]/65 hover:bg-white/12 sm:size-11"
+                    className="grid size-10 place-items-center rounded-full border border-[#ad7254]/16 bg-white/6 text-[#241b18] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ff8f26]/65 hover:bg-white/12 sm:size-11"
                   >
                     <ArrowLeftIcon size={17} />
                   </button>

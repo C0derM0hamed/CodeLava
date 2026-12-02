@@ -64,7 +64,7 @@ export function ArticleAuthorCard({
           ) : (
             <span
               aria-hidden="true"
-              className="grid size-full place-items-center font-display text-2xl font-extrabold text-[#ff9c3c]"
+              className="grid size-full place-items-center font-display text-2xl font-extrabold text-[#ac4715]"
             >
               {initials(author.name)}
             </span>
@@ -75,27 +75,27 @@ export function ArticleAuthorCard({
         <div className="min-w-0 flex-1 space-y-2.5">
           <p className="hs-eyebrow !mb-1">
             <span aria-hidden="true" className="hs-eyebrow__rule !w-6" />
-            <span className="hs-eyebrow__text !text-[11px] !text-[#ff9c3c]">
+            <span className="hs-eyebrow__text !text-[11px] !text-[#ac4715]">
               {writtenByLabel}
             </span>
           </p>
 
           <div>
-            <h2 className="font-display text-xl font-bold leading-snug text-white sm:text-2xl">
+            <h2 className="font-display text-xl font-bold leading-snug text-[#241b18] sm:text-2xl">
               {author.name}
             </h2>
             {author.role ? (
-              <p className="mt-0.5 text-sm font-semibold text-[#ff9b3d]">{author.role}</p>
+              <p className="mt-0.5 text-sm font-semibold text-[#ac4715]">{author.role}</p>
             ) : null}
           </div>
 
           {author.bio ? (
-            <p className="max-w-[54ch] text-sm leading-relaxed text-[#dfd5ce]/86 rtl:leading-[1.86]">
+            <p className="max-w-[54ch] text-sm leading-relaxed text-[#6b5a52] rtl:leading-[1.86]">
               {author.bio}
             </p>
           ) : null}
 
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#ad7254]/10 pt-4">
             {links.length > 0 ? (
               <ul className="flex flex-wrap items-center gap-2">
                 {links.map(([key, href]) => {
@@ -130,7 +130,7 @@ export function ArticleAuthorCard({
             <Link
               href="/about"
               data-cursor="pointer"
-              className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#ffe6d2] transition-colors hover:text-[#ff9b3d] sm:text-sm"
+              className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#ac4715] transition-colors hover:text-[#ac4715] sm:text-sm"
             >
               <span>{aboutTeamLabel}</span>
               <ArrowRightIcon

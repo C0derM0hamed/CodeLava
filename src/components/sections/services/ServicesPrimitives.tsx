@@ -1,4 +1,4 @@
-import { VolcanoImage } from "@/components/site/VolcanoImage";
+import { lightCardVolcanoImage, VolcanoImage } from "@/components/site/VolcanoImage";
 import { useId, type ReactNode } from "react";
 import { ArrowDown } from "lucide-react";
 import { ArrowRightIcon } from "@/components/ui/Icons";
@@ -164,17 +164,17 @@ export function ServiceWaveEdge({
   );
 }
 
-/** Molten volcanic rock fissure art for featured obsidian cards (RTL-mirrored). */
+/** Molten volcanic rock fissure art for featured cards (RTL-mirrored). */
 export function ServiceLavaFissure({ className, photo = false }: { className?: string; photo?: boolean }) {
   const uid = useId().replace(/[:«»]/g, "");
   return (
     <div aria-hidden="true" className={cn("svc-lava-art", className)}>
-      {photo ? <VolcanoImage className="svc-lava-art__photo" sizes="(max-width: 767px) 100vw, 480px" /> : null}
+      {photo ? <VolcanoImage src={lightCardVolcanoImage} className="svc-lava-art__photo" sizes="(max-width: 767px) 100vw, 480px" /> : null}
       <svg viewBox="0 0 360 260" preserveAspectRatio="none" fill="none" className="svc-lava-art__svg">
         <defs>
           <radialGradient id={`svc-bloom-${uid}`} cx="86%" cy="88%" r="64%">
-            <stop offset="0%" stopColor="#ff7b16" stopOpacity="0.62" />
-            <stop offset="44%" stopColor="#d94200" stopOpacity="0.28" />
+            <stop offset="0%" stopColor="#ff7b16" stopOpacity="0.30" />
+            <stop offset="44%" stopColor="#f29b64" stopOpacity="0.18" />
             <stop offset="100%" stopColor="#140b08" stopOpacity="0" />
           </radialGradient>
           <linearGradient id={`svc-vein-${uid}`} x1="145" y1="260" x2="360" y2="132" gradientUnits="userSpaceOnUse">
@@ -190,7 +190,7 @@ export function ServiceLavaFissure({ className, photo = false }: { className?: s
         <rect width="360" height="260" fill={`url(#svc-bloom-${uid})`} />
         <path
           d="M152 260 C182 244 206 226 230 208 C254 190 280 188 308 170 C328 156 344 144 360 132 L360 260 Z"
-          fill="rgba(10, 6, 5, 0.8)"
+          fill="rgba(197, 110, 64, 0.18)"
         />
         <path
           d="M150 260 C180 244 202 228 224 208 C246 190 276 188 302 170 C324 156 342 144 360 132"

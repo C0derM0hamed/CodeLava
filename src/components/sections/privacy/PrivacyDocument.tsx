@@ -86,16 +86,16 @@ export function PrivacyDocument({
                 <div className="relative z-10 space-y-3">
                   <p className="hs-eyebrow !mb-0">
                     <span aria-hidden="true" className="hs-eyebrow__rule !w-6" />
-                    <span className="hs-eyebrow__text !text-[11px] !text-[#ff9c3c]">
+                    <span className="hs-eyebrow__text !text-[11px] !text-[#ac4715]">
                       {sidebarCard.eyebrow}
                     </span>
                   </p>
 
-                  <h2 className="font-display text-lg font-bold leading-snug text-white">
+                  <h2 className="font-display text-lg font-bold leading-snug text-[#241b18]">
                     {sidebarCard.title}
                   </h2>
 
-                  <p className="text-xs leading-relaxed text-[#dfd5ce]/84 rtl:leading-[1.88] sm:text-sm">
+                  <p className="text-xs leading-relaxed text-[#6b5a52] rtl:leading-[1.88] sm:text-sm">
                     {sidebarCard.body}
                   </p>
 
@@ -103,9 +103,9 @@ export function PrivacyDocument({
                     <a
                       href={`mailto:${sidebarCard.email}`}
                       data-cursor="pointer"
-                      className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/14 bg-white/[0.06] px-3.5 py-1.5 text-xs font-semibold text-[#ffe6d2] transition-colors hover:border-[#ff8a1f]/60 hover:bg-[#ff8a1f]/18 hover:text-white"
+                      className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#ad7254]/14 bg-white/[0.06] px-3.5 py-1.5 text-xs font-semibold text-[#ac4715] transition-colors hover:border-[#ff8a1f]/60 hover:bg-[#ff8a1f]/18 hover:text-[#241b18]"
                     >
-                      <Mail aria-hidden="true" className="size-3.5 shrink-0 text-[#ff9c3c]" />
+                      <Mail aria-hidden="true" className="size-3.5 shrink-0 text-[#ac4715]" />
                       <bdi dir="ltr" className="truncate">
                         {sidebarCard.email}
                       </bdi>
@@ -121,7 +121,7 @@ export function PrivacyDocument({
                       <span>{sidebarCard.ctaLabel}</span>
                       <span
                         aria-hidden="true"
-                        className="grid size-8 shrink-0 place-items-center rounded-full bg-[#190e0a] text-[#ff9c3c]"
+                        className="grid size-8 shrink-0 place-items-center rounded-full bg-[#fff1e6] text-[#ac4715]"
                       >
                         <ArrowRightIcon
                           size={14}

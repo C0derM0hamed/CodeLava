@@ -59,7 +59,7 @@ export function ProcessPrinciples({
               className="max-w-2xl"
             />
             <div className="shrink-0 lg:pb-1">
-              <VolcanicPillCta href="/work" label={ctaLabel} variant="obsidian" />
+              <VolcanicPillCta href="/work" label={ctaLabel} variant="glass" />
             </div>
           </div>
 

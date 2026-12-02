@@ -137,14 +137,14 @@ export function ArticleBody({
                 <div className="relative z-10 space-y-3">
                   <p className="hs-eyebrow !mb-0">
                     <span aria-hidden="true" className="hs-eyebrow__rule !w-6" />
-                    <span className="hs-eyebrow__text !text-[11px] !text-[#ff9c3c]">
+                    <span className="hs-eyebrow__text !text-[11px] !text-[#ac4715]">
                       {sidebarCta.eyebrow}
                     </span>
                   </p>
-                  <h2 className="font-display text-lg font-bold leading-snug text-white">
+                  <h2 className="font-display text-lg font-bold leading-snug text-[#241b18]">
                     {sidebarCta.title}
                   </h2>
-                  <p className="text-xs leading-relaxed text-[#dfd5ce]/82 rtl:leading-[1.85] sm:text-sm">
+                  <p className="text-xs leading-relaxed text-[#6b5a52] rtl:leading-[1.85] sm:text-sm">
                     {sidebarCta.body}
                   </p>
                   <div className="pt-1">
@@ -156,7 +156,7 @@ export function ArticleBody({
                       <span>{sidebarCta.buttonLabel}</span>
                       <span
                         aria-hidden="true"
-                        className="grid size-8 shrink-0 place-items-center rounded-full bg-[#190e0a] text-[#ff9c3c]"
+                        className="grid size-8 shrink-0 place-items-center rounded-full bg-[#fff1e6] text-[#ac4715]"
                       >
                         <ArrowRightIcon
                           size={14}

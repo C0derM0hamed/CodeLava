@@ -1,4 +1,3 @@
-import { VolcanoImage } from "@/components/site/VolcanoImage";
 import Image from "next/image";
 import { cn } from "@/components/ui/cn";
 import type { ClientLogo } from "@/server/queries/types";
@@ -15,17 +14,14 @@ function LogoContent({ client }: { client: ClientLogo }) {
       className="home-clients__logo-img h-8 w-auto max-w-[9.5rem] object-contain sm:h-9 lg:h-[2.65rem] lg:max-w-[11.5rem]"
     />
   ) : (
-    <span className="font-display text-[0.9375rem] font-semibold tracking-tight text-white/92 transition-colors duration-200 group-hover:text-white">
+    <span className="font-display text-[0.9375rem] font-semibold tracking-tight text-[#241b18] transition-colors duration-200 group-hover:text-[#241b18]">
       {client.name}
     </span>
   );
 }
 
 /**
- * Trust strip + volcanic dark-to-light wave transition directly below the hero.
- * Features a dark volcanic terrain backdrop, a full-width translucent dark glass pill
- * with glowing lava rim and 6 white client logos, and a double-crest glowing orange
- * wave curve with a centered "</>" emblem transitioning seamlessly into Our Services.
+ * Client logo strip with a luminous wave leading into the services section.
  */
 export function HomeClientStrip({
   label,
@@ -42,16 +38,14 @@ export function HomeClientStrip({
   return (
     <section
       aria-label={label}
-      data-surface="dark"
-      className={cn("home-clients-band surface-dark", className)}
+      className={cn("home-clients-band", className)}
     >
-      {/* Dark volcanic backdrop layer */}
+      {/* Warm backdrop layer */}
       <div aria-hidden="true" className="home-clients__backdrop">
-        <VolcanoImage className="home-clients__volcano" />
         <div className="home-clients__scrim" />
       </div>
 
-      {/* Full-width glowing dark glass pill */}
+      {/* Client logo rail */}
       <div className="container-lava relative z-10">
         <div className="home-clients__pill">
           <div className="home-clients__intro">
@@ -88,7 +82,7 @@ export function HomeClientStrip({
         </div>
       </div>
 
-      {/* Wavy dark-to-light transition with glowing orange curves + centered "</>" emblem */}
+      {/* Wave transition with glowing orange curves + centered "</>" emblem */}
       <div aria-hidden="true" className="home-clients__wave-wrap">
         <div className="home-clients__emblem">
           <span className="home-clients__emblem-line home-clients__emblem-line--start" />

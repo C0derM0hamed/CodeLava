@@ -200,13 +200,13 @@ export function ProcessTimeline({
                 <CodeEmblemTag label={navigatorTitle} />
                 <span
                   dir="ltr"
-                  className="font-mono text-xs font-bold text-[#ffb066] tabular-nums"
+                  className="font-mono text-xs font-bold text-[#ac4715] tabular-nums"
                 >
                   {progressPct}%
                 </span>
               </div>
 
-              <p className="relative z-10 mt-3 text-xs leading-relaxed text-[#dfd5ce]/78">
+              <p className="relative z-10 mt-3 text-xs leading-relaxed text-[#6b5a52]">
                 {navigatorLead}
               </p>
 
@@ -240,7 +240,7 @@ export function ProcessTimeline({
                           <span className="block truncate font-display text-sm font-semibold">
                             {phase.title}
                           </span>
-                          <span className="block truncate text-[0.72rem] text-[#d6c9bf]/70">
+                          <span className="block truncate text-[0.72rem] text-[#6b5a52]">
                             {phase.duration}
                           </span>
                         </span>
@@ -250,7 +250,7 @@ export function ProcessTimeline({
                 })}
               </ol>
 
-              <div className="relative z-10 mt-5 border-t border-white/10 pt-4">
+              <div className="relative z-10 mt-5 border-t border-[#ad7254]/10 pt-4">
                 <VolcanicPillCta
                   href="/quote"
                   label={startPhaseCta}

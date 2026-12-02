@@ -250,6 +250,7 @@ export function VolcanicFissureArt({ className }: { className?: string }) {
         <rect width="360" height="260" fill={`url(#hs-bloom-${uid})`} />
         <path
           d="M158 260 C186 244 210 226 232 210 C256 192 282 190 308 172 C328 158 344 146 360 134 L360 260 Z"
+          className="hs-fissure-art__slope"
           fill="rgba(10, 6, 5, 0.72)"
         />
         <path
@@ -310,7 +311,7 @@ export function CodeEmblemTag({ label, className }: { label?: ReactNode; classNa
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/45 px-2.5 py-1 text-[0.72rem] font-semibold text-ash-50 backdrop-blur-md",
+        "hs-code-emblem inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/45 px-2.5 py-1 text-[0.72rem] font-semibold text-ash-50 backdrop-blur-md",
         className,
       )}
     >

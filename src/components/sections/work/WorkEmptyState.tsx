@@ -44,12 +44,12 @@ export function WorkEmptyState({
       <div className="relative z-10 mt-3 flex flex-wrap items-center justify-center gap-3.5">
         {mode === "filtered" ? (
           <>
-            <VolcanicPillCta href="/work" label={clearFiltersLabel} variant="obsidian" />
+            <VolcanicPillCta href="/work" label={clearFiltersLabel} variant="glass" />
             <VolcanicPillCta href="/quote" label={discussProjectLabel} variant="glass" />
           </>
         ) : (
           <>
-            <VolcanicPillCta href="/quote" label={discussProjectLabel} variant="obsidian" />
+            <VolcanicPillCta href="/quote" label={discussProjectLabel} variant="glass" />
             <VolcanicPillCta href="/contact" label={contactLabel} variant="glass" />
           </>
         )}

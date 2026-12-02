@@ -47,7 +47,7 @@ export function HomeFaqTeaser({
               description={description}
               titleId="home-faq-title"
             />
-            <VolcanicPillCta href="/faq" label={exploreLabel} variant="obsidian" />
+            <VolcanicPillCta href="/faq" label={exploreLabel} variant="glass" />
           </div>
 
           {/* End Column (appears second on mobile, right column on desktop): Volcanic Accordion Cards */}

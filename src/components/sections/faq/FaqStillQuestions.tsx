@@ -100,7 +100,7 @@ export function FaqStillQuestions({
                   <CodeEmblemTag label={cardTag} />
                   <span
                     aria-hidden="true"
-                    className="inline-grid size-11 place-items-center rounded-2xl border border-[#ff8a1f]/38 bg-[#ff7a14]/18 text-[#ff9c3c]"
+                    className="inline-grid size-11 place-items-center rounded-2xl border border-[#ff8a1f]/38 bg-[#ff7a14]/18 text-[#ac4715]"
                   >
                     <MessageCircleQuestion size={22} strokeWidth={1.85} />
                   </span>
@@ -109,11 +109,11 @@ export function FaqStillQuestions({
                 <div className="space-y-2.5">
                   <h3
                     id="faq-still-card-title"
-                    className="font-display text-2xl font-extrabold leading-snug text-white sm:text-[1.7rem]"
+                    className="font-display text-2xl font-extrabold leading-snug text-[#241b18] sm:text-[1.7rem]"
                   >
                     {cardTitle}
                   </h3>
-                  <p className="max-w-[54ch] text-sm leading-relaxed text-[#e6dad1]/84 sm:text-[0.96rem]">
+                  <p className="max-w-[54ch] text-sm leading-relaxed text-[#6b5a52] sm:text-[0.96rem]">
                     {cardBody}
                   </p>
                 </div>
@@ -121,12 +121,12 @@ export function FaqStillQuestions({
                 {/* Primary & Secondary Volcanic Pill CTAs: Contact + Quote */}
                 <div className="flex flex-wrap items-center gap-3.5 pt-1">
                   <VolcanicPillCta href="/contact" label={contactLabel} variant="lava" rings />
-                  <VolcanicPillCta href="/quote" label={quoteLabel} variant="dark-glass" />
+                  <VolcanicPillCta href="/quote" label={quoteLabel} variant="glass" />
                 </div>
 
                 {/* Optional Live Direct Contact Chips */}
                 {directChannels.length > 0 ? (
-                  <div className="mt-1 flex w-full flex-wrap items-center gap-2.5 border-t border-white/12 pt-4">
+                  <div className="mt-1 flex w-full flex-wrap items-center gap-2.5 border-t border-[#ad7254]/12 pt-4">
                     {directChannels.map((channel) => {
                       const Icon = channel.key === "email" ? Mail : MessageCircle;
                       const isHttp = channel.href.startsWith("http");
@@ -138,9 +138,9 @@ export function FaqStillQuestions({
                           {...(isHttp ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                           className="faq-still-channel group"
                         >
-                          <Icon size={14} aria-hidden="true" className="shrink-0 text-[#ff9c3c]" />
-                          <span className="text-[#d6c9bf]/80">{channel.label}:</span>
-                          <span className="font-semibold text-white">
+                          <Icon size={14} aria-hidden="true" className="shrink-0 text-[#ac4715]" />
+                          <span className="text-[#6b5a52]">{channel.label}:</span>
+                          <span className="font-semibold text-[#241b18]">
                             {channel.ltr ? (
                               <bdi dir="ltr" className="tabular-nums">
                                 {channel.value}
@@ -151,7 +151,7 @@ export function FaqStillQuestions({
                           </span>
                           <ArrowUpRight
                             aria-hidden="true"
-                            className="rtl-flip size-3.5 text-[#ff9c3c] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5"
+                            className="rtl-flip size-3.5 text-[#ac4715] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5"
                           />
                         </a>
                       );

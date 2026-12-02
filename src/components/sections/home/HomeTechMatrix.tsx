@@ -117,9 +117,9 @@ export function HomeTechMatrix({
               >
                 <PlusIcon size={17} />
               </span>
-              <span className="relative z-10 flex items-center gap-1.5 font-display text-sm font-bold text-white">
+              <span className="relative z-10 flex items-center gap-1.5 font-display text-sm font-bold text-[#241b18]">
                 <span>{moreText}</span>
-                <ArrowRightIcon size={13} className="text-[#ff9c3c]" />
+                <ArrowRightIcon size={13} className="text-[#ac4715]" />
               </span>
             </Link>
           </li>

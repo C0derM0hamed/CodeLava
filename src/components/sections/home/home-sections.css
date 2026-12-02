@@ -1666,3 +1666,288 @@
 .hs-cta-banner--light > div[class*="bg-[linear-gradient"] { display: none; }
 .hs-volcanic-band .hs-about-value__icon { background: linear-gradient(145deg,#fff1e6,#ffe2cc) !important; border-color: rgba(255,150,77,.35) !important; color: #f07a2a !important; }
 .hs-proc-overlay { opacity: .55; mix-blend-mode: multiply; }
+
+/* Light surfaces for public sections below the hero. */
+:root {
+  --section-card-background: linear-gradient(155deg, #fffdfb, #f9eee7);
+  --section-feature-background: linear-gradient(155deg, #fffdfb, #f8e8db);
+  --section-card-border: rgba(194, 85, 26, 0.24);
+  --section-card-shadow: 0 18px 38px -24px rgba(112, 57, 31, 0.35);
+  --section-feature-shadow: 0 20px 42px -24px rgba(144, 67, 25, 0.4);
+}
+
+:is(
+  .hs-work-frame, .hs-work-brief, .hs-tech-more, .hs-score-badge,
+  .hs-reviews-spotlight, .hs-about-art-frame, .abt-team-portrait,
+  .proc-nav-card, .proc-tooling-panel, .faq-sidebar-nav, .faq-still-card,
+  .cnt-quote-card, .qt-trust-card, .prv-rail-cta, .prv-contact-card,
+  .blg-rail-cta, .blg-author-card, .blg-author-avatar,
+  .wk-gallery-tile, .wk-metrics-slab, .wk-feature-card, .wk-next-card,
+  .svc-process-card, .svc-commit-bar, .svc-deliverables-card
+) {
+  background: var(--section-card-background) !important;
+  color: #241b18;
+  border-color: var(--section-card-border);
+  box-shadow: var(--section-card-shadow) !important;
+}
+
+:is(
+  .hs-review-card--active, .wk-card--dark, .abt-statement-card--obsidian,
+  .abt-milestone-card--current, .tech-map-card--featured,
+  .svc-dossier--featured, .svc-engage-card--featured
+) {
+  background: var(--section-feature-background) !important;
+  color: #241b18;
+  border-color: var(--section-card-border);
+  box-shadow: var(--section-feature-shadow) !important;
+}
+
+:is(
+  .hs-work-frame, .hs-tech-more, .wk-feature-card, .wk-card--dark, .wk-next-card,
+  .abt-statement-card--obsidian, .abt-milestone-card--current, .tech-map-card--featured,
+  .svc-dossier--featured, .svc-engage-card--featured, .svc-process-card
+):is(:hover, :focus-within) {
+  border-color: rgba(194, 85, 26, 0.48);
+  box-shadow: var(--section-feature-shadow) !important;
+}
+
+.hs-work-dot:not(.hs-work-dot--hot) {
+  background: #ddc3b4;
+}
+
+.home-project-plate,
+.hs-work-kpi {
+  background-color: #fff8f2;
+}
+
+.hs-work-kpi__value,
+.hs-score-badge__num {
+  color: #a94616;
+}
+
+.hs-about-art-frame img {
+  background-color: #f9eee7;
+}
+
+:is(.hs-tech-filter[aria-pressed="true"], .wk-filter-pill--active-obsidian,
+    .svc-filter-pill--active, .tech-filter-pill--active, .blg-filter-pill--active,
+    .proc-jump-pill--active, .faq-tab-pill--active, .qt-wizard-card .quote-steps > li[data-state="current"] .quote-step-dot) {
+  background: #ffe8d7 !important;
+  border-color: rgba(194, 85, 26, 0.42);
+  color: #873912 !important;
+  box-shadow: 0 8px 18px -12px rgba(164, 67, 17, 0.45);
+}
+
+:is(.svc-filter-pill--active .svc-filter-pill__num, .proc-jump-pill--active .proc-jump-pill__num) {
+  color: #a94616;
+}
+
+:is(.proc-nav-card .proc-nav-item, .faq-sidebar-nav .faq-sidebar-btn) {
+  color: #6b5a52;
+}
+
+:is(.proc-nav-card .proc-nav-item, .faq-sidebar-nav .faq-sidebar-btn):is(:hover, :focus-visible) {
+  background: #fff1e6;
+  color: #241b18;
+}
+
+:is(.proc-nav-card .proc-nav-item--active, .faq-sidebar-nav .faq-sidebar-btn--active) {
+  background: #ffe8d7 !important;
+  color: #241b18;
+}
+
+:is(.proc-nav-card .proc-nav-item__num, .faq-sidebar-nav .faq-sidebar-btn__badge) {
+  border-color: var(--section-card-border);
+  background: #fff8f2;
+  color: #a94616;
+}
+
+:is(.proc-nav-card .proc-nav-item--active .proc-nav-item__num,
+    .faq-sidebar-nav .faq-sidebar-btn--active .faq-sidebar-btn__badge) {
+  background: #c2551a;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.svc-volcanic-band .svc-volcanic-band__body {
+  background: #fbf1ea url("/brand/about-waves-bg.webp") center / cover;
+}
+
+.svc-volcanic-band .svc-volcanic-band__grid {
+  opacity: 0.12;
+}
+
+.svc-volcanic-band .svc-wave-edge__glyph,
+.hs-volcanic-band .hs-wave-edge__glyph {
+  background: #fff4e9;
+  color: #c2551a;
+}
+
+.svc-deliverables-card .svc-code-tag {
+  background: #fff1e6;
+  color: #873912;
+  border-color: var(--section-card-border);
+  box-shadow: none;
+}
+
+.svc-dossier.svc-dossier--featured .svc-dossier__icon,
+.svc-process-card .svc-process-card__icon {
+  --svc-icon-fill: #fff2e8;
+  background: linear-gradient(145deg, #fff1e6, #ffe2cc);
+  color: #a94616;
+  border-color: var(--section-card-border);
+  box-shadow: 0 6px 16px -10px rgba(194, 85, 26, 0.42);
+}
+
+.svc-dossier.svc-dossier--featured :is(.svc-dossier__badge, .svc-dossier__check, .svc-tech-chip) {
+  background: #fff7f0;
+  color: #873912;
+  border-color: var(--section-card-border);
+}
+
+.svc-dossier.svc-dossier--featured .svc-dossier__title {
+  color: #241b18;
+}
+
+.svc-dossier.svc-dossier--featured .svc-dossier__title-link:hover {
+  color: #a94616;
+}
+
+.svc-dossier.svc-dossier--featured .svc-dossier__deliverables {
+  background: rgba(255, 251, 247, 0.82);
+}
+
+.svc-lava-art > .svc-lava-art__photo,
+.home-svc-card__lava-art > .home-svc-card__lava-photo {
+  --volcano-position: 75% 90%;
+  opacity: 0.95;
+  mix-blend-mode: normal;
+  mask-image: radial-gradient(ellipse 122% 100% at 100% 100%, #000 16%, #000b 45%, transparent 100%);
+}
+
+:is(.home-svc-card, .svc-tile-card):is(:hover, :focus-visible),
+:is(.home-svc-card--featured, .svc-tile-card--featured) {
+  --card-icon-fill: #fff2e8;
+  --svc-icon-fill: #fff2e8;
+  background: var(--section-feature-background) !important;
+  border-color: var(--section-card-border);
+  box-shadow: var(--section-feature-shadow) !important;
+}
+
+/* Match the specificity of the grid's featured and interactive states. */
+:is(.home-svc-card, .svc-tile-card) :is(.home-svc-card__title, .svc-tile-card__title) {
+  color: #241b18 !important;
+}
+
+:is(.home-svc-card, .svc-tile-card) :is(.home-svc-card__desc, .svc-tile-card__desc) {
+  color: #6b5a52 !important;
+}
+
+:is(.home-svc-card, .svc-tile-card) :is(.home-svc-card__icon, .svc-tile-card__icon) {
+  background: linear-gradient(145deg, #fff1e6, #ffe2cc) !important;
+  border-color: var(--section-card-border);
+  color: #a94616 !important;
+  box-shadow: 0 6px 16px -10px rgba(194, 85, 26, 0.42);
+}
+
+:is(.home-svc-card, .svc-tile-card) :is(.home-svc-card__badge, .svc-tile-card__badge) {
+  background: #fff8f2 !important;
+  border-color: var(--section-card-border);
+  color: #873912 !important;
+}
+
+:is(.home-svc-card, .svc-tile-card) :is(.home-svc-card__index, .svc-card-index, .home-svc-card__badge-icon) {
+  color: #a94616 !important;
+}
+
+.home-services-section .home-services-cta-wrap .home-services-cta {
+  background: #fff8f2;
+  border-color: var(--section-card-border);
+  color: #241b18;
+  box-shadow: var(--section-card-shadow);
+}
+
+.home-services-section .home-services-cta__label {
+  color: #241b18;
+}
+
+.home-clients-band {
+  background-color: #fbf1ea;
+}
+
+:is(.dl-end, .dl-stage) + .home-clients-band {
+  /* Leave the overlapping part transparent so the hero's lower rail stays visible. */
+  background-image: linear-gradient(
+    180deg, transparent var(--clients-overlap), #fbf1ea calc(var(--clients-overlap) + 1rem)
+  );
+}
+
+.home-clients-band .home-clients__scrim {
+  background: radial-gradient(ellipse at 50% 100%, #ffd9c4 0%, transparent 72%);
+}
+
+.home-clients__pill {
+  background: rgba(255, 253, 251, 0.9);
+  border-color: var(--section-card-border);
+  box-shadow: var(--section-card-shadow);
+}
+
+.home-clients__label {
+  color: #241b18;
+}
+
+.home-clients__logo-img {
+  filter: brightness(0) saturate(100%) invert(11%) sepia(12%) saturate(1234%) hue-rotate(330deg);
+}
+
+.home-clients__lead-divider,
+.home-clients__item + .home-clients__item::before {
+  background: linear-gradient(180deg, transparent, #e2c3b1, transparent);
+}
+
+.site-footer-surface {
+  --text: #241b18;
+  --text-muted: #6b5a52;
+  --text-faint: #6b5a52;
+  --line: rgba(107, 90, 82, 0.18);
+  --line-strong: rgba(107, 90, 82, 0.25);
+  background: #fbf1ea;
+  border-top: 1px solid var(--section-card-border);
+}
+
+/* These shared decorations retain their existing colors inside the heroes. */
+:is(.hs-work-showcase, .hs-band, .hs-volcanic-band, .wk-card, .wk-metrics-slab, .wk-gallery-tile, .wk-next-card,
+    .proc-nav-card, .proc-tooling-panel, .prv-contact-card, .qt-trust-card, .cnt-quote-card) .hs-code-emblem {
+  background: #fff8f2;
+  border-color: var(--section-card-border);
+  color: #3a2c26;
+}
+
+:is(.hs-work-showcase, .hs-band, .hs-volcanic-band, .wk-card, .wk-metrics-slab, .wk-next-card,
+    .proc-nav-card, .proc-tooling-panel, .prv-rail-cta, .prv-contact-card,
+    .qt-trust-card, .cnt-quote-card, .blg-author-card, .blg-rail-cta, .faq-sidebar-nav, .faq-still-card) .hs-fissure-art__slope {
+  fill: rgba(197, 110, 64, 0.13);
+}
+
+:is(.hs-work-frame, .wk-card, .wk-metrics-slab, .wk-next-card, .hs-reviews-spotlight, .abt-milestone-card--current,
+    .abt-statement-card--obsidian, .hs-tech-more, .proc-nav-card, .proc-tooling-panel) .hs-fissure-art {
+  opacity: 0.5;
+}
+
+.nf-link-card--featured {
+  background: var(--section-feature-background) !important;
+  border-color: var(--section-card-border);
+  box-shadow: var(--section-feature-shadow);
+}
+
+.nf-link-card--featured .nf-link-card__icon {
+  background: #fff1e6;
+  color: #a94616;
+}
+
+.work-prose pre {
+  background: #fff8f2 !important;
+  border-color: var(--section-card-border);
+  color: #3a2c26;
+  box-shadow: var(--section-card-shadow);
+}

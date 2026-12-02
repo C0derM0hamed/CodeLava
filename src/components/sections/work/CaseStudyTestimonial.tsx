@@ -74,7 +74,7 @@ export function CaseStudyTestimonial({
             <blockquote className="space-y-6 lg:col-span-8">
               <span
                 aria-hidden="true"
-                className="inline-grid size-12 place-items-center rounded-2xl border border-[#ff8a24]/40 bg-gradient-to-br from-[#3a1d0f] to-[#1e100a] text-[#ff9638] shadow-[0_0_20px_-4px_rgba(255,118,22,0.55)]"
+                className="inline-grid size-12 place-items-center rounded-2xl border border-[#ff8a24]/40 bg-gradient-to-br from-[#fff1e6] to-[#ffe2cc] text-[#ac4715] shadow-[0_0_20px_-4px_rgba(255,118,22,0.55)]"
               >
                 <Quote className="rtl-flip size-5" />
               </span>
@@ -82,13 +82,13 @@ export function CaseStudyTestimonial({
               <p
                 lang={testimonial.quoteLocale}
                 dir="auto"
-                className="font-display text-xl font-semibold leading-relaxed text-white sm:text-2xl lg:text-[1.65rem] lg:leading-[1.5]"
+                className="font-display text-xl font-semibold leading-relaxed text-[#241b18] sm:text-2xl lg:text-[1.65rem] lg:leading-[1.5]"
               >
                 {testimonial.quote}
               </p>
             </blockquote>
 
-            <div className="flex flex-col justify-between gap-6 border-t border-white/12 pt-6 lg:col-span-4 lg:border-s lg:border-t-0 lg:ps-8 lg:pt-0">
+            <div className="flex flex-col justify-between gap-6 border-t border-[#ad7254]/12 pt-6 lg:col-span-4 lg:border-s lg:border-t-0 lg:ps-8 lg:pt-0">
               <div className="flex items-center gap-3.5">
                 {testimonial.avatar ? (
                   <Image
@@ -102,23 +102,23 @@ export function CaseStudyTestimonial({
                 ) : (
                   <div
                     aria-hidden="true"
-                    className="grid size-14 shrink-0 place-items-center rounded-full border border-[#ff8a24]/45 bg-gradient-to-br from-[#3a1d0f] to-[#1b0e0a] font-display text-lg font-bold text-[#ff9b3d]"
+                    className="grid size-14 shrink-0 place-items-center rounded-full border border-[#ff8a24]/45 bg-gradient-to-br from-[#fff1e6] to-[#ffe2cc] font-display text-lg font-bold text-[#ac4715]"
                   >
                     {testimonial.authorName.slice(0, 1).toUpperCase()}
                   </div>
                 )}
 
                 <div className="min-w-0 space-y-0.5">
-                  <p className="truncate font-display text-base font-bold text-white">
+                  <p className="truncate font-display text-base font-bold text-[#241b18]">
                     {testimonial.authorName}
                   </p>
                   {testimonial.authorRole ? (
-                    <p className="text-xs font-medium text-[#e2d7cf]/82">
+                    <p className="text-xs font-medium text-[#6b5a52]">
                       {testimonial.authorRole}
                     </p>
                   ) : null}
                   {testimonial.company || testimonial.countryName ? (
-                    <p className="text-xs text-[#d4c8c0]/65">
+                    <p className="text-xs text-[#6b5a52]">
                       {[testimonial.company, testimonial.countryName].filter(Boolean).join(" · ")}
                     </p>
                   ) : null}
@@ -127,7 +127,7 @@ export function CaseStudyTestimonial({
 
               <div className="flex flex-wrap items-center gap-3">
                 {ratingText ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff8a24]/45 bg-[#3a1d0f]/75 px-3.5 py-1 text-xs font-bold text-[#ffbe6b]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff8a24]/45 bg-[#fff1e6] px-3.5 py-1 text-xs font-bold text-[#ac4715]">
                     <span dir="ltr" className="tabular-nums">
                       ★ {ratingText}
                     </span>
@@ -141,12 +141,12 @@ export function CaseStudyTestimonial({
                     rel="noopener noreferrer"
                     data-cursor="pointer"
                     aria-label={`${sourceName} (${openInNewTabLabel})`}
-                    className="group inline-flex items-center gap-1.5 rounded-full border border-white/16 bg-white/[0.06] px-3.5 py-1 text-xs font-semibold text-white/90 transition-colors hover:border-[#ff8a24]/60 hover:bg-[#ff8a24]/15 hover:text-white"
+                    className="group inline-flex items-center gap-1.5 rounded-full border border-[#ad7254]/16 bg-white/[0.06] px-3.5 py-1 text-xs font-semibold text-[#241b18] transition-colors hover:border-[#ff8a24]/60 hover:bg-[#ff8a24]/15 hover:text-[#241b18]"
                   >
                     <span>{sourceName}</span>
                     <ArrowUpRight
                       aria-hidden="true"
-                      className="rtl-flip size-3.5 text-[#ff9638] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5"
+                      className="rtl-flip size-3.5 text-[#ac4715] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5"
                     />
                   </a>
                 ) : null}

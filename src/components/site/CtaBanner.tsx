@@ -122,7 +122,7 @@ export function CtaBanner({
         <div className="flex shrink-0 flex-wrap items-center gap-4">
           <VolcanicPillCta href={primaryLink.href} label={primaryLink.label} variant="lava" rings />
           {secondaryLink ? (
-            <VolcanicPillCta href={secondaryLink.href} label={secondaryLink.label} variant="obsidian" />
+            <VolcanicPillCta href={secondaryLink.href} label={secondaryLink.label} variant="glass" />
           ) : null}
         </div>
       </div>

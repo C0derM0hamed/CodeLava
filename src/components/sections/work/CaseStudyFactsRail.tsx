@@ -179,12 +179,12 @@ export function CaseStudyFactsRail({ locale, project, labels }: CaseStudyFactsRa
                         rel="noopener noreferrer"
                         data-cursor="pointer"
                         aria-label={`${link.label} (${labels.openInNewTab})`}
-                        className="group inline-flex h-10 items-center gap-2 rounded-full border border-[#ff8a24]/50 bg-[#19100d] px-4 text-xs font-semibold text-white shadow-[0_10px_22px_-12px_rgba(242,92,5,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ff9c3c] hover:bg-[#ff6e0a] sm:text-sm"
+                        className="group inline-flex h-10 items-center gap-2 rounded-full border border-[#ff8a24]/50 bg-[#fff1e6] px-4 text-xs font-semibold text-[#241b18] shadow-[0_10px_22px_-12px_rgba(242,92,5,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ff9c3c] hover:bg-[#ffe3d0] sm:text-sm"
                       >
                         <span>{link.label}</span>
                         <ArrowUpRight
                           aria-hidden="true"
-                          className="rtl-flip size-3.5 text-[#ff9638] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white rtl:group-hover:-translate-x-0.5"
+                          className="rtl-flip size-3.5 text-[#ac4715] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#241b18] rtl:group-hover:-translate-x-0.5"
                         />
                       </a>
                     ))}

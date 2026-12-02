@@ -151,7 +151,7 @@ export function CaseStudyNarrative({
                       dir="ltr"
                       className={cn(
                         "font-mono text-[11px] tabular-nums",
-                        active ? "text-[#ff9c3c]" : "text-[#7a8090]",
+                        active ? "text-[#ac4715]" : "text-[#7a8090]",
                       )}
                     >
                       {idxLabel}
@@ -261,8 +261,8 @@ export function CaseStudyNarrative({
             <div className="hs-faq-help-card space-y-4">
               <VolcanicFissureArt className="opacity-75" />
               <div className="relative z-10 space-y-2">
-                <h3 className="font-display text-lg font-bold text-white">{sidebarCtaTitle}</h3>
-                <p className="text-sm leading-relaxed text-[#dfd5ce]/82">{sidebarCtaBody}</p>
+                <h3 className="font-display text-lg font-bold text-[#241b18]">{sidebarCtaTitle}</h3>
+                <p className="text-sm leading-relaxed text-[#6b5a52]">{sidebarCtaBody}</p>
               </div>
               <div className="relative z-10 pt-1">
                 <VolcanicPillCta href="/quote" label={ctaLabel} variant="lava" className="w-full [&>.hs-pill-cta]:w-full" />

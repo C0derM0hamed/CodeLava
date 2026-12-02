@@ -82,7 +82,7 @@ export function ContactNextSteps({
               size="lg"
               className="max-w-2xl"
             />
-            <VolcanicPillCta href={ctaHref} label={ctaLabel} variant="obsidian" />
+            <VolcanicPillCta href={ctaHref} label={ctaLabel} variant="glass" />
           </div>
 
           <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

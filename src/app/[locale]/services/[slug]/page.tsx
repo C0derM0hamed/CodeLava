@@ -283,7 +283,7 @@ export default async function ServicePage({ params }: Props) {
                       <ServicePillCta
                         href={quoteHref}
                         label={common("discussProject")}
-                        variant="obsidian"
+                        variant="glass"
                       />
                     </div>
                   </article>
@@ -297,35 +297,35 @@ export default async function ServicePage({ params }: Props) {
                       hasBody ? "lg:col-span-6" : "lg:col-span-12",
                     )}
                   >
-                    <ServiceLavaFissure />
+                    <ServiceLavaFissure photo />
 
-                    <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-4">
+                    <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#ad7254]/12 pb-4">
                       <div className="space-y-1">
                         <ServiceCodeTag label={t("deliverablesSubtitle")} />
                         <h2
                           id="service-deliverables"
-                          className="pt-1 font-display text-2xl font-bold text-white"
+                          className="pt-1 font-display text-2xl font-bold text-[#241b18]"
                         >
                           {t("deliverables")}
                         </h2>
                       </div>
                       <span
                         dir="ltr"
-                        className="inline-flex items-center rounded-full border border-[#ff8a1f]/45 bg-[#ff7a14]/20 px-3 py-1 font-mono text-xs font-bold text-[#ffe2c7] tabular-nums"
+                        className="inline-flex items-center rounded-full border border-[#ff8a1f]/45 bg-[#ff7a14]/20 px-3 py-1 font-mono text-xs font-bold text-[#ac4715] tabular-nums"
                       >
                         {formatOrdinal(service.deliverables.length)}
                       </span>
                     </div>
 
-                    <ul className="relative z-10 mt-5 divide-y divide-white/[0.08]">
+                    <ul className="relative z-10 mt-5 divide-y divide-[#ad7254]/[0.08]">
                       {service.deliverables.map((value, index) => (
                         <li
                           key={index}
-                          className="flex items-start gap-3.5 py-3.5 text-[0.95rem] leading-relaxed text-[#f2e5dc]/90 first:pt-1 last:pb-0"
+                          className="flex items-start gap-3.5 py-3.5 text-[0.95rem] leading-relaxed text-[#6b5a52] first:pt-1 last:pb-0"
                         >
                           <span
                             aria-hidden="true"
-                            className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border border-[#ff8a1f]/48 bg-[#ff7a14]/22 text-[#ffb066]"
+                            className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border border-[#ff8a1f]/48 bg-[#ff7a14]/22 text-[#ac4715]"
                           >
                             <Check size={13} strokeWidth={2.6} />
                           </span>
@@ -488,15 +488,15 @@ export default async function ServicePage({ params }: Props) {
                         )}
 
                         {project.highlightMetric ? (
-                          <span className="pointer-events-none absolute start-3 bottom-3 inline-flex items-center gap-2 rounded-full border border-[#ff8a1f]/40 bg-[#120c10]/88 px-3.5 py-1.5 text-xs text-[#fbf7f2] shadow-lg backdrop-blur-md">
+                          <span className="pointer-events-none absolute start-3 bottom-3 inline-flex items-center gap-2 rounded-full border border-[#ff8a1f]/40 bg-[#fff8f2]/95 px-3.5 py-1.5 text-xs text-[#6b5a52] shadow-lg backdrop-blur-md">
                             <span aria-hidden="true" className="size-1.5 rounded-full bg-[#ff8f26]" />
                             <strong
                               dir="ltr"
-                              className="font-display text-sm font-bold text-[#ffb066] tabular-nums"
+                              className="font-display text-sm font-bold text-[#ac4715] tabular-nums"
                             >
                               {project.highlightMetric.value}
                             </strong>
-                            <span className="text-[#dfd2c8]">{project.highlightMetric.label}</span>
+                            <span className="text-[#6b5a52]">{project.highlightMetric.label}</span>
                           </span>
                         ) : null}
                       </div>
@@ -555,14 +555,14 @@ export default async function ServicePage({ params }: Props) {
         </section>
       ) : null}
 
-      {/* 5. DARK VOLCANIC OBSIDIAN BAND — DELIVERY PROCESS */}
+      {/* 5. LIGHT VOLCANIC BAND — DELIVERY PROCESS */}
       {visibleSteps.length > 0 ? (
         <section aria-labelledby="service-process" className="svc-volcanic-band">
           <ServiceWaveEdge
             position="top"
             emblem
             outerBg={projects.length > 0 ? "#f7f3f1" : service.features.length > 0 ? "#fbf9f7" : "#f7f3f1"}
-            innerBg="#130e14"
+            innerBg="#fbf1ea"
           />
 
           <div className="svc-volcanic-band__body">
@@ -573,13 +573,13 @@ export default async function ServicePage({ params }: Props) {
                   eyebrow={nav("process")}
                   title={processCopy("title")}
                   titleId="service-process"
-                  surface="dark"
+                  surface="light"
                   size="md"
                 />
                 <ServicePillCta
                   href="/process"
                   label={processCopy("seeStages")}
-                  variant="dark-glass"
+                  variant="glass"
                 />
               </div>
 
@@ -598,20 +598,20 @@ export default async function ServicePage({ params }: Props) {
                           </span>
                           <span
                             dir="ltr"
-                            className="font-mono text-sm font-bold text-[#ff9a3c] tabular-nums"
+                            className="font-mono text-sm font-bold text-[#ac4715] tabular-nums"
                           >
                             {formatOrdinal(index + 1)}
                           </span>
                         </div>
-                        <h3 className="mt-5 font-display text-lg font-bold text-white">{title}</h3>
+                        <h3 className="mt-5 font-display text-lg font-bold text-[#241b18]">{title}</h3>
                         {description ? (
-                          <p className="mt-2.5 text-sm leading-relaxed text-[#e2d7cf]/80">
+                          <p className="mt-2.5 text-sm leading-relaxed text-[#6b5a52]">
                             {description}
                           </p>
                         ) : null}
                         {duration ? (
-                          <span className="mt-auto inline-flex w-fit items-center gap-1.5 rounded-full border border-[#ff8a1f]/32 bg-[#ff7a14]/15 px-3 py-1 text-xs font-semibold text-[#ffd1a3] mt-5">
-                            <Clock aria-hidden="true" className="size-3.5 text-[#ff9436]" />
+                          <span className="mt-auto inline-flex w-fit items-center gap-1.5 rounded-full border border-[#ff8a1f]/32 bg-[#ff7a14]/15 px-3 py-1 text-xs font-semibold text-[#ac4715] mt-5">
+                            <Clock aria-hidden="true" className="size-3.5 text-[#ac4715]" />
                             <span>{duration}</span>
                           </span>
                         ) : null}
@@ -623,7 +623,7 @@ export default async function ServicePage({ params }: Props) {
             </div>
           </div>
 
-          <ServiceWaveEdge position="bottom" outerBg="#fbf9f7" innerBg="#120d13" />
+          <ServiceWaveEdge position="bottom" outerBg="#fbf9f7" innerBg="#fbf1ea" />
         </section>
       ) : null}
 
@@ -711,7 +711,7 @@ export default async function ServicePage({ params }: Props) {
                 titleId="service-related"
                 size="md"
               />
-              <ServicePillCta href="/services" label={t("allServices")} variant="obsidian" />
+              <ServicePillCta href="/services" label={t("allServices")} variant="glass" />
             </div>
 
             <ServiceTiles

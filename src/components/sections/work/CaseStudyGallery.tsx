@@ -168,7 +168,7 @@ export function CaseStudyGallery({
 
                     <div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-2.5">
                       <CodeEmblemTag label={roleText} />
-                      <span aria-hidden="true" className="ms-auto inline-flex items-center gap-3 text-[#ff9b3d]">
+                      <span aria-hidden="true" className="ms-auto inline-flex items-center gap-3 text-[#ac4715]">
                         <span dir="ltr" className="font-mono text-xs tabular-nums">{numLabel}</span>
                         <Maximize2 className="size-4 transition-transform group-hover:scale-110 motion-reduce:transform-none" />
                       </span>
@@ -264,7 +264,7 @@ export function CaseStudyGallery({
         }
       >
         {activeItem ? (
-          <div className="relative overflow-hidden rounded-2xl border border-line bg-[#130e14]">
+          <div className="relative overflow-hidden rounded-2xl border border-line bg-[#f9eee7]">
             <Image
               src={activeItem.media.url}
               alt={activeItem.media.alt || activeItem.caption || projectTitle}

@@ -85,7 +85,7 @@ export function WorkFilterBar({
                                 className={cn(
                                   "rounded-full px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums",
                                   active
-                                    ? "bg-[#ff8a1f]/20 text-[#ffb56b]"
+                                    ? "bg-[#ff8a1f]/20 text-[#ac4715]"
                                     : "bg-[#f3ece7] text-[#6b7080]",
                                 )}
                               >
@@ -180,9 +180,9 @@ export function WorkFilterBar({
                 <Link
                   href={clearHref}
                   data-cursor="pointer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#ff8a24]/45 bg-[#19100d] px-3.5 py-1.5 text-xs font-semibold text-white shadow-[0_8px_18px_-10px_rgba(242,92,5,0.5)] transition-all hover:border-[#ff9c3c] hover:bg-[#24150f]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#ff8a24]/45 bg-[#fff1e6] px-3.5 py-1.5 text-xs font-semibold text-[#241b18] shadow-[0_8px_18px_-10px_rgba(242,92,5,0.5)] transition-all hover:border-[#ff9c3c] hover:bg-[#ffe3d0]"
                 >
-                  <X aria-hidden="true" className="size-3.5 text-[#ff9638]" />
+                  <X aria-hidden="true" className="size-3.5 text-[#ac4715]" />
                   <span>{clearLabel}</span>
                 </Link>
               ) : null}

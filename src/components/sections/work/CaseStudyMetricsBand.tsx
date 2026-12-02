@@ -58,16 +58,16 @@ export function CaseStudyMetricsBand({
         <div className="wk-metrics-slab px-6 pt-6 pb-7 sm:px-10 sm:pt-8 sm:pb-10">
           <VolcanicFissureArt className="opacity-70" />
 
-          <div className="relative z-10 mb-2 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
+          <div className="relative z-10 mb-2 flex flex-wrap items-center justify-between gap-3 border-b border-[#ad7254]/10 pb-5">
             <p className="hs-eyebrow !mb-0">
               <span aria-hidden="true" className="hs-eyebrow__rule" />
-              <span className="hs-eyebrow__text !text-white/85">{label}</span>
+              <span className="hs-eyebrow__text !text-[#241b18]">{label}</span>
             </p>
             <CodeEmblemTag label="KPI · IMPACT" className="hidden sm:inline-flex" />
           </div>
 
           <div
-            className={`relative z-10 grid grid-cols-1 divide-y divide-white/10 sm:divide-x sm:divide-y-0 rtl:sm:divide-x-reverse ${gridColsClass}`}
+            className={`relative z-10 grid grid-cols-1 divide-y divide-[#ad7254]/10 sm:divide-x sm:divide-y-0 rtl:sm:divide-x-reverse ${gridColsClass}`}
           >
             {metrics.map((metric, idx) => {
               const parsed = parseMetricValue(metric.value);
@@ -83,7 +83,7 @@ export function CaseStudyMetricsBand({
                   <span
                     aria-hidden="true"
                     dir="ltr"
-                    className="font-mono text-xs font-semibold text-[#ff922e]/85 tabular-nums"
+                    className="font-mono text-xs font-semibold text-[#ac4715] tabular-nums"
                   >
                     {idxLabel}
                   </span>
@@ -106,7 +106,7 @@ export function CaseStudyMetricsBand({
                     </span>
                   </div>
 
-                  <p className="max-w-[26ch] text-sm font-medium leading-relaxed text-[#e6dbd3]/85">
+                  <p className="max-w-[26ch] text-sm font-medium leading-relaxed text-[#6b5a52]">
                     {metric.label}
                   </p>
                 </div>
