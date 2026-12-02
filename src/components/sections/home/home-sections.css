@@ -1558,151 +1558,132 @@
   filter: drop-shadow(0 8px 14px rgba(21, 28, 44, 0.18));
 }
 
-/* ── Ember band: pointer spotlight, glowing borders, scroll-filled conduit ── */
-.hs-ember-band .hs-volcanic-band__body {
-  background-color: #0d0a0c;
-  background-image:
-    radial-gradient(60% 40% at 50% 0%, rgba(255, 255, 255, 0.045) 0%, transparent 70%),
-    radial-gradient(48% 58% at 78% 18%, rgba(255, 114, 20, 0.14) 0%, transparent 66%),
-    radial-gradient(44% 52% at 14% 86%, rgba(242, 82, 0, 0.11) 0%, transparent 68%),
-    linear-gradient(180deg, #130e14 0%, #0b080a 55%, #120d13 100%);
+/* ── Process section: cream page + contained obsidian panel (matches CTA / featured cards) ── */
+.hs-proc-section {
+  position: relative;
+  background-color: #f7f3f1;
+  background-image: radial-gradient(40% 50% at 85% 10%, rgba(255, 148, 76, 0.12) 0%, transparent 70%);
+  padding-block: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
+}
+[dir="rtl"] .hs-proc-section {
+  background-image: radial-gradient(40% 50% at 15% 10%, rgba(255, 148, 76, 0.12) 0%, transparent 70%);
+}
+.hs-proc-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-block-start: clamp(2.25rem, 1.8rem + 1.6vw, 3.25rem);
+  border-radius: 28px;
+  background:
+    radial-gradient(60% 80% at 100% 100%, rgba(255, 106, 0, 0.16) 0%, transparent 60%),
+    linear-gradient(160deg, #1b1416 0%, #110d0f 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 40px 80px -40px rgba(60, 25, 5, 0.55);
+}
+[dir="rtl"] .hs-proc-panel {
+  background:
+    radial-gradient(60% 80% at 0% 100%, rgba(255, 106, 0, 0.16) 0%, transparent 60%),
+    linear-gradient(200deg, #1b1416 0%, #110d0f 100%);
+}
+.hs-proc-panel__streak { opacity: 0.3; z-index: 0; }
+.hs-proc-panel .hs-proc-stage {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.75rem);
 }
 .hs-ember-spot {
   position: absolute;
   inset: 0;
+  z-index: 0;
   pointer-events: none;
   opacity: 0;
   transition: opacity 500ms ease;
-  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 122, 24, 0.13), transparent 62%);
+  background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 122, 24, 0.14), transparent 62%);
 }
-.hs-ember-band.is-pointer .hs-ember-spot { opacity: 1; }
+.is-pointer > .hs-ember-spot { opacity: 1; }
 
-/* Card: quiet by default, border lights near the pointer */
-.hs-ember-band .hs-proc-card {
-  border-color: rgba(255, 255, 255, 0.07);
-  background:
-    radial-gradient(380px circle at var(--cx, -999px) var(--cy, -999px), rgba(255, 122, 24, 0.1), transparent 60%),
-    linear-gradient(160deg, rgba(26, 19, 22, 0.94) 0%, rgba(15, 11, 14, 0.97) 100%);
+/* Steps: open columns on desktop, divided by hairlines; light up with the pointer */
+.hs-proc-panel .hs-proc-card {
+  position: relative;
+  block-size: 100%;
+  padding: 0.25rem clamp(1rem, 0.5rem + 1.2vw, 1.75rem) 0.5rem;
+  border: 0;
+  border-radius: 18px;
+  background: radial-gradient(300px circle at var(--cx, -999px) var(--cy, -999px), rgba(255, 140, 40, 0.09), transparent 65%);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: background 300ms ease;
 }
-.hs-ember-band .hs-proc-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
-  padding: 1px;
-  pointer-events: none;
-  background: radial-gradient(260px circle at var(--cx, -999px) var(--cy, -999px), #ffb347, #ff6a00 40%, transparent 70%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  opacity: 0;
-  transition: opacity 400ms ease;
+.hs-proc-panel .hs-proc-card::before { display: none; }
+.hs-proc-panel .hs-proc-card:hover { transform: none; box-shadow: none; }
+@media (min-width: 1024px) {
+  .hs-proc-panel li + li .hs-proc-card { border-inline-start: 1px solid rgba(255, 255, 255, 0.07); border-radius: 0; }
 }
-.hs-ember-band.is-pointer .hs-proc-card::after { opacity: 1; }
-.hs-ember-band .hs-fissure-art { opacity: 0.18; }
+@media (max-width: 1023.98px) {
+  .hs-proc-panel .hs-proc-card {
+    padding: 1.25rem 1.25rem 1.4rem;
+    padding-inline-start: 3.5rem;
+    background-color: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .hs-proc-panel .hs-proc-card > .flex { margin-inline-start: -2.6rem; }
+}
+.hs-proc-panel .hs-proc-card__tile {
+  position: relative;
+  z-index: 1;
+  inline-size: 2.6rem;
+  block-size: 2.6rem;
+  border-radius: 12px;
+  background: #1d1517;
+  border: 1px solid rgba(255, 138, 42, 0.3);
+  color: #ff922e;
+  box-shadow: 0 0 0 6px #140f11;
+  transition: background 500ms ease, color 500ms ease, box-shadow 500ms ease, border-color 500ms ease;
+}
+.hs-proc-panel .hs-proc-card.is-lit .hs-proc-card__tile {
+  background: linear-gradient(135deg, #ff8f26 0%, #f55900 100%);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 0 0 6px #140f11, 0 0 22px rgba(255, 114, 20, 0.55);
+}
+.hs-proc-panel .hs-proc-card__num {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  background: none;
+  color: rgba(255, 200, 150, 0.55);
+  filter: none;
+}
 
-/* Giant watermark number */
-.hs-proc-card__ghost {
-  position: absolute;
-  inset-block-end: 0.35rem;
-  inset-inline-end: 1.1rem;
-  z-index: 0;
-  font-family: var(--font-hero-display);
-  font-size: clamp(4.5rem, 3.8rem + 2vw, 6rem);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 138, 40, 0.14);
-  background-image: linear-gradient(180deg, rgba(255, 122, 24, 0.08), transparent 75%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  pointer-events: none;
-  transition: -webkit-text-stroke-color 500ms ease, transform 600ms var(--ease-out-expo);
-}
-.hs-proc-card.is-lit .hs-proc-card__ghost { -webkit-text-stroke-color: rgba(255, 150, 50, 0.3); }
-.hs-proc-card:hover .hs-proc-card__ghost { transform: translateY(-6px); }
-
-/* Lit state as the lava reaches each card */
-.hs-ember-band .hs-proc-card { transition: transform 360ms var(--ease-out-expo), border-color 500ms ease, box-shadow 600ms ease; }
-.hs-ember-band .hs-proc-card.is-lit {
-  border-color: rgba(255, 134, 38, 0.22);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 210, 158, 0.1),
-    0 0 40px -18px rgba(255, 114, 20, 0.45),
-    0 20px 44px -22px rgba(0, 0, 0, 0.7);
-}
-.hs-ember-band .hs-proc-card:not(.is-lit) .hs-proc-card__tile { filter: saturate(0.4) brightness(0.8); }
-.hs-ember-band .hs-proc-card__tile { transition: filter 600ms ease, transform 320ms var(--ease-out-expo), background 280ms ease, color 260ms ease, box-shadow 300ms ease; }
-
-/* Scroll-filled conduit */
+/* Conduit: quiet track, lava fill driven by scroll */
+.hs-proc-track { stroke: rgba(255, 255, 255, 0.08); stroke-width: 1.5; }
 .hs-proc-fill {
+  stroke: #ff8a1f;
+  stroke-width: 2;
   stroke-dasharray: 1;
   stroke-dashoffset: calc(1 - var(--fill, 0));
-  filter: drop-shadow(0 0 6px #ff8a1f);
+  filter: drop-shadow(0 0 6px #ff7a18);
 }
-.hs-proc-spine { background: rgba(255, 138, 40, 0.14); overflow: hidden; }
+[dir="rtl"] .hs-proc-panel svg { transform: scaleX(-1); }
+.hs-proc-spine {
+  position: absolute;
+  inset-block: 2.5rem;
+  inset-inline-start: calc(clamp(1.5rem, 1rem + 2vw, 2.75rem) + 1.95rem);
+  inline-size: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+  pointer-events: none;
+}
 .hs-proc-spine__fill {
   position: absolute;
   inset: 0;
   transform-origin: top;
   transform: scaleY(var(--fill, 0));
   background: linear-gradient(to bottom, #ffcf4a, #ff7a18 70%, #f25500);
-  box-shadow: 0 0 16px #ff7a18;
+  box-shadow: 0 0 12px #ff7a18;
 }
-
-/* ── Molten band: full lava-orange body, dark glass cards, warm-white light ── */
-.hs-molten-band .hs-volcanic-band__body,
-[dir="rtl"] .hs-molten-band .hs-volcanic-band__body {
-  background-color: #a83a06;
-  background-image:
-    radial-gradient(55% 60% at 80% 20%, rgba(255, 170, 60, 0.35) 0%, transparent 70%),
-    radial-gradient(50% 55% at 12% 85%, rgba(255, 120, 20, 0.3) 0%, transparent 70%),
-    linear-gradient(180deg, #6e2405 0%, #b8430a 45%, #d9520b 70%, #8a3206 100%);
-}
-[dir="rtl"] .hs-molten-band .hs-volcanic-band__body {
-  background-image:
-    radial-gradient(55% 60% at 20% 20%, rgba(255, 170, 60, 0.35) 0%, transparent 70%),
-    radial-gradient(50% 55% at 88% 85%, rgba(255, 120, 20, 0.3) 0%, transparent 70%),
-    linear-gradient(180deg, #6e2405 0%, #b8430a 45%, #d9520b 70%, #8a3206 100%);
-}
-.hs-molten-band .hs-volcanic-band__grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 240, 220, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 240, 220, 0.06) 1px, transparent 1px);
-}
-.hs-molten-band .hs-ember-spot {
-  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 236, 200, 0.18), transparent 62%);
-}
-.hs-molten-band .hs-title__line2 {
-  background-image: linear-gradient(96deg, #fff4e0 0%, #ffd9a8 100%);
-  filter: none;
-}
-.hs-molten-band .hs-lead,
-.hs-molten-band .hs-heading--light .hs-lead { color: rgba(255, 240, 228, 0.86); }
-.hs-molten-band .hs-eyebrow__text { color: rgba(255, 240, 228, 0.9); }
-
-/* Dark glass cards */
-.hs-molten-band .hs-proc-card,
-.hs-molten-band .hs-proc-card.is-lit {
-  border-color: rgba(255, 230, 200, 0.16);
-  background:
-    radial-gradient(380px circle at var(--cx, -999px) var(--cy, -999px), rgba(255, 236, 200, 0.1), transparent 60%),
-    linear-gradient(160deg, rgba(30, 12, 6, 0.62) 0%, rgba(20, 8, 4, 0.72) 100%);
-  backdrop-filter: blur(14px) saturate(1.2);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 230, 200, 0.14),
-    0 24px 50px -24px rgba(40, 10, 0, 0.7);
-}
-.hs-molten-band .hs-proc-card::after {
-  background: radial-gradient(260px circle at var(--cx, -999px) var(--cy, -999px), #fff3dc, rgba(255, 210, 150, 0.6) 40%, transparent 70%);
-}
-.hs-molten-band .hs-proc-card:not(.is-lit) .hs-proc-card__tile { filter: none; }
-.hs-molten-band .hs-fissure-art { display: none; }
-
-/* Conduit + spine read as light on orange */
-.hs-molten-band .hs-proc-fill { stroke: #fff1d6; filter: drop-shadow(0 0 6px rgba(255, 240, 210, 0.9)); }
-.hs-molten-band .hs-proc-spine { background: rgba(255, 240, 220, 0.18); }
-.hs-molten-band .hs-proc-spine__fill { background: linear-gradient(to bottom, #fff6e4, #ffd9a8); box-shadow: 0 0 14px rgba(255, 240, 210, 0.8); }
