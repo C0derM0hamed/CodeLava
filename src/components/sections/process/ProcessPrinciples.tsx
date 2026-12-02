@@ -95,7 +95,7 @@ export function ProcessPrinciples({
                         aria-hidden="true"
                         className="h-px flex-1 bg-gradient-to-r from-[#ff8a1f]/55 to-transparent rtl:bg-gradient-to-l"
                       />
-                      <span className="shrink-0 rounded-full border border-[#ff8a24]/30 bg-[#fff1e6] px-3 py-1 text-[0.72rem] font-semibold text-[#c2551a]">
+                      <span className="shrink-0 rounded-full border border-[#ff8a24]/30 bg-[#fff1e6] px-3 py-1 text-[0.72rem] font-semibold text-daylight-accent-strong">
                         {item.tag}
                       </span>
                     </div>
@@ -117,7 +117,7 @@ export function ProcessPrinciples({
                     size={17}
                     strokeWidth={2}
                     aria-hidden="true"
-                    className="shrink-0 text-[#ff8f26]"
+                    className="shrink-0 text-daylight-accent"
                   />
                   <span>{commitment}</span>
                 </li>

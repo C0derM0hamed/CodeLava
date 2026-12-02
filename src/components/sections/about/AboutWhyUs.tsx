@@ -97,7 +97,7 @@ export function AboutWhyUs({
 
                   <div className="grid grid-cols-2 gap-3 text-[0.72rem] font-bold uppercase tracking-[0.12em] rtl:tracking-normal rtl:normal-case">
                     <span className="text-[#6b5a52]">{compareTypicalLabel}</span>
-                    <span className="text-[#ff9c3c]">{compareCodelavaLabel}</span>
+                    <span className="text-daylight-accent">{compareCodelavaLabel}</span>
                   </div>
 
                   <ul className="divide-y divide-white/[0.08]">
@@ -117,7 +117,7 @@ export function AboutWhyUs({
                             size={14}
                             strokeWidth={2.4}
                             aria-hidden="true"
-                            className="mt-0.5 shrink-0 text-[#ff8f26]"
+                            className="mt-0.5 shrink-0 text-daylight-accent"
                           />
                           <span>{row.codelava}</span>
                         </span>
@@ -148,7 +148,7 @@ export function AboutWhyUs({
                         <StepIcon icon={item.icon} className="size-5" />
                       </span>
                       <span aria-hidden="true" className="hs-card-index-wrap">
-                        <span dir="ltr" className="hs-card-index !text-[#ff9838]">
+                        <span dir="ltr" className="hs-card-index !text-daylight-accent">
                           {formatIdx(index + 1)}
                         </span>
                         <span className="hs-card-rule !w-8 !bg-[linear-gradient(90deg,rgba(255,138,36,0.68),rgba(255,138,36,0.08))] rtl:!bg-[linear-gradient(270deg,rgba(255,138,36,0.68),rgba(255,138,36,0.08))]" />
@@ -163,7 +163,7 @@ export function AboutWhyUs({
                     </div>
 
                     <div className="relative z-10 mt-auto pt-3">
-                      <span className="inline-flex items-center rounded-full border border-[#ff8a1f]/32 bg-[#ff7a14]/14 px-3 py-1 text-xs font-semibold text-[#c2551a]">
+                      <span className="inline-flex items-center rounded-full border border-[#ff8a1f]/32 bg-[#ff7a14]/14 px-3 py-1 text-xs font-semibold text-daylight-accent-strong">
                         {item.proof}
                       </span>
                     </div>

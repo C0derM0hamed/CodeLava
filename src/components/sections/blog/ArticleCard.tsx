@@ -106,7 +106,7 @@ function AuthorMini({
           <span
             className={cn(
               "block truncate text-[11px]",
-              isDark ? "text-[#d4c8c0]/80" : "text-[#6b7080]",
+              isDark ? "text-[#d4c8c0]/80" : "text-daylight-muted",
             )}
           >
             {author.role}
@@ -172,7 +172,7 @@ export function ArticleCard({
           <Link
             href={`/blog/${article.slug}`}
             data-cursor="view"
-            className="transition-colors duration-200 group-hover:text-[#d44d00] after:absolute after:inset-0 after:content-['']"
+            className="transition-colors duration-200 group-hover:text-daylight-accent after:absolute after:inset-0 after:content-['']"
           >
             {article.title}
           </Link>
@@ -300,7 +300,7 @@ export function FeaturedArticle({
                 </span>
               )}
 
-              <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] text-white shadow-[0_0_14px_rgba(255,114,20,0.65)] transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-108">
+              <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[image:var(--gradient-cta-daylight)] text-white shadow-[0_0_14px_rgba(255,114,20,0.65)] transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-108">
                 <ArrowRightIcon size={14} strokeWidth={2.2} />
               </span>
             </div>

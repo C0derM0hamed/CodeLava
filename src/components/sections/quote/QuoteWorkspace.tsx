@@ -244,7 +244,7 @@ export function QuoteWorkspace({
 
                   {/* Compact Reassurance Footnote */}
                   {trust.extraPillars.length > 0 ? (
-                    <ul className="flex flex-wrap gap-x-4 gap-y-2 border-t border-[#ad7254]/10 pt-3.5 text-xs font-medium text-[#6b5a52]">
+                    <ul className="flex flex-wrap gap-x-4 gap-y-2 border-t border-daylight-line pt-3.5 text-xs font-medium text-daylight-body">
                       {trust.extraPillars.map((label, idx) => (
                         <li key={idx} className="inline-flex items-center gap-1.5">
                           <CheckCircle2

@@ -111,7 +111,7 @@ export function SiteHeader({
   }, []);
 
   const isElevated = forceElevated || scrolled || !transparentOverHero;
-  const darkChrome = overDarkHero && !forceElevated;
+  const darkChrome = overDarkHero && !isElevated;
 
   return (
     <>
@@ -122,14 +122,12 @@ export function SiteHeader({
         inert={menuOpen || undefined}
         className={cn(
           position === "fixed" ? "fixed inset-x-0 top-0" : position === "sticky" ? "sticky top-0" : "relative",
-          "z-[var(--z-header)] border-b transition-[transform,background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-[var(--ease-out-expo)]",
+          "z-[var(--z-header)] [--text:var(--daylight-heading)] [--accent-text:var(--daylight-accent-text)] border-b transition-[transform,background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-[var(--ease-out-expo)]",
           "focus-within:translate-y-0",
           hidden && !menuOpen ? "-translate-y-full" : "translate-y-0",
           darkChrome && "surface-dark !bg-transparent",
           isElevated
-            ? darkChrome
-              ? "border-white/10 !bg-ink-950/75 shadow-[0_12px_32px_-16px_rgba(0,0,0,0.7)] backdrop-blur-xl backdrop-saturate-150"
-              : "border-line bg-surface-glass shadow-[var(--shadow-header)] backdrop-blur-xl backdrop-saturate-150"
+            ? "border-daylight-line bg-surface/95 shadow-[var(--shadow-header)] backdrop-blur-xl"
             : "border-transparent bg-transparent",
           className,
         )}
@@ -164,7 +162,7 @@ export function SiteHeader({
                             : "text-ash-50/88 hover:bg-white/8 hover:text-white"
                           : active
                             ? "bg-accent-soft text-accent-text"
-                            : "text-text/80 hover:bg-surface/85 hover:text-text",
+                            : "text-daylight-body hover:bg-surface/85 hover:text-daylight-heading",
                       )}
                     >
                       <span>{t(item.key)}</span>

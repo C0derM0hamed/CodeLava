@@ -253,7 +253,7 @@ export function WorkLedger({
                         <span />
                       )}
                       {project.featured ? (
-                        <span className="ms-auto inline-flex items-center gap-1.5 rounded-full border border-[#ff8a24]/50 bg-[#fff8f2]/95 px-2.5 py-0.5 text-[0.7rem] font-semibold text-[#ac4715] backdrop-blur-md">
+                        <span className="ms-auto inline-flex items-center gap-1.5 rounded-full border border-[#ff8a24]/50 bg-[#fff8f2]/95 px-2.5 py-0.5 text-[0.7rem] font-semibold text-daylight-accent-strong backdrop-blur-md">
                           <span
                             aria-hidden="true"
                             className="size-1.5 rounded-full bg-[#ff8a1f] shadow-[0_0_8px_#ff8a1f]"
@@ -268,7 +268,7 @@ export function WorkLedger({
                       <div className="relative z-10 mx-2 mt-3 flex items-center justify-between gap-2 rounded-xl border border-[#ad7254]/14 bg-[#fff8f2]/95 px-3 py-2 backdrop-blur-md">
                         <span
                           dir="ltr"
-                          className="shrink-0 font-mono text-xs font-bold text-[#ac4715] tabular-nums sm:text-sm"
+                          className="shrink-0 font-mono text-xs font-bold text-daylight-accent-strong tabular-nums sm:text-sm"
                         >
                           {topMetric.value}
                         </span>
@@ -284,7 +284,7 @@ export function WorkLedger({
                         <p
                           className={cn(
                             "flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium",
-                            isDark ? "text-[#6b5a52]" : "text-[#6b7080]",
+                            isDark ? "text-[#6b5a52]" : "text-daylight-muted",
                           )}
                         >
                           {metaLine.map((part, pIdx) => (
@@ -299,7 +299,7 @@ export function WorkLedger({
                               ) : null}
                               <span
                                 className={cn(
-                                  pIdx === 0 && (isDark ? "font-semibold text-[#ac4715]" : "font-semibold text-[#151c2c]"),
+                                  pIdx === 0 && (isDark ? "font-semibold text-daylight-accent-strong" : "font-semibold text-[#151c2c]"),
                                 )}
                               >
                                 {part}
@@ -313,8 +313,8 @@ export function WorkLedger({
                         className={cn(
                           "font-display text-2xl font-bold leading-snug tracking-tight transition-colors duration-250 rtl:tracking-normal sm:text-[1.6rem]",
                           isDark
-                            ? "text-[#241b18] group-hover:text-[#ac4715]"
-                            : "text-[#151c2c] group-hover:text-[#e45500]",
+                            ? "text-[#241b18] group-hover:text-daylight-accent-strong"
+                            : "text-[#151c2c] group-hover:text-daylight-accent",
                         )}
                       >
                         {project.title}
@@ -340,7 +340,7 @@ export function WorkLedger({
                                 className={cn(
                                   "inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-medium",
                                   isDark
-                                    ? "border-[#ad7254]/12 bg-white/[0.06] text-[#6b5a52]"
+                                    ? "border-daylight-line bg-[#fff8f2] text-daylight-body"
                                     : "border-[rgba(21,28,44,0.09)] bg-[#f7f2ee] text-[#3d4456]",
                                 )}
                               >
@@ -375,8 +375,8 @@ export function WorkLedger({
                             className={cn(
                               "whitespace-nowrap text-xs font-semibold transition-colors",
                               isDark
-                                ? "text-[#ac4715] group-hover:text-[#241b18]"
-                                : "text-[#444b5d] group-hover:text-[#e45500]",
+                                ? "rounded-full bg-[#fff8f2] px-2.5 py-1 text-daylight-accent-strong group-hover:text-daylight-heading"
+                                : "text-[#444b5d] group-hover:text-daylight-accent",
                             )}
                           >
                             {openLabel}

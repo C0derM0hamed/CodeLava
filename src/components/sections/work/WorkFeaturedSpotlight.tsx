@@ -161,7 +161,7 @@ export function WorkFeaturedSpotlight({
                             </span>
                           )}
                         </div>
-                        <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] text-white shadow-[0_0_14px_rgba(255,114,20,0.65)] transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-108">
+                        <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[image:var(--gradient-cta-daylight)] text-white shadow-[0_0_14px_rgba(255,114,20,0.65)] transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-108">
                           <ArrowRightIcon size={14} strokeWidth={2.2} />
                         </span>
                       </div>

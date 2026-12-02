@@ -531,8 +531,8 @@ export default async function ServicesPage({ params }: Props) {
                             className={cn(
                               "inline-grid size-9 place-items-center rounded-full border transition-transform duration-300 group-hover:scale-105",
                               model.featured
-                                ? "border-[#ffce92]/45 bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] text-white shadow-[0_0_16px_rgba(255,114,20,0.65)]"
-                                : "border-[#151c2c]/14 bg-white/85 text-[#151c2c] group-hover:border-transparent group-hover:bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] group-hover:text-white",
+                                ? "border-[#ffce92]/45 bg-[image:var(--gradient-cta-daylight)] text-white shadow-[0_0_16px_rgba(255,114,20,0.65)]"
+                                : "border-[#151c2c]/14 bg-white/85 text-[#151c2c] group-hover:border-transparent group-hover:bg-[image:var(--gradient-cta-daylight)] group-hover:text-white",
                             )}
                           >
                             <ArrowRightIcon

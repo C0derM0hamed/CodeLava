@@ -96,7 +96,7 @@ export function HomeAboutTeaser({
                         <StepIcon icon={value.icon} className="size-5" />
                       </span>
                       <span aria-hidden="true" className="hs-card-index-wrap">
-                        <span dir="ltr" className="hs-card-index text-[#ff9638]">
+                        <span dir="ltr" className="hs-card-index text-daylight-accent">
                           {formatNumber(index + 1, locale, { minimumIntegerDigits: 2, useGrouping: false })}
                         </span>
                         <span className="hs-card-rule !inline-size-8 !bg-[linear-gradient(90deg,rgba(255,138,36,0.65),rgba(255,138,36,0.08))] rtl:!bg-[linear-gradient(270deg,rgba(255,138,36,0.65),rgba(255,138,36,0.08))]" />

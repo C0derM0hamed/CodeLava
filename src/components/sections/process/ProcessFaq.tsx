@@ -88,7 +88,7 @@ export function ProcessFaq({ kicker, title, lead, allLabel, items }: ProcessFaqP
                 <span>{tCommon("getInTouch")}</span>
                 <span
                   aria-hidden="true"
-                  className="inline-grid size-7 place-items-center rounded-full border border-[#ff8f26]/40 bg-[#ff6a00]/18 text-[#ac4715] transition-all duration-300 group-hover:border-transparent group-hover:bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] group-hover:text-white"
+                  className="inline-grid size-7 place-items-center rounded-full border border-[#ff8f26]/40 bg-[#ff6a00]/18 text-[#ac4715] transition-all duration-300 group-hover:border-transparent group-hover:bg-[image:var(--gradient-cta-daylight)] group-hover:text-white"
                 >
                   <ArrowRightIcon
                     size={13}

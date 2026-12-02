@@ -97,7 +97,7 @@ export function BlogNewsletter({
                       key={promise}
                       className="inline-flex items-center gap-2 rounded-full border border-[#ff8a24]/25 bg-white/70 px-3.5 py-1.5 text-xs font-medium text-[#6b5a52] backdrop-blur-sm"
                     >
-                      <Sparkles aria-hidden="true" className="size-3.5 text-[#ff9638]" />
+                      <Sparkles aria-hidden="true" className="size-3.5 text-daylight-accent" />
                       <span>{promise}</span>
                     </li>
                   ))}
@@ -113,7 +113,7 @@ export function BlogNewsletter({
                 <div className="relative z-10 space-y-5">
                   <div className="flex items-center justify-between gap-3 border-b border-[#ff8a24]/25 pb-4">
                     <ServiceCodeTag label={badgeTag} />
-                    <span className="inline-flex size-9 items-center justify-center rounded-full border border-[#ff8a24]/35 bg-[#ff7a14]/15 text-[#ff9b3d]">
+                    <span className="inline-flex size-9 items-center justify-center rounded-full border border-[#ff8a24]/35 bg-[#ff7a14]/15 text-daylight-accent">
                       <Mail aria-hidden="true" className="size-4" />
                     </span>
                   </div>
@@ -126,7 +126,7 @@ export function BlogNewsletter({
                       <div className="flex items-start gap-3">
                         <CheckCircle2
                           aria-hidden="true"
-                          className="mt-0.5 size-5 shrink-0 text-[#ff9c3c]"
+                          className="mt-0.5 size-5 shrink-0 text-daylight-accent"
                         />
                         <div className="space-y-1">
                           <p className="font-display text-base font-bold text-[#241b18]">
@@ -169,7 +169,7 @@ export function BlogNewsletter({
                           <span>{submitLabel}</span>
                           <span
                             aria-hidden="true"
-                            className="grid size-9 place-items-center rounded-full bg-[#ff7a14] text-white transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-105"
+                            className="grid size-9 place-items-center rounded-full bg-[#fff1e6] text-daylight-accent-strong transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-105"
                           >
                             <ArrowRightIcon
                               size={16}
@@ -184,7 +184,7 @@ export function BlogNewsletter({
                         <p
                           id="blog-newsletter-error"
                           role="alert"
-                          className="px-2 text-xs font-medium text-[#c2551a]"
+                          className="px-2 text-xs font-medium text-daylight-accent-strong"
                         >
                           {error}
                         </p>
@@ -197,7 +197,7 @@ export function BlogNewsletter({
                     <Link
                       href="/quote"
                       data-cursor="pointer"
-                      className="group inline-flex items-center gap-1.5 font-semibold text-[#ff9b3d] transition-colors hover:text-[#c2551a]"
+                      className="group inline-flex items-center gap-1.5 font-semibold text-daylight-accent transition-colors hover:text-daylight-accent-strong"
                     >
                       <span>{quoteLinkLabel}</span>
                       <ArrowRightIcon

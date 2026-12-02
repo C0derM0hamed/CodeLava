@@ -113,7 +113,7 @@ export function HomeTechMatrix({
               <VolcanicFissureArt className="opacity-75" />
               <span
                 aria-hidden="true"
-                className="relative z-10 grid size-10 place-items-center rounded-full bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] text-white shadow-[0_0_18px_rgba(255,114,20,0.65)] transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-110"
+                className="relative z-10 grid size-10 place-items-center rounded-full bg-[image:var(--gradient-cta-daylight)] text-white shadow-[0_0_18px_rgba(255,114,20,0.65)] transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-110"
               >
                 <PlusIcon size={17} />
               </span>

@@ -61,6 +61,14 @@
   --ink-200: #b9bcc8;     /* muted text on ink bands */
   --ink-100: #e4e6ec;
 
+  --daylight-heading: #241b18;
+  --daylight-body: #3a2c26;
+  --daylight-muted: #6b5a52;
+  --daylight-accent: #c2551a;
+  --daylight-accent-text: #a94616;
+  --daylight-accent-strong: #873912;
+  --daylight-line: rgba(36, 27, 24, 0.1);
+
   /* Semantic — LIGHT by default. Dark bands opt in with .surface-dark (or data-surface="dark"). */
   --bg: var(--pearl-200);
   --bg-elevated: var(--pearl-100);
@@ -109,6 +117,7 @@
      stop — white 15px semibold measures ≥ 4.6:1 there (#cc490b → #c4440a). The brighter top edge +
      sheen + --shadow-lava keep the warm reference feel. */
   --gradient-cta: linear-gradient(180deg, #e05a14 0%, #cc490b 28%, #c4440a 72%, #b33a08 100%);
+  --gradient-cta-daylight: linear-gradient(180deg, #cd4a0c, #b33a08);
   --gradient-cta-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.16) 0%, rgb(255 255 255 / 0) 26%);
   --brand-cyan: #22c4e6;   /* logo "<" bracket start */
   --brand-blue: #2f7bff;   /* logo "<" bracket end */
@@ -242,6 +251,12 @@
 }
 
 @theme inline {
+  --color-daylight-heading: var(--daylight-heading);
+  --color-daylight-body: var(--daylight-body);
+  --color-daylight-muted: var(--daylight-muted);
+  --color-daylight-accent: var(--daylight-accent-text);
+  --color-daylight-accent-strong: var(--daylight-accent-strong);
+  --color-daylight-line: var(--daylight-line);
   --color-bg: var(--bg);
   --color-bg-elevated: var(--bg-elevated);
   --color-surface: var(--surface);

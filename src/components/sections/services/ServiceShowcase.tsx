@@ -319,7 +319,7 @@ export function ServiceShowcase({
                     className={cn(
                       "inline-flex min-h-9 items-center rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-[border-color,background-color,color] duration-200",
                       isFeatured
-                        ? "border-[#ad7254]/18 bg-white/[0.06] text-[#6b5a52] hover:border-[#ff9c3c]/70 hover:bg-[#ff7a14]/20 hover:text-[#241b18]"
+                        ? "border-daylight-line bg-white text-daylight-body hover:border-[#ff9c3c]/70 hover:bg-[#ff7a14]/20 hover:text-[#241b18]"
                         : "border-[#151c2c]/14 bg-white/80 text-[#343b4e] hover:border-[#ff8a1f]/55 hover:bg-[#fff6ef] hover:text-[#b83d00]",
                     )}
                   >
@@ -332,7 +332,7 @@ export function ServiceShowcase({
                     className={cn(
                       "group/explore inline-flex items-center gap-2.5 text-sm font-semibold transition-colors",
                       isFeatured
-                        ? "text-[#ac4715] hover:text-[#241b18]"
+                        ? "rounded-full bg-[#fff8f2] py-1 ps-3 text-daylight-accent-strong hover:text-daylight-heading"
                         : "text-[#151c2c] hover:text-[#c2470a]",
                     )}
                   >

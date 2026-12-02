@@ -184,7 +184,7 @@ export function HomeProcessBand({
                           className="h-px flex-1 bg-gradient-to-r from-[#ff8a1f]/55 to-transparent rtl:bg-gradient-to-l"
                         />
                         {step.duration ? (
-                          <span className="shrink-0 rounded-full border border-[#ff8a24]/30 bg-[#fff1e6] px-2.5 py-0.5 font-mono text-[0.7rem] font-medium text-[#c2551a]">
+                          <span className="shrink-0 rounded-full border border-[#ff8a24]/30 bg-[#fff1e6] px-2.5 py-0.5 font-mono text-[0.7rem] font-medium text-daylight-accent-strong">
                             {step.duration}
                           </span>
                         ) : (

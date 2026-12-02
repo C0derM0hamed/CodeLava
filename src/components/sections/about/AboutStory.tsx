@@ -202,7 +202,7 @@ export function AboutStory({
                             key={tag}
                             className={
                               item.obsidian
-                                ? "inline-flex items-center rounded-full border border-[#ff8a1f]/35 bg-[#ff7a14]/15 px-3 py-1 text-xs font-semibold text-[#ac4715]"
+                                ? "inline-flex items-center rounded-full border border-[#ff8a1f]/35 bg-[#fff8f2] px-3 py-1 text-xs font-semibold text-daylight-accent-strong"
                                 : "inline-flex items-center rounded-full border border-[#f26c16]/22 bg-[#fff5ed] px-3 py-1 text-xs font-semibold text-[#b83d00]"
                             }
                           >

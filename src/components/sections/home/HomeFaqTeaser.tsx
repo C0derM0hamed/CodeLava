@@ -76,12 +76,12 @@ export function HomeFaqTeaser({
               <Link
                 href="/contact"
                 data-cursor="pointer"
-                className="group mt-1 inline-flex items-center gap-2 text-sm font-semibold text-[#e0661a] transition-colors hover:text-[#c2551a]"
+                className="group mt-1 inline-flex items-center gap-2 text-sm font-semibold text-daylight-accent transition-colors hover:text-daylight-accent-strong"
               >
                 <span>{tCommon("getInTouch")}</span>
                 <span
                   aria-hidden="true"
-                  className="inline-grid size-7 place-items-center rounded-full border border-[#ff8f26]/40 bg-[#ff6a00]/18 text-[#ff9b3d] transition-all duration-300 group-hover:border-transparent group-hover:bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] group-hover:text-white"
+                  className="inline-grid size-7 place-items-center rounded-full border border-[#ff8f26]/40 bg-[#ff6a00]/18 text-daylight-accent transition-all duration-300 group-hover:border-transparent group-hover:bg-[image:var(--gradient-cta-daylight)] group-hover:text-white"
                 >
                   <ArrowRightIcon
                     size={13}

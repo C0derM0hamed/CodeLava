@@ -67,7 +67,7 @@ export function CaseStudyFeatures({
                 <div className="relative z-10 flex items-center justify-between gap-3">
                   <span
                     dir="ltr"
-                    className="grid size-12 place-items-center rounded-2xl border border-[#ff8a24]/25 bg-gradient-to-br from-[#fff3ea] to-[#ffe5d2] font-mono text-sm font-bold text-[#e45500] tabular-nums transition-all duration-300 group-hover:border-transparent group-hover:bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] group-hover:text-white group-hover:shadow-[0_0_18px_rgba(255,114,20,0.45)]"
+                    className="grid size-12 place-items-center rounded-2xl border border-[#ff8a24]/25 bg-gradient-to-br from-[#fff3ea] to-[#ffe5d2] font-mono text-sm font-bold text-daylight-accent tabular-nums transition-all duration-300 group-hover:border-transparent group-hover:bg-[image:var(--gradient-cta-daylight)] group-hover:text-white group-hover:shadow-[0_0_18px_rgba(255,114,20,0.45)]"
                   >
                     {num}
                   </span>
@@ -79,7 +79,7 @@ export function CaseStudyFeatures({
                 </div>
 
                 <div className="relative z-10 space-y-2.5">
-                  <h3 className="font-display text-xl font-bold text-[#151c2c] transition-colors group-hover:text-[#e45500] sm:text-2xl">
+                  <h3 className="font-display text-xl font-bold text-[#151c2c] transition-colors group-hover:text-daylight-accent sm:text-2xl">
                     {feature.title}
                   </h3>
                   {feature.description ? (

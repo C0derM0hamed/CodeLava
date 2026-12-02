@@ -114,7 +114,7 @@ export function CtaBanner({
           </Heading>
           <VolcanicSwoosh className="!mt-2 !ms-0 !w-[min(65%,14rem)]" />
 
-          <p className="mt-4 max-w-[46ch] text-sm leading-relaxed text-[#6b5a52] sm:text-base">
+          <p className="mt-4 max-w-[46ch] text-sm leading-relaxed text-daylight-body sm:text-base">
             {lead ?? t("ctaLead")}
           </p>
         </div>

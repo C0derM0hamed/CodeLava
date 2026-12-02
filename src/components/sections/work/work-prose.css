@@ -2,7 +2,7 @@
 /* Light porcelain prose; code blocks stay obsidian-dark. Also used by blog articles and FAQ answers. */
 
 .work-prose {
-  color: #444b5d;
+  color: var(--daylight-body);
   font-size: clamp(0.965rem, 0.92rem + 0.16vw, 1.0625rem);
   line-height: 1.8;
 }
@@ -22,7 +22,7 @@
 .work-prose h2,
 .work-prose h3,
 .work-prose h4 {
-  color: #151c2c;
+  color: var(--daylight-heading);
   font-family: var(--font-hero-display);
   font-weight: 800;
   scroll-margin-top: calc(var(--header-h) + 2rem);
@@ -61,21 +61,21 @@
 }
 
 .work-prose p {
-  color: #444b5d;
+  color: var(--daylight-body);
 }
 
 .work-prose strong {
-  color: #151c2c;
+  color: var(--daylight-heading);
   font-weight: 700;
 }
 
 .work-prose em {
-  color: #151c2c;
+  color: var(--daylight-heading);
   font-style: italic;
 }
 
 .work-prose a {
-  color: #d94c00;
+  color: var(--daylight-accent-text);
   text-decoration: underline;
   text-decoration-color: rgba(242, 92, 5, 0.35);
   text-underline-offset: 4px;
@@ -83,8 +83,8 @@
 }
 
 .work-prose a:hover {
-  color: #b53d00;
-  text-decoration-color: #d94c00;
+  color: var(--daylight-accent-strong);
+  text-decoration-color: var(--daylight-accent-text);
 }
 
 .work-prose ul,
@@ -121,7 +121,7 @@
 }
 
 .work-prose ol > li::marker {
-  color: #e45500;
+  color: var(--daylight-accent-text);
   font-weight: 700;
 }
 
@@ -131,7 +131,7 @@
   background: linear-gradient(135deg, #fff6ef 0%, #fdf8f4 100%);
   padding: 1.2rem 1.45rem;
   border-radius: 0 18px 18px 0;
-  color: #151c2c;
+  color: var(--daylight-heading);
 }
 
 [dir="rtl"] .work-prose blockquote {
@@ -139,7 +139,7 @@
 }
 
 .work-prose blockquote p {
-  color: #151c2c;
+  color: var(--daylight-heading);
   font-weight: 500;
 }
 
@@ -150,9 +150,9 @@
   font-size: 0.86em;
   padding: 0.15em 0.45em;
   border-radius: 6px;
-  border: 1px solid rgba(21, 28, 44, 0.1);
+  border: 1px solid var(--daylight-line);
   background: #f5f0ec;
-  color: #1e2436;
+  color: var(--daylight-heading);
 }
 
 .work-prose pre {
@@ -194,19 +194,19 @@
 
 .work-prose th,
 .work-prose td {
-  border-bottom: 1px solid rgba(21, 28, 44, 0.1);
+  border-bottom: 1px solid var(--daylight-line);
   padding: 0.72rem 0.78rem;
   text-align: start;
 }
 
 .work-prose th {
-  color: #151c2c;
+  color: var(--daylight-heading);
   font-weight: 700;
 }
 
 .work-prose img {
   border-radius: 18px;
-  border: 1px solid rgba(21, 28, 44, 0.1);
+  border: 1px solid var(--daylight-line);
   margin-block: 1.5rem;
   max-width: 100%;
   height: auto;

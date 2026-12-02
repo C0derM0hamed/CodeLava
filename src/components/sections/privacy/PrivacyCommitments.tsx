@@ -71,7 +71,7 @@ export function PrivacyCommitments({
                       </span>
                       <span
                         dir="ltr"
-                        className="font-mono text-xs font-semibold tracking-wider text-[#241b18]/42 tabular-nums"
+                        className="font-mono text-xs font-semibold tracking-wider text-daylight-muted tabular-nums"
                       >
                         {item.number}
                       </span>
@@ -87,7 +87,7 @@ export function PrivacyCommitments({
                     </div>
 
                     <div className="mt-auto pt-2">
-                      <span className="inline-flex items-center rounded-full border border-[#ff8a1f]/32 bg-[#ff7a14]/14 px-3 py-1 text-[11px] font-semibold text-[#c2551a]">
+                      <span className="inline-flex items-center rounded-full border border-[#ff8a1f]/32 bg-[#ff7a14]/14 px-3 py-1 text-[11px] font-semibold text-daylight-accent-strong">
                         {item.tag}
                       </span>
                     </div>

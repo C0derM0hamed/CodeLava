@@ -203,7 +203,7 @@
 }
 
 .proc-jump-pill--active .proc-jump-pill__num {
-  color: #ff9a3c;
+  color: var(--daylight-accent-strong);
 }
 
 /* Desktop sticky obsidian phase navigator */
@@ -743,9 +743,9 @@
   gap: 0.38rem;
   padding: 0.34rem 0.72rem;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  color: #f7efe8;
+  border: 1px solid var(--daylight-line);
+  background: #fff8f2;
+  color: var(--daylight-body);
   font-size: 0.78rem;
   font-weight: 600;
   line-height: 1.2;
@@ -755,7 +755,7 @@
 .proc-tool-chip:hover {
   border-color: rgba(255, 146, 56, 0.52);
   background: rgba(255, 122, 24, 0.18);
-  color: #ffffff;
+  color: var(--daylight-heading);
 }
 
 /* ================================================================ 05. FAQ FOOTER BLEND */

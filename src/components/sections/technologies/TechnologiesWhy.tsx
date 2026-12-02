@@ -109,7 +109,7 @@ export function TechnologiesWhy({
                         <Icon size={20} strokeWidth={1.9} />
                       </span>
                       <span aria-hidden="true" className="hs-card-index-wrap">
-                        <span dir="ltr" className="hs-card-index !text-[#ff9838]">
+                        <span dir="ltr" className="hs-card-index !text-daylight-accent">
                           {item.number}
                         </span>
                         <span className="hs-card-rule !w-8 !bg-[linear-gradient(90deg,rgba(255,138,36,0.68),rgba(255,138,36,0.08))] rtl:!bg-[linear-gradient(270deg,rgba(255,138,36,0.68),rgba(255,138,36,0.08))]" />
@@ -124,7 +124,7 @@ export function TechnologiesWhy({
                     </div>
 
                     <div className="relative z-10 mt-auto pt-3">
-                      <span className="inline-flex items-center rounded-full border border-[#ff8a1f]/32 bg-[#ff7a14]/14 px-3 py-1 text-xs font-semibold text-[#c2551a]">
+                      <span className="inline-flex items-center rounded-full border border-[#ff8a1f]/32 bg-[#ff7a14]/14 px-3 py-1 text-xs font-semibold text-daylight-accent-strong">
                         {item.tag}
                       </span>
                     </div>
@@ -145,7 +145,7 @@ export function TechnologiesWhy({
                     size={17}
                     strokeWidth={2}
                     aria-hidden="true"
-                    className="shrink-0 text-[#ff8f26]"
+                    className="shrink-0 text-daylight-accent"
                   />
                   <span>{commitment}</span>
                 </li>

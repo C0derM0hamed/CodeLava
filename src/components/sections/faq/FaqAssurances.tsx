@@ -84,7 +84,7 @@ export function FaqAssurances({
                           <Icon size={20} strokeWidth={1.9} />
                         </span>
                         <span aria-hidden="true" className="hs-card-index-wrap">
-                          <span dir="ltr" className="hs-card-index !text-[#ff9c3c]">
+                          <span dir="ltr" className="hs-card-index !text-daylight-accent">
                             {item.number}
                           </span>
                           <span className="hs-card-rule !w-7 !bg-[linear-gradient(90deg,rgba(255,146,56,0.68),rgba(255,146,56,0.08))] rtl:!bg-[linear-gradient(270deg,rgba(255,146,56,0.68),rgba(255,146,56,0.08))]" />
@@ -99,7 +99,7 @@ export function FaqAssurances({
                       </div>
 
                       <div className="relative z-10 mt-auto pt-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff8a1f]/32 bg-[#ff7a14]/14 px-3 py-1 text-[0.72rem] font-semibold text-[#c2551a]">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff8a1f]/32 bg-[#ff7a14]/14 px-3 py-1 text-[0.72rem] font-semibold text-daylight-accent-strong">
                           <span
                             aria-hidden="true"
                             className="size-1.5 rounded-full bg-[#ff8a1f]"

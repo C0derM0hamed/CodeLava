@@ -125,7 +125,7 @@ export function AboutMilestones({
                         </span>
                         <span
                           dir="ltr"
-                          className="font-mono text-xs font-semibold text-[#7a8090] tabular-nums lg:hidden"
+                          className="font-mono text-xs font-semibold text-daylight-muted tabular-nums lg:hidden"
                         >
                           {formatIdx(index + 1)}
                         </span>

@@ -696,7 +696,7 @@ export function FaqExperience({ locale, groups, hero, browser }: FaqExperiencePr
                   className={cn(
                     "inline-flex min-w-[1.35rem] items-center justify-center rounded-full px-1.5 py-0.5 font-mono text-[0.7rem] font-semibold tabular-nums",
                     activeTopic === ""
-                      ? "bg-white/16 text-[#ac4715]"
+                      ? "bg-white/40 text-daylight-accent-strong"
                       : "bg-[#f5efeb] text-[#5c6375]",
                   )}
                 >
@@ -718,7 +718,6 @@ export function FaqExperience({ locale, groups, hero, browser }: FaqExperiencePr
                     className={cn(
                       "faq-tab-pill",
                       selected && "faq-tab-pill--active",
-                      matchCount === 0 && !selected && "opacity-55",
                     )}
                   >
                     <Icon
@@ -731,7 +730,7 @@ export function FaqExperience({ locale, groups, hero, browser }: FaqExperiencePr
                       dir="ltr"
                       className={cn(
                         "inline-flex min-w-[1.35rem] items-center justify-center rounded-full px-1.5 py-0.5 font-mono text-[0.7rem] font-semibold tabular-nums",
-                        selected ? "bg-white/16 text-[#ac4715]" : "bg-[#f5efeb] text-[#5c6375]",
+                        selected ? "bg-white/40 text-daylight-accent-strong" : "bg-[#f5efeb] text-[#5c6375]",
                       )}
                     >
                       {formatNumber(matchCount, locale, { useGrouping: false })}
@@ -803,7 +802,6 @@ export function FaqExperience({ locale, groups, hero, browser }: FaqExperiencePr
                             className={cn(
                               "faq-sidebar-btn",
                               selected && "faq-sidebar-btn--active",
-                              matchCount === 0 && !selected && "faq-sidebar-btn--empty",
                             )}
                           >
                             <span dir="ltr" className="faq-sidebar-btn__badge">
@@ -817,7 +815,7 @@ export function FaqExperience({ locale, groups, hero, browser }: FaqExperiencePr
                               className={cn(
                                 "rounded-full px-2 py-0.5 font-mono text-[0.7rem] font-semibold tabular-nums",
                                 selected
-                                  ? "bg-[#ff7a14]/28 text-[#ac4715]"
+                                  ? "bg-white/40 text-daylight-accent-strong"
                                   : "bg-white/[0.07] text-[#6b5a52]",
                               )}
                             >
@@ -839,7 +837,7 @@ export function FaqExperience({ locale, groups, hero, browser }: FaqExperiencePr
                         <span>{browser.sidebarHelpCta}</span>
                         <span
                           aria-hidden="true"
-                          className="inline-grid size-6 place-items-center rounded-full border border-[#ff8f26]/40 bg-[#ff6a00]/18 text-[#ac4715] transition-all duration-300 group-hover:border-transparent group-hover:bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] group-hover:text-white"
+                          className="inline-grid size-6 place-items-center rounded-full border border-[#ff8f26]/40 bg-[#ff6a00]/18 text-[#ac4715] transition-all duration-300 group-hover:border-transparent group-hover:bg-[image:var(--gradient-cta-daylight)] group-hover:text-white"
                         >
                           <ArrowRightIcon
                             size={12}
@@ -898,7 +896,7 @@ export function FaqExperience({ locale, groups, hero, browser }: FaqExperiencePr
                         type="button"
                         onClick={handleClearFilters}
                         data-cursor="pointer"
-                        className="inline-flex items-center gap-2 rounded-full bg-[linear-gradient(135deg,#ff8a1f_0%,#f26a00_58%,#e04d00_100%)] px-5 py-2.5 text-sm font-bold text-white shadow-[0_12px_24px_-10px_rgba(242,92,5,0.55)] transition-transform hover:-translate-y-0.5"
+                        className="inline-flex items-center gap-2 rounded-full bg-[image:var(--gradient-cta-daylight)] px-5 py-2.5 text-sm font-bold text-white shadow-[0_12px_24px_-10px_rgba(242,92,5,0.55)] transition-transform hover:-translate-y-0.5"
                       >
                         <RotateCcw size={14} aria-hidden="true" />
                         <span>{browser.clearFilters}</span>

@@ -565,7 +565,7 @@ export function HomeTestimonials({
                     onClick={() => stepSpotlight(1)}
                     aria-label={labels.next}
                     data-cursor="pointer"
-                    className="grid size-10 place-items-center rounded-full bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] text-white shadow-[0_0_20px_rgba(255,114,20,0.6)] transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 sm:size-11"
+                    className="grid size-10 place-items-center rounded-full bg-[image:var(--gradient-cta-daylight)] text-white shadow-[0_0_20px_rgba(255,114,20,0.6)] transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 sm:size-11"
                   >
                     <ArrowRightIcon size={17} />
                   </button>

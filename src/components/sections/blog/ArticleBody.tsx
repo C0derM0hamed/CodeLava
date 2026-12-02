@@ -91,7 +91,7 @@ export function ArticleBody({
                         key={tag}
                         href={`/blog?tag=${encodeURIComponent(tag)}`}
                         data-cursor="pointer"
-                        className="rounded-full border border-[#151c2c]/12 bg-white px-3 py-1 text-xs font-semibold text-[#3f4556] transition-colors hover:border-[#ff8a24]/60 hover:text-[#d44d00]"
+                        className="rounded-full border border-[#151c2c]/12 bg-white px-3 py-1 text-xs font-semibold text-[#3f4556] transition-colors hover:border-[#ff8a24]/60 hover:text-daylight-accent"
                       >
                         {tag}
                       </Link>
@@ -151,7 +151,7 @@ export function ArticleBody({
                     <Link
                       href="/quote"
                       data-cursor="pointer"
-                      className="group inline-flex w-full items-center justify-between gap-2 rounded-full border border-[#ff9a3c]/50 bg-[linear-gradient(100deg,#ff8a1f_0%,#f25c00_64%,#d94600_100%)] py-2 ps-4 pe-2 text-xs font-semibold text-white shadow-[0_12px_26px_-12px_rgba(242,82,0,0.65)] transition-transform duration-200 hover:-translate-y-0.5 sm:text-sm"
+                      className="group inline-flex w-full items-center justify-between gap-2 rounded-full border border-[#ff9a3c]/50 bg-[image:var(--gradient-cta-daylight)] py-2 ps-4 pe-2 text-xs font-semibold text-white shadow-[0_12px_26px_-12px_rgba(242,82,0,0.65)] transition-transform duration-200 hover:-translate-y-0.5 sm:text-sm"
                     >
                       <span>{sidebarCta.buttonLabel}</span>
                       <span

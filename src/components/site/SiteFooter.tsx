@@ -78,7 +78,7 @@ const COMPANY_FALLBACK_LINKS = [
 function FooterHeading({ children }: { children: ReactNode }) {
   return (
     <h2 className="mb-5 flex items-center gap-2.5 font-display text-[0.9375rem] font-semibold tracking-[-0.01em] text-text rtl:tracking-normal">
-      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-lava-400" />
+      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-daylight-accent" />
       <span>{children}</span>
     </h2>
   );
@@ -88,7 +88,7 @@ const LINK_CLASS =
   "inline-flex min-h-7 items-center text-[0.9375rem] text-muted transition-[color,transform] duration-200 hover:text-text hover:translate-x-0.5 rtl:hover:-translate-x-0.5 motion-reduce:hover:translate-x-0";
 
 /**
- * Site footer (v2): CTA banner overlapping the top edge (once per page), then a dark ink band with
+ * Site footer (v2): CTA banner overlapping the top edge (once per page), then a cream band with
  * brand + socials · quick links · services · contact info · "Start a project" block, and a bottom bar
  * (© · privacy · language). All contact/social/service data comes from props (DB) — nothing hardcoded.
  */
@@ -327,7 +327,7 @@ export function SiteFooter({
                   </Link>
                 ))}
               </nav>
-              <LocaleSwitch className="border-line bg-white/70 text-text/90 hover:border-lava-400/50 hover:bg-white" />
+              <LocaleSwitch className="border-line bg-white/70 text-text hover:border-lava-400/50 hover:bg-white" />
               <button
                 type="button"
                 aria-label={t("backToTop")}
