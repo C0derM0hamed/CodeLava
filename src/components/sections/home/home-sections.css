@@ -1592,3 +1592,36 @@
 .hs-volcanic-band--warm .hs-proc-card:hover .hs-proc-card__num { filter: drop-shadow(0 0 6px rgba(255, 150, 77, 0.35)); }
 .hs-volcanic-band--warm .hs-proc-card .hs-fissure-art,
 .hs-volcanic-band--warm .hs-proc-card [class*="fissure"] { opacity: 0.18; }
+
+/* About teaser — warm light surface with layered flowing copper waves */
+.hs-about-light .hs-volcanic-band__body {
+  background-color: #fbf1ea;
+  background-image:
+    radial-gradient(40% 60% at 0% 60%, rgba(255, 150, 77, 0.14) 0%, transparent 100%),
+    radial-gradient(40% 60% at 100% 40%, rgba(255, 150, 77, 0.14) 0%, transparent 100%),
+    linear-gradient(180deg, #fbf1ea 0%, #fdf8f4 50%, #f9eee7 100%);
+}
+.hs-flow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.55) 30%, rgba(0,0,0,.35) 50%, rgba(0,0,0,.55) 70%, #000 100%);
+  mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.55) 30%, rgba(0,0,0,.35) 50%, rgba(0,0,0,.55) 70%, #000 100%); }
+.hs-flow__layer { position: absolute; left: 0; inline-size: 200%; block-size: 34%; transform: translate3d(0,0,0) scaleY(var(--sy, 1)); will-change: transform; }
+.hs-flow__glow { filter: blur(3px); }
+@media (prefers-reduced-motion: no-preference) {
+  .hs-flow__layer { animation: hs-flow-drift var(--dur, 40s) linear infinite; }
+}
+@keyframes hs-flow-drift { to { transform: translate3d(-50%,0,0) scaleY(var(--sy, 1)); } }
+@media (max-width: 767px) { .hs-flow__layer:nth-child(n+3) { display: none; } }
+
+.hs-about-light .hs-about-art-stage::before { background: radial-gradient(closest-side, rgba(255, 150, 77, 0.3), transparent 72%); }
+.hs-about-light .hs-about-art-frame { border-color: rgba(255, 150, 77, 0.5); box-shadow: 0 30px 60px -28px rgba(120, 60, 20, 0.45), 0 0 28px -10px rgba(255, 150, 77, 0.45); }
+.hs-about-light .hs-about-value {
+  border-color: rgba(255, 150, 77, 0.22);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 249, 245, 0.86) 100%);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 14px 34px -22px rgba(150, 80, 30, 0.35);
+  align-items: center; text-align: center;
+}
+.hs-about-light .hs-about-value:hover { border-color: rgba(255, 150, 77, 0.55); box-shadow: 0 0 22px -8px rgba(255, 150, 77, 0.45), 0 20px 40px -22px rgba(150, 80, 30, 0.4); }
+.hs-about-light .hs-about-value__icon { border-color: rgba(255, 150, 77, 0.35); background: linear-gradient(145deg, #fff1e6 0%, #ffe2cc 100%); color: #f07a2a; box-shadow: 0 6px 16px -8px rgba(255, 150, 77, 0.6); }
+.hs-about-light .hs-about-value .hs-card-index-wrap { display: none; }
+.hs-about-light .hs-about-value > div:first-child { justify-content: center; }
