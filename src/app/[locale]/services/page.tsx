@@ -345,7 +345,7 @@ export default async function ServicesPage({ params }: Props) {
       {/* 3. DARK VOLCANIC OBSIDIAN BAND — DELIVERY PROCESS */}
       {visibleSteps.length > 0 ? (
         <section aria-labelledby="services-process-title" className="svc-volcanic-band">
-          <ServiceWaveEdge position="top" emblem outerBg="#f7f3f1" innerBg="#1d1310" />
+          <ServiceWaveEdge position="top" emblem outerBg="#f7f3f1" innerBg="#130e14" />
 
           <div className="svc-volcanic-band__body">
             <div aria-hidden="true" className="svc-volcanic-band__grid" />
@@ -430,7 +430,7 @@ export default async function ServicesPage({ params }: Props) {
             </div>
           </div>
 
-          <ServiceWaveEdge position="bottom" outerBg="#fbf9f7" innerBg="#1a110e" />
+          <ServiceWaveEdge position="bottom" outerBg="#fbf9f7" innerBg="#120d13" />
         </section>
       ) : null}
 

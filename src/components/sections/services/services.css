@@ -415,11 +415,11 @@
 .svc-volcanic-band__body {
   position: relative;
   overflow: clip;
-  background-color: #1a110e;
+  background-color: #100c11;
   background-image:
     radial-gradient(48% 58% at 78% 18%, rgba(255, 114, 20, 0.16) 0%, transparent 66%),
     radial-gradient(44% 52% at 14% 86%, rgba(242, 82, 0, 0.13) 0%, transparent 68%),
-    linear-gradient(180deg, #1d1310 0%, #2a1712 55%, #1a110e 100%);
+    linear-gradient(180deg, #130e14 0%, #0e0a0f 55%, #120d13 100%);
   padding-block: clamp(3.5rem, 2.5rem + 3vw, 5.75rem);
 }
 
@@ -427,7 +427,7 @@
   background-image:
     radial-gradient(48% 58% at 22% 18%, rgba(255, 114, 20, 0.16) 0%, transparent 66%),
     radial-gradient(44% 52% at 86% 86%, rgba(242, 82, 0, 0.13) 0%, transparent 68%),
-    linear-gradient(180deg, #1d1310 0%, #2a1712 55%, #1a110e 100%);
+    linear-gradient(180deg, #130e14 0%, #0e0a0f 55%, #120d13 100%);
 }
 
 .svc-volcanic-band__grid {

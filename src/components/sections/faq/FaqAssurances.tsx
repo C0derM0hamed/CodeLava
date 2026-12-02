@@ -51,7 +51,7 @@ export function FaqAssurances({
 }: FaqAssurancesProps) {
   return (
     <section aria-labelledby="faq-assurances-title" className="hs-volcanic-band">
-      <VolcanicWaveEdge position="top" emblem outerBg={topOuterBg} innerBg="#1d1310" />
+      <VolcanicWaveEdge position="top" emblem outerBg={topOuterBg} innerBg="#130e14" />
 
       <div className="hs-volcanic-band__body">
         <div aria-hidden="true" className="hs-volcanic-band__grid" />
@@ -116,7 +116,7 @@ export function FaqAssurances({
         </div>
       </div>
 
-      <VolcanicWaveEdge position="bottom" outerBg={bottomOuterBg} innerBg="#1d1310" />
+      <VolcanicWaveEdge position="bottom" outerBg={bottomOuterBg} innerBg="#130e14" />
     </section>
   );
 }

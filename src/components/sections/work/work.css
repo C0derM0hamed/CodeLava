@@ -12,11 +12,11 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background-color: #1a110e;
+  background-color: #100c11;
   background-image:
     radial-gradient(54% 62% at 86% 18%, rgba(255, 118, 22, 0.22) 0%, transparent 66%),
     radial-gradient(48% 58% at 12% 88%, rgba(242, 82, 0, 0.16) 0%, transparent 68%),
-    linear-gradient(180deg, #1d1310 0%, #2a1712 58%, #1a110e 100%);
+    linear-gradient(180deg, #130e15 0%, #0f0b11 58%, #100c11 100%);
   color: #ffffff;
 }
 
@@ -24,7 +24,7 @@
   background-image:
     radial-gradient(54% 62% at 14% 18%, rgba(255, 118, 22, 0.22) 0%, transparent 66%),
     radial-gradient(48% 58% at 88% 88%, rgba(242, 82, 0, 0.16) 0%, transparent 68%),
-    linear-gradient(180deg, #1d1310 0%, #2a1712 58%, #1a110e 100%);
+    linear-gradient(180deg, #130e15 0%, #0f0b11 58%, #100c11 100%);
 }
 
 .wk-hero__grid {

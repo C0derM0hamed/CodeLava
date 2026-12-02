@@ -150,7 +150,7 @@ export function VolcanicWaveEdge({
   position,
   emblem = false,
   outerBg = "#fbf9f7",
-  innerBg = "#1d1310",
+  innerBg = "#130e14",
 }: {
   position: "top" | "bottom";
   emblem?: boolean;

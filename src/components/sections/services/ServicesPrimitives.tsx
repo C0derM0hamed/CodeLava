@@ -91,7 +91,7 @@ export function ServiceWaveEdge({
   position,
   emblem = false,
   outerBg = "#f7f3f1",
-  innerBg = "#1a110e",
+  innerBg = "#100c11",
 }: {
   position: "top" | "bottom";
   emblem?: boolean;

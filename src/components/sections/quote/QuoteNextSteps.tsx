@@ -65,7 +65,7 @@ export function QuoteNextSteps({
 }: QuoteNextStepsProps) {
   return (
     <section aria-labelledby="quote-next-title" className="hs-volcanic-band qt-next-band">
-      <VolcanicWaveEdge position="top" emblem outerBg={topOuterBg} innerBg="#1d1310" />
+      <VolcanicWaveEdge position="top" emblem outerBg={topOuterBg} innerBg="#130e14" />
 
       <div className="hs-volcanic-band__body surface-dark">
         <div aria-hidden="true" className="hs-volcanic-band__grid" />

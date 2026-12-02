@@ -238,7 +238,7 @@ export function WorkHero({
         </div>
       </section>
 
-      <VolcanicWaveEdge position="bottom" emblem outerBg="#fbf9f7" innerBg="#1a110e" />
+      <VolcanicWaveEdge position="bottom" emblem outerBg="#fbf9f7" innerBg="#100c11" />
     </div>
   );
 }

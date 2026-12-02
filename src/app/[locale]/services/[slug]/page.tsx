@@ -562,7 +562,7 @@ export default async function ServicePage({ params }: Props) {
             position="top"
             emblem
             outerBg={projects.length > 0 ? "#f7f3f1" : service.features.length > 0 ? "#fbf9f7" : "#f7f3f1"}
-            innerBg="#1d1310"
+            innerBg="#130e14"
           />
 
           <div className="svc-volcanic-band__body">
@@ -623,7 +623,7 @@ export default async function ServicePage({ params }: Props) {
             </div>
           </div>
 
-          <ServiceWaveEdge position="bottom" outerBg="#fbf9f7" innerBg="#1a110e" />
+          <ServiceWaveEdge position="bottom" outerBg="#fbf9f7" innerBg="#120d13" />
         </section>
       ) : null}
 
