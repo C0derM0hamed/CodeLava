@@ -59,9 +59,9 @@ export function HomeProcessBand({
   const path = buildPipelinePath(visible.length);
 
   return (
-    <section id="home-process" aria-labelledby="home-process-title" className="hs-volcanic-band hs-ember-band">
+    <section id="home-process" aria-labelledby="home-process-title" className="hs-volcanic-band hs-ember-band hs-molten-band">
       <ProcessBandFx targetId="home-process" />
-      <VolcanicWaveEdge position="top" emblem outerBg="#fbf9f7" innerBg="#130e14" />
+      <VolcanicWaveEdge position="top" emblem outerBg="#fbf9f7" innerBg="#6e2405" />
 
       <div className="hs-volcanic-band__body surface-dark">
         <div aria-hidden="true" className="hs-volcanic-band__grid" />
@@ -79,7 +79,7 @@ export function HomeProcessBand({
               className="max-w-2xl"
             />
             <div className="shrink-0 lg:pb-1">
-              <VolcanicPillCta href="/process" label={ctaLabel} variant="lava" rings />
+              <VolcanicPillCta href="/process" label={ctaLabel} variant="obsidian" rings />
             </div>
           </div>
 
@@ -168,9 +168,6 @@ export function HomeProcessBand({
                     className={`min-w-0 ${isStaggered ? "lg:mt-8" : ""}`}
                   >
                     <article className="hs-proc-card group">
-                      <span aria-hidden="true" dir="ltr" className="hs-proc-card__ghost">
-                        {stepNumber}
-                      </span>
                       <VolcanicFissureArt className="opacity-35 transition-opacity duration-300 group-hover:opacity-75" />
 
                       {/* Top Row: Volcanic Icon Tile + Oversized Index */}
@@ -221,7 +218,7 @@ export function HomeProcessBand({
         </div>
       </div>
 
-      <VolcanicWaveEdge position="bottom" outerBg="#f7f3f1" innerBg="#120d13" />
+      <VolcanicWaveEdge position="bottom" outerBg="#f7f3f1" innerBg="#8a3206" />
     </section>
   );
 }
