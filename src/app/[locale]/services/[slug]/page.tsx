@@ -1,3 +1,4 @@
+import { VolcanoImage } from "@/components/site/VolcanoImage";
 import { Check, Clock, Layers } from "lucide-react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -137,7 +138,7 @@ export default async function ServicePage({ params }: Props) {
 
       {/* 1. DARK VOLCANIC SERVICE HERO */}
       <section data-hero-dark="true" className="svc-hero">
-        <div aria-hidden="true" className="svc-hero__volcano" />
+        <VolcanoImage className="svc-hero__volcano" />
         <div aria-hidden="true" className="svc-hero__grid" />
 
         <div className="container-lava relative z-10">

@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import { volcanoImage } from "@/components/site/VolcanoImage";
 import { useEffect, useId, useRef, type CSSProperties } from "react";
 import "./volcano.css";
 import { VolcanoMark } from "./mark";
@@ -101,15 +103,7 @@ export default function VolcanoExperience({
             {ar ? "تخطَّ المشهد" : "Skip the scene"}
           </a>
           <div className="cl-volcano-backdrop">
-            {/* eslint-disable-next-line @next/next/no-img-element -- The LCP plate shares the video's exact crop. */}
-            <img
-              className="cl-volcano-poster"
-              src="/media/hero/calm.webp"
-              width="1280"
-              height="720"
-              alt=""
-              fetchPriority="high"
-            />
+            <Image className="cl-volcano-poster" src={volcanoImage} fill sizes="max(100vw, 175svh)" alt="" fetchPriority="high" />
             <video
               className="cl-volcano-plate"
               muted

@@ -88,7 +88,7 @@ export function WorkHero({
         {/* Ambient volcano photographic glow anchored to end side (mirrored in RTL) */}
         <div aria-hidden="true" className="wk-hero__photo">
           <Image
-            src="/media/hero/poster-calm.jpg"
+            src="/media/hero/volcano.webp"
             alt=""
             fill
             priority

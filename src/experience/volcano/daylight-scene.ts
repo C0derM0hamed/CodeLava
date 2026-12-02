@@ -100,6 +100,7 @@ export function mountDaylight(art: HTMLElement, signal: AbortSignal, onProgress?
 
     // Subtle breathing glow & delicate rising embers from the settled CodeLava logo volcano
     fire.renderIdentityLayer(context, frameRect);
+    canvas.style.opacity = String(clamp(target / Math.max(1, last * 0.08)));
     art.dataset.sequenceReady = "";
   }
 

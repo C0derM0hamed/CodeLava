@@ -12,7 +12,7 @@ export function HeroArt({ className }: { className?: string }) {
     <div aria-hidden="true" className={cn("home-hero-art", className)}>
       <div className="home-hero-art__sky" />
       <Image
-        src="/media/hero/daylight.webp"
+        src="/media/hero/volcano.webp"
         alt=""
         fill
         priority

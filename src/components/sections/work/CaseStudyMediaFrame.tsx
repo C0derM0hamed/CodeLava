@@ -153,7 +153,7 @@ export function CaseStudyMediaFrame({
                 priority
                 placeholder={cover.blurDataUrl ? "blur" : "empty"}
                 blurDataURL={cover.blurDataUrl ?? undefined}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain"
               />
             ) : null}
 
@@ -169,7 +169,7 @@ export function CaseStudyMediaFrame({
                 preload="metadata"
                 aria-label={title}
                 className={cn(
-                  "absolute inset-0 h-full w-full object-cover transition-opacity duration-500",
+                  "absolute inset-0 h-full w-full object-contain transition-opacity duration-500",
                   isPlaying || !cover ? "opacity-100" : "opacity-0",
                 )}
               />

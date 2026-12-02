@@ -201,7 +201,7 @@ export function WorkLedger({
                     {/* Framed Cover Media — uniform row horizon across asymmetric 7/5 pairs */}
                     <div
                       className={cn(
-                        "wk-card__media relative z-10 w-full",
+                        "wk-card__media project-media-stage relative z-10 w-full",
                         colClass === "lg:col-span-4"
                           ? "aspect-[16/10]"
                           : "aspect-[16/10] lg:aspect-auto lg:h-[310px]",
@@ -219,7 +219,7 @@ export function WorkLedger({
                           }
                           placeholder={project.cover.blurDataUrl ? "blur" : "empty"}
                           blurDataURL={project.cover.blurDataUrl ?? undefined}
-                          className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.045] motion-reduce:group-hover:scale-100"
+                          className="project-media-image"
                         />
                       ) : (
                         <div className="grid size-full place-items-center bg-[#181218]">
@@ -239,52 +239,47 @@ export function WorkLedger({
                           loop
                           playsInline
                           aria-hidden="true"
-                          className="absolute inset-0 size-full object-cover"
+                          className="absolute inset-0 size-full project-media-image"
                         />
                       ) : null}
 
-                      {/* Soft gradient scrim for pill contrast */}
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#100a0e]/70 via-transparent to-[#100a0e]/24"
-                      />
+                    </div>
 
-                      {/* Top pills: Category + optional Featured badge */}
-                      <div className="pointer-events-none absolute inset-x-3 top-3 flex flex-wrap items-center justify-between gap-2">
-                        {project.category ? (
-                          <CodeEmblemTag label={project.category.name} />
-                        ) : (
-                          <span />
-                        )}
-                        {project.featured ? (
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff8a24]/50 bg-[#170e0c]/84 px-2.5 py-0.5 text-[0.7rem] font-semibold text-[#ffe6d2] backdrop-blur-md">
-                            <span
-                              aria-hidden="true"
-                              className="size-1.5 rounded-full bg-[#ff8a1f] shadow-[0_0_8px_#ff8a1f]"
-                            />
-                            <span>{featuredBadgeLabel || (isRtl ? "مميز" : "Featured")}</span>
-                          </span>
-                        ) : null}
-                      </div>
-
-                      {/* Bottom metric overlay pill when available */}
-                      {topMetric ? (
-                        <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-xl border border-white/14 bg-[#120c10]/82 px-3 py-2 backdrop-blur-md">
+                    {/* Top pills: Category + optional Featured badge */}
+                    <div className="relative z-10 mt-4 flex flex-wrap items-center gap-2 px-2 sm:px-3">
+                      {project.category ? (
+                        <CodeEmblemTag label={project.category.name} />
+                      ) : (
+                        <span />
+                      )}
+                      {project.featured ? (
+                        <span className="ms-auto inline-flex items-center gap-1.5 rounded-full border border-[#ff8a24]/50 bg-[#170e0c]/84 px-2.5 py-0.5 text-[0.7rem] font-semibold text-[#ffe6d2] backdrop-blur-md">
                           <span
-                            dir="ltr"
-                            className="shrink-0 font-mono text-xs font-bold text-[#ff9b3d] tabular-nums sm:text-sm"
-                          >
-                            {topMetric.value}
-                          </span>
-                          <span className="truncate text-[0.72rem] font-medium text-white/82">
-                            {topMetric.label}
-                          </span>
-                        </div>
+                            aria-hidden="true"
+                            className="size-1.5 rounded-full bg-[#ff8a1f] shadow-[0_0_8px_#ff8a1f]"
+                          />
+                          <span>{featuredBadgeLabel || (isRtl ? "مميز" : "Featured")}</span>
+                        </span>
                       ) : null}
                     </div>
 
+                    {/* Project metric when available */}
+                    {topMetric ? (
+                      <div className="relative z-10 mx-2 mt-3 flex items-center justify-between gap-2 rounded-xl border border-white/14 bg-[#120c10]/82 px-3 py-2 backdrop-blur-md">
+                        <span
+                          dir="ltr"
+                          className="shrink-0 font-mono text-xs font-bold text-[#ff9b3d] tabular-nums sm:text-sm"
+                        >
+                          {topMetric.value}
+                        </span>
+                        <span className="truncate text-[0.72rem] font-medium text-white/82">
+                          {topMetric.label}
+                        </span>
+                      </div>
+                    ) : null}
+
                     {/* Card Body */}
-                    <div className="relative z-10 flex flex-1 flex-col gap-3.5 px-2 pt-5 pb-1.5 sm:px-3">
+                    <div className="relative z-10 flex flex-1 flex-col gap-3.5 px-2 pt-4 pb-1.5 sm:px-3">
                       {metaLine.length > 0 ? (
                         <p
                           className={cn(
@@ -316,7 +311,7 @@ export function WorkLedger({
 
                       <h3
                         className={cn(
-                          "font-display text-xl font-bold leading-snug tracking-tight transition-colors duration-250 rtl:tracking-normal sm:text-[1.35rem]",
+                          "font-display text-2xl font-bold leading-snug tracking-tight transition-colors duration-250 rtl:tracking-normal sm:text-[1.6rem]",
                           isDark
                             ? "text-white group-hover:text-[#ff9b3d]"
                             : "text-[#151c2c] group-hover:text-[#e45500]",
@@ -341,9 +336,9 @@ export function WorkLedger({
                           {project.technologies.slice(0, isWide ? 4 : 3).map((tech) => (
                             <li key={tech.slug}>
                               <span
-                                dir="ltr"
+                                dir="auto"
                                 className={cn(
-                                  "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[0.72rem] font-medium",
+                                  "inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-medium",
                                   isDark
                                     ? "border-white/12 bg-white/[0.06] text-[#efe5de]"
                                     : "border-[rgba(21,28,44,0.09)] bg-[#f7f2ee] text-[#3d4456]",

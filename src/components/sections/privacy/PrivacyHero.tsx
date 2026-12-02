@@ -1,3 +1,4 @@
+import { VolcanoImage } from "@/components/site/VolcanoImage";
 import {
   CalendarClock,
   CheckCircle2,
@@ -79,7 +80,7 @@ export function PrivacyHero({
   return (
     <>
       <header data-hero-dark="true" aria-labelledby="privacy-hero-title" className="prv-hero">
-        <div aria-hidden="true" className="prv-hero__volcano" />
+        <VolcanoImage className="prv-hero__volcano" />
         <div aria-hidden="true" className="prv-hero__grid" />
 
         <div className="container-lava relative z-10 space-y-8 sm:space-y-10">

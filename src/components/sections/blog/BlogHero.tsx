@@ -1,3 +1,4 @@
+import { VolcanoImage } from "@/components/site/VolcanoImage";
 import { BookOpen, BrainCircuit, Clock, Code2, Languages, Layers } from "lucide-react";
 import { VolcanicFissureArt } from "@/components/sections/home/HomePrimitives";
 import {
@@ -64,7 +65,7 @@ export function BlogHero({
   return (
     <>
       <section data-hero-dark="true" aria-labelledby="blog-hero-title" className="blg-hero">
-        <div aria-hidden="true" className="blg-hero__volcano" />
+        <VolcanoImage className="blg-hero__volcano" />
         <div aria-hidden="true" className="blg-hero__grid" />
 
         <div className="container-lava relative z-10">

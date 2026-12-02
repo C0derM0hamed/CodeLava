@@ -1,3 +1,4 @@
+import { VolcanoImage } from "@/components/site/VolcanoImage";
 import { Layers, Target, Zap } from "lucide-react";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import { cn } from "@/components/ui/cn";
@@ -280,7 +281,7 @@ export function HomeServices({
 
                       {/* Dark/featured volcanic lava corner glow & molten fissure */}
                       <div aria-hidden="true" className="home-svc-card__lava-art">
-                        <div className="home-svc-card__lava-photo" />
+                        <VolcanoImage className="home-svc-card__lava-photo" sizes="(max-width: 767px) 100vw, 480px" />
                         <svg
                           viewBox="0 0 340 260"
                           preserveAspectRatio="none"

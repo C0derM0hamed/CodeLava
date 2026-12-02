@@ -1,3 +1,4 @@
+import { VolcanoImage } from "@/components/site/VolcanoImage";
 import { useId, type ReactNode } from "react";
 import { ArrowDown } from "lucide-react";
 import { ArrowRightIcon } from "@/components/ui/Icons";
@@ -168,7 +169,7 @@ export function ServiceLavaFissure({ className, photo = false }: { className?: s
   const uid = useId().replace(/[:«»]/g, "");
   return (
     <div aria-hidden="true" className={cn("svc-lava-art", className)}>
-      {photo ? <div className="svc-lava-art__photo" /> : null}
+      {photo ? <VolcanoImage className="svc-lava-art__photo" sizes="(max-width: 767px) 100vw, 480px" /> : null}
       <svg viewBox="0 0 360 260" preserveAspectRatio="none" fill="none" className="svc-lava-art__svg">
         <defs>
           <radialGradient id={`svc-bloom-${uid}`} cx="86%" cy="88%" r="64%">

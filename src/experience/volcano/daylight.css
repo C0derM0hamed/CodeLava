@@ -298,7 +298,7 @@
 @media (max-width: 900px) {
   .dl-poster,
   .dl-stage[dir="rtl"] .dl-poster {
-    object-position: 68% 42%;
+    object-position: 50% 42%;
   }
 
   .dl-scrim,

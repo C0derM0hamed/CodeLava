@@ -60,7 +60,7 @@ export function CaseStudyHero({
         {/* Ambient photographic volcanic warmth at top-end */}
         <div aria-hidden="true" className="wk-hero__photo opacity-20">
           <Image
-            src="/media/hero/poster-calm.jpg"
+            src="/media/hero/volcano.webp"
             alt=""
             fill
             sizes="(max-width: 1024px) 100vw, 68vw"

@@ -35,9 +35,7 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("/media/hero/calm.webp");
-  background-size: cover;
-  background-position: 78% 42%;
+  --volcano-position: 55% 43%;
   opacity: 0.22;
   -webkit-mask-image: radial-gradient(72% 84% at 82% 52%, black 0%, rgba(0, 0, 0, 0.45) 48%, transparent 82%);
   mask-image: radial-gradient(72% 84% at 82% 52%, black 0%, rgba(0, 0, 0, 0.45) 48%, transparent 82%);

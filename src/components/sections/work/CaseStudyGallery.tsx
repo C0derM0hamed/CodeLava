@@ -125,6 +125,7 @@ export function CaseStudyGallery({
           <div className="grid grid-cols-1 gap-6 md:grid-cols-12 lg:gap-7">
             {gallery.map((item, idx) => {
               const { colClass, aspectClass } = getGridItemLayout(idx, count);
+              const isPortrait = Boolean(item.media.width && item.media.height && item.media.height > item.media.width);
               const roleText = roleLabels[item.role]?.[locale] ?? item.role;
               const altText = item.media.alt || item.caption || `${projectTitle} — ${idx + 1}`;
               const numLabel = formatNumber(idx + 1, locale, {
@@ -143,8 +144,9 @@ export function CaseStudyGallery({
                   >
                     <div
                       className={cn(
-                        "relative w-full overflow-hidden rounded-[17px] bg-[#0e0a0e]",
+                        "project-media-stage relative w-full overflow-hidden rounded-[17px]",
                         aspectClass,
+                        isPortrait && "max-sm:aspect-[4/5]",
                       )}
                     >
                       <Image
@@ -159,31 +161,18 @@ export function CaseStudyGallery({
                         }
                         placeholder={item.media.blurDataUrl ? "blur" : "empty"}
                         blurDataURL={item.media.blurDataUrl ?? undefined}
-                        className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.035] motion-reduce:group-hover:scale-100"
+                        className="absolute inset-0 h-full w-full project-media-image"
                       />
 
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#100a0e]/55 via-transparent to-[#100a0e]/25"
-                      />
                     </div>
 
-                    <div className="pointer-events-none absolute inset-x-5 top-5 flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-2.5">
                       <CodeEmblemTag label={roleText} />
-                      <span
-                        dir="ltr"
-                        className="rounded-full border border-white/15 bg-black/55 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#ff9b3d] tabular-nums backdrop-blur-md"
-                      >
-                        {numLabel}
+                      <span aria-hidden="true" className="ms-auto inline-flex items-center gap-3 text-[#ff9b3d]">
+                        <span dir="ltr" className="font-mono text-xs tabular-nums">{numLabel}</span>
+                        <Maximize2 className="size-4 transition-transform group-hover:scale-110 motion-reduce:transform-none" />
                       </span>
                     </div>
-
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute end-5 bottom-5 grid size-10 place-items-center rounded-full border border-[#ff8a24]/55 bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] text-white opacity-0 shadow-[0_0_18px_rgba(255,114,20,0.65)] transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
-                    >
-                      <Maximize2 className="size-4" />
-                    </span>
                   </button>
 
                   {item.caption ? (
@@ -243,7 +232,7 @@ export function CaseStudyGallery({
                         width={thumb.media.width ?? 160}
                         height={thumb.media.height ?? 100}
                         sizes="64px"
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-contain"
                       />
                     </button>
                   );

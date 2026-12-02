@@ -1,3 +1,4 @@
+import { VolcanoImage } from "@/components/site/VolcanoImage";
 import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 import { CodeEmblemTag, VolcanicSwoosh } from "@/components/sections/home/HomePrimitives";
@@ -51,7 +52,7 @@ export function ArticleHeader({
   return (
     <>
       <header data-hero-dark="true" className="blg-hero blg-hero--article">
-        <div aria-hidden="true" className="blg-hero__volcano opacity-20" />
+        <VolcanoImage className="blg-hero__volcano opacity-20" />
         <div aria-hidden="true" className="blg-hero__grid" />
 
         <div className="container-lava relative z-10 space-y-8 sm:space-y-10">

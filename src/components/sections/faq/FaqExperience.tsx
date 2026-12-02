@@ -1,5 +1,6 @@
 "use client";
 
+import { VolcanoImage } from "@/components/site/VolcanoImage";
 import {
   useCallback,
   useEffect,
@@ -368,7 +369,7 @@ export function FaqExperience({ locale, groups, hero, browser }: FaqExperiencePr
     <>
       {/* ======================================================== 01. DARK VOLCANIC HERO WITH SEARCH */}
       <section data-hero-dark="true" aria-labelledby="faq-hero-title" className="faq-hero">
-        <div aria-hidden="true" className="faq-hero__volcano" />
+        <VolcanoImage className="faq-hero__volcano" />
         <div aria-hidden="true" className="faq-hero__grid" />
 
         <div className="container-lava relative z-10">

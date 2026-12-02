@@ -22,7 +22,7 @@ export interface CtaBannerProps {
   primary?: CtaBannerLink;
   /** Secondary action. Defaults to /contact · `footer.ctaSecondary`. Pass `null` to hide. */
   secondary?: CtaBannerLink | null;
-  /** Background art. Defaults to the calm volcano poster. Pass `null` for the pure CSS lava light. */
+  /** Background art. Defaults to the volcano photograph. Pass `null` for the pure CSS lava light. */
   imageSrc?: string | null;
   headingLevel?: "h2" | "h3";
   className?: string;
@@ -39,7 +39,7 @@ export function CtaBanner({
   lead,
   primary,
   secondary,
-  imageSrc = "/media/hero/poster-calm.jpg",
+  imageSrc = "/media/hero/volcano.webp",
   headingLevel = "h2",
   className,
 }: CtaBannerProps) {
@@ -87,8 +87,8 @@ export function CtaBanner({
             src={imageSrc}
             alt=""
             fill
-            sizes="(min-width: 1280px) 1520px, 100vw"
-            className="object-cover object-[50%_40%] opacity-90 transition-transform duration-1000 ease-[var(--ease-out-expo)] group-hover/cta:scale-[1.03] motion-reduce:group-hover/cta:scale-100 rtl:-scale-x-100 max-md:object-[50%_68%]"
+            sizes="(min-width: 1536px) 1200px, (min-width: 768px) 80vw, 100vw"
+            className="object-cover object-[50%_40%] opacity-90 transition-transform duration-1000 ease-[var(--ease-out-expo)] group-hover/cta:scale-[1.03] motion-reduce:group-hover/cta:scale-100 rtl:-scale-x-100 max-md:object-[50%_50%]"
           />
         </div>
       ) : null}

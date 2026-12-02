@@ -1,3 +1,4 @@
+import { VolcanoImage } from "@/components/site/VolcanoImage";
 import {
   BookOpen,
   Briefcase,
@@ -84,7 +85,7 @@ export function NotFoundView({
     <main id="main-content" className="relative overflow-x-clip bg-[#f7f3f1] text-[#151c2c]">
       {/* 1. DRAMATIC DARK VOLCANIC 404 HERO */}
       <section data-hero-dark="true" aria-labelledby="not-found-title" className="nf-hero">
-        <div aria-hidden="true" className="nf-hero__volcano" />
+        <VolcanoImage className="nf-hero__volcano" />
         <div aria-hidden="true" className="nf-hero__grid" />
 
         <div className="container-lava relative z-10 flex flex-col items-center text-center">

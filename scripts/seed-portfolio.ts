@@ -64,6 +64,7 @@ const projectSchema = z.object({
   liveUrl: z.string().url().optional(),
   repoUrl: z.string().url().optional(),
   images: z.array(z.string()).default([]),
+  preserveOriginalImages: z.array(z.string()).default([]),
   featured: z.boolean().default(false),
 });
 type StagedProject = z.infer<typeof projectSchema> & { dir: string };
@@ -192,16 +193,22 @@ type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
 const writtenFiles: string[] = [];
 
 /** Same storage layout as seed-demo: <uuid>.webp main + <uuid>-<w>.{avif,webp} variants under /media/. */
-async function storeImage(tx: Tx, file: string, id: string, alt: Localized) {
+async function storeImage(tx: Tx, file: string, id: string, alt: Localized, preserveOriginal: boolean) {
   const buffer = await readFile(file);
   const pipeline = sharp(buffer);
-  const storageKey = `${id}.webp`;
+  const keyBase = preserveOriginal
+    ? stableId(MEDIA_ID_PREFIX, `${id}/${createHash("sha256").update(buffer).digest("hex")}`)
+    : id;
+  const storageKey = `${keyBase}.webp`;
 
-  const main = await pipeline
-    .clone()
-    .resize({ width: 1600, withoutEnlargement: true })
-    .webp({ quality: 88 })
-    .toBuffer({ resolveWithObject: true });
+  const original = preserveOriginal ? await pipeline.metadata() : null;
+  const main = original
+    ? { data: buffer, info: original }
+    : await pipeline
+        .clone()
+        .resize({ width: 1600, withoutEnlargement: true })
+        .webp({ quality: 88 })
+        .toBuffer({ resolveWithObject: true });
   await writeFile(resolve(PUBLIC_STORAGE_DIR, storageKey), main.data);
   writtenFiles.push(storageKey);
 
@@ -214,7 +221,7 @@ async function storeImage(tx: Tx, file: string, id: string, alt: Localized) {
         variants.push({ width: main.info.width, height: main.info.height, key: storageKey, url: `/media/${storageKey}`, format });
         continue;
       }
-      const key = `${id}-${targetW}.${format}`;
+      const key = `${keyBase}-${targetW}.${format}`;
       const out = await pipeline
         .clone()
         .resize({ width: targetW, withoutEnlargement: true })
@@ -380,7 +387,7 @@ async function seedPortfolio() {
           await storeImage(tx, file, mid, isCover ? p.title : {
             en: `${p.title.en} — screenshot ${g + 1}`,
             ar: `${p.title.ar} — لقطة ${g + 1}`,
-          });
+          }, p.preserveOriginalImages.includes(img));
           if (isCover) {
             coverMediaId = mid;
           } else {

@@ -1,3 +1,4 @@
+import { VolcanoImage } from "@/components/site/VolcanoImage";
 import { Check, Clock, ShieldCheck, Sparkles, Timer, Zap } from "lucide-react";
 import { VolcanicFissureArt } from "@/components/sections/home/HomePrimitives";
 import {
@@ -63,7 +64,7 @@ export function QuoteHero({
   return (
     <>
       <section data-hero-dark="true" aria-labelledby="quote-hero-title" className="qt-hero">
-        <div aria-hidden="true" className="qt-hero__volcano" />
+        <VolcanoImage className="qt-hero__volcano" />
         <div aria-hidden="true" className="qt-hero__grid" />
 
         <div className="container-lava relative z-10">

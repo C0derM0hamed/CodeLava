@@ -1,3 +1,4 @@
+import { VolcanoImage } from "@/components/site/VolcanoImage";
 import type { CSSProperties } from "react";
 import { Boxes, Cpu, KeyRound, Languages, Layers, ShieldCheck } from "lucide-react";
 import { VolcanicFissureArt } from "@/components/sections/home/HomePrimitives";
@@ -82,7 +83,7 @@ export function TechnologiesHero({
   return (
     <>
       <section data-hero-dark="true" aria-labelledby="tech-hero-title" className="tech-hero">
-        <div aria-hidden="true" className="tech-hero__volcano" />
+        <VolcanoImage className="tech-hero__volcano" />
         <div aria-hidden="true" className="tech-hero__grid" />
 
         <div className="container-lava relative z-10">

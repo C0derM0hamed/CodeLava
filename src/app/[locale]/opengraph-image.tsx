@@ -33,12 +33,21 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
     arabicImage = { src: `data:image/png;base64,${data.toString("base64")}`, width: info.width, height: info.height };
   }
 
+  const backdrop = await sharp(join(process.cwd(), "public/media/hero/volcano.webp"))
+    .resize(size.width, size.height, { fit: "cover" })
+    .modulate({ brightness: 0.48 })
+    .png()
+    .toBuffer();
+
   return new ImageResponse(
     <div style={{
       display: "flex", flexDirection: "column", alignItems: "flex-start", justifyContent: "center",
       width: "100%", height: "100%", padding: 100, color: "#fbf7f2",
       background: "radial-gradient(ellipse at 92% 100%, #4a1405, #07060a 65%)",
     }}>
+      <img src={`data:image/png;base64,${backdrop.toString("base64")}`} alt="" width={size.width} height={size.height}
+        style={{ position: "absolute", top: 0, left: 0 }} />
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, #120c10 0%, transparent 100%)" }} />
       <div style={{ display: "flex", fontSize: 118, fontWeight: 700, letterSpacing: -6 }}>
         Code<span style={{ color: "#ff6a00" }}>Lava.</span>
       </div>

@@ -1,3 +1,4 @@
+import { VolcanoImage } from "@/components/site/VolcanoImage";
 import { Clock, Code2, Layers, Languages, ShieldCheck } from "lucide-react";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import {
@@ -69,7 +70,7 @@ export function ProcessHero({
   return (
     <>
       <section data-hero-dark="true" className="svc-hero">
-        <div aria-hidden="true" className="svc-hero__volcano" />
+        <VolcanoImage className="svc-hero__volcano" />
         <div aria-hidden="true" className="svc-hero__grid" />
 
         <div className="container-lava relative z-10">

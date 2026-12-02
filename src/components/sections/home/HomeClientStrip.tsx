@@ -1,3 +1,4 @@
+import { VolcanoImage } from "@/components/site/VolcanoImage";
 import Image from "next/image";
 import { cn } from "@/components/ui/cn";
 import type { ClientLogo } from "@/server/queries/types";
@@ -46,7 +47,7 @@ export function HomeClientStrip({
     >
       {/* Dark volcanic backdrop layer */}
       <div aria-hidden="true" className="home-clients__backdrop">
-        <div className="home-clients__volcano" />
+        <VolcanoImage className="home-clients__volcano" />
         <div className="home-clients__scrim" />
       </div>
 

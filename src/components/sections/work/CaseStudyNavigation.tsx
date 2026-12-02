@@ -83,8 +83,8 @@ export function CaseStudyNavigation({
                       <div
                         className={
                           isSingleRelated
-                            ? "wk-card__media relative z-10 aspect-[16/10] w-full lg:col-span-6"
-                            : "wk-card__media relative z-10 aspect-[16/10] w-full"
+                            ? "wk-card__media project-media-stage relative z-10 aspect-[16/10] w-full lg:col-span-6"
+                            : "wk-card__media project-media-stage relative z-10 aspect-[16/10] w-full"
                         }
                       >
                         {item.cover ? (
@@ -96,7 +96,7 @@ export function CaseStudyNavigation({
                             sizes={isSingleRelated ? "(max-width: 1024px) 100vw, 48vw" : "(max-width: 768px) 100vw, 33vw"}
                             placeholder={item.cover.blurDataUrl ? "blur" : "empty"}
                             blurDataURL={item.cover.blurDataUrl ?? undefined}
-                            className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.045] motion-reduce:group-hover:scale-100"
+                            className="h-full w-full object-contain transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.045] motion-reduce:group-hover:scale-100"
                           />
                         ) : null}
 

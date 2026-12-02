@@ -1,3 +1,4 @@
+import { VolcanoImage } from "@/components/site/VolcanoImage";
 import Image from "next/image";
 import { Languages, ShieldCheck, Sparkles } from "lucide-react";
 import {
@@ -61,7 +62,7 @@ export function AboutHero({
   return (
     <>
       <section data-hero-dark="true" aria-labelledby="about-hero-title" className="abt-hero">
-        <div aria-hidden="true" className="abt-hero__volcano" />
+        <VolcanoImage className="abt-hero__volcano" />
         <div aria-hidden="true" className="abt-hero__grid" />
 
         <div className="container-lava relative z-10">

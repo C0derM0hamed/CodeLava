@@ -1260,10 +1260,7 @@
 .home-clients__volcano {
   position: absolute;
   inset: 0;
-  background-image: url("/media/hero/calm.webp");
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center 44%;
+  --volcano-position: center 44%;
   opacity: 0.84;
   mix-blend-mode: lighten;
   filter: saturate(1.18) contrast(1.06) brightness(0.84);
@@ -2088,9 +2085,7 @@
 .home-svc-card__lava-photo {
   position: absolute;
   inset: 0;
-  background-image: url("/media/hero/calm.webp");
-  background-size: 165% auto;
-  background-position: 86% 90%;
+  --volcano-position: 50% 70%;
   opacity: 0.44;
   mix-blend-mode: lighten;
   -webkit-mask-image: radial-gradient(88% 82% at 92% 94%, black 0%, rgba(0, 0, 0, 0.72) 38%, transparent 74%);

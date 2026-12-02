@@ -1,9 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import { Reveal } from "@/experience/fx/Reveal";
 import { Link } from "@/i18n/navigation";
@@ -38,45 +35,11 @@ export function WorkFeaturedSpotlight({
   featuredBadgeLabel,
   technologiesLabel,
 }: WorkFeaturedSpotlightProps) {
-  const rootRef = useRef<HTMLElement | null>(null);
   const isRtl = locale === "ar";
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const root = rootRef.current;
-    if (!root) return;
-
-    gsap.registerPlugin(ScrollTrigger);
-    const ctx = gsap.context(() => {
-      const mediaFrames = gsap.utils.toArray<HTMLElement>("[data-work-parallax]", root);
-      for (const frame of mediaFrames) {
-        gsap.fromTo(
-          frame,
-          { scale: 1.06 },
-          {
-            scale: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: frame,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
-            },
-          },
-        );
-      }
-    }, root);
-
-    return () => ctx.revert();
-  }, [projects.length]);
-
   if (projects.length === 0) return null;
 
   return (
     <section
-      ref={rootRef}
       aria-labelledby="work-featured-title"
       className="hs-band hs-band--ivory !pt-10 !pb-16 sm:!pt-14 sm:!pb-20"
     >
@@ -121,7 +84,7 @@ export function WorkFeaturedSpotlight({
                       aria-label={`${project.title} — ${openLabel}`}
                       className="hs-work-frame group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
                     >
-                      <div className="hs-work-chrome">
+                      <div className="hs-work-chrome flex-wrap">
                         <div className="flex min-w-0 items-center gap-2.5">
                           <span aria-hidden="true" className="hs-work-dots">
                             <span className="hs-work-dot hs-work-dot--hot" />
@@ -135,6 +98,16 @@ export function WorkFeaturedSpotlight({
                           ) : null}
                         </div>
 
+                        <div className="ms-auto">
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff8a24]/45 bg-[#160e0d]/82 px-3 py-1 text-[0.72rem] font-semibold text-[#ffe8d4] backdrop-blur-md">
+                            <span
+                              aria-hidden="true"
+                              className="size-1.5 rounded-full bg-[#ff8a1f] shadow-[0_0_8px_#ff8a1f]"
+                            />
+                            <span>{featuredBadgeLabel || (isRtl ? "مميز" : "Featured")}</span>
+                          </span>
+                        </div>
+
                         {project.category ? (
                           <CodeEmblemTag label={project.category.name} className="shrink-0" />
                         ) : (
@@ -142,9 +115,9 @@ export function WorkFeaturedSpotlight({
                         )}
                       </div>
 
-                      <div className="hs-work-media">
+                      <div className="hs-work-media project-media-stage">
                         {project.cover ? (
-                          <div data-work-parallax className="h-full w-full will-change-transform">
+                          <div className="absolute inset-0">
                             <Image
                               src={project.cover.url}
                               alt={project.cover.alt || project.title}
@@ -153,7 +126,7 @@ export function WorkFeaturedSpotlight({
                               sizes="(max-width: 1023px) 92vw, 860px"
                               placeholder={project.cover.blurDataUrl ? "blur" : "empty"}
                               blurDataURL={project.cover.blurDataUrl ?? undefined}
-                              className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.035] motion-reduce:group-hover:scale-100"
+                              className="project-media-image"
                             />
                           </div>
                         ) : (
@@ -167,43 +140,30 @@ export function WorkFeaturedSpotlight({
                           </div>
                         )}
 
-                        {/* Top Featured Badge */}
-                        <div className="pointer-events-none absolute start-3.5 top-3.5 z-10">
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff8a24]/45 bg-[#160e0d]/82 px-3 py-1 text-[0.72rem] font-semibold text-[#ffe8d4] backdrop-blur-md">
-                            <span
-                              aria-hidden="true"
-                              className="size-1.5 rounded-full bg-[#ff8a1f] shadow-[0_0_8px_#ff8a1f]"
-                            />
-                            <span>{featuredBadgeLabel || (isRtl ? "مميز" : "Featured")}</span>
-                          </span>
-                        </div>
-
-                        {/* Bottom Glass KPI Ribbon */}
-                        <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl border border-white/14 bg-[#120c10]/84 px-4 py-2.5 backdrop-blur-md">
-                          <div className="min-w-0">
-                            {project.highlightMetric ? (
-                              <div className="flex items-baseline gap-2 truncate">
-                                <span
-                                  dir="ltr"
-                                  className="font-mono text-sm font-bold text-[#ff9638] tabular-nums"
-                                >
-                                  {project.highlightMetric.value}
-                                </span>
-                                <span className="truncate text-xs font-medium text-white/82">
-                                  {project.highlightMetric.label}
-                                </span>
-                              </div>
-                            ) : (
-                              <span className="block truncate text-xs font-semibold text-white/90">
-                                {project.title}
+                      </div>
+                      <div className="mt-2 flex items-center justify-between gap-3 rounded-2xl border border-white/14 bg-[#120c10]/84 px-4 py-2.5 backdrop-blur-md">
+                        <div className="min-w-0">
+                          {project.highlightMetric ? (
+                            <div className="flex items-baseline gap-2 truncate">
+                              <span
+                                dir="ltr"
+                                className="font-mono text-sm font-bold text-[#ff9638] tabular-nums"
+                              >
+                                {project.highlightMetric.value}
                               </span>
-                            )}
-                          </div>
-
-                          <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] text-white shadow-[0_0_14px_rgba(255,114,20,0.65)] transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-108">
-                            <ArrowRightIcon size={14} strokeWidth={2.2} />
-                          </span>
+                              <span className="truncate text-xs font-medium text-white/82">
+                                {project.highlightMetric.label}
+                              </span>
+                            </div>
+                          ) : (
+                            <span className="block truncate text-xs font-semibold text-white/90">
+                              {project.title}
+                            </span>
+                          )}
                         </div>
+                        <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] text-white shadow-[0_0_14px_rgba(255,114,20,0.65)] transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-108">
+                          <ArrowRightIcon size={14} strokeWidth={2.2} />
+                        </span>
                       </div>
                     </Link>
                   </Reveal>

@@ -111,7 +111,7 @@ export function HomeFeaturedProject({
               className="hs-work-frame group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
             >
               {/* Minimal volcanic studio chrome bar */}
-              <div className="hs-work-chrome">
+              <div className="hs-work-chrome flex-wrap">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span aria-hidden="true" className="hs-work-dots">
                     <span className="hs-work-dot hs-work-dot--hot" />
@@ -133,7 +133,7 @@ export function HomeFeaturedProject({
               </div>
 
               {/* Cover viewport */}
-              <div className="hs-work-media">
+              <div className="hs-work-media project-media-stage">
                 {project.cover ? (
                   <Image
                     src={project.cover.url}
@@ -142,7 +142,7 @@ export function HomeFeaturedProject({
                     sizes="(max-width: 1023px) 92vw, 860px"
                     placeholder={project.cover.blurDataUrl ? "blur" : "empty"}
                     blurDataURL={project.cover.blurDataUrl ?? undefined}
-                    className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.035] motion-reduce:group-hover:scale-100"
+                    className="project-media-image"
                   />
                 ) : (
                   <div className="home-project-plate surface-dark flex size-full flex-col justify-end gap-1.5 p-8">
@@ -151,32 +151,30 @@ export function HomeFeaturedProject({
                   </div>
                 )}
 
-                {/* Subtle bottom dark glass ribbon */}
-                <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl border border-white/14 bg-[#120c10]/82 px-4 py-2.5 backdrop-blur-md">
-                  <div className="min-w-0">
-                    {project.highlightMetric ? (
-                      <div className="flex items-baseline gap-2 truncate">
-                        <span
-                          dir="ltr"
-                          className="font-mono text-sm font-bold text-[#ff9638] tabular-nums"
-                        >
-                          {project.highlightMetric.value}
-                        </span>
-                        <span className="truncate text-xs font-medium text-white/80">
-                          {project.highlightMetric.label}
-                        </span>
-                      </div>
-                    ) : (
-                      <span className="block truncate text-xs font-semibold text-white/90">
-                        {project.title}
+              </div>
+              <div className="mt-2 flex items-center justify-between gap-3 rounded-2xl border border-white/14 bg-[#120c10]/82 px-4 py-2.5 backdrop-blur-md">
+                <div className="min-w-0">
+                  {project.highlightMetric ? (
+                    <div className="flex items-baseline gap-2 truncate">
+                      <span
+                        dir="ltr"
+                        className="font-mono text-sm font-bold text-[#ff9638] tabular-nums"
+                      >
+                        {project.highlightMetric.value}
                       </span>
-                    )}
-                  </div>
-
-                  <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] text-white shadow-[0_0_14px_rgba(255,114,20,0.65)] transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-108">
-                    <ArrowRightIcon size={14} strokeWidth={2.2} />
-                  </span>
+                      <span className="truncate text-xs font-medium text-white/80">
+                        {project.highlightMetric.label}
+                      </span>
+                    </div>
+                  ) : (
+                    <span className="block truncate text-xs font-semibold text-white/90">
+                      {project.title}
+                    </span>
+                  )}
                 </div>
+                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] text-white shadow-[0_0_14px_rgba(255,114,20,0.65)] transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-108">
+                  <ArrowRightIcon size={14} strokeWidth={2.2} />
+                </span>
               </div>
             </Link>
           </Reveal>

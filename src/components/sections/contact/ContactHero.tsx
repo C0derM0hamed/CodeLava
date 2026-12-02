@@ -1,3 +1,4 @@
+import { VolcanoImage } from "@/components/site/VolcanoImage";
 import {
   ArrowUpRight,
   Clock,
@@ -88,7 +89,7 @@ export function ContactHero({
   return (
     <>
       <section data-hero-dark="true" aria-labelledby="contact-hero-title" className="cnt-hero">
-        <div aria-hidden="true" className="cnt-hero__volcano" />
+        <VolcanoImage className="cnt-hero__volcano" />
         <div aria-hidden="true" className="cnt-hero__grid" />
 
         <div className="container-lava relative z-10">
