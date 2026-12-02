@@ -1631,3 +1631,15 @@
 .hs-about-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background: url("/brand/about-waves-bg.webp") center / 100% 100% no-repeat; }
 @media (max-width: 767px) { .hs-about-bg { background-size: auto 100%; } }
+
+/* Process band — light reference-wave surface */
+.hs-proc-light .hs-volcanic-band__body { background: #fbf1ea; }
+.hs-proc-light .hs-proc-card {
+  background: rgba(255, 255, 255, 0.82); border-color: rgba(255, 150, 77, 0.28);
+  box-shadow: 0 20px 44px -26px rgba(150, 80, 30, 0.35); backdrop-filter: blur(6px);
+}
+.hs-proc-light .hs-proc-card:hover { border-color: rgba(255, 150, 77, 0.55); box-shadow: 0 0 22px -8px rgba(255, 150, 77, 0.45), 0 22px 44px -22px rgba(150, 80, 30, 0.4); }
+.hs-proc-light .hs-proc-card__tile { background: linear-gradient(145deg, #fff1e6, #ffe2cc); border-color: rgba(255, 150, 77, 0.35); color: #f07a2a; box-shadow: 0 6px 16px -8px rgba(255, 150, 77, 0.6); }
+.hs-proc-light .hs-proc-card:hover .hs-proc-card__tile { background: linear-gradient(145deg, #ffe8d6, #ffd4b3); color: #e0661a; }
+.hs-proc-light .hs-proc-card .hs-fissure-art,
+.hs-proc-light .hs-proc-card [class*="fissure"] { opacity: 0.08; }

@@ -6,6 +6,7 @@ import type { AppLocale } from "@/i18n/routing";
 import { formatNumber } from "@/lib/i18n-content";
 import {
   CodeEmblemTag,
+  VolcanicFissureArt,
   VolcanicHeading,
   VolcanicPillCta,
   VolcanicWaveEdge,
@@ -43,11 +44,11 @@ export function HomeAboutTeaser({
 }: HomeAboutTeaserProps) {
   const locale = useLocale() as AppLocale;
   return (
-    <section aria-labelledby="home-about-title" className="hs-volcanic-band hs-about-light">
-      <VolcanicWaveEdge position="top" emblem outerBg="#f3eeeb" innerBg="#fbf1ea" />
+    <section aria-labelledby="home-about-title" className="hs-volcanic-band">
+      <VolcanicWaveEdge position="top" emblem outerBg="#f3eeeb" innerBg="#130e14" />
 
-      <div className="hs-volcanic-band__body">
-        <div className="hs-about-bg" aria-hidden="true" />
+      <div className="hs-volcanic-band__body surface-dark">
+        <div aria-hidden="true" className="hs-volcanic-band__grid" />
 
         <div className="container-lava relative z-10 space-y-12 sm:space-y-14">
           {/* Top 12-col Asymmetric Story Split */}
@@ -75,7 +76,7 @@ export function HomeAboutTeaser({
                 title={title}
                 description={description}
                 titleId="home-about-title"
-                surface="light"
+                surface="dark"
                 size="lg"
               />
               <VolcanicPillCta href="/about" label={ctaLabel} variant="lava" rings />
@@ -88,7 +89,8 @@ export function HomeAboutTeaser({
               {values.map((value, index) => (
                 <Reveal as="li" mode="block" delay={index * 85} key={value.title} className="min-w-0">
                   <div className="hs-about-value group">
-                    
+                    <VolcanicFissureArt className="opacity-30 transition-opacity duration-300 group-hover:opacity-75" />
+
                     <div className="relative z-10 flex items-center justify-between gap-3">
                       <span aria-hidden="true" className="hs-about-value__icon">
                         <StepIcon icon={value.icon} className="size-5" />
@@ -102,10 +104,10 @@ export function HomeAboutTeaser({
                     </div>
 
                     <div className="relative z-10 space-y-2">
-                      <h3 className="font-display text-lg font-bold leading-snug text-[#241b18]">
+                      <h3 className="font-display text-lg font-bold leading-snug text-white">
                         {value.title}
                       </h3>
-                      <p className="text-sm leading-relaxed text-[#6b5a52]">{value.body}</p>
+                      <p className="text-sm leading-relaxed text-[#d7cbc3]/84">{value.body}</p>
                     </div>
                   </div>
                 </Reveal>
@@ -115,7 +117,7 @@ export function HomeAboutTeaser({
         </div>
       </div>
 
-      <VolcanicWaveEdge position="bottom" outerBg="#f7f3f1" innerBg="#f9eee7" />
+      <VolcanicWaveEdge position="bottom" outerBg="#f7f3f1" innerBg="#120d13" />
     </section>
   );
 }

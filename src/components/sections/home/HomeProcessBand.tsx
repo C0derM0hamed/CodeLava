@@ -58,11 +58,11 @@ export function HomeProcessBand({
   const path = buildPipelinePath(visible.length);
 
   return (
-    <section aria-labelledby="home-process-title" className="hs-volcanic-band hs-volcanic-band--warm">
-      <VolcanicWaveEdge position="top" emblem outerBg="#fbf9f7" innerBg="#59483e" />
+    <section aria-labelledby="home-process-title" className="hs-volcanic-band hs-volcanic-band--warm hs-proc-light">
+      <VolcanicWaveEdge position="top" emblem outerBg="#fbf9f7" innerBg="#fbf1ea" />
 
-      <div className="hs-volcanic-band__body surface-dark">
-        <div aria-hidden="true" className="hs-volcanic-band__grid" />
+      <div className="hs-volcanic-band__body">
+        <div aria-hidden="true" className="hs-about-bg" />
 
         <div className="container-lava relative z-10">
           {/* Split Header */}
@@ -72,7 +72,7 @@ export function HomeProcessBand({
               title={title}
               description={description}
               titleId="home-process-title"
-              surface="dark"
+              surface="light"
               className="max-w-2xl"
             />
             <div className="shrink-0 lg:pb-1">
@@ -167,11 +167,11 @@ export function HomeProcessBand({
 
                       {/* Body */}
                       <div className="relative z-10 mt-5 space-y-2">
-                        <h3 className="font-display text-lg font-bold leading-snug text-white sm:text-[1.18rem]">
+                        <h3 className="font-display text-lg font-bold leading-snug text-[#241b18] sm:text-[1.18rem]">
                           {step.title}
                         </h3>
                         {step.description ? (
-                          <p className="text-sm leading-relaxed text-[#d7cbc3]/82">
+                          <p className="text-sm leading-relaxed text-[#6b5a52]">
                             {step.description}
                           </p>
                         ) : null}
@@ -184,7 +184,7 @@ export function HomeProcessBand({
                           className="h-px flex-1 bg-gradient-to-r from-[#ff8a1f]/55 to-transparent rtl:bg-gradient-to-l"
                         />
                         {step.duration ? (
-                          <span className="shrink-0 rounded-full border border-[#ff8a24]/30 bg-[#403633]/70 px-2.5 py-0.5 font-mono text-[0.7rem] font-medium text-[#ffddb8]">
+                          <span className="shrink-0 rounded-full border border-[#ff8a24]/30 bg-[#fff1e6] px-2.5 py-0.5 font-mono text-[0.7rem] font-medium text-[#c2551a]">
                             {step.duration}
                           </span>
                         ) : (
@@ -203,7 +203,7 @@ export function HomeProcessBand({
         </div>
       </div>
 
-      <VolcanicWaveEdge position="bottom" outerBg="#f7f3f1" innerBg="#51443d" />
+      <VolcanicWaveEdge position="bottom" outerBg="#f7f3f1" innerBg="#f9eee7" />
     </section>
   );
 }
