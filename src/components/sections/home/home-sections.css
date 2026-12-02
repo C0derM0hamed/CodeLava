@@ -1557,3 +1557,97 @@
   padding: clamp(0.75rem, 2vw, 1.5rem);
   filter: drop-shadow(0 8px 14px rgba(21, 28, 44, 0.18));
 }
+
+/* ── Ember band: pointer spotlight, glowing borders, scroll-filled conduit ── */
+.hs-ember-band .hs-volcanic-band__body {
+  background-color: #0d0a0c;
+  background-image:
+    radial-gradient(60% 40% at 50% 0%, rgba(255, 255, 255, 0.045) 0%, transparent 70%),
+    radial-gradient(48% 58% at 78% 18%, rgba(255, 114, 20, 0.14) 0%, transparent 66%),
+    radial-gradient(44% 52% at 14% 86%, rgba(242, 82, 0, 0.11) 0%, transparent 68%),
+    linear-gradient(180deg, #130e14 0%, #0b080a 55%, #120d13 100%);
+}
+.hs-ember-spot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 500ms ease;
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 122, 24, 0.13), transparent 62%);
+}
+.hs-ember-band.is-pointer .hs-ember-spot { opacity: 1; }
+
+/* Card: quiet by default, border lights near the pointer */
+.hs-ember-band .hs-proc-card {
+  border-color: rgba(255, 255, 255, 0.07);
+  background:
+    radial-gradient(380px circle at var(--cx, -999px) var(--cy, -999px), rgba(255, 122, 24, 0.1), transparent 60%),
+    linear-gradient(160deg, rgba(26, 19, 22, 0.94) 0%, rgba(15, 11, 14, 0.97) 100%);
+}
+.hs-ember-band .hs-proc-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: radial-gradient(260px circle at var(--cx, -999px) var(--cy, -999px), #ffb347, #ff6a00 40%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+.hs-ember-band.is-pointer .hs-proc-card::after { opacity: 1; }
+.hs-ember-band .hs-fissure-art { opacity: 0.18; }
+
+/* Giant watermark number */
+.hs-proc-card__ghost {
+  position: absolute;
+  inset-block-end: 0.35rem;
+  inset-inline-end: 1.1rem;
+  z-index: 0;
+  font-family: var(--font-hero-display);
+  font-size: clamp(4.5rem, 3.8rem + 2vw, 6rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 138, 40, 0.14);
+  background-image: linear-gradient(180deg, rgba(255, 122, 24, 0.08), transparent 75%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  pointer-events: none;
+  transition: -webkit-text-stroke-color 500ms ease, transform 600ms var(--ease-out-expo);
+}
+.hs-proc-card.is-lit .hs-proc-card__ghost { -webkit-text-stroke-color: rgba(255, 150, 50, 0.3); }
+.hs-proc-card:hover .hs-proc-card__ghost { transform: translateY(-6px); }
+
+/* Lit state as the lava reaches each card */
+.hs-ember-band .hs-proc-card { transition: transform 360ms var(--ease-out-expo), border-color 500ms ease, box-shadow 600ms ease; }
+.hs-ember-band .hs-proc-card.is-lit {
+  border-color: rgba(255, 134, 38, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 210, 158, 0.1),
+    0 0 40px -18px rgba(255, 114, 20, 0.45),
+    0 20px 44px -22px rgba(0, 0, 0, 0.7);
+}
+.hs-ember-band .hs-proc-card:not(.is-lit) .hs-proc-card__tile { filter: saturate(0.4) brightness(0.8); }
+.hs-ember-band .hs-proc-card__tile { transition: filter 600ms ease, transform 320ms var(--ease-out-expo), background 280ms ease, color 260ms ease, box-shadow 300ms ease; }
+
+/* Scroll-filled conduit */
+.hs-proc-fill {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--fill, 0));
+  filter: drop-shadow(0 0 6px #ff8a1f);
+}
+.hs-proc-spine { background: rgba(255, 138, 40, 0.14); overflow: hidden; }
+.hs-proc-spine__fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: top;
+  transform: scaleY(var(--fill, 0));
+  background: linear-gradient(to bottom, #ffcf4a, #ff7a18 70%, #f25500);
+  box-shadow: 0 0 16px #ff7a18;
+}

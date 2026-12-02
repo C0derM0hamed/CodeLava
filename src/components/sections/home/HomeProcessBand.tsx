@@ -10,6 +10,7 @@ import {
   VolcanicPillCta,
   VolcanicWaveEdge,
 } from "./HomePrimitives";
+import { ProcessBandFx } from "./ProcessBandFx";
 import "./home-sections.css";
 
 /** Smooth molten lava conduit path threading behind desktop step cards. */
@@ -58,11 +59,13 @@ export function HomeProcessBand({
   const path = buildPipelinePath(visible.length);
 
   return (
-    <section aria-labelledby="home-process-title" className="hs-volcanic-band">
+    <section id="home-process" aria-labelledby="home-process-title" className="hs-volcanic-band hs-ember-band">
+      <ProcessBandFx targetId="home-process" />
       <VolcanicWaveEdge position="top" emblem outerBg="#fbf9f7" innerBg="#130e14" />
 
       <div className="hs-volcanic-band__body surface-dark">
         <div aria-hidden="true" className="hs-volcanic-band__grid" />
+        <div aria-hidden="true" className="hs-ember-spot" />
 
         <div className="container-lava relative z-10">
           {/* Split Header */}
@@ -125,13 +128,25 @@ export function HomeProcessBand({
                 pathLength={1000}
                 className="hs-proc-pulse"
               />
+              <path
+                d={path}
+                fill="none"
+                stroke="#ffd27a"
+                strokeWidth="3.2"
+                vectorEffect="non-scaling-stroke"
+                strokeLinecap="round"
+                pathLength={1}
+                className="hs-proc-fill"
+              />
             </svg>
 
             {/* Mobile glowing vertical spine centered as a molten bridge between step cards */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-10 left-1/2 top-10 w-0.5 -translate-x-1/2 rounded-full bg-gradient-to-b from-[#ff7a18]/0 via-[#ff8a1f] to-[#ff7a18]/0 shadow-[0_0_16px_#ff7a18] lg:hidden"
-            />
+              className="hs-proc-spine pointer-events-none absolute bottom-10 left-1/2 top-10 w-0.5 -translate-x-1/2 rounded-full lg:hidden"
+            >
+              <span className="hs-proc-spine__fill" />
+            </span>
 
             <ol
               className="relative grid gap-5 sm:gap-6 lg:grid-cols-[repeat(var(--steps),minmax(0,1fr))]"
@@ -153,6 +168,9 @@ export function HomeProcessBand({
                     className={`min-w-0 ${isStaggered ? "lg:mt-8" : ""}`}
                   >
                     <article className="hs-proc-card group">
+                      <span aria-hidden="true" dir="ltr" className="hs-proc-card__ghost">
+                        {stepNumber}
+                      </span>
                       <VolcanicFissureArt className="opacity-35 transition-opacity duration-300 group-hover:opacity-75" />
 
                       {/* Top Row: Volcanic Icon Tile + Oversized Index */}
