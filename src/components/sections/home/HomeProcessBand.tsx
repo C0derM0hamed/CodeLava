@@ -199,6 +199,51 @@ export function HomeProcessBand({
                 );
               })}
             </ol>
+
+            {/* Same molten vein drawn over the cards, softly blended */}
+            <svg
+              aria-hidden="true"
+              focusable="false"
+              className="hs-proc-overlay pointer-events-none absolute inset-x-0 top-12 z-20 hidden h-24 w-full overflow-visible lg:block rtl:-scale-x-100"
+              viewBox="0 0 1000 96"
+              preserveAspectRatio="none"
+            >
+              <defs>
+                <linearGradient id="hs-proc-grad-o" x1="0" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stopColor="#ff6a00" stopOpacity="0" />
+                  <stop offset="0.1" stopColor="#ff7a18" stopOpacity="0.85" />
+                  <stop offset="0.5" stopColor="#ffcf4a" />
+                  <stop offset="0.9" stopColor="#ff7a18" stopOpacity="0.85" />
+                  <stop offset="1" stopColor="#ff6a00" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              <path
+                d={path}
+                fill="none"
+                stroke="url(#hs-proc-grad-o)"
+                strokeWidth="10"
+                vectorEffect="non-scaling-stroke"
+                style={{ filter: "blur(8px)", opacity: 0.52 }}
+              />
+              <path
+                d={path}
+                fill="none"
+                stroke="url(#hs-proc-grad-o)"
+                strokeWidth="2"
+                vectorEffect="non-scaling-stroke"
+                strokeLinecap="round"
+              />
+              <path
+                d={path}
+                fill="none"
+                stroke="#ffe18c"
+                strokeWidth="2.6"
+                vectorEffect="non-scaling-stroke"
+                strokeLinecap="round"
+                pathLength={1000}
+                className="hs-proc-pulse"
+              />
+            </svg>
           </div>
         </div>
       </div>

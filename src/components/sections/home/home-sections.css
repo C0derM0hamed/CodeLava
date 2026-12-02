@@ -1665,3 +1665,4 @@
 .hs-cta-banner--light .hs-cta-title { color: #241b18 !important; }
 .hs-cta-banner--light > div[class*="bg-[linear-gradient"] { display: none; }
 .hs-volcanic-band .hs-about-value__icon { background: linear-gradient(145deg,#fff1e6,#ffe2cc) !important; border-color: rgba(255,150,77,.35) !important; color: #f07a2a !important; }
+.hs-proc-overlay { opacity: .55; mix-blend-mode: multiply; }
