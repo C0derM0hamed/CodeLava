@@ -47,7 +47,8 @@ jobs:
             echo "$line" >> "$GITHUB_ENV"
           done < .env.production.local
 
-      - run: pnpm build
+      - name: Build (retries flaky Google Fonts downloads)
+        run: for i in 1 2 3; do pnpm build && exit 0; echo "build attempt $i failed, retrying"; sleep 10; done; exit 1
 
       - name: Package release
         run: |
