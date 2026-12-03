@@ -1,19 +1,9 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
+import { Bot, Database, FileCode2, Image as ImageIcon, Mail, PlayCircle, Search, Server, Code2 } from "lucide-react";
 import { cn } from "@/components/ui/cn";
+import { BRAND_ALIAS, BRAND_ICONS } from "./brand-icons";
 import type { Technology } from "@/server/queries/types";
-
-function monogram(name: string) {
-  const words = name
-    .replace(/[^\p{L}\p{N}\s-]/gu, "")
-    .split(/[\s-]+/)
-    .filter(Boolean);
-  if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
-  const word = words[0] ?? name;
-  const secondCapital = word.slice(1).match(/\p{Lu}/u)?.[0];
-  if (secondCapital) return (word[0] + secondCapital).toUpperCase();
-  return word[0].toUpperCase() + (word[1] ?? "").toLowerCase();
-}
 
 const HEX = /^#[0-9a-f]{3,8}$/i;
 
@@ -339,6 +329,34 @@ function renderBrandMark(key: string, px: number): ReactNode | null {
   }
 }
 
+function brandIcon(key: string) {
+  const slug = BRAND_ALIAS[key];
+  return slug ? BRAND_ICONS[slug] : undefined;
+}
+
+/** Perceived lightness 0..1 of a #rrggbb colour. */
+function lightness(hex: string) {
+  const n = parseInt(hex.slice(1, 7), 16);
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+}
+
+const FALLBACK_GLYPHS: Array<[RegExp, typeof Bot]> = [
+  [/openai|gpt|birefnet|llm|ai\b|model/i, Bot],
+  [/sql|pdo|db|vector|database/i, Database],
+  [/smtp|mail/i, Mail],
+  [/image|pillow/i, ImageIcon],
+  [/serp|search/i, Search],
+  [/runpod|server|cloud/i, Server],
+  [/video|vdo|cipher/i, PlayCircle],
+  [/twig|razor|template/i, FileCode2],
+];
+
+function FallbackGlyph({ name, px }: { name: string; px: number }) {
+  const Icon = FALLBACK_GLYPHS.find(([re]) => re.test(name))?.[1] ?? Code2;
+  return <Icon size={px} strokeWidth={1.8} aria-hidden="true" />;
+}
+
 /** Resolves the brand accent colour for a technology (DB override → known preset → lava fallback). */
 export function resolveTechnologyBrand(
   technology: Pick<Technology, "name" | "color"> & Partial<Pick<Technology, "slug" | "iconSlug">>,
@@ -349,12 +367,16 @@ export function resolveTechnologyBrand(
     technology.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")
   ).toLowerCase();
   const preset = TECH_PALETTE[key];
-  return technology.color && HEX.test(technology.color) ? technology.color : preset?.color ?? "#e94e06";
+  if (technology.color && HEX.test(technology.color)) return technology.color;
+  if (preset) return preset.color;
+  const icon = brandIcon(key);
+  if (icon) return lightness(icon.h) > 0.82 ? "#6b7280" : icon.h;
+  return "#e94e06";
 }
 
 /**
  * Brand-tinted technology badge. Uses uploaded media icon when present, crisp inline SVG brand
- * marks for recognized stack technologies, or a geometric monogram fallback.
+ * marks for recognized stack technologies, or a category glyph fallback.
  */
 export function TechnologyLogo({
   technology,
@@ -376,12 +398,18 @@ export function TechnologyLogo({
   ).toLowerCase();
   const preset = TECH_PALETTE[key];
   const brand = resolveTechnologyBrand(technology);
-  const darkTint = preset?.darkColor ?? brand;
-  const glyph = preset?.badge ?? monogram(technology.name);
+  const icon = brandIcon(key);
+  const darkTint = preset?.darkColor ?? (lightness(brand) < 0.32 ? "#f4ece6" : brand);
 
   const box = size === "lg" ? "size-16 rounded-2xl" : size === "sm" ? "size-10 rounded-xl" : "size-14 rounded-2xl";
   const img = size === "lg" ? 36 : size === "sm" ? 21 : 28;
-  const mark = renderBrandMark(key, img);
+  const mark = icon ? (
+    <svg width={img} height={img} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d={icon.p} />
+    </svg>
+  ) : (
+    renderBrandMark(key, img)
+  );
 
   const isDark = surface === "dark";
 
@@ -420,15 +448,7 @@ export function TechnologyLogo({
       ) : mark ? (
         mark
       ) : (
-        <span
-          dir="ltr"
-          className={cn(
-            "font-mono font-bold tracking-tight",
-            size === "lg" ? "text-xl" : size === "sm" ? "text-[0.8125rem]" : "text-base",
-          )}
-        >
-          {glyph}
-        </span>
+        <FallbackGlyph name={`${key} ${technology.name}`} px={img - 2} />
       )}
       <span
         className="absolute end-1.5 top-1.5 size-1.5 rounded-full opacity-80"

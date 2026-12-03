@@ -1,0 +1,5 @@
+/* One display family per script (see fonts.ts). */
+:root {
+  --font-display-latin: var(--font-hero-latin);
+  --font-display-arabic: var(--font-hero-arabic);
+}

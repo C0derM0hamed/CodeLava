@@ -81,7 +81,8 @@ export function SiteHeader({
       const darkHero = document.querySelector<HTMLElement>('[data-hero-dark="true"]');
       if (darkHero && !forceElevated) {
         const rect = darkHero.getBoundingClientRect();
-        setOverDarkHero(rect.bottom > 80 && rect.top <= 80);
+        const probe = 40; // header midline
+        setOverDarkHero(rect.bottom > probe && rect.top <= probe);
       } else {
         setOverDarkHero(false);
       }
@@ -97,9 +98,23 @@ export function SiteHeader({
     };
 
     evaluate();
+    // Route changes swap the page (and its dark hero) in after this effect runs, and page
+    // transitions animate it in — re-check until the new DOM has settled so the header never
+    // keeps light-chrome (dark text) over a dark hero.
+    const timers = [60, 250, 600, 1200].map((ms) => window.setTimeout(evaluate, ms));
+    let raf = 0;
+    const onMutate = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(evaluate);
+    };
+    const observer = new MutationObserver(onMutate);
+    observer.observe(document.body, { childList: true, subtree: true });
     window.addEventListener("scroll", evaluate, { passive: true });
     window.addEventListener("resize", evaluate, { passive: true });
     return () => {
+      timers.forEach((id) => window.clearTimeout(id));
+      cancelAnimationFrame(raf);
+      observer.disconnect();
       window.removeEventListener("scroll", evaluate);
       window.removeEventListener("resize", evaluate);
     };

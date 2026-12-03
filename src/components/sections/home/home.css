@@ -2255,7 +2255,7 @@
    and active on ANY card when hovered or keyboard-focused. */
 .home-svc-card:hover,
 .home-svc-card:focus-visible,
-.home-svc-grid:not(:has(.home-svc-card:not(.home-svc-card--featured):is(:hover, :focus-visible)))
+.home-svc-grid:not(:hover):not(:has(.home-svc-card:focus-visible))
   .home-svc-card--featured {
   --card-icon-fill: #2c160b;
   border-color: rgba(255, 134, 38, 0.76);
@@ -2274,7 +2274,7 @@
 
 .home-svc-card:hover .home-svc-card__light-wave,
 .home-svc-card:focus-visible .home-svc-card__light-wave,
-.home-svc-grid:not(:has(.home-svc-card:not(.home-svc-card--featured):is(:hover, :focus-visible)))
+.home-svc-grid:not(:hover):not(:has(.home-svc-card:focus-visible))
   .home-svc-card--featured
   .home-svc-card__light-wave {
   opacity: 0;
@@ -2282,7 +2282,7 @@
 
 .home-svc-card:hover .home-svc-card__lava-art,
 .home-svc-card:focus-visible .home-svc-card__lava-art,
-.home-svc-grid:not(:has(.home-svc-card:not(.home-svc-card--featured):is(:hover, :focus-visible)))
+.home-svc-grid:not(:hover):not(:has(.home-svc-card:focus-visible))
   .home-svc-card--featured
   .home-svc-card__lava-art {
   opacity: 1;
@@ -2290,7 +2290,7 @@
 
 .home-svc-card:hover .home-svc-card__icon,
 .home-svc-card:focus-visible .home-svc-card__icon,
-.home-svc-grid:not(:has(.home-svc-card:not(.home-svc-card--featured):is(:hover, :focus-visible)))
+.home-svc-grid:not(:hover):not(:has(.home-svc-card:focus-visible))
   .home-svc-card--featured
   .home-svc-card__icon {
   border-color: rgba(255, 134, 38, 0.48);
@@ -2303,7 +2303,7 @@
 
 .home-svc-card:hover .home-svc-card__badge,
 .home-svc-card:focus-visible .home-svc-card__badge,
-.home-svc-grid:not(:has(.home-svc-card:not(.home-svc-card--featured):is(:hover, :focus-visible)))
+.home-svc-grid:not(:hover):not(:has(.home-svc-card:focus-visible))
   .home-svc-card--featured
   .home-svc-card__badge {
   border-color: rgba(255, 138, 42, 0.46);
@@ -2313,7 +2313,7 @@
 
 .home-svc-card:hover .home-svc-card__badge-icon,
 .home-svc-card:focus-visible .home-svc-card__badge-icon,
-.home-svc-grid:not(:has(.home-svc-card:not(.home-svc-card--featured):is(:hover, :focus-visible)))
+.home-svc-grid:not(:hover):not(:has(.home-svc-card:focus-visible))
   .home-svc-card--featured
   .home-svc-card__badge-icon {
   color: #ff9230;
@@ -2321,7 +2321,7 @@
 
 .home-svc-card:hover .home-svc-card__title,
 .home-svc-card:focus-visible .home-svc-card__title,
-.home-svc-grid:not(:has(.home-svc-card:not(.home-svc-card--featured):is(:hover, :focus-visible)))
+.home-svc-grid:not(:hover):not(:has(.home-svc-card:focus-visible))
   .home-svc-card--featured
   .home-svc-card__title {
   color: #ffffff;
@@ -2329,7 +2329,7 @@
 
 .home-svc-card:hover .home-svc-card__desc,
 .home-svc-card:focus-visible .home-svc-card__desc,
-.home-svc-grid:not(:has(.home-svc-card:not(.home-svc-card--featured):is(:hover, :focus-visible)))
+.home-svc-grid:not(:hover):not(:has(.home-svc-card:focus-visible))
   .home-svc-card--featured
   .home-svc-card__desc {
   color: rgba(244, 232, 224, 0.78);
@@ -2337,7 +2337,7 @@
 
 .home-svc-card:hover .home-svc-card__index,
 .home-svc-card:focus-visible .home-svc-card__index,
-.home-svc-grid:not(:has(.home-svc-card:not(.home-svc-card--featured):is(:hover, :focus-visible)))
+.home-svc-grid:not(:hover):not(:has(.home-svc-card:focus-visible))
   .home-svc-card--featured
   .home-svc-card__index {
   color: #ff8a24;
@@ -2345,7 +2345,7 @@
 
 .home-svc-card:hover .home-svc-card__rule,
 .home-svc-card:focus-visible .home-svc-card__rule,
-.home-svc-grid:not(:has(.home-svc-card:not(.home-svc-card--featured):is(:hover, :focus-visible)))
+.home-svc-grid:not(:hover):not(:has(.home-svc-card:focus-visible))
   .home-svc-card--featured
   .home-svc-card__rule {
   background: linear-gradient(90deg, rgba(255, 138, 36, 0.78) 0%, rgba(255, 138, 36, 0.14) 100%);
@@ -2354,7 +2354,7 @@
 [dir="rtl"] .home-svc-card:hover .home-svc-card__rule,
 [dir="rtl"] .home-svc-card:focus-visible .home-svc-card__rule,
 [dir="rtl"]
-  .home-svc-grid:not(:has(.home-svc-card:not(.home-svc-card--featured):is(:hover, :focus-visible)))
+  .home-svc-grid:not(:hover):not(:has(.home-svc-card:focus-visible))
   .home-svc-card--featured
   .home-svc-card__rule {
   background: linear-gradient(270deg, rgba(255, 138, 36, 0.78) 0%, rgba(255, 138, 36, 0.14) 100%);
@@ -2362,7 +2362,7 @@
 
 .home-svc-card:hover .home-svc-card__arrow,
 .home-svc-card:focus-visible .home-svc-card__arrow,
-.home-svc-grid:not(:has(.home-svc-card:not(.home-svc-card--featured):is(:hover, :focus-visible)))
+.home-svc-grid:not(:hover):not(:has(.home-svc-card:focus-visible))
   .home-svc-card--featured
   .home-svc-card__arrow {
   border-color: rgba(255, 206, 146, 0.45);

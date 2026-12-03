@@ -1445,7 +1445,7 @@
 /* Featured / Hover Dark Volcanic Transformation on ServiceTiles */
 .svc-tile-card:hover,
 .svc-tile-card:focus-visible,
-.svc-tiles-grid:not(:has(.svc-tile-card:not(.svc-tile-card--featured):is(:hover, :focus-visible)))
+.svc-tiles-grid:not(:hover):not(:has(.svc-tile-card:focus-visible))
   .svc-tile-card--featured {
   --svc-icon-fill: #2c160b;
   border-color: rgba(255, 134, 38, 0.76);
@@ -1464,7 +1464,7 @@
 
 .svc-tile-card:hover .svc-tile-card__light-wave,
 .svc-tile-card:focus-visible .svc-tile-card__light-wave,
-.svc-tiles-grid:not(:has(.svc-tile-card:not(.svc-tile-card--featured):is(:hover, :focus-visible)))
+.svc-tiles-grid:not(:hover):not(:has(.svc-tile-card:focus-visible))
   .svc-tile-card--featured
   .svc-tile-card__light-wave {
   opacity: 0;
@@ -1472,7 +1472,7 @@
 
 .svc-tile-card:hover .svc-tile-card__lava-art,
 .svc-tile-card:focus-visible .svc-tile-card__lava-art,
-.svc-tiles-grid:not(:has(.svc-tile-card:not(.svc-tile-card--featured):is(:hover, :focus-visible)))
+.svc-tiles-grid:not(:hover):not(:has(.svc-tile-card:focus-visible))
   .svc-tile-card--featured
   .svc-tile-card__lava-art {
   opacity: 1;
@@ -1480,7 +1480,7 @@
 
 .svc-tile-card:hover .svc-tile-card__icon,
 .svc-tile-card:focus-visible .svc-tile-card__icon,
-.svc-tiles-grid:not(:has(.svc-tile-card:not(.svc-tile-card--featured):is(:hover, :focus-visible)))
+.svc-tiles-grid:not(:hover):not(:has(.svc-tile-card:focus-visible))
   .svc-tile-card--featured
   .svc-tile-card__icon {
   border-color: rgba(255, 134, 38, 0.48);
@@ -1493,7 +1493,7 @@
 
 .svc-tile-card:hover .svc-tile-card__badge,
 .svc-tile-card:focus-visible .svc-tile-card__badge,
-.svc-tiles-grid:not(:has(.svc-tile-card:not(.svc-tile-card--featured):is(:hover, :focus-visible)))
+.svc-tiles-grid:not(:hover):not(:has(.svc-tile-card:focus-visible))
   .svc-tile-card--featured
   .svc-tile-card__badge {
   border-color: rgba(255, 138, 42, 0.46);
@@ -1503,7 +1503,7 @@
 
 .svc-tile-card:hover .svc-tile-card__title,
 .svc-tile-card:focus-visible .svc-tile-card__title,
-.svc-tiles-grid:not(:has(.svc-tile-card:not(.svc-tile-card--featured):is(:hover, :focus-visible)))
+.svc-tiles-grid:not(:hover):not(:has(.svc-tile-card:focus-visible))
   .svc-tile-card--featured
   .svc-tile-card__title {
   color: #ffffff;
@@ -1511,7 +1511,7 @@
 
 .svc-tile-card:hover .svc-tile-card__desc,
 .svc-tile-card:focus-visible .svc-tile-card__desc,
-.svc-tiles-grid:not(:has(.svc-tile-card:not(.svc-tile-card--featured):is(:hover, :focus-visible)))
+.svc-tiles-grid:not(:hover):not(:has(.svc-tile-card:focus-visible))
   .svc-tile-card--featured
   .svc-tile-card__desc {
   color: rgba(244, 232, 224, 0.8);
@@ -1519,7 +1519,7 @@
 
 .svc-tile-card:hover .svc-card-index,
 .svc-tile-card:focus-visible .svc-card-index,
-.svc-tiles-grid:not(:has(.svc-tile-card:not(.svc-tile-card--featured):is(:hover, :focus-visible)))
+.svc-tiles-grid:not(:hover):not(:has(.svc-tile-card:focus-visible))
   .svc-tile-card--featured
   .svc-card-index {
   color: #ff8a24;
@@ -1527,7 +1527,7 @@
 
 .svc-tile-card:hover .svc-card-rule,
 .svc-tile-card:focus-visible .svc-card-rule,
-.svc-tiles-grid:not(:has(.svc-tile-card:not(.svc-tile-card--featured):is(:hover, :focus-visible)))
+.svc-tiles-grid:not(:hover):not(:has(.svc-tile-card:focus-visible))
   .svc-tile-card--featured
   .svc-card-rule {
   background: linear-gradient(90deg, rgba(255, 138, 36, 0.78) 0%, rgba(255, 138, 36, 0.14) 100%);
@@ -1536,7 +1536,7 @@
 [dir="rtl"] .svc-tile-card:hover .svc-card-rule,
 [dir="rtl"] .svc-tile-card:focus-visible .svc-card-rule,
 [dir="rtl"]
-  .svc-tiles-grid:not(:has(.svc-tile-card:not(.svc-tile-card--featured):is(:hover, :focus-visible)))
+  .svc-tiles-grid:not(:hover):not(:has(.svc-tile-card:focus-visible))
   .svc-tile-card--featured
   .svc-card-rule {
   background: linear-gradient(270deg, rgba(255, 138, 36, 0.78) 0%, rgba(255, 138, 36, 0.14) 100%);
@@ -1544,7 +1544,7 @@
 
 .svc-tile-card:hover .svc-tile-card__arrow,
 .svc-tile-card:focus-visible .svc-tile-card__arrow,
-.svc-tiles-grid:not(:has(.svc-tile-card:not(.svc-tile-card--featured):is(:hover, :focus-visible)))
+.svc-tiles-grid:not(:hover):not(:has(.svc-tile-card:focus-visible))
   .svc-tile-card--featured
   .svc-tile-card__arrow {
   border-color: rgba(255, 206, 146, 0.45);
