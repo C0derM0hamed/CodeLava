@@ -9,7 +9,10 @@ export function DaylightMotion({ locale, className, children, onProgress }: {
   useEffect(() => {
     const art = ref.current;
     if (!art || !("IntersectionObserver" in window)) return;
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    // Phones get the static poster + CSS embers instead of the scroll-scrubbed engine.
+    const small = matchMedia("(max-width: 767.98px)");
+    const motion = { get matches() { return reduce.matches || small.matches; } };
     let mounted = true;
     let attempt: AbortController | undefined;
     let visible = false;
@@ -57,7 +60,8 @@ export function DaylightMotion({ locale, className, children, onProgress }: {
       reconcile();
     });
     observer.observe(art);
-    motion.addEventListener("change", reconcile);
+    reduce.addEventListener("change", reconcile);
+    small.addEventListener("change", reconcile);
     document.addEventListener("visibilitychange", reconcile);
     return () => {
       mounted = false;
@@ -65,7 +69,8 @@ export function DaylightMotion({ locale, className, children, onProgress }: {
       cancelIdle?.();
       scene?.dispose();
       observer.disconnect();
-      motion.removeEventListener("change", reconcile);
+      reduce.removeEventListener("change", reconcile);
+      small.removeEventListener("change", reconcile);
       document.removeEventListener("visibilitychange", reconcile);
     };
   }, [onProgress]);

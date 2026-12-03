@@ -1,0 +1,67 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HOST: ${{ secrets.SSH_HOST }}
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: SSH setup
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Tunnel to production DB and load env
+        run: |
+          DBIP=$(ssh root@$HOST "docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' codelava-db-1")
+          ssh -fN -L 15432:$DBIP:5432 root@$HOST
+          ssh root@$HOST 'cat /opt/codelava/.env' \
+            | sed -E 's#@db:5432/#@127.0.0.1:15432/#' > .env.production.local
+          while IFS= read -r line; do
+            [[ -z "$line" || "$line" == \#* ]] && continue
+            echo "::add-mask::${line#*=}"
+            echo "$line" >> "$GITHUB_ENV"
+          done < .env.production.local
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm build
+
+      - name: Package release
+        run: |
+          S=.next/standalone
+          mkdir -p rel/.next
+          cp -a $S/.next/. rel/.next/
+          cp -a .next/static rel/.next/static
+          cp -a public rel/public
+          cp $S/server.js $S/package.json rel/
+          tar czf release.tgz -C rel .
+
+      - name: Upload and install on server
+        run: |
+          ssh root@$HOST 'mkdir -p /opt/codelava/incoming'
+          scp release.tgz root@$HOST:/opt/codelava/incoming/release.tgz
+          scp deploy/server-deploy.sh root@$HOST:/opt/codelava/deploy.sh
+          ssh root@$HOST 'bash /opt/codelava/deploy.sh'

@@ -204,6 +204,12 @@ export function HeroStage({ locale, children, className, titleId, soundLabels }:
 
           {/* Scroll-scrubbed frames from the supplied volcano film */}
           <HeroVolcano locale={locale} onProgress={handleProgress} />
+          {/* Phones: static poster with rising CSS embers (no engine) */}
+          <div className="dl-embers" aria-hidden="true">
+            {Array.from({ length: 16 }, (_, i) => (
+              <i key={i} />
+            ))}
+          </div>
           <VolcanoSoundToggle sound={sound} labels={soundLabels} tone="dark" />
 
           {/* Cinematic readability & framing scrims */}
