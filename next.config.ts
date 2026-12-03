@@ -38,10 +38,16 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   devIndicators: false,
   poweredByHeader: false,
+  output: "standalone", // minimal server bundle: smaller RAM/disk footprint on the VPS
   serverExternalPackages: ["@node-rs/argon2", "sharp"],
+  // Keep the standalone bundle lean: never trace dev/test/source folders into the server output.
+  outputFileTracingExcludes: {
+    "*": ["./src/**", "./tests/**", "./test-results/**", "./docs/**", "./scripts/**", "./storage/**", "./drizzle/**", "./public/**", "./*.md", "./tsconfig.tsbuildinfo"],
+  },
   images: {
-    formats: ["image/avif", "image/webp"],
-    deviceSizes: [390, 640, 828, 1080, 1440, 1920, 2560],
+    formats: ["image/webp"], // AVIF encoding is very CPU-heavy on a small VPS
+    deviceSizes: [640, 1080, 1920], // fewer variants = fewer sharp encodes + less cache disk
+    imageSizes: [64, 128, 256, 384],
     minimumCacheTTL: 60 * 60 * 24 * 30,
     localPatterns: [{ pathname: "/media/**" }, { pathname: "/brand/**" }, { pathname: "/images/**" }],
   },
