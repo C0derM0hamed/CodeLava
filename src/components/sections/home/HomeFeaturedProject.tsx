@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { PhoneStage } from "../work/PhoneStage";
+import { deviceFor } from "../work/device";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import { Reveal } from "@/experience/fx/Reveal";
 import { Link } from "@/i18n/navigation";
@@ -134,7 +136,9 @@ export function HomeFeaturedProject({
 
               {/* Cover viewport */}
               <div className="hs-work-media project-media-stage">
-                {project.cover ? (
+                {deviceFor(project) === "phone" && (detail?.gallery.length || project.cover) ? (
+                  <PhoneStage screens={detail?.gallery.length ? detail.gallery.map((g) => g.media) : [project.cover!]} title={project.title} max={5} sizes="220px" />
+                ) : project.cover ? (
                   <Image
                     src={project.cover.url}
                     alt={project.cover.alt || project.title}

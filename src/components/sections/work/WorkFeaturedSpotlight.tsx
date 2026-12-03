@@ -13,6 +13,8 @@ import {
   VolcanicPillCta,
 } from "../home/HomePrimitives";
 import type { WorkIndexItem } from "./types";
+import { PhoneStage } from "./PhoneStage";
+import { deviceFor } from "./device";
 
 export interface WorkFeaturedSpotlightProps {
   locale: AppLocale;
@@ -116,7 +118,9 @@ export function WorkFeaturedSpotlight({
                       </div>
 
                       <div className="hs-work-media project-media-stage">
-                        {project.cover ? (
+                        {deviceFor(project) === "phone" && (project.screens?.length || project.cover) ? (
+                          <PhoneStage screens={project.screens?.length ? project.screens : [project.cover!]} title={project.title} max={5} sizes="220px" />
+                        ) : project.cover ? (
                           <div className="absolute inset-0">
                             <Image
                               src={project.cover.url}

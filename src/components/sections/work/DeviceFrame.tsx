@@ -1,12 +1,13 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/components/ui/cn";
 import type { DeviceKind } from "./device";
+import "./devices.css";
 
 /** Pure-CSS device chrome: a phone with dynamic island, or a monitor with a browser bar. */
-export function DeviceFrame({ kind, children, className }: { kind: DeviceKind; children: ReactNode; className?: string }) {
+export function DeviceFrame({ kind, children, className, style }: { kind: DeviceKind; children: ReactNode; className?: string; style?: CSSProperties }) {
   if (kind === "phone") {
     return (
-      <div className={cn("dv-phone", className)}>
+      <div className={cn("dv-phone", className)} style={style}>
         <div className="dv-phone__screen">
           {children}
           <span aria-hidden="true" className="dv-phone__island" />
