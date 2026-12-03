@@ -46,7 +46,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/webp"], // AVIF encoding is very CPU-heavy on a small VPS
-    deviceSizes: [640, 1080, 1920], // fewer variants = fewer sharp encodes + less cache disk
+    deviceSizes: [640, 828, 1080, 1280, 1920], // fewer variants = fewer sharp encodes + less cache disk
     imageSizes: [64, 128, 256, 384],
     minimumCacheTTL: 60 * 60 * 24 * 30,
     localPatterns: [{ pathname: "/media/**" }, { pathname: "/brand/**" }, { pathname: "/images/**" }],

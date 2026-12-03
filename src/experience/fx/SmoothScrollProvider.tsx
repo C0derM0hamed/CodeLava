@@ -10,9 +10,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import Lenis from "lenis";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import type Lenis from "lenis";
 
 declare global {
   interface Window {
@@ -54,7 +52,7 @@ export interface SmoothScrollProviderProps {
   children: ReactNode;
   /** Disable smooth scrolling explicitly (e.g. inside admin). */
   disabled?: boolean;
-  /** Lenis lerp factor (lower = silkier). Default 0.095. */
+  /** Lenis lerp factor (lower = silkier). Default 0.12. */
   lerp?: number;
 }
 
@@ -66,7 +64,7 @@ export interface SmoothScrollProviderProps {
 export function SmoothScrollProvider({
   children,
   disabled = false,
-  lerp = 0.095,
+  lerp = 0.12,
 }: SmoothScrollProviderProps) {
   const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
@@ -75,14 +73,24 @@ export function SmoothScrollProvider({
     if (disabled || typeof window === "undefined") return;
 
     const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    gsap.registerPlugin(ScrollTrigger);
+    // Touch devices already have native momentum scrolling — Lenis only adds work there.
+    const coarse = window.matchMedia("(pointer: coarse)").matches && !window.matchMedia("(any-pointer: fine)").matches;
+    if (coarse) return;
 
+    let cancelled = false;
     let activeLenis: Lenis | null = null;
     let tickerFn: ((time: number) => void) | null = null;
+    let libs:
+      | {
+          Lenis: typeof import("lenis").default;
+          gsap: typeof import("gsap").default;
+          ScrollTrigger: typeof import("gsap/ScrollTrigger").ScrollTrigger;
+        }
+      | null = null;
 
     const teardown = () => {
-      if (tickerFn) {
-        gsap.ticker.remove(tickerFn);
+      if (tickerFn && libs) {
+        libs.gsap.ticker.remove(tickerFn);
         tickerFn = null;
       }
       if (activeLenis) {
@@ -97,16 +105,18 @@ export function SmoothScrollProvider({
     };
 
     const setup = () => {
+      if (!libs || cancelled) return;
       if (mqReduced.matches) {
         teardown();
         return;
       }
       if (activeLenis) return;
+      const { Lenis: LenisCtor, gsap, ScrollTrigger } = libs;
 
-      activeLenis = new Lenis({
+      activeLenis = new LenisCtor({
         lerp,
         smoothWheel: true,
-        wheelMultiplier: 0.95,
+        wheelMultiplier: 1,
         touchMultiplier: 1.25,
         autoRaf: false,
       });
@@ -125,12 +135,27 @@ export function SmoothScrollProvider({
       ScrollTrigger.refresh();
     };
 
-    setup();
+    // Load the scroll stack off the critical path, once the page is idle.
+    const load = () => {
+      void Promise.all([import("lenis"), import("gsap"), import("gsap/ScrollTrigger")]).then(
+        ([lenisMod, gsapMod, stMod]) => {
+          if (cancelled) return;
+          libs = { Lenis: lenisMod.default, gsap: gsapMod.default, ScrollTrigger: stMod.ScrollTrigger };
+          libs.gsap.registerPlugin(libs.ScrollTrigger);
+          setup();
+        },
+      );
+    };
+    const hasIdle = typeof window.requestIdleCallback === "function";
+    const idle = hasIdle ? window.requestIdleCallback(load, { timeout: 1500 }) : window.setTimeout(load, 300);
 
     const onReducedChange = () => setup();
     mqReduced.addEventListener("change", onReducedChange);
 
     return () => {
+      cancelled = true;
+      if (hasIdle) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
       mqReduced.removeEventListener("change", onReducedChange);
       teardown();
     };

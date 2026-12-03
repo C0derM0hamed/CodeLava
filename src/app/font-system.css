@@ -3,3 +3,14 @@
   --font-display-latin: var(--font-hero-latin);
   --font-display-arabic: var(--font-hero-arabic);
 }
+
+/* Arabic glyphs need more size than Latin at the same px — lift micro text to a readable floor. */
+html[lang="ar"] :is(
+  .text-\[0\.62rem\], .text-\[0\.65rem\], .text-\[0\.68rem\], .text-\[0\.7rem\], .text-\[0\.72rem\],
+  .text-\[0\.75rem\], .text-\[10px\], .text-\[11px\]
+) {
+  font-size: 0.8125rem;
+}
+html[lang="ar"] .text-xs {
+  font-size: 0.8125rem;
+}

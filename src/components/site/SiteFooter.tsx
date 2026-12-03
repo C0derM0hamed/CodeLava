@@ -86,7 +86,7 @@ function FooterHeading({ children }: { children: ReactNode }) {
 }
 
 const LINK_CLASS =
-  "inline-flex min-h-7 items-center text-[0.9375rem] text-muted transition-[color,transform] duration-200 hover:text-text hover:translate-x-0.5 rtl:hover:-translate-x-0.5 motion-reduce:hover:translate-x-0";
+  "inline-flex min-h-10 items-center lg:min-h-7 text-[0.9375rem] text-muted transition-[color,transform] duration-200 hover:text-text hover:translate-x-0.5 rtl:hover:-translate-x-0.5 motion-reduce:hover:translate-x-0";
 
 /**
  * Site footer (v2): CTA banner overlapping the top edge (once per page), then a dark ink band with
@@ -234,7 +234,7 @@ export function SiteFooter({
               <FooterHeading>
                 <span id="footer-quick-links">{t("quickLinksHeading")}</span>
               </FooterHeading>
-              <ul className="space-y-1.5">
+              <ul className="space-y-0 lg:space-y-1.5">
                 {QUICK_LINKS.map((item) => (
                   <li key={item.key}>
                     <Link href={item.href} data-cursor="pointer" className={LINK_CLASS}>
@@ -252,7 +252,7 @@ export function SiteFooter({
                   {services.length > 0 ? t("servicesHeading") : t("companyHeading")}
                 </span>
               </FooterHeading>
-              <ul className="space-y-1.5">
+              <ul className="space-y-0 lg:space-y-1.5">
                 {services.length > 0
                   ? services.map((item) => (
                       <li key={item.href}>
@@ -314,7 +314,7 @@ export function SiteFooter({
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
               <nav aria-label={t("legalLabel")} className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                <Link href="/privacy" data-cursor="pointer" className="inline-flex min-h-7 items-center transition-colors hover:text-text">
+                <Link href="/privacy" data-cursor="pointer" className="inline-flex min-h-10 items-center lg:min-h-7 transition-colors hover:text-text">
                   {t("privacy")}
                 </Link>
                 {legalLinks.map((item) => (
@@ -322,7 +322,7 @@ export function SiteFooter({
                     key={item.href}
                     href={item.href}
                     data-cursor="pointer"
-                    className="inline-flex min-h-7 items-center transition-colors hover:text-text"
+                    className="inline-flex min-h-10 items-center lg:min-h-7 transition-colors hover:text-text"
                   >
                     {item.label}
                   </Link>
