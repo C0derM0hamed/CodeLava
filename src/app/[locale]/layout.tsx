@@ -69,7 +69,7 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
                 socials={socials}
               />
             </SmoothScrollProvider>
-            <WhatsAppButton fallbackHref={`/${locale}/contact`} number={contact.whatsapp?.trim() || contact.phone || ""} label={locale === "ar" ? "تواصل معنا على واتساب" : "Chat with us on WhatsApp"} />
+            <WhatsAppButton fallbackHref={`/${locale}/contact`} number={contact.whatsapp?.trim() || DEFAULT_WHATSAPP} label={locale === "ar" ? "تواصل معنا على واتساب" : "Chat with us on WhatsApp"} />
             <FlameCursor viewLabelEn="View" viewLabelAr="عرض" />
           </ToastProvider>
         </NextIntlClientProvider>
@@ -77,6 +77,9 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
     </html>
   );
 }
+
+/** Used until a WhatsApp number is set in admin → Settings. */
+const DEFAULT_WHATSAPP = "+201551797896";
 
 const socialLabels: Record<string, string> = {
   linkedin: "LinkedIn", github: "GitHub", x: "X", behance: "Behance", dribbble: "Dribbble",

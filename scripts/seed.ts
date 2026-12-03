@@ -106,7 +106,7 @@ async function seed() {
       const [owner] = await tx.select().from(roles).where(eq(roles.key, "owner"));
       await tx.insert(users).values({ email: env.ADMIN_EMAIL, name: "CodeLava Owner", roleId: owner.id, passwordHash }).onConflictDoNothing();
       await tx.insert(siteSettings).values([
-        { key: "contact", value: { email: "", phone: "", whatsapp: "", address: bilingual("", ""), hours: bilingual("", ""), mapUrl: "" } },
+        { key: "contact", value: { email: "", phone: "", whatsapp: "+201551797896", address: bilingual("", ""), hours: bilingual("", ""), mapUrl: "" } },
         { key: "socials", value: {} }, { key: "seo", value: { title: bilingual("", ""), description: bilingual("", ""), noindex: false } },
         { key: "features", value: {} },
       ]).onConflictDoNothing();
