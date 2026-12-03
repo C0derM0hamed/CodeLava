@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/components/ui/cn";
@@ -24,32 +24,36 @@ export interface DeviceShowcaseProps {
 export function DeviceShowcase({ locale, device, projectTitle, gallery, headingTitle, eyebrowLabel, labels }: DeviceShowcaseProps) {
   const isRtl = locale === "ar";
   const items = screensFor(gallery.map((g) => ({ ...g.media, caption: g.caption })), device);
-  const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const swipe = useRef<{ x: number; y: number; id: number } | null>(null);
 
-  const goTo = useCallback((i: number) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const n = Math.max(0, Math.min(items.length - 1, i));
-    const slide = track.children[n] as HTMLElement | undefined;
-    slide?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-    setActive(n);
-  }, [items.length]);
+  const goTo = useCallback(
+    (i: number) => setActive(Math.max(0, Math.min(items.length - 1, i))),
+    [items.length],
+  );
 
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    let raf = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const w = track.clientWidth || 1;
-        setActive(Math.round(Math.abs(track.scrollLeft) / w));
-      });
-    };
-    track.addEventListener("scroll", onScroll, { passive: true });
-    return () => { track.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
-  }, []);
+  // Keyboard arrows when the device has focus (RTL-aware).
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    const forward = (e.key === "ArrowRight") !== isRtl;
+    goTo(active + (forward ? 1 : -1));
+  };
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    swipe.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+  };
+  const onPointerUp = (e: React.PointerEvent) => {
+    const start = swipe.current;
+    swipe.current = null;
+    if (!start || start.id !== e.pointerId) return;
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    // Swiping toward the reading start reveals the next shot.
+    const next = isRtl ? dx > 0 : dx < 0;
+    goTo(active + (next ? 1 : -1));
+  };
 
   if (items.length === 0) return null;
   const hint = isRtl
@@ -76,9 +80,19 @@ export function DeviceShowcase({ locale, device, projectTitle, gallery, headingT
             <div aria-hidden="true" className="dv-showcase__glow" />
             <div className="dv-float">
               <DeviceFrame kind={device}>
-                <div ref={trackRef} className="dv-track" dir={isRtl ? "rtl" : "ltr"} aria-roledescription="carousel" aria-label={projectTitle}>
+                <div
+                  className="dv-stack"
+                  tabIndex={0}
+                  role="group"
+                  aria-roledescription="carousel"
+                  aria-label={projectTitle}
+                  onKeyDown={onKeyDown}
+                  onPointerDown={onPointerDown}
+                  onPointerUp={onPointerUp}
+                  onPointerCancel={() => (swipe.current = null)}
+                >
                   {items.map((m, i) => (
-                    <div key={m.id} className="dv-slide" aria-hidden={i !== active}>
+                    <div key={m.id} className="dv-slide" data-active={i === active || undefined} aria-hidden={i !== active}>
                       <Image
                         src={m.url}
                         alt={m.alt || m.caption || `${projectTitle} ${i + 1}`}
@@ -86,8 +100,9 @@ export function DeviceShowcase({ locale, device, projectTitle, gallery, headingT
                         sizes={device === "phone" ? "300px" : "(max-width: 1023px) 92vw, 900px"}
                         placeholder={m.blurDataUrl ? "blur" : "empty"}
                         blurDataURL={m.blurDataUrl ?? undefined}
-                        className={device === "phone" ? "object-cover object-top" : "object-cover object-top"}
+                        className="object-cover object-top"
                         draggable={false}
+                        loading="eager"
                         priority={i === 0}
                       />
                     </div>

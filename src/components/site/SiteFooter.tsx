@@ -18,6 +18,7 @@ import {
 import { cn } from "@/components/ui/cn";
 import { CtaBanner, type CtaBannerProps } from "./CtaBanner";
 import { LocaleSwitch } from "./LocaleSwitch";
+import "./footer.css";
 
 export interface FooterContactInfo {
   email?: string | null;
@@ -161,7 +162,7 @@ export function SiteFooter({
 
       <div
         className={cn(
-          "surface-dark relative overflow-hidden",
+          "surface-dark cl-footer-volcanic relative overflow-hidden",
           showCta
             ? "-mt-[var(--cta-overlap)] pt-[calc(var(--cta-overlap)+clamp(4rem,6.5vw,6rem))]"
             : "pt-[clamp(4.5rem,7vw,6.5rem)]",
@@ -294,7 +295,7 @@ export function SiteFooter({
                 contactRows.length === 0 && "lg:col-span-2 lg:w-full lg:max-w-sm lg:justify-self-end",
               )}
             >
-              <div className="relative overflow-hidden rounded-[var(--radius-lg)] border border-line-strong bg-[linear-gradient(155deg,color-mix(in_oklab,var(--lava-500)_12%,var(--ink-800))_0%,var(--ink-800)_60%)] p-6 shadow-[var(--shadow-card)]">
+              <div className="relative overflow-hidden rounded-[var(--radius-lg)] border border-line-strong bg-[linear-gradient(155deg,color-mix(in_oklab,var(--lava-500)_12%,#1c120e)_0%,#160e0b_60%)] p-6 shadow-[var(--shadow-card)]">
                 <span aria-hidden="true" className="lava-seam-hairline pointer-events-none absolute inset-x-4 top-0 h-[1.5px] opacity-80" />
                 <p className="kicker-rule mb-2.5">{t("closingEyebrow")}</p>
                 <h2 className="font-display text-lg font-semibold text-text">{t("startHeading")}</h2>
