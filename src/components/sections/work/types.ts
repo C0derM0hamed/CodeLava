@@ -19,6 +19,7 @@ export type WorkIndexItem = Project & {
   video?: MediaView | null;
   technologies?: WorkTechnologyBadge[];
   metrics?: WorkMetricItem[];
+  screens?: MediaView[];
 };
 
 export type WorkCategoryChip = {

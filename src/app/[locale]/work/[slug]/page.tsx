@@ -6,7 +6,6 @@ import { notFound } from "next/navigation";
 import {
   CaseStudyFactsRail,
   CaseStudyFeatures,
-  CaseStudyGallery,
   CaseStudyHero,
   CaseStudyMetricsBand,
   CaseStudyNarrative,
@@ -15,6 +14,8 @@ import {
   type NarrativeChapter,
   type SecondaryChapter,
 } from "@/components/sections/work";
+import { DeviceShowcase } from "@/components/sections/work/DeviceShowcase";
+import { deviceFor } from "@/components/sections/work/device";
 import { routing } from "@/i18n/routing";
 import {
   breadcrumbListJsonLd,
@@ -132,7 +133,7 @@ export default async function CaseStudyPage({ params }: CaseStudyParams) {
   const formatIdx = (n: number) => String(n).padStart(2, "0");
 
   const featuresIdx = project.features.length > 0 ? formatIdx(nextIdx++) : undefined;
-  const galleryIdx = project.gallery.length > 0 ? formatIdx(nextIdx++) : undefined;
+  if (project.gallery.length > 0) nextIdx++;
   const testimonialIdx = project.testimonial ? formatIdx(nextIdx++) : undefined;
 
   return (
@@ -204,16 +205,14 @@ export default async function CaseStudyPage({ params }: CaseStudyParams) {
         sectionIndex={featuresIdx}
       />
 
-      <CaseStudyGallery
+      <DeviceShowcase
         locale={locale}
+        device={deviceFor(project)}
         projectTitle={project.title}
         gallery={project.gallery}
         headingTitle={tCase("galleryHeading")}
         eyebrowLabel={tCase("galleryEyebrow")}
-        hintLabel={tCase("galleryHint")}
-        sectionIndex={galleryIdx}
         labels={{
-          close: tCommon("close"),
           previousSlide: tA11y("previousSlide"),
           nextSlide: tA11y("nextSlide"),
           goToSlidePrefix: tA11y.raw("goToSlide") as string,

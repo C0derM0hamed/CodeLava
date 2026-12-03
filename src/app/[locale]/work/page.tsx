@@ -142,6 +142,7 @@ export default async function WorkPage({ params, searchParams }: WorkPageParams)
       video: detail.video,
       technologies: detail.technologies,
       metrics: detail.metrics,
+      screens: detail.gallery.map((g) => g.media),
     };
   });
 

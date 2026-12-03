@@ -16,6 +16,8 @@ import {
   VolcanicHeading,
 } from "../home/HomePrimitives";
 import type { WorkIndexItem } from "./types";
+import { DeviceFrame } from "./DeviceFrame";
+import { deviceFor, screensFor } from "./device";
 
 export interface WorkLedgerProps {
   locale: AppLocale;
@@ -207,7 +209,24 @@ export function WorkLedger({
                           : "aspect-[16/10] lg:aspect-auto lg:h-[310px]",
                       )}
                     >
-                      {project.cover ? (
+                      {deviceFor(project) === "phone" && (project.screens?.length || project.cover) ? (
+                        (() => {
+                          const shots = screensFor(project.screens?.length ? project.screens : [project.cover!], "phone").slice(0, 3);
+                          const order = shots.length === 3 ? [shots[1], shots[0], shots[2]] : shots;
+                          return (
+                            <div className="wk-phone-stage">
+                              {order.map((shot, sIdx) => {
+                                const main = shots.length === 3 ? sIdx === 1 : sIdx === 0;
+                                return (
+                                  <DeviceFrame key={shot.id} kind="phone" className={main ? "dv-phone--main" : "dv-phone--back"}>
+                                    <Image src={shot.url} alt={main ? shot.alt || project.title : ""} fill sizes="180px" className="object-cover object-top" />
+                                  </DeviceFrame>
+                                );
+                              })}
+                            </div>
+                          );
+                        })()
+                      ) : project.cover ? (
                         <Image
                           src={project.cover.url}
                           alt={project.cover.alt || project.title}
