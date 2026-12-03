@@ -26,6 +26,8 @@ jobs:
           node-version: 22
           cache: pnpm
 
+      - run: pnpm install --frozen-lockfile
+
       - name: SSH setup
         run: |
           mkdir -p ~/.ssh
@@ -40,12 +42,10 @@ jobs:
           ssh root@$HOST 'cat /opt/codelava/.env' \
             | sed -E 's#@db:5432/#@127.0.0.1:15432/#' > .env.production.local
           while IFS= read -r line; do
-            [[ -z "$line" || "$line" == \#* ]] && continue
+            [[ -z "$line" || "$line" == \#* || "$line" == NODE_ENV=* ]] && continue
             echo "::add-mask::${line#*=}"
             echo "$line" >> "$GITHUB_ENV"
           done < .env.production.local
-
-      - run: pnpm install --frozen-lockfile
 
       - run: pnpm build
 
