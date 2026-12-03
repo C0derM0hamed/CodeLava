@@ -1749,7 +1749,7 @@
   font-style: italic;
   padding-inline-end: 0.14em;
   margin-inline-end: -0.14em;
-  background-image: linear-gradient(96deg, var(--daylight-accent), var(--daylight-accent-text));
+  background-image: linear-gradient(96deg, #ff7a14 0%, #f55800 54%, #e54400 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

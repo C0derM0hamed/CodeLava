@@ -61,7 +61,7 @@ export function CtaBanner({
   return (
     <section
       aria-labelledby={headingId}
-      className={cn("hs-cta-banner hs-cta-banner--light group/cta", className)}
+      className={cn("surface-dark hs-cta-banner group/cta", className)}
     >
       {/* Top molten filament rim */}
       <div
@@ -72,13 +72,26 @@ export function CtaBanner({
       {/* Subtle </> decorative watermark */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-6 end-8 z-0 select-none font-mono text-[6.5rem] font-bold leading-none text-[#ff964d]/[0.07] sm:text-[9.5rem]"
+        className="pointer-events-none absolute -bottom-6 end-8 z-0 select-none font-mono text-[6.5rem] font-bold leading-none text-white/[0.04] sm:text-[9.5rem]"
       >
         &lt;/&gt;
       </span>
 
       {/* Volcano art — anchored to the end side, mirrored in RTL */}
-      <div aria-hidden="true" className="hs-about-bg -z-10" />
+      {imageSrc ? (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 md:start-auto md:w-[80%] md:ltr:[mask-image:linear-gradient(to_left,black_62%,transparent)] md:rtl:[mask-image:linear-gradient(to_right,black_62%,transparent)]"
+        >
+          <Image
+            src={imageSrc}
+            alt=""
+            fill
+            sizes="(min-width: 1536px) 1200px, (min-width: 768px) 80vw, 100vw"
+            className="object-cover object-[50%_40%] opacity-90 transition-transform duration-1000 ease-[var(--ease-out-expo)] group-hover/cta:scale-[1.03] motion-reduce:group-hover/cta:scale-100 rtl:-scale-x-100 max-md:object-[50%_50%]"
+          />
+        </div>
+      ) : null}
 
       {/* CSS lava light (also the fallback when no image) */}
       <div
@@ -105,7 +118,7 @@ export function CtaBanner({
           {eyebrowLabel ? (
             <p className="hs-eyebrow mb-4">
               <span aria-hidden="true" className="hs-eyebrow__rule" />
-              <span className="hs-eyebrow__text !text-[#3a2c26]">{eyebrowLabel}</span>
+              <span className="hs-eyebrow__text !text-white/85">{eyebrowLabel}</span>
             </p>
           ) : null}
 
@@ -114,7 +127,7 @@ export function CtaBanner({
           </Heading>
           <VolcanicSwoosh className="!mt-2 !ms-0 !w-[min(65%,14rem)]" />
 
-          <p className="mt-4 max-w-[46ch] text-sm leading-relaxed text-daylight-body sm:text-base">
+          <p className="mt-4 max-w-[46ch] text-sm leading-relaxed text-[#e2d7cf]/85 sm:text-base">
             {lead ?? t("ctaLead")}
           </p>
         </div>
@@ -122,7 +135,7 @@ export function CtaBanner({
         <div className="flex shrink-0 flex-wrap items-center gap-4">
           <VolcanicPillCta href={primaryLink.href} label={primaryLink.label} variant="lava" rings />
           {secondaryLink ? (
-            <VolcanicPillCta href={secondaryLink.href} label={secondaryLink.label} variant="glass" />
+            <VolcanicPillCta href={secondaryLink.href} label={secondaryLink.label} variant="dark-glass" />
           ) : null}
         </div>
       </div>

@@ -122,7 +122,7 @@ export function FaqGroups({
             <label htmlFor="faq-inline-search" className="sr-only">
               {searchLabel}
             </label>
-            <Search size={17} aria-hidden="true" className="pointer-events-none absolute start-3.5 text-daylight-muted" />
+            <Search size={17} aria-hidden="true" className="pointer-events-none absolute start-3.5 text-[#7a8194]" />
             <input
               id="faq-inline-search"
               type="search"
@@ -131,7 +131,7 @@ export function FaqGroups({
               placeholder={searchPlaceholder}
               value={query}
               onChange={(event) => setFilter({ query: event.target.value, topic: activeTopic, hash })}
-              className="min-h-12 w-full rounded-[14px] border border-[#151c2c]/12 bg-[#fbf9f7] py-2.5 ps-11 pe-11 text-sm text-[#151c2c] transition-colors placeholder:text-daylight-muted focus:border-[#f26a00] focus:bg-white focus:outline-none"
+              className="min-h-12 w-full rounded-[14px] border border-[#151c2c]/12 bg-[#fbf9f7] py-2.5 ps-11 pe-11 text-sm text-[#151c2c] transition-colors placeholder:text-[#7a8194] focus:border-[#f26a00] focus:bg-white focus:outline-none"
             />
             {query ? (
               <button

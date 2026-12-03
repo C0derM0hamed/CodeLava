@@ -119,7 +119,7 @@ export function HomeFeaturedProject({
                     <span className="hs-work-dot" />
                   </span>
                   {metaParts.length > 0 ? (
-                    <span className="truncate font-mono text-[0.72rem] text-[#241b18]">
+                    <span className="truncate font-mono text-[0.72rem] text-white/55">
                       {metaParts.join(" · ")}
                     </span>
                   ) : null}
@@ -145,34 +145,34 @@ export function HomeFeaturedProject({
                     className="project-media-image"
                   />
                 ) : (
-                  <div className="home-project-plate flex size-full flex-col justify-end gap-1.5 p-8">
+                  <div className="home-project-plate surface-dark flex size-full flex-col justify-end gap-1.5 p-8">
                     {project.clientName ? <span className="text-sm text-muted">{project.clientName}</span> : null}
                     <span className="font-display text-2xl font-bold text-text">{project.title}</span>
                   </div>
                 )}
 
               </div>
-              <div className="mt-2 flex items-center justify-between gap-3 rounded-2xl border border-[#ad7254]/14 bg-[#fff8f2]/95 px-4 py-2.5 backdrop-blur-md">
+              <div className="mt-2 flex items-center justify-between gap-3 rounded-2xl border border-white/14 bg-[#120c10]/82 px-4 py-2.5 backdrop-blur-md">
                 <div className="min-w-0">
                   {project.highlightMetric ? (
                     <div className="flex items-baseline gap-2 truncate">
                       <span
                         dir="ltr"
-                        className="font-mono text-sm font-bold text-[#ac4715] tabular-nums"
+                        className="font-mono text-sm font-bold text-[#ff9638] tabular-nums"
                       >
                         {project.highlightMetric.value}
                       </span>
-                      <span className="truncate text-xs font-medium text-[#241b18]">
+                      <span className="truncate text-xs font-medium text-white/80">
                         {project.highlightMetric.label}
                       </span>
                     </div>
                   ) : (
-                    <span className="block truncate text-xs font-semibold text-[#241b18]">
+                    <span className="block truncate text-xs font-semibold text-white/90">
                       {project.title}
                     </span>
                   )}
                 </div>
-                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[image:var(--gradient-cta-daylight)] text-white shadow-[0_0_14px_rgba(255,114,20,0.65)] transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-108">
+                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] text-white shadow-[0_0_14px_rgba(255,114,20,0.65)] transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-108">
                   <ArrowRightIcon size={14} strokeWidth={2.2} />
                 </span>
               </div>
@@ -187,13 +187,13 @@ export function HomeFeaturedProject({
               {/* Top meta index + duration/category */}
               <div className="relative z-10 flex items-center justify-between gap-3">
                 <span aria-hidden="true" className="hs-card-index-wrap">
-                  <span dir="ltr" className="hs-card-index text-[#ac4715]">
+                  <span dir="ltr" className="hs-card-index text-[#ff922e]">
                     {formatNumber(1, locale, { minimumIntegerDigits: 2, useGrouping: false })}
                   </span>
                   <span className="hs-card-rule !bg-[linear-gradient(90deg,rgba(255,138,36,0.75),rgba(255,138,36,0.1))] rtl:!bg-[linear-gradient(270deg,rgba(255,138,36,0.75),rgba(255,138,36,0.1))]" />
                 </span>
                 {detail?.duration ? (
-                  <span className="rounded-full border border-[#ff8a24]/35 bg-[#fff1e6] px-3 py-1 font-mono text-[0.72rem] font-medium text-[#ac4715]">
+                  <span className="rounded-full border border-[#ff8a24]/35 bg-[#3a1d0f]/70 px-3 py-1 font-mono text-[0.72rem] font-medium text-[#ffe6d2]">
                     {detail.duration}
                   </span>
                 ) : null}
@@ -203,11 +203,11 @@ export function HomeFeaturedProject({
               <div className="relative z-10 space-y-2.5">
                 {hasDistinctHeader ? (
                   <>
-                    <h3 className="font-display text-2xl font-bold leading-snug tracking-tight text-[#241b18] rtl:tracking-normal sm:text-[1.6rem]">
+                    <h3 className="font-display text-2xl font-bold leading-snug tracking-tight text-white rtl:tracking-normal sm:text-[1.6rem]">
                       {project.title}
                     </h3>
                     {project.summary ? (
-                      <p className="text-sm leading-relaxed text-[#6b5a52] sm:text-[0.95rem]">
+                      <p className="text-sm leading-relaxed text-[#dfd5ce]/85 sm:text-[0.95rem]">
                         {project.summary}
                       </p>
                     ) : null}
@@ -215,17 +215,17 @@ export function HomeFeaturedProject({
                 ) : (
                   <>
                     {project.industry ? (
-                      <p className="text-xs font-semibold tracking-wider text-[#ac4715] uppercase rtl:tracking-normal">
+                      <p className="text-xs font-semibold tracking-wider text-[#ff9b3d] uppercase rtl:tracking-normal">
                         {project.industry}
                       </p>
                     ) : null}
-                    <h3 className="font-display text-2xl font-bold leading-snug tracking-tight text-[#241b18] rtl:tracking-normal sm:text-[1.55rem]">
+                    <h3 className="font-display text-2xl font-bold leading-snug tracking-tight text-white rtl:tracking-normal sm:text-[1.55rem]">
                       {project.clientName || project.category?.name || project.title}
                     </h3>
                     {features.length > 0 ? (
                       <ul className="space-y-1.5 pt-1">
                         {features.map((feat) => (
-                          <li key={feat.title} className="flex items-start gap-2.5 text-sm leading-snug text-[#6b5a52]">
+                          <li key={feat.title} className="flex items-start gap-2.5 text-sm leading-snug text-[#e6dbd3]/88">
                             <span
                               aria-hidden="true"
                               className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#ff8a1f] shadow-[0_0_8px_#ff8a1f]"
@@ -258,7 +258,7 @@ export function HomeFeaturedProject({
                       <span dir="ltr" className="hs-work-kpi__value tabular-nums">
                         {m.value}
                       </span>
-                      <span className="text-[0.75rem] leading-snug text-[#6b5a52]">
+                      <span className="text-[0.75rem] leading-snug text-[#d4c8c0]">
                         {m.label}
                       </span>
                     </div>
@@ -273,7 +273,7 @@ export function HomeFeaturedProject({
                     <li key={tech.slug}>
                       <span
                         dir="ltr"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#ad7254]/12 bg-white/[0.06] px-3 py-1 text-xs font-medium text-[#6b5a52] backdrop-blur-sm"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.06] px-3 py-1 text-xs font-medium text-[#f5ece6] backdrop-blur-sm"
                       >
                         {tech.icon ? (
                           <Image

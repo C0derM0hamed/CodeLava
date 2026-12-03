@@ -151,7 +151,7 @@ export function CaseStudyNarrative({
                       dir="ltr"
                       className={cn(
                         "font-mono text-[11px] tabular-nums",
-                        active ? "text-[#ac4715]" : "text-daylight-muted",
+                        active ? "text-[#ff9c3c]" : "text-[#7a8090]",
                       )}
                     >
                       {idxLabel}
@@ -242,8 +242,8 @@ export function CaseStudyNarrative({
                             className={cn(
                               "font-mono text-xs tabular-nums",
                               active
-                                ? "font-bold text-daylight-accent"
-                                : "text-daylight-muted group-hover:text-[#444b5d]",
+                                ? "font-bold text-[#e45500]"
+                                : "text-[#7a8090] group-hover:text-[#444b5d]",
                             )}
                           >
                             {idxLabel}
@@ -261,8 +261,8 @@ export function CaseStudyNarrative({
             <div className="hs-faq-help-card space-y-4">
               <VolcanicFissureArt className="opacity-75" />
               <div className="relative z-10 space-y-2">
-                <h3 className="font-display text-lg font-bold text-[#241b18]">{sidebarCtaTitle}</h3>
-                <p className="text-sm leading-relaxed text-[#6b5a52]">{sidebarCtaBody}</p>
+                <h3 className="font-display text-lg font-bold text-white">{sidebarCtaTitle}</h3>
+                <p className="text-sm leading-relaxed text-[#dfd5ce]/82">{sidebarCtaBody}</p>
               </div>
               <div className="relative z-10 pt-1">
                 <VolcanicPillCta href="/quote" label={ctaLabel} variant="lava" className="w-full [&>.hs-pill-cta]:w-full" />
@@ -294,12 +294,12 @@ export function CaseStudyNarrative({
                   <header className="relative z-10 mb-6 flex items-center gap-4 border-b border-[rgba(21,28,44,0.08)] pb-5">
                     <span
                       dir="ltr"
-                      className="grid size-12 shrink-0 place-items-center rounded-2xl border border-[#ff8a24]/30 bg-gradient-to-br from-[#fff3ea] to-[#ffe4d0] font-mono text-sm font-bold text-daylight-accent tabular-nums shadow-xs"
+                      className="grid size-12 shrink-0 place-items-center rounded-2xl border border-[#ff8a24]/30 bg-gradient-to-br from-[#fff3ea] to-[#ffe4d0] font-mono text-sm font-bold text-[#e45500] tabular-nums shadow-xs"
                     >
                       {num}
                     </span>
                     <div className="space-y-0.5">
-                      <p className="text-[11px] font-bold tracking-[0.16em] text-daylight-accent uppercase rtl:tracking-normal rtl:normal-case">
+                      <p className="text-[11px] font-bold tracking-[0.16em] text-[#e45500] uppercase rtl:tracking-normal rtl:normal-case">
                         {chapterEyebrow}
                       </p>
                       <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#151c2c] rtl:tracking-normal sm:text-[1.75rem]">

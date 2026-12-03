@@ -1,15 +1,5 @@
 /* Daylight conversion surfaces: quote wizard, contact form, receipt, shared prose. */
 
-.contact-form,
-.quote-form {
-  --text: var(--daylight-heading);
-  --text-muted: var(--daylight-body);
-  --text-faint: var(--daylight-muted);
-  --accent-text: var(--daylight-accent-text);
-  --line: var(--daylight-line);
-  --gradient-cta: var(--gradient-cta-daylight);
-}
-
 /* ---- Wizard: progressive enhancement switches --------------------------------------------- */
 .quote-progress { display: none; }
 .quote-form .quote-prehydrate { display: none; }

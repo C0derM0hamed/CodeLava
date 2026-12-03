@@ -297,10 +297,10 @@ export function ContactWorkspace({
                 <div className="relative z-10 flex flex-col items-start gap-4">
                   <CodeEmblemTag label={quoteCard.tag} />
                   <div className="space-y-1.5">
-                    <h3 className="font-display text-xl font-extrabold leading-snug text-[#241b18]">
+                    <h3 className="font-display text-xl font-extrabold leading-snug text-white">
                       {quoteCard.title}
                     </h3>
-                    <p className="text-sm leading-relaxed text-[#6b5a52]">
+                    <p className="text-sm leading-relaxed text-[#e6dad1]/84">
                       {quoteCard.body}
                     </p>
                   </div>

@@ -63,7 +63,7 @@ export function PrivacyToc({
     <nav aria-label={label}>
       {!hideHeading ? (
         <p className="mb-4 inline-flex items-center gap-2 font-display text-sm font-bold text-[#151c2c]">
-          <List aria-hidden="true" className="size-4 text-daylight-accent" />
+          <List aria-hidden="true" className="size-4 text-[#e45500]" />
           <span>{label}</span>
         </p>
       ) : null}
@@ -80,7 +80,7 @@ export function PrivacyToc({
                 className={cn(
                   "-ms-px flex items-baseline gap-2.5 rounded-e-[10px] border-s-2 py-2 ps-4 pe-2.5 text-sm leading-snug rtl:leading-relaxed transition-[color,border-color,background-color] duration-200",
                   selected
-                    ? "border-[#ff7a18] bg-[#fff4eb] font-semibold text-daylight-accent-strong"
+                    ? "border-[#ff7a18] bg-[#fff4eb] font-semibold text-[#c84600]"
                     : "border-transparent text-[#52596a] hover:bg-[#f8f3ef] hover:text-[#151c2c]",
                 )}
               >
@@ -88,7 +88,7 @@ export function PrivacyToc({
                   dir="ltr"
                   className={cn(
                     "font-mono text-xs font-semibold tabular-nums",
-                    selected ? "text-daylight-accent" : "text-daylight-muted",
+                    selected ? "text-[#e45500]" : "text-[#8a90a0]",
                   )}
                 >
                   {item.number}

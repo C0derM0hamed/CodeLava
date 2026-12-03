@@ -33,7 +33,7 @@ function LeadInsightCard({
             className="rounded-[18px]"
           />
           <div className="pointer-events-none absolute inset-x-3 top-3 flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ad7254]/16 bg-[#fff8f2]/95 px-3 py-1 text-xs font-semibold text-[#ac4715] backdrop-blur-md">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/16 bg-[#130d10]/80 px-3 py-1 text-xs font-semibold text-[#ffe8d4] backdrop-blur-md">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-[#ff8a1f]" />
               <span>{category ?? featuredLabel}</span>
             </span>
@@ -182,7 +182,7 @@ export function HomeInsights({
             className="max-w-2xl"
           />
           <div className="shrink-0">
-            <VolcanicPillCta href="/blog" label={exploreLabel} variant="glass" />
+            <VolcanicPillCta href="/blog" label={exploreLabel} variant="obsidian" />
           </div>
         </div>
 

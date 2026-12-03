@@ -58,7 +58,7 @@ export function ContactFaq({
               description={description}
               titleId="contact-faq-title"
             />
-            <VolcanicPillCta href="/faq" label={allLabel} variant="glass" />
+            <VolcanicPillCta href="/faq" label={allLabel} variant="obsidian" />
           </div>
 
           {/* End Column: Numbered Volcanic Porcelain Accordion Cards */}
@@ -88,19 +88,19 @@ export function ContactFaq({
             <VolcanicFissureArt className="opacity-65" />
             <div className="relative z-10 flex flex-col items-start gap-3">
               <CodeEmblemTag label={helpCard.tag} />
-              <h3 className="font-display text-lg font-bold leading-snug text-[#241b18]">
+              <h3 className="font-display text-lg font-bold leading-snug text-white">
                 {helpCard.title}
               </h3>
-              <p className="text-sm leading-relaxed text-[#6b5a52]">{helpCard.body}</p>
+              <p className="text-sm leading-relaxed text-[#dfd5ce]/82">{helpCard.body}</p>
               <Link
                 href={helpCard.ctaHref}
                 data-cursor="pointer"
-                className="group mt-1 inline-flex items-center gap-2 text-sm font-semibold text-[#ac4715] transition-colors hover:text-[#ac4715]"
+                className="group mt-1 inline-flex items-center gap-2 text-sm font-semibold text-[#ff9b3d] transition-colors hover:text-[#ffc27a]"
               >
                 <span>{helpCard.ctaLabel}</span>
                 <span
                   aria-hidden="true"
-                  className="inline-grid size-7 place-items-center rounded-full border border-[#ff8f26]/40 bg-[#ff6a00]/18 text-[#ac4715] transition-all duration-300 group-hover:border-transparent group-hover:bg-[image:var(--gradient-cta-daylight)] group-hover:text-white"
+                  className="inline-grid size-7 place-items-center rounded-full border border-[#ff8f26]/40 bg-[#ff6a00]/18 text-[#ff9b3d] transition-all duration-300 group-hover:border-transparent group-hover:bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] group-hover:text-white"
                 >
                   <ArrowRightIcon
                     size={13}

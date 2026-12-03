@@ -67,7 +67,7 @@ export function TechnologiesServicesMap({
             size="lg"
             className="max-w-2xl"
           />
-          <VolcanicPillCta href="/services" label={ctaLabel} variant="glass" rings />
+          <VolcanicPillCta href="/services" label={ctaLabel} variant="obsidian" rings />
         </div>
 
         <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -89,7 +89,7 @@ export function TechnologiesServicesMap({
                     featured && "tech-map-card--featured",
                   )}
                 >
-                  {featured ? <ServiceLavaFissure photo /> : <ServiceSilkContour />}
+                  {featured ? <ServiceLavaFissure /> : <ServiceSilkContour />}
 
                   {/* Top Row: Discipline Icon + Stack Layer Pills */}
                   <div className="relative z-10 flex items-start justify-between gap-3">
@@ -98,7 +98,7 @@ export function TechnologiesServicesMap({
                       className={cn(
                         "inline-grid size-12 shrink-0 place-items-center rounded-[15px] border transition-transform duration-300 group-hover:scale-105",
                         featured
-                          ? "border-[#ff8a1f]/45 bg-[#ff7a14]/20 text-daylight-accent-strong shadow-[0_0_18px_rgba(255,118,22,0.34)]"
+                          ? "border-[#ff8a1f]/45 bg-[#ff7a14]/20 text-[#ff9c3c] shadow-[0_0_18px_rgba(255,118,22,0.34)]"
                           : "border-[#ff8a1f]/22 bg-[#fff3ea] text-[#e45500]",
                       )}
                     >
@@ -112,7 +112,7 @@ export function TechnologiesServicesMap({
                           className={cn(
                             "inline-flex items-center rounded-full border px-2.5 py-0.5 text-[0.7rem] font-semibold",
                             featured
-                              ? "border-[#ff8a1f]/38 bg-[#fff1e6] text-daylight-accent-strong"
+                              ? "border-[#ff8a1f]/38 bg-[#3a1d0f]/75 text-[#ffe2c7]"
                               : "border-[#f26c16]/22 bg-[#fff6ef] text-[#b83d00]",
                           )}
                         >
@@ -127,7 +127,7 @@ export function TechnologiesServicesMap({
                     <h3
                       className={cn(
                         "font-display text-xl font-extrabold leading-snug tracking-[-0.015em] rtl:tracking-normal",
-                        featured ? "text-[#241b18]" : "text-[#131826]",
+                        featured ? "text-white" : "text-[#131826]",
                       )}
                     >
                       {item.title}
@@ -136,7 +136,7 @@ export function TechnologiesServicesMap({
                       <p
                         className={cn(
                           "text-sm leading-relaxed",
-                          featured ? "text-[#6b5a52]" : "text-[#4e5567]",
+                          featured ? "text-[#f2e5dc]/80" : "text-[#4e5567]",
                         )}
                       >
                         {item.tagline}
@@ -149,14 +149,14 @@ export function TechnologiesServicesMap({
                     <div
                       className={cn(
                         "relative z-10 space-y-2.5 border-t pt-4",
-                        featured ? "border-[#ad7254]/12" : "border-[#151c2c]/10",
+                        featured ? "border-white/12" : "border-[#151c2c]/10",
                       )}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span
                           className={cn(
                             "text-[0.6875rem] font-semibold tracking-[0.12em] uppercase rtl:tracking-normal rtl:normal-case",
-                            featured ? "text-daylight-accent-strong" : "text-daylight-muted",
+                            featured ? "text-[#ffb870]/85" : "text-[#747a89]",
                           )}
                         >
                           {stackLabel}
@@ -164,7 +164,7 @@ export function TechnologiesServicesMap({
                         <span
                           className={cn(
                             "font-mono text-[0.7rem] font-semibold tabular-nums",
-                            featured ? "text-daylight-accent-strong" : "text-daylight-muted",
+                            featured ? "text-[#ffd8b3]/80" : "text-[#8a909f]",
                           )}
                         >
                           {item.techCountLabel}
@@ -179,7 +179,7 @@ export function TechnologiesServicesMap({
                             className={cn(
                               "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold",
                               featured
-                                ? "border-daylight-line bg-[#fff8f2] text-daylight-body"
+                                ? "border-white/14 bg-white/[0.07] text-[#fbf7f2]"
                                 : "border-[#151c2c]/10 bg-white/92 text-[#232a3b]",
                             )}
                           >
@@ -205,7 +205,7 @@ export function TechnologiesServicesMap({
                     <span aria-hidden="true" className="hs-card-index-wrap">
                       <span
                         dir="ltr"
-                        className={cn("hs-card-index", featured && "!text-daylight-accent-strong")}
+                        className={cn("hs-card-index", featured && "!text-[#ff9230]")}
                       >
                         {item.ordinal}
                       </span>
@@ -223,7 +223,7 @@ export function TechnologiesServicesMap({
                         className={cn(
                           "text-xs font-semibold transition-colors",
                           featured
-                            ? "rounded-full bg-[#fff8f2] px-2.5 py-1 text-daylight-accent-strong group-hover:text-daylight-heading"
+                            ? "text-[#ffd8b3] group-hover:text-white"
                             : "text-[#4f5668] group-hover:text-[#c2470a]",
                         )}
                       >
@@ -234,8 +234,8 @@ export function TechnologiesServicesMap({
                         className={cn(
                           "inline-grid size-9 place-items-center rounded-full border transition-all duration-300 group-hover:scale-105",
                           featured
-                            ? "border-[#ffce92]/45 bg-[image:var(--gradient-cta-daylight)] text-white shadow-[0_0_16px_rgba(255,114,20,0.65)]"
-                            : "border-[#151c2c]/14 bg-white/90 text-[#151c2c] group-hover:border-transparent group-hover:bg-[image:var(--gradient-cta-daylight)] group-hover:text-white group-hover:shadow-[0_0_16px_rgba(255,114,20,0.45)]",
+                            ? "border-[#ffce92]/45 bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] text-white shadow-[0_0_16px_rgba(255,114,20,0.65)]"
+                            : "border-[#151c2c]/14 bg-white/90 text-[#151c2c] group-hover:border-transparent group-hover:bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] group-hover:text-white group-hover:shadow-[0_0_16px_rgba(255,114,20,0.45)]",
                         )}
                       >
                         <ArrowRightIcon

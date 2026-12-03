@@ -39,7 +39,7 @@ export function RelatedArticles({
             className="max-w-2xl"
           />
           <div className="shrink-0">
-            <VolcanicPillCta href="/blog" label={allArticlesLabel} variant="glass" />
+            <VolcanicPillCta href="/blog" label={allArticlesLabel} variant="obsidian" />
           </div>
         </div>
 

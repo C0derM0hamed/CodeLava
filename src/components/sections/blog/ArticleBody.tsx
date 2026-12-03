@@ -91,7 +91,7 @@ export function ArticleBody({
                         key={tag}
                         href={`/blog?tag=${encodeURIComponent(tag)}`}
                         data-cursor="pointer"
-                        className="rounded-full border border-[#151c2c]/12 bg-white px-3 py-1 text-xs font-semibold text-[#3f4556] transition-colors hover:border-[#ff8a24]/60 hover:text-daylight-accent"
+                        className="rounded-full border border-[#151c2c]/12 bg-white px-3 py-1 text-xs font-semibold text-[#3f4556] transition-colors hover:border-[#ff8a24]/60 hover:text-[#d44d00]"
                       >
                         {tag}
                       </Link>
@@ -137,26 +137,26 @@ export function ArticleBody({
                 <div className="relative z-10 space-y-3">
                   <p className="hs-eyebrow !mb-0">
                     <span aria-hidden="true" className="hs-eyebrow__rule !w-6" />
-                    <span className="hs-eyebrow__text !text-[11px] !text-[#ac4715]">
+                    <span className="hs-eyebrow__text !text-[11px] !text-[#ff9c3c]">
                       {sidebarCta.eyebrow}
                     </span>
                   </p>
-                  <h2 className="font-display text-lg font-bold leading-snug text-[#241b18]">
+                  <h2 className="font-display text-lg font-bold leading-snug text-white">
                     {sidebarCta.title}
                   </h2>
-                  <p className="text-xs leading-relaxed text-[#6b5a52] rtl:leading-[1.85] sm:text-sm">
+                  <p className="text-xs leading-relaxed text-[#dfd5ce]/82 rtl:leading-[1.85] sm:text-sm">
                     {sidebarCta.body}
                   </p>
                   <div className="pt-1">
                     <Link
                       href="/quote"
                       data-cursor="pointer"
-                      className="group inline-flex w-full items-center justify-between gap-2 rounded-full border border-[#ff9a3c]/50 bg-[image:var(--gradient-cta-daylight)] py-2 ps-4 pe-2 text-xs font-semibold text-white shadow-[0_12px_26px_-12px_rgba(242,82,0,0.65)] transition-transform duration-200 hover:-translate-y-0.5 sm:text-sm"
+                      className="group inline-flex w-full items-center justify-between gap-2 rounded-full border border-[#ff9a3c]/50 bg-[linear-gradient(100deg,#ff8a1f_0%,#f25c00_64%,#d94600_100%)] py-2 ps-4 pe-2 text-xs font-semibold text-white shadow-[0_12px_26px_-12px_rgba(242,82,0,0.65)] transition-transform duration-200 hover:-translate-y-0.5 sm:text-sm"
                     >
                       <span>{sidebarCta.buttonLabel}</span>
                       <span
                         aria-hidden="true"
-                        className="grid size-8 shrink-0 place-items-center rounded-full bg-[#fff1e6] text-[#ac4715]"
+                        className="grid size-8 shrink-0 place-items-center rounded-full bg-[#190e0a] text-[#ff9c3c]"
                       >
                         <ArrowRightIcon
                           size={14}

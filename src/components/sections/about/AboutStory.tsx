@@ -134,7 +134,7 @@ export function AboutStory({
                         aria-hidden="true"
                         className={
                           item.obsidian
-                            ? "inline-grid size-12 place-items-center rounded-[15px] border border-[#ff8a1f]/45 bg-[#ff7a14]/20 text-[#ac4715] shadow-[0_0_20px_-6px_rgba(255,114,20,0.6)]"
+                            ? "inline-grid size-12 place-items-center rounded-[15px] border border-[#ff8a1f]/45 bg-[#ff7a14]/20 text-[#ff9c3c] shadow-[0_0_20px_-6px_rgba(255,114,20,0.6)]"
                             : "inline-grid size-12 place-items-center rounded-[15px] border border-[#ff8a1f]/20 bg-[#fff3ea] text-[#e45500]"
                         }
                       >
@@ -144,7 +144,7 @@ export function AboutStory({
                         <span
                           dir="ltr"
                           className={
-                            item.obsidian ? "hs-card-index !text-[#ac4715]" : "hs-card-index"
+                            item.obsidian ? "hs-card-index !text-[#ff9c3c]" : "hs-card-index"
                           }
                         >
                           {formatIdx(idx + 1)}
@@ -163,7 +163,7 @@ export function AboutStory({
                       <p
                         className={
                           item.obsidian
-                            ? "text-xs font-bold uppercase tracking-[0.18em] text-[#ac4715] rtl:tracking-normal rtl:normal-case"
+                            ? "text-xs font-bold uppercase tracking-[0.18em] text-[#ff9d42] rtl:tracking-normal rtl:normal-case"
                             : "text-xs font-bold uppercase tracking-[0.18em] text-[#c2470a] rtl:tracking-normal rtl:normal-case"
                         }
                       >
@@ -172,7 +172,7 @@ export function AboutStory({
                       <h3
                         className={
                           item.obsidian
-                            ? "font-display text-xl font-extrabold leading-snug text-[#241b18] whitespace-pre-line sm:text-[1.35rem]"
+                            ? "font-display text-xl font-extrabold leading-snug text-white whitespace-pre-line sm:text-[1.35rem]"
                             : "font-display text-xl font-extrabold leading-snug text-[#151c2c] whitespace-pre-line sm:text-[1.35rem]"
                         }
                       >
@@ -181,7 +181,7 @@ export function AboutStory({
                       <p
                         className={
                           item.obsidian
-                            ? "pt-1 text-sm leading-relaxed text-[#6b5a52] sm:text-[0.9375rem]"
+                            ? "pt-1 text-sm leading-relaxed text-[#e6dad1]/86 sm:text-[0.9375rem]"
                             : "pt-1 text-sm leading-relaxed text-[#4a5165] sm:text-[0.9375rem]"
                         }
                       >
@@ -193,7 +193,7 @@ export function AboutStory({
                       <div
                         className={
                           item.obsidian
-                            ? "relative z-10 mt-auto flex flex-wrap gap-2 border-t border-[#ad7254]/12 pt-4"
+                            ? "relative z-10 mt-auto flex flex-wrap gap-2 border-t border-white/12 pt-4"
                             : "relative z-10 mt-auto flex flex-wrap gap-2 border-t border-[#151c2c]/8 pt-4"
                         }
                       >
@@ -202,7 +202,7 @@ export function AboutStory({
                             key={tag}
                             className={
                               item.obsidian
-                                ? "inline-flex items-center rounded-full border border-[#ff8a1f]/35 bg-[#fff8f2] px-3 py-1 text-xs font-semibold text-daylight-accent-strong"
+                                ? "inline-flex items-center rounded-full border border-[#ff8a1f]/35 bg-[#ff7a14]/15 px-3 py-1 text-xs font-semibold text-[#ffe2c7]"
                                 : "inline-flex items-center rounded-full border border-[#f26c16]/22 bg-[#fff5ed] px-3 py-1 text-xs font-semibold text-[#b83d00]"
                             }
                           >

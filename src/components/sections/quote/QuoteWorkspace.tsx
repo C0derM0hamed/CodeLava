@@ -177,7 +177,7 @@ export function QuoteWorkspace({
                     <CodeEmblemTag label={trust.badge} />
                     <h2
                       id="quote-trust-title"
-                      className="font-display text-xl font-extrabold leading-snug text-[#241b18]"
+                      className="font-display text-xl font-extrabold leading-snug text-white"
                     >
                       {trust.title}
                     </h2>
@@ -193,10 +193,10 @@ export function QuoteWorkspace({
                             <Icon size={17} strokeWidth={2} />
                           </span>
                           <div className="min-w-0 space-y-0.5">
-                            <p className="font-display text-sm font-bold text-[#241b18]">
+                            <p className="font-display text-sm font-bold text-white">
                               {item.title}
                             </p>
-                            <p className="text-xs leading-relaxed text-[#6b5a52]">
+                            <p className="text-xs leading-relaxed text-[#dfd3ca]/82">
                               {item.body}
                             </p>
                           </div>
@@ -206,19 +206,19 @@ export function QuoteWorkspace({
                   </ul>
 
                   {/* Response Time & NDA Pillars */}
-                  <div className="space-y-2.5 border-t border-[#ad7254]/12 pt-4">
+                  <div className="space-y-2.5 border-t border-white/12 pt-4">
                     <div className="qt-trust-pillar">
                       <span aria-hidden="true" className="qt-trust-deliverable__icon">
                         <Clock size={17} strokeWidth={2} />
                       </span>
                       <div className="min-w-0 space-y-0.5">
-                        <p className="text-[11px] font-bold tracking-[0.14em] text-[#ac4715] uppercase rtl:tracking-normal rtl:normal-case">
+                        <p className="text-[11px] font-bold tracking-[0.14em] text-[#ff9f43] uppercase rtl:tracking-normal rtl:normal-case">
                           {trust.responseLabel}
                         </p>
-                        <p className="font-display text-sm font-bold text-[#241b18]">
+                        <p className="font-display text-sm font-bold text-white">
                           {trust.responseTitle}
                         </p>
-                        <p className="text-xs leading-relaxed text-[#6b5a52]">
+                        <p className="text-xs leading-relaxed text-[#e3d7ce]/82">
                           {trust.responseBody}
                         </p>
                       </div>
@@ -229,13 +229,13 @@ export function QuoteWorkspace({
                         <ShieldCheck size={17} strokeWidth={2} />
                       </span>
                       <div className="min-w-0 space-y-0.5">
-                        <p className="text-[11px] font-bold tracking-[0.14em] text-[#ac4715] uppercase rtl:tracking-normal rtl:normal-case">
+                        <p className="text-[11px] font-bold tracking-[0.14em] text-[#ff9f43] uppercase rtl:tracking-normal rtl:normal-case">
                           {trust.ndaLabel}
                         </p>
-                        <p className="font-display text-sm font-bold text-[#241b18]">
+                        <p className="font-display text-sm font-bold text-white">
                           {trust.ndaTitle}
                         </p>
-                        <p className="text-xs leading-relaxed text-[#6b5a52]">
+                        <p className="text-xs leading-relaxed text-[#e3d7ce]/82">
                           {trust.ndaBody}
                         </p>
                       </div>
@@ -244,14 +244,14 @@ export function QuoteWorkspace({
 
                   {/* Compact Reassurance Footnote */}
                   {trust.extraPillars.length > 0 ? (
-                    <ul className="flex flex-wrap gap-x-4 gap-y-2 border-t border-daylight-line pt-3.5 text-xs font-medium text-daylight-body">
+                    <ul className="flex flex-wrap gap-x-4 gap-y-2 border-t border-white/10 pt-3.5 text-xs font-medium text-[#e6dad1]/86">
                       {trust.extraPillars.map((label, idx) => (
                         <li key={idx} className="inline-flex items-center gap-1.5">
                           <CheckCircle2
                             size={13}
                             strokeWidth={2.2}
                             aria-hidden="true"
-                            className="shrink-0 text-[#ac4715]"
+                            className="shrink-0 text-[#ff8f26]"
                           />
                           <span>{label}</span>
                         </li>

@@ -156,7 +156,7 @@ export function ServiceShowcase({
                     className={cn(
                       "inline-flex items-center gap-1 rounded-full border px-2.5 py-1 font-mono text-[0.72rem] font-semibold tabular-nums",
                       isFeatured
-                        ? "border-[#ad7254]/14 bg-white/[0.06] text-[#ac4715]"
+                        ? "border-white/14 bg-white/[0.06] text-[#ffb066]"
                         : "border-[#151c2c]/10 bg-[#f7f3f1] text-[#636a7c]",
                     )}
                   >
@@ -170,7 +170,7 @@ export function ServiceShowcase({
                         size={13}
                         strokeWidth={2}
                         aria-hidden="true"
-                        className={isFeatured ? "text-[#ac4715]" : "text-[#e45500]"}
+                        className={isFeatured ? "text-[#ff9230]" : "text-[#e45500]"}
                       />
                       <span>{service.projectBadge}</span>
                     </span>
@@ -193,7 +193,7 @@ export function ServiceShowcase({
                   <p
                     className={cn(
                       "text-[0.94rem] font-medium leading-snug",
-                      isFeatured ? "text-[#ac4715]" : "text-[#2c3345]",
+                      isFeatured ? "text-[#ffe2c7]/92" : "text-[#2c3345]",
                     )}
                   >
                     {service.tagline}
@@ -204,7 +204,7 @@ export function ServiceShowcase({
                     className={cn(
                       "text-[0.9rem] leading-relaxed",
                       isSingleFocus ? "max-w-[68ch]" : "line-clamp-2",
-                      isFeatured ? "text-[#6b5a52]" : "text-[#52596a]",
+                      isFeatured ? "text-[#f2e5dc]/78" : "text-[#52596a]",
                     )}
                   >
                     {service.summary}
@@ -229,7 +229,7 @@ export function ServiceShowcase({
                     <p
                       className={cn(
                         "mb-2.5 text-[0.72rem] font-bold tracking-[0.14em] uppercase rtl:tracking-normal rtl:normal-case",
-                        isFeatured ? "text-[#ac4715]" : "text-[#b83d00]",
+                        isFeatured ? "text-[#ffb066]" : "text-[#b83d00]",
                       )}
                     >
                       {labels.keyDeliverables}
@@ -240,7 +240,7 @@ export function ServiceShowcase({
                           key={idx}
                           className={cn(
                             "flex items-start gap-2.5 text-[0.875rem] leading-snug",
-                            isFeatured ? "text-[#6b5a52]" : "text-[#2c3345]",
+                            isFeatured ? "text-[#f7ece4]/90" : "text-[#2c3345]",
                           )}
                         >
                           <span aria-hidden="true" className="svc-dossier__check">
@@ -264,7 +264,7 @@ export function ServiceShowcase({
                     <p
                       className={cn(
                         "text-[0.72rem] font-bold tracking-[0.14em] uppercase rtl:tracking-normal rtl:normal-case",
-                        isFeatured ? "text-[#6b5a52]" : "text-[#636a7c]",
+                        isFeatured ? "text-[#e6d7cc]/72" : "text-[#636a7c]",
                       )}
                     >
                       {labels.coreStack}
@@ -286,7 +286,7 @@ export function ServiceShowcase({
                           className={cn(
                             "svc-tech-chip",
                             isFeatured
-                              ? "!border-[#ff8a1f]/35 !bg-[#ff7a14]/15 !text-[#ac4715]"
+                              ? "!border-[#ff8a1f]/35 !bg-[#ff7a14]/15 !text-[#ffe2c7]"
                               : "!border-[#f26c16]/22 !bg-[#fff6ef] !text-[#b83d00]",
                           )}
                         >
@@ -302,7 +302,7 @@ export function ServiceShowcase({
               <div
                 className={cn(
                   "relative z-10 mt-auto flex items-center justify-between gap-3 border-t pt-4",
-                  isFeatured ? "border-[#ad7254]/12" : "border-[#151c2c]/10",
+                  isFeatured ? "border-white/12" : "border-[#151c2c]/10",
                 )}
               >
                 <span aria-hidden="true" className="svc-card-index-wrap svc-dossier__index-wrap">
@@ -319,7 +319,7 @@ export function ServiceShowcase({
                     className={cn(
                       "inline-flex min-h-9 items-center rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-[border-color,background-color,color] duration-200",
                       isFeatured
-                        ? "border-daylight-line bg-white text-daylight-body hover:border-[#ff9c3c]/70 hover:bg-[#ff7a14]/20 hover:text-[#241b18]"
+                        ? "border-white/18 bg-white/[0.06] text-[#f7ece4] hover:border-[#ff9c3c]/70 hover:bg-[#ff7a14]/20 hover:text-white"
                         : "border-[#151c2c]/14 bg-white/80 text-[#343b4e] hover:border-[#ff8a1f]/55 hover:bg-[#fff6ef] hover:text-[#b83d00]",
                     )}
                   >
@@ -332,7 +332,7 @@ export function ServiceShowcase({
                     className={cn(
                       "group/explore inline-flex items-center gap-2.5 text-sm font-semibold transition-colors",
                       isFeatured
-                        ? "rounded-full bg-[#fff8f2] py-1 ps-3 text-daylight-accent-strong hover:text-daylight-heading"
+                        ? "text-[#ffb066] hover:text-white"
                         : "text-[#151c2c] hover:text-[#c2470a]",
                     )}
                   >

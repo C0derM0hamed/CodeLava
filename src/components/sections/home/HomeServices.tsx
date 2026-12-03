@@ -1,4 +1,4 @@
-import { lightCardVolcanoImage, VolcanoImage } from "@/components/site/VolcanoImage";
+import { VolcanoImage } from "@/components/site/VolcanoImage";
 import { Layers, Target, Zap } from "lucide-react";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import { cn } from "@/components/ui/cn";
@@ -279,9 +279,9 @@ export function HomeServices({
                         />
                       </svg>
 
-                      {/* Volcano landscape and molten fissure */}
+                      {/* Dark/featured volcanic lava corner glow & molten fissure */}
                       <div aria-hidden="true" className="home-svc-card__lava-art">
-                        <VolcanoImage src={lightCardVolcanoImage} className="home-svc-card__lava-photo" sizes="(max-width: 767px) 100vw, 480px" />
+                        <VolcanoImage className="home-svc-card__lava-photo" sizes="(max-width: 767px) 100vw, 480px" />
                         <svg
                           viewBox="0 0 340 260"
                           preserveAspectRatio="none"
@@ -290,8 +290,8 @@ export function HomeServices({
                         >
                           <defs>
                             <radialGradient id={`lava-bloom-${index}`} cx="86%" cy="88%" r="62%">
-                              <stop offset="0%" stopColor="#ff7b16" stopOpacity="0.30" />
-                              <stop offset="44%" stopColor="#f29b64" stopOpacity="0.18" />
+                              <stop offset="0%" stopColor="#ff7b16" stopOpacity="0.68" />
+                              <stop offset="44%" stopColor="#d94200" stopOpacity="0.3" />
                               <stop offset="100%" stopColor="#140b08" stopOpacity="0" />
                             </radialGradient>
                             <linearGradient id={`lava-vein-${index}`} x1="138" y1="260" x2="340" y2="136" gradientUnits="userSpaceOnUse">
@@ -308,10 +308,10 @@ export function HomeServices({
                           {/* Fiery bottom-right ambient wash */}
                           <rect width="340" height="260" fill={`url(#lava-bloom-${index})`} />
 
-                          {/* Warm rock slope beneath the glowing fissure */}
+                          {/* Dark volcanic rock slope silhouette (stays cleanly below description copy) */}
                           <path
                             d="M140 260 C168 244 192 224 214 208 C236 192 262 190 288 172 C308 158 324 146 340 134 L340 260 Z"
-                            fill="rgba(197, 110, 64, 0.18)"
+                            fill="rgba(10, 6, 5, 0.86)"
                           />
 
                           {/* Wide molten fissure glow */}

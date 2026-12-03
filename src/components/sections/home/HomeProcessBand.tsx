@@ -10,6 +10,7 @@ import {
   VolcanicPillCta,
   VolcanicWaveEdge,
 } from "./HomePrimitives";
+import { ProcessBandFx } from "./ProcessBandFx";
 import "./home-sections.css";
 
 /** Smooth molten lava conduit path threading behind desktop step cards. */
@@ -58,11 +59,13 @@ export function HomeProcessBand({
   const path = buildPipelinePath(visible.length);
 
   return (
-    <section aria-labelledby="home-process-title" className="hs-volcanic-band hs-volcanic-band--warm hs-proc-light">
-      <VolcanicWaveEdge position="top" emblem outerBg="#fbf9f7" innerBg="#fbf1ea" />
+    <section id="home-process" aria-labelledby="home-process-title" className="hs-volcanic-band hs-ember-band">
+      <ProcessBandFx targetId="home-process" />
+      <VolcanicWaveEdge position="top" emblem outerBg="#fbf9f7" innerBg="#130e14" />
 
-      <div className="hs-volcanic-band__body">
-        <div aria-hidden="true" className="hs-about-bg" />
+      <div className="hs-volcanic-band__body surface-dark">
+        <div aria-hidden="true" className="hs-volcanic-band__grid" />
+        <div aria-hidden="true" className="hs-ember-spot" />
 
         <div className="container-lava relative z-10">
           {/* Split Header */}
@@ -72,7 +75,7 @@ export function HomeProcessBand({
               title={title}
               description={description}
               titleId="home-process-title"
-              surface="light"
+              surface="dark"
               className="max-w-2xl"
             />
             <div className="shrink-0 lg:pb-1">
@@ -125,13 +128,25 @@ export function HomeProcessBand({
                 pathLength={1000}
                 className="hs-proc-pulse"
               />
+              <path
+                d={path}
+                fill="none"
+                stroke="#ffd27a"
+                strokeWidth="3.2"
+                vectorEffect="non-scaling-stroke"
+                strokeLinecap="round"
+                pathLength={1}
+                className="hs-proc-fill"
+              />
             </svg>
 
             {/* Mobile glowing vertical spine centered as a molten bridge between step cards */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-10 left-1/2 top-10 w-0.5 -translate-x-1/2 rounded-full bg-gradient-to-b from-[#ff7a18]/0 via-[#ff8a1f] to-[#ff7a18]/0 shadow-[0_0_8px_rgba(255,150,77,0.4)] lg:hidden"
-            />
+              className="hs-proc-spine pointer-events-none absolute bottom-10 left-1/2 top-10 w-0.5 -translate-x-1/2 rounded-full lg:hidden"
+            >
+              <span className="hs-proc-spine__fill" />
+            </span>
 
             <ol
               className="relative grid gap-5 sm:gap-6 lg:grid-cols-[repeat(var(--steps),minmax(0,1fr))]"
@@ -153,6 +168,9 @@ export function HomeProcessBand({
                     className={`min-w-0 ${isStaggered ? "lg:mt-8" : ""}`}
                   >
                     <article className="hs-proc-card group">
+                      <span aria-hidden="true" dir="ltr" className="hs-proc-card__ghost">
+                        {stepNumber}
+                      </span>
                       <VolcanicFissureArt className="opacity-35 transition-opacity duration-300 group-hover:opacity-75" />
 
                       {/* Top Row: Volcanic Icon Tile + Oversized Index */}
@@ -167,11 +185,11 @@ export function HomeProcessBand({
 
                       {/* Body */}
                       <div className="relative z-10 mt-5 space-y-2">
-                        <h3 className="font-display text-lg font-bold leading-snug text-[#241b18] sm:text-[1.18rem]">
+                        <h3 className="font-display text-lg font-bold leading-snug text-white sm:text-[1.18rem]">
                           {step.title}
                         </h3>
                         {step.description ? (
-                          <p className="text-sm leading-relaxed text-[#6b5a52]">
+                          <p className="text-sm leading-relaxed text-[#d7cbc3]/82">
                             {step.description}
                           </p>
                         ) : null}
@@ -184,13 +202,13 @@ export function HomeProcessBand({
                           className="h-px flex-1 bg-gradient-to-r from-[#ff8a1f]/55 to-transparent rtl:bg-gradient-to-l"
                         />
                         {step.duration ? (
-                          <span className="shrink-0 rounded-full border border-[#ff8a24]/30 bg-[#fff1e6] px-2.5 py-0.5 font-mono text-[0.7rem] font-medium text-daylight-accent-strong">
+                          <span className="shrink-0 rounded-full border border-[#ff8a24]/30 bg-[#3a1d0f]/60 px-2.5 py-0.5 font-mono text-[0.7rem] font-medium text-[#ffddb8]">
                             {step.duration}
                           </span>
                         ) : (
                           <span
                             aria-hidden="true"
-                            className="size-2 shrink-0 rounded-full bg-[#ff8a1f] shadow-[0_0_6px_rgba(255,150,77,0.5)]"
+                            className="size-2 shrink-0 rounded-full bg-[#ff8a1f] shadow-[0_0_10px_#ff8a1f]"
                           />
                         )}
                       </div>
@@ -199,56 +217,11 @@ export function HomeProcessBand({
                 );
               })}
             </ol>
-
-            {/* Same molten vein drawn over the cards, softly blended */}
-            <svg
-              aria-hidden="true"
-              focusable="false"
-              className="hs-proc-overlay pointer-events-none absolute inset-x-0 top-12 z-20 hidden h-24 w-full overflow-visible lg:block rtl:-scale-x-100"
-              viewBox="0 0 1000 96"
-              preserveAspectRatio="none"
-            >
-              <defs>
-                <linearGradient id="hs-proc-grad-o" x1="0" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
-                  <stop offset="0" stopColor="#ff6a00" stopOpacity="0" />
-                  <stop offset="0.1" stopColor="#ff7a18" stopOpacity="0.85" />
-                  <stop offset="0.5" stopColor="#ffcf4a" />
-                  <stop offset="0.9" stopColor="#ff7a18" stopOpacity="0.85" />
-                  <stop offset="1" stopColor="#ff6a00" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-              <path
-                d={path}
-                fill="none"
-                stroke="url(#hs-proc-grad-o)"
-                strokeWidth="10"
-                vectorEffect="non-scaling-stroke"
-                style={{ filter: "blur(8px)", opacity: 0.52 }}
-              />
-              <path
-                d={path}
-                fill="none"
-                stroke="url(#hs-proc-grad-o)"
-                strokeWidth="2"
-                vectorEffect="non-scaling-stroke"
-                strokeLinecap="round"
-              />
-              <path
-                d={path}
-                fill="none"
-                stroke="#ffe18c"
-                strokeWidth="2.6"
-                vectorEffect="non-scaling-stroke"
-                strokeLinecap="round"
-                pathLength={1000}
-                className="hs-proc-pulse"
-              />
-            </svg>
           </div>
         </div>
       </div>
 
-      <VolcanicWaveEdge position="bottom" outerBg="#f7f3f1" innerBg="#f9eee7" />
+      <VolcanicWaveEdge position="bottom" outerBg="#f7f3f1" innerBg="#120d13" />
     </section>
   );
 }

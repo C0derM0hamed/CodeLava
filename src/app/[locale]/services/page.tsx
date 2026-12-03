@@ -342,10 +342,10 @@ export default async function ServicesPage({ params }: Props) {
         </div>
       </section>
 
-      {/* 3. LIGHT VOLCANIC BAND — DELIVERY PROCESS */}
+      {/* 3. DARK VOLCANIC OBSIDIAN BAND — DELIVERY PROCESS */}
       {visibleSteps.length > 0 ? (
         <section aria-labelledby="services-process-title" className="svc-volcanic-band">
-          <ServiceWaveEdge position="top" emblem outerBg="#f7f3f1" innerBg="#fbf1ea" />
+          <ServiceWaveEdge position="top" emblem outerBg="#f7f3f1" innerBg="#130e14" />
 
           <div className="svc-volcanic-band__body">
             <div aria-hidden="true" className="svc-volcanic-band__grid" />
@@ -355,13 +355,13 @@ export default async function ServicesPage({ params }: Props) {
                   eyebrow={t("processEyebrow")}
                   title={t("processTitle")}
                   titleId="services-process-title"
-                  surface="light"
+                  surface="dark"
                   size="md"
                 />
                 <ServicePillCta
                   href="/process"
                   label={processCopy("seeStages")}
-                  variant="glass"
+                  variant="dark-glass"
                 />
               </div>
 
@@ -381,22 +381,22 @@ export default async function ServicesPage({ params }: Props) {
                           </span>
                           <span
                             dir="ltr"
-                            className="font-mono text-sm font-bold text-[#ac4715] tabular-nums"
+                            className="font-mono text-sm font-bold text-[#ff9a3c] tabular-nums"
                           >
                             {formatOrdinal(index + 1)}
                           </span>
                         </div>
-                        <h3 className="mt-6 font-display text-lg font-bold leading-snug text-[#241b18]">
+                        <h3 className="mt-6 font-display text-lg font-bold leading-snug text-white">
                           {title}
                         </h3>
                         {description ? (
-                          <p className="mt-2.5 text-sm leading-relaxed text-[#6b5a52]">
+                          <p className="mt-2.5 text-sm leading-relaxed text-[#e2d7cf]/80">
                             {description}
                           </p>
                         ) : null}
                         {duration ? (
-                          <span className="mt-auto inline-flex w-fit items-center gap-1.5 rounded-full border border-[#ff8a1f]/32 bg-[#ff7a14]/15 px-3 py-1 text-xs font-semibold text-[#ac4715] pt-1 mt-6">
-                            <Clock aria-hidden="true" className="size-3.5 text-[#ac4715]" />
+                          <span className="mt-auto inline-flex w-fit items-center gap-1.5 rounded-full border border-[#ff8a1f]/32 bg-[#ff7a14]/15 px-3 py-1 text-xs font-semibold text-[#ffd1a3] pt-1 mt-6">
+                            <Clock aria-hidden="true" className="size-3.5 text-[#ff9436]" />
                             <span>{duration}</span>
                           </span>
                         ) : null}
@@ -415,13 +415,13 @@ export default async function ServicesPage({ params }: Props) {
                 ].map((commitment, idx) => (
                   <li
                     key={idx}
-                    className="inline-flex items-center gap-2.5 text-sm font-medium text-[#6b5a52]"
+                    className="inline-flex items-center gap-2.5 text-sm font-medium text-[#f7ece4]"
                   >
                     <CheckCircle2
                       size={17}
                       strokeWidth={2}
                       aria-hidden="true"
-                      className="shrink-0 text-[#ac4715]"
+                      className="shrink-0 text-[#ff8f26]"
                     />
                     <span>{commitment}</span>
                   </li>
@@ -430,7 +430,7 @@ export default async function ServicesPage({ params }: Props) {
             </div>
           </div>
 
-          <ServiceWaveEdge position="bottom" outerBg="#fbf9f7" innerBg="#fbf1ea" />
+          <ServiceWaveEdge position="bottom" outerBg="#fbf9f7" innerBg="#120d13" />
         </section>
       ) : null}
 
@@ -449,7 +449,7 @@ export default async function ServicesPage({ params }: Props) {
               <ServicePillCta
                 href="/quote"
                 label={common("requestQuote")}
-                variant="glass"
+                variant="obsidian"
                 rings
               />
             </div>
@@ -468,7 +468,7 @@ export default async function ServicesPage({ params }: Props) {
                           model.featured && "svc-engage-card--featured",
                         )}
                       >
-                        {model.featured ? <ServiceLavaFissure photo /> : <ServiceSilkContour />}
+                        {model.featured ? <ServiceLavaFissure /> : <ServiceSilkContour />}
 
                         <div className="relative z-10 flex items-center justify-between gap-2">
                           <span
@@ -476,7 +476,7 @@ export default async function ServicesPage({ params }: Props) {
                             className={cn(
                               "inline-grid size-11 place-items-center rounded-[14px] border",
                               model.featured
-                                ? "border-[#ff8a1f]/45 bg-[#ff7a14]/20 text-[#ac4715]"
+                                ? "border-[#ff8a1f]/45 bg-[#ff7a14]/20 text-[#ff9c3c]"
                                 : "border-[#ff8a1f]/20 bg-[#fff3ea] text-[#e45500]",
                             )}
                           >
@@ -486,7 +486,7 @@ export default async function ServicesPage({ params }: Props) {
                             className={cn(
                               "inline-flex items-center rounded-full border px-2.5 py-1 text-[0.72rem] font-semibold whitespace-nowrap",
                               model.featured
-                                ? "border-[#ff8a1f]/45 bg-[#fff1e6] text-[#ac4715]"
+                                ? "border-[#ff8a1f]/45 bg-[#3a1d0f]/75 text-[#ffe2c7]"
                                 : "border-[#f26c16]/25 bg-[#fff6ef] text-[#b83d00]",
                             )}
                           >
@@ -498,7 +498,7 @@ export default async function ServicesPage({ params }: Props) {
                           <h3
                             className={cn(
                               "font-display text-lg font-bold leading-snug",
-                              model.featured ? "text-[#241b18]" : "text-[#131826]",
+                              model.featured ? "text-white" : "text-[#131826]",
                             )}
                           >
                             {model.title}
@@ -506,7 +506,7 @@ export default async function ServicesPage({ params }: Props) {
                           <p
                             className={cn(
                               "text-[0.88rem] leading-relaxed",
-                              model.featured ? "text-[#6b5a52]" : "text-[#4e5567]",
+                              model.featured ? "text-[#f2e5dc]/82" : "text-[#4e5567]",
                             )}
                           >
                             {model.body}
@@ -519,7 +519,7 @@ export default async function ServicesPage({ params }: Props) {
                               dir="ltr"
                               className={cn(
                                 "svc-card-index",
-                                model.featured && "!text-[#ac4715]",
+                                model.featured && "!text-[#ff9230]",
                               )}
                             >
                               {model.ordinal}
@@ -531,8 +531,8 @@ export default async function ServicesPage({ params }: Props) {
                             className={cn(
                               "inline-grid size-9 place-items-center rounded-full border transition-transform duration-300 group-hover:scale-105",
                               model.featured
-                                ? "border-[#ffce92]/45 bg-[image:var(--gradient-cta-daylight)] text-white shadow-[0_0_16px_rgba(255,114,20,0.65)]"
-                                : "border-[#151c2c]/14 bg-white/85 text-[#151c2c] group-hover:border-transparent group-hover:bg-[image:var(--gradient-cta-daylight)] group-hover:text-white",
+                                ? "border-[#ffce92]/45 bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] text-white shadow-[0_0_16px_rgba(255,114,20,0.65)]"
+                                : "border-[#151c2c]/14 bg-white/85 text-[#151c2c] group-hover:border-transparent group-hover:bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] group-hover:text-white",
                             )}
                           >
                             <ArrowRightIcon

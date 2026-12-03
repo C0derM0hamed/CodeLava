@@ -59,7 +59,7 @@ export function HomeTechnologies({
               description={description}
               titleId="home-tech-title"
             />
-            <VolcanicPillCta href="/technologies" label={exploreLabel} variant="glass" rings />
+            <VolcanicPillCta href="/technologies" label={exploreLabel} variant="obsidian" rings />
           </div>
 
           {/* Interactive Tech Matrix Column */}

@@ -131,8 +131,8 @@ export function CaseStudyNavigation({
                           <h3
                             className={
                               isSingleRelated
-                                ? "font-display text-2xl font-extrabold leading-snug text-[#151c2c] transition-colors group-hover:text-daylight-accent sm:text-3xl"
-                                : "font-display text-lg font-bold leading-snug text-[#151c2c] transition-colors group-hover:text-daylight-accent sm:text-xl"
+                                ? "font-display text-2xl font-extrabold leading-snug text-[#151c2c] transition-colors group-hover:text-[#e45500] sm:text-3xl"
+                                : "font-display text-lg font-bold leading-snug text-[#151c2c] transition-colors group-hover:text-[#e45500] sm:text-xl"
                             }
                           >
                             {item.title}
@@ -171,7 +171,7 @@ export function CaseStudyNavigation({
                           </span>
 
                           <div className="inline-flex items-center gap-2">
-                            <span className="text-xs font-semibold text-[#444b5d] transition-colors group-hover:text-daylight-accent">
+                            <span className="text-xs font-semibold text-[#444b5d] transition-colors group-hover:text-[#e45500]">
                               {labels.openCaseStudy}
                             </span>
                             <span aria-hidden="true" className="hs-round-arrow">
@@ -222,7 +222,7 @@ export function CaseStudyNavigation({
                     </span>
                   </span>
 
-                  <span className="relative z-10 font-display text-xl font-extrabold leading-snug text-[#151c2c] transition-colors group-hover:text-daylight-accent sm:text-2xl">
+                  <span className="relative z-10 font-display text-xl font-extrabold leading-snug text-[#151c2c] transition-colors group-hover:text-[#e45500] sm:text-2xl">
                     {prev.title}
                   </span>
                 </Link>
@@ -239,10 +239,10 @@ export function CaseStudyNavigation({
                   <span className="relative z-10 flex items-center justify-between gap-4">
                     <span className="hs-eyebrow !mb-0">
                       <span aria-hidden="true" className="hs-eyebrow__rule" />
-                      <span className="hs-eyebrow__text !text-[#241b18]">{labels.nextLabel}</span>
+                      <span className="hs-eyebrow__text !text-white/85">{labels.nextLabel}</span>
                     </span>
 
-                    <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[image:var(--gradient-cta-daylight)] text-white shadow-[0_0_20px_rgba(255,114,20,0.65)] transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-108">
+                    <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] text-white shadow-[0_0_20px_rgba(255,114,20,0.65)] transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-108">
                       <ArrowRightIcon
                         size={18}
                         strokeWidth={2.1}
@@ -251,7 +251,7 @@ export function CaseStudyNavigation({
                     </span>
                   </span>
 
-                  <span className="relative z-10 font-display text-2xl font-extrabold leading-tight text-[#241b18] transition-colors duration-300 group-hover:text-[#ac4715] sm:text-3xl">
+                  <span className="relative z-10 font-display text-2xl font-extrabold leading-tight text-white transition-colors duration-300 group-hover:text-[#ff9b3d] sm:text-3xl">
                     {next.title}
                   </span>
                 </Link>

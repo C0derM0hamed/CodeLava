@@ -64,7 +64,7 @@ export function AboutMilestones({
               className="max-w-2xl"
             />
             <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#f26c16]/24 bg-white/92 px-4 py-2 text-xs font-semibold text-[#b83d00] shadow-[0_10px_24px_-14px_rgba(32,20,18,0.14)] sm:text-sm">
-              <Sparkles size={15} strokeWidth={2} aria-hidden="true" className="text-[#ac4715]" />
+              <Sparkles size={15} strokeWidth={2} aria-hidden="true" className="text-[#ff7a14]" />
               <span>{verifiedBadge}</span>
             </span>
           </div>
@@ -125,7 +125,7 @@ export function AboutMilestones({
                         </span>
                         <span
                           dir="ltr"
-                          className="font-mono text-xs font-semibold text-daylight-muted tabular-nums lg:hidden"
+                          className="font-mono text-xs font-semibold text-[#7a8090] tabular-nums lg:hidden"
                         >
                           {formatIdx(index + 1)}
                         </span>
@@ -150,7 +150,7 @@ export function AboutMilestones({
                               dir="ltr"
                               className={cn(
                                 "hs-card-index",
-                                isCurrent && "!text-[#ac4715]",
+                                isCurrent && "!text-[#ff9c3c]",
                               )}
                             >
                               {formatIdx(index + 1)}
@@ -169,7 +169,7 @@ export function AboutMilestones({
                           <h3
                             className={cn(
                               "font-display text-lg font-bold leading-snug",
-                              isCurrent ? "text-[#241b18]" : "text-[#151c2c]",
+                              isCurrent ? "text-white" : "text-[#151c2c]",
                             )}
                           >
                             {milestone.title}
@@ -177,7 +177,7 @@ export function AboutMilestones({
                           <p
                             className={cn(
                               "text-sm leading-relaxed",
-                              isCurrent ? "text-[#6b5a52]" : "text-[#4c5366]",
+                              isCurrent ? "text-[#e7dbd2]/84" : "text-[#4c5366]",
                             )}
                           >
                             {milestone.body}
@@ -187,14 +187,14 @@ export function AboutMilestones({
                         <div
                           className={cn(
                             "relative z-10 mt-auto border-t pt-3.5",
-                            isCurrent ? "border-[#ad7254]/12" : "border-[#151c2c]/8",
+                            isCurrent ? "border-white/12" : "border-[#151c2c]/8",
                           )}
                         >
                           <span
                             className={cn(
                               "inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold",
                               isCurrent
-                                ? "border-[#ff8a1f]/42 bg-[#ff7a14]/18 text-[#ac4715]"
+                                ? "border-[#ff8a1f]/42 bg-[#ff7a14]/18 text-[#ffe2c7]"
                                 : "border-[#f26c16]/22 bg-[#fff5ed] text-[#b83d00]",
                             )}
                           >

@@ -68,10 +68,10 @@ export function AboutWhyUs({
 
   return (
     <section aria-labelledby="about-why-title" className="hs-volcanic-band">
-      <VolcanicWaveEdge position="top" emblem outerBg="#f7f3f1" innerBg="#fbf1ea" />
+      <VolcanicWaveEdge position="top" emblem outerBg="#f7f3f1" innerBg="#130e14" />
 
-      <div className="hs-volcanic-band__body">
-        <div aria-hidden="true" className="hs-about-bg" />
+      <div className="hs-volcanic-band__body surface-dark">
+        <div aria-hidden="true" className="hs-volcanic-band__grid" />
 
         <div className="container-lava relative z-10 space-y-12 sm:space-y-16">
           {/* Top 12-Col Asymmetric Split */}
@@ -83,7 +83,7 @@ export function AboutWhyUs({
                 title={title}
                 description={lead}
                 titleId="about-why-title"
-                surface="light"
+                surface="dark"
                 size="lg"
               />
 
@@ -91,33 +91,33 @@ export function AboutWhyUs({
                 <VolcanicFissureArt className="opacity-45" />
 
                 <div className="relative z-10 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ff8a24]/25 pb-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/12 pb-3">
                     <CodeEmblemTag label={compareTitle} />
                   </div>
 
                   <div className="grid grid-cols-2 gap-3 text-[0.72rem] font-bold uppercase tracking-[0.12em] rtl:tracking-normal rtl:normal-case">
-                    <span className="text-[#6b5a52]">{compareTypicalLabel}</span>
-                    <span className="text-daylight-accent">{compareCodelavaLabel}</span>
+                    <span className="text-[#c5b9b0]/70">{compareTypicalLabel}</span>
+                    <span className="text-[#ff9c3c]">{compareCodelavaLabel}</span>
                   </div>
 
                   <ul className="divide-y divide-white/[0.08]">
                     {compareRows.map((row, idx) => (
                       <li key={idx} className="grid grid-cols-2 gap-3 py-3 text-xs leading-snug sm:text-[0.8125rem]">
-                        <span className="inline-flex items-start gap-2 text-[#6b5a52]">
+                        <span className="inline-flex items-start gap-2 text-[#bfb3aa]/75">
                           <X
                             size={14}
                             strokeWidth={2.2}
                             aria-hidden="true"
-                            className="mt-0.5 shrink-0 text-[#241b18]/35"
+                            className="mt-0.5 shrink-0 text-white/35"
                           />
                           <span>{row.typical}</span>
                         </span>
-                        <span className="inline-flex items-start gap-2 font-medium text-[#3a2c26]">
+                        <span className="inline-flex items-start gap-2 font-medium text-[#fbf7f2]">
                           <Check
                             size={14}
                             strokeWidth={2.4}
                             aria-hidden="true"
-                            className="mt-0.5 shrink-0 text-daylight-accent"
+                            className="mt-0.5 shrink-0 text-[#ff8f26]"
                           />
                           <span>{row.codelava}</span>
                         </span>
@@ -148,7 +148,7 @@ export function AboutWhyUs({
                         <StepIcon icon={item.icon} className="size-5" />
                       </span>
                       <span aria-hidden="true" className="hs-card-index-wrap">
-                        <span dir="ltr" className="hs-card-index !text-daylight-accent">
+                        <span dir="ltr" className="hs-card-index !text-[#ff9838]">
                           {formatIdx(index + 1)}
                         </span>
                         <span className="hs-card-rule !w-8 !bg-[linear-gradient(90deg,rgba(255,138,36,0.68),rgba(255,138,36,0.08))] rtl:!bg-[linear-gradient(270deg,rgba(255,138,36,0.68),rgba(255,138,36,0.08))]" />
@@ -156,14 +156,14 @@ export function AboutWhyUs({
                     </div>
 
                     <div className="relative z-10 space-y-2.5">
-                      <h3 className="font-display text-lg font-bold leading-snug text-[#241b18] sm:text-[1.15rem]">
+                      <h3 className="font-display text-lg font-bold leading-snug text-white sm:text-[1.15rem]">
                         {item.title}
                       </h3>
-                      <p className="text-sm leading-relaxed text-[#6b5a52]">{item.body}</p>
+                      <p className="text-sm leading-relaxed text-[#dfd3ca]/82">{item.body}</p>
                     </div>
 
                     <div className="relative z-10 mt-auto pt-3">
-                      <span className="inline-flex items-center rounded-full border border-[#ff8a1f]/32 bg-[#ff7a14]/14 px-3 py-1 text-xs font-semibold text-daylight-accent-strong">
+                      <span className="inline-flex items-center rounded-full border border-[#ff8a1f]/32 bg-[#ff7a14]/14 px-3 py-1 text-xs font-semibold text-[#ffd8b3]">
                         {item.proof}
                       </span>
                     </div>
@@ -175,7 +175,7 @@ export function AboutWhyUs({
 
           {/* Bottom Trusted Client Logos Wall (DB-backed) */}
           {clients.length > 0 ? (
-            <div className="space-y-6 border-t border-[#ff8a24]/25 pt-10 sm:pt-12">
+            <div className="space-y-6 border-t border-white/10 pt-10 sm:pt-12">
               {clientsEyebrow ? (
                 <p className="hs-eyebrow hs-heading--dark !mb-0">
                   <span aria-hidden="true" className="hs-eyebrow__rule" />
@@ -195,7 +195,7 @@ export function AboutWhyUs({
                       className="abt-client-logo h-8 w-auto max-w-[9rem] object-contain sm:h-9"
                     />
                   ) : (
-                    <span className="font-display text-sm font-semibold text-[#3a2c26] sm:text-base">
+                    <span className="font-display text-sm font-semibold text-[#f3e8e0]/88 sm:text-base">
                       {client.name}
                     </span>
                   );
@@ -224,7 +224,7 @@ export function AboutWhyUs({
         </div>
       </div>
 
-      <VolcanicWaveEdge position="bottom" outerBg={bottomOuterBg} innerBg="#fbf1ea" />
+      <VolcanicWaveEdge position="bottom" outerBg={bottomOuterBg} innerBg="#120d13" />
     </section>
   );
 }

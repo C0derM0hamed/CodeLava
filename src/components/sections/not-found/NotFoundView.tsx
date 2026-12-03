@@ -174,7 +174,7 @@ export function NotFoundView({
                           <h3
                             className={cn(
                               "font-display text-lg font-extrabold leading-snug sm:text-xl",
-                              isFeatured ? "text-[#241b18]" : "text-[#151c2c]",
+                              isFeatured ? "text-white" : "text-[#151c2c]",
                             )}
                           >
                             {item.label}
@@ -182,7 +182,7 @@ export function NotFoundView({
                           <p
                             className={cn(
                               "text-sm leading-relaxed rtl:leading-[1.85]",
-                              isFeatured ? "text-[#6b5a52]" : "text-[#4f5669]",
+                              isFeatured ? "text-[#e6dad1]/82" : "text-[#4f5669]",
                             )}
                           >
                             {item.description}

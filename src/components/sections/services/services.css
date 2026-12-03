@@ -405,7 +405,7 @@
     radial-gradient(42% 46% at 86% 18%, rgba(255, 146, 68, 0.085) 0%, transparent 70%);
 }
 
-/* Volcanic process band */
+/* Deep Volcanic Obsidian Band */
 .svc-volcanic-band {
   position: relative;
   isolation: isolate;
@@ -415,8 +415,19 @@
 .svc-volcanic-band__body {
   position: relative;
   overflow: clip;
-  background: #fbf1ea url("/brand/about-waves-bg.webp") center / cover;
+  background-color: #100c11;
+  background-image:
+    radial-gradient(48% 58% at 78% 18%, rgba(255, 114, 20, 0.16) 0%, transparent 66%),
+    radial-gradient(44% 52% at 14% 86%, rgba(242, 82, 0, 0.13) 0%, transparent 68%),
+    linear-gradient(180deg, #130e14 0%, #0e0a0f 55%, #120d13 100%);
   padding-block: clamp(3.5rem, 2.5rem + 3vw, 5.75rem);
+}
+
+[dir="rtl"] .svc-volcanic-band__body {
+  background-image:
+    radial-gradient(48% 58% at 22% 18%, rgba(255, 114, 20, 0.16) 0%, transparent 66%),
+    radial-gradient(44% 52% at 86% 86%, rgba(242, 82, 0, 0.13) 0%, transparent 68%),
+    linear-gradient(180deg, #130e14 0%, #0e0a0f 55%, #120d13 100%);
 }
 
 .svc-volcanic-band__grid {
@@ -589,7 +600,7 @@
   font-style: italic;
   padding-inline-end: 0.14em;
   margin-inline-end: -0.14em;
-  background-image: linear-gradient(96deg, var(--daylight-accent), var(--daylight-accent-text));
+  background-image: linear-gradient(96deg, #ff8a1f 0%, #f55c00 56%, #e54400 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1006,7 +1017,7 @@
 }
 
 .svc-filter-pill--active .svc-filter-pill__num {
-  color: var(--daylight-accent-strong);
+  color: #ff9a3c;
 }
 
 /* ================================================================ RICH SERVICE DOSSIER CARDS */

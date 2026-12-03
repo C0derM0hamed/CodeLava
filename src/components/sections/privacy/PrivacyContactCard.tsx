@@ -104,7 +104,7 @@ export function PrivacyContactCard({
                   <CodeEmblemTag label={cardTag} />
                   <span
                     aria-hidden="true"
-                    className="inline-grid size-11 place-items-center rounded-2xl border border-[#ff8a1f]/38 bg-[#ff7a14]/18 text-[#ac4715]"
+                    className="inline-grid size-11 place-items-center rounded-2xl border border-[#ff8a1f]/38 bg-[#ff7a14]/18 text-[#ff9c3c]"
                   >
                     <ShieldCheck size={22} strokeWidth={1.85} />
                   </span>
@@ -113,11 +113,11 @@ export function PrivacyContactCard({
                 <div className="space-y-2.5">
                   <h3
                     id="privacy-contact-card-title"
-                    className="font-display text-2xl font-extrabold leading-snug text-[#241b18] sm:text-[1.7rem]"
+                    className="font-display text-2xl font-extrabold leading-snug text-white sm:text-[1.7rem]"
                   >
                     {cardTitle}
                   </h3>
-                  <p className="max-w-[54ch] text-sm leading-relaxed text-[#6b5a52] rtl:leading-[1.88] sm:text-[0.96rem]">
+                  <p className="max-w-[54ch] text-sm leading-relaxed text-[#e6dad1]/84 rtl:leading-[1.88] sm:text-[0.96rem]">
                     {cardBody}
                   </p>
                 </div>
@@ -150,13 +150,13 @@ export function PrivacyContactCard({
                   <VolcanicPillCta
                     href={email ? "/contact" : "/faq"}
                     label={email ? contactCtaLabel : faqCtaLabel}
-                    variant="glass"
+                    variant="dark-glass"
                   />
                 </div>
 
                 {/* Live Direct Channel Chips */}
                 {directChannels.length > 0 ? (
-                  <div className="mt-1 flex w-full flex-wrap items-center gap-2.5 border-t border-[#ad7254]/12 pt-4">
+                  <div className="mt-1 flex w-full flex-wrap items-center gap-2.5 border-t border-white/12 pt-4">
                     {directChannels.map((channel) => {
                       const Icon = channel.key === "email" ? Mail : MessageCircle;
                       const isHttp = channel.href.startsWith("http");
@@ -168,9 +168,9 @@ export function PrivacyContactCard({
                           {...(isHttp ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                           className="prv-channel-chip group"
                         >
-                          <Icon size={14} aria-hidden="true" className="shrink-0 text-[#ac4715]" />
-                          <span className="text-[#6b5a52]">{channel.label}:</span>
-                          <span className="truncate font-semibold text-[#241b18]">
+                          <Icon size={14} aria-hidden="true" className="shrink-0 text-[#ff9c3c]" />
+                          <span className="text-[#d6c9bf]/80">{channel.label}:</span>
+                          <span className="truncate font-semibold text-white">
                             {channel.ltr ? (
                               <bdi dir="ltr" className="tabular-nums">
                                 {channel.value}
@@ -181,7 +181,7 @@ export function PrivacyContactCard({
                           </span>
                           <ArrowUpRight
                             aria-hidden="true"
-                            className="rtl-flip size-3.5 shrink-0 text-[#ac4715] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5"
+                            className="rtl-flip size-3.5 shrink-0 text-[#ff9c3c] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5"
                           />
                         </a>
                       );

@@ -74,8 +74,8 @@ export function ArticleToc({
                   "-ms-px block rounded-e-[10px] border-s-2 py-2 pe-2.5 text-sm leading-snug rtl:leading-relaxed transition-[color,border-color,background-color] duration-200",
                   item.level >= 3 ? "ps-6" : "ps-4",
                   selected
-                    ? "border-[#ff7a18] bg-[#fff4eb] font-semibold text-daylight-accent-strong"
-                    : "border-transparent text-daylight-body hover:bg-[#f8f3ef] hover:text-[#151c2c]",
+                    ? "border-[#ff7a18] bg-[#fff4eb] font-semibold text-[#c84600]"
+                    : "border-transparent text-[#52596a] hover:bg-[#f8f3ef] hover:text-[#151c2c]",
                 )}
               >
                 {item.text}

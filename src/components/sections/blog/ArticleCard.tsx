@@ -106,7 +106,7 @@ function AuthorMini({
           <span
             className={cn(
               "block truncate text-[11px]",
-              isDark ? "text-[#d4c8c0]/80" : "text-daylight-muted",
+              isDark ? "text-[#d4c8c0]/80" : "text-[#6b7080]",
             )}
           >
             {author.role}
@@ -172,7 +172,7 @@ export function ArticleCard({
           <Link
             href={`/blog/${article.slug}`}
             data-cursor="view"
-            className="transition-colors duration-200 group-hover:text-daylight-accent after:absolute after:inset-0 after:content-['']"
+            className="transition-colors duration-200 group-hover:text-[#d44d00] after:absolute after:inset-0 after:content-['']"
           >
             {article.title}
           </Link>
@@ -255,7 +255,7 @@ export function FeaturedArticle({
               {article.publishedAt ? (
                 <time
                   dateTime={article.publishedAt}
-                  className="truncate font-mono text-[0.72rem] text-[#241b18]"
+                  className="truncate font-mono text-[0.72rem] text-white/65"
                 >
                   {formatDate(article.publishedAt, locale)}
                 </time>
@@ -281,7 +281,7 @@ export function FeaturedArticle({
 
             {/* Top Featured Badge */}
             <div className="pointer-events-none absolute start-3.5 top-3.5 z-10">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff8a24]/48 bg-[#fff8f2]/95 px-3 py-1 text-[0.72rem] font-semibold text-[#ac4715] backdrop-blur-md">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff8a24]/48 bg-[#160e0d]/84 px-3 py-1 text-[0.72rem] font-semibold text-[#ffe8d4] backdrop-blur-md">
                 <span
                   aria-hidden="true"
                   className="size-1.5 rounded-full bg-[#ff8a1f] shadow-[0_0_8px_#ff8a1f]"
@@ -291,16 +291,16 @@ export function FeaturedArticle({
             </div>
 
             {/* Bottom Glass Author & Action Ribbon */}
-            <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl border border-[#ad7254]/14 bg-[#fff8f2]/95 px-4 py-2.5 backdrop-blur-md">
+            <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl border border-white/14 bg-[#120c10]/84 px-4 py-2.5 backdrop-blur-md">
               {article.author ? (
-                <AuthorMini author={article.author} />
+                <AuthorMini author={article.author} tone="dark" />
               ) : (
-                <span className="truncate text-xs font-semibold text-[#241b18]">
+                <span className="truncate text-xs font-semibold text-white/90">
                   {article.title}
                 </span>
               )}
 
-              <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[image:var(--gradient-cta-daylight)] text-white shadow-[0_0_14px_rgba(255,114,20,0.65)] transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-108">
+              <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] text-white shadow-[0_0_14px_rgba(255,114,20,0.65)] transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-108">
                 <ArrowRightIcon size={14} strokeWidth={2.2} />
               </span>
             </div>
@@ -315,15 +315,15 @@ export function FeaturedArticle({
 
           <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
             <span aria-hidden="true" className="hs-card-index-wrap">
-              <span dir="ltr" className="hs-card-index !text-[#ac4715]">
+              <span dir="ltr" className="hs-card-index !text-[#ff922e]">
                 {cardIdx}
               </span>
               <span className="hs-card-rule !bg-[linear-gradient(90deg,rgba(255,138,36,0.75),rgba(255,138,36,0.1))] rtl:!bg-[linear-gradient(270deg,rgba(255,138,36,0.75),rgba(255,138,36,0.1))]" />
             </span>
 
             {article.readingMinutes ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff8a24]/38 bg-[#fff1e6] px-3 py-1 font-mono text-[0.72rem] font-semibold text-[#ac4715]">
-                <Clock aria-hidden="true" className="size-3 text-[#ac4715]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff8a24]/38 bg-[#3a1d0f]/75 px-3 py-1 font-mono text-[0.72rem] font-semibold text-[#ffe6d2]">
+                <Clock aria-hidden="true" className="size-3 text-[#ff9638]" />
                 <span>
                   {t("readingTime", {
                     minutes: article.readingMinutes,
@@ -338,23 +338,23 @@ export function FeaturedArticle({
 
           <div className="relative z-10 space-y-3">
             {category ? (
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#ac4715] uppercase rtl:tracking-normal rtl:normal-case">
+              <p className="text-xs font-semibold tracking-[0.14em] text-[#ff9b3d] uppercase rtl:tracking-normal rtl:normal-case">
                 {category}
               </p>
             ) : null}
 
-            <h3 className="font-display text-2xl font-bold leading-snug tracking-tight text-[#241b18] rtl:leading-[1.38] rtl:tracking-normal sm:text-[1.7rem]">
+            <h3 className="font-display text-2xl font-bold leading-snug tracking-tight text-white rtl:leading-[1.38] rtl:tracking-normal sm:text-[1.7rem]">
               <Link
                 href={href}
                 data-cursor="view"
-                className="transition-colors duration-200 hover:text-[#ac4715]"
+                className="transition-colors duration-200 hover:text-[#ff9b3d]"
               >
                 {article.title}
               </Link>
             </h3>
 
             {article.excerpt ? (
-              <p className="text-sm leading-relaxed text-[#6b5a52] rtl:leading-[1.88] sm:text-[0.96rem]">
+              <p className="text-sm leading-relaxed text-[#dfd5ce]/85 rtl:leading-[1.88] sm:text-[0.96rem]">
                 {article.excerpt}
               </p>
             ) : null}
@@ -367,7 +367,7 @@ export function FeaturedArticle({
                   <Link
                     href={`/blog?tag=${encodeURIComponent(tag)}`}
                     data-cursor="pointer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#ad7254]/14 bg-white/[0.06] px-3 py-1 text-xs font-medium text-[#6b5a52] backdrop-blur-sm transition-colors hover:border-[#ff8a24]/55 hover:bg-[#ff7a14]/18 hover:text-[#241b18]"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/14 bg-white/[0.06] px-3 py-1 text-xs font-medium text-[#f5ece6] backdrop-blur-sm transition-colors hover:border-[#ff8a24]/55 hover:bg-[#ff7a14]/18 hover:text-white"
                   >
                     <span aria-hidden="true" className="size-1.5 rounded-full bg-[#ff8a1f]" />
                     <span>{tag}</span>
@@ -377,8 +377,8 @@ export function FeaturedArticle({
             </ul>
           ) : null}
 
-          <div className="relative z-10 mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-[#ad7254]/10 pt-4">
-            <ArticleMeta article={article} />
+          <div className="relative z-10 mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
+            <ArticleMeta article={article} tone="dark" />
             <VolcanicPillCta href={href} label={t("readArticle")} variant="lava" />
           </div>
         </div>

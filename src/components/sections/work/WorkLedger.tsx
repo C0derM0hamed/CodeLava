@@ -222,8 +222,8 @@ export function WorkLedger({
                           className="project-media-image"
                         />
                       ) : (
-                        <div className="grid size-full place-items-center bg-[#fff8f2]">
-                          <span dir="ltr" className="font-mono text-xs text-[#241b18]">
+                        <div className="grid size-full place-items-center bg-[#181218]">
+                          <span dir="ltr" className="font-mono text-xs text-white/45">
                             {project.slug}
                           </span>
                         </div>
@@ -253,7 +253,7 @@ export function WorkLedger({
                         <span />
                       )}
                       {project.featured ? (
-                        <span className="ms-auto inline-flex items-center gap-1.5 rounded-full border border-[#ff8a24]/50 bg-[#fff8f2]/95 px-2.5 py-0.5 text-[0.7rem] font-semibold text-daylight-accent-strong backdrop-blur-md">
+                        <span className="ms-auto inline-flex items-center gap-1.5 rounded-full border border-[#ff8a24]/50 bg-[#170e0c]/84 px-2.5 py-0.5 text-[0.7rem] font-semibold text-[#ffe6d2] backdrop-blur-md">
                           <span
                             aria-hidden="true"
                             className="size-1.5 rounded-full bg-[#ff8a1f] shadow-[0_0_8px_#ff8a1f]"
@@ -265,14 +265,14 @@ export function WorkLedger({
 
                     {/* Project metric when available */}
                     {topMetric ? (
-                      <div className="relative z-10 mx-2 mt-3 flex items-center justify-between gap-2 rounded-xl border border-[#ad7254]/14 bg-[#fff8f2]/95 px-3 py-2 backdrop-blur-md">
+                      <div className="relative z-10 mx-2 mt-3 flex items-center justify-between gap-2 rounded-xl border border-white/14 bg-[#120c10]/82 px-3 py-2 backdrop-blur-md">
                         <span
                           dir="ltr"
-                          className="shrink-0 font-mono text-xs font-bold text-daylight-accent-strong tabular-nums sm:text-sm"
+                          className="shrink-0 font-mono text-xs font-bold text-[#ff9b3d] tabular-nums sm:text-sm"
                         >
                           {topMetric.value}
                         </span>
-                        <span className="truncate text-[0.72rem] font-medium text-[#241b18]">
+                        <span className="truncate text-[0.72rem] font-medium text-white/82">
                           {topMetric.label}
                         </span>
                       </div>
@@ -284,7 +284,7 @@ export function WorkLedger({
                         <p
                           className={cn(
                             "flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium",
-                            isDark ? "text-[#6b5a52]" : "text-daylight-muted",
+                            isDark ? "text-[#d9cbc2]/78" : "text-[#6b7080]",
                           )}
                         >
                           {metaLine.map((part, pIdx) => (
@@ -292,14 +292,14 @@ export function WorkLedger({
                               {pIdx > 0 ? (
                                 <span
                                   aria-hidden="true"
-                                  className={isDark ? "text-[#241b18]" : "text-[#6b5a52]"}
+                                  className={isDark ? "text-white/25" : "text-[#c7c0ba]"}
                                 >
                                   ·
                                 </span>
                               ) : null}
                               <span
                                 className={cn(
-                                  pIdx === 0 && (isDark ? "font-semibold text-daylight-accent-strong" : "font-semibold text-[#151c2c]"),
+                                  pIdx === 0 && (isDark ? "font-semibold text-[#ff9b3d]" : "font-semibold text-[#151c2c]"),
                                 )}
                               >
                                 {part}
@@ -313,8 +313,8 @@ export function WorkLedger({
                         className={cn(
                           "font-display text-2xl font-bold leading-snug tracking-tight transition-colors duration-250 rtl:tracking-normal sm:text-[1.6rem]",
                           isDark
-                            ? "text-[#241b18] group-hover:text-daylight-accent-strong"
-                            : "text-[#151c2c] group-hover:text-daylight-accent",
+                            ? "text-white group-hover:text-[#ff9b3d]"
+                            : "text-[#151c2c] group-hover:text-[#e45500]",
                         )}
                       >
                         {project.title}
@@ -324,7 +324,7 @@ export function WorkLedger({
                         <p
                           className={cn(
                             "line-clamp-2 text-sm leading-relaxed",
-                            isDark ? "text-[#6b5a52]" : "text-[#4e5568]",
+                            isDark ? "text-[#dfd5ce]/82" : "text-[#4e5568]",
                           )}
                         >
                           {project.summary}
@@ -340,7 +340,7 @@ export function WorkLedger({
                                 className={cn(
                                   "inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-medium",
                                   isDark
-                                    ? "border-daylight-line bg-[#fff8f2] text-daylight-body"
+                                    ? "border-white/12 bg-white/[0.06] text-[#efe5de]"
                                     : "border-[rgba(21,28,44,0.09)] bg-[#f7f2ee] text-[#3d4456]",
                                 )}
                               >
@@ -355,7 +355,7 @@ export function WorkLedger({
                       <div
                         className={cn(
                           "mt-auto flex items-center justify-between gap-3 border-t pt-4",
-                          isDark ? "border-[#ad7254]/10" : "border-[rgba(21,28,44,0.08)]",
+                          isDark ? "border-white/10" : "border-[rgba(21,28,44,0.08)]",
                         )}
                       >
                         <span aria-hidden="true" className="hs-card-index-wrap shrink-0">
@@ -375,8 +375,8 @@ export function WorkLedger({
                             className={cn(
                               "whitespace-nowrap text-xs font-semibold transition-colors",
                               isDark
-                                ? "rounded-full bg-[#fff8f2] px-2.5 py-1 text-daylight-accent-strong group-hover:text-daylight-heading"
-                                : "text-[#444b5d] group-hover:text-daylight-accent",
+                                ? "text-[#ff9b3d] group-hover:text-white"
+                                : "text-[#444b5d] group-hover:text-[#e45500]",
                             )}
                           >
                             {openLabel}

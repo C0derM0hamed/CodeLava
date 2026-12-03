@@ -104,10 +104,10 @@ export function CaseStudyGallery({
       aria-labelledby="case-gallery-title"
       className="hs-volcanic-band scroll-mt-[calc(var(--header-h)+2.5rem)]"
     >
-      <VolcanicWaveEdge position="top" outerBg="#fbf9f7" innerBg="#fbf1ea" />
+      <VolcanicWaveEdge position="top" outerBg="#fbf9f7" innerBg="#130e14" />
 
       <div className="hs-volcanic-band__body">
-        <div aria-hidden="true" className="hs-about-bg" />
+        <div aria-hidden="true" className="hs-volcanic-band__grid" />
 
         <div className="container-lava relative z-10 space-y-10 sm:space-y-12">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -115,9 +115,9 @@ export function CaseStudyGallery({
               eyebrow={eyebrowLabel || (isRtl ? "لقطات ونماذج" : "Visuals & mockups")}
               title={headingTitle}
               titleId="case-gallery-title"
-              surface="light"
+              surface="dark"
             />
-            <p className="text-xs font-medium text-[#6b5a52] sm:pb-1">
+            <p className="text-xs font-medium text-[#d4c8c0]/75 sm:pb-1">
               {hintLabel || (isRtl ? "اضغط على أي لقطة للتكبير" : "Select any visual to inspect")}
             </p>
           </div>
@@ -168,7 +168,7 @@ export function CaseStudyGallery({
 
                     <div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-2.5">
                       <CodeEmblemTag label={roleText} />
-                      <span aria-hidden="true" className="ms-auto inline-flex items-center gap-3 text-[#ac4715]">
+                      <span aria-hidden="true" className="ms-auto inline-flex items-center gap-3 text-[#ff9b3d]">
                         <span dir="ltr" className="font-mono text-xs tabular-nums">{numLabel}</span>
                         <Maximize2 className="size-4 transition-transform group-hover:scale-110 motion-reduce:transform-none" />
                       </span>
@@ -176,7 +176,7 @@ export function CaseStudyGallery({
                   </button>
 
                   {item.caption ? (
-                    <figcaption className="px-1 text-xs font-medium leading-relaxed text-[#6b5a52]">
+                    <figcaption className="px-1 text-xs font-medium leading-relaxed text-[#dfd5ce]/78">
                       {item.caption}
                     </figcaption>
                   ) : null}
@@ -187,7 +187,7 @@ export function CaseStudyGallery({
         </div>
       </div>
 
-      <VolcanicWaveEdge position="bottom" emblem outerBg="#fbf9f7" innerBg="#fbf1ea" />
+      <VolcanicWaveEdge position="bottom" emblem outerBg="#fbf9f7" innerBg="#120d13" />
 
       {/* Accessible Lightbox Dialog */}
       <Dialog
@@ -245,7 +245,7 @@ export function CaseStudyGallery({
                   onClick={goPrev}
                   aria-label={labels.previousSlide}
                   data-cursor="pointer"
-                  className="inline-flex size-10 items-center justify-center rounded-full border border-line-strong bg-surface text-text transition-colors hover:border-[#ff7a18] hover:text-[#6b5a52]"
+                  className="inline-flex size-10 items-center justify-center rounded-full border border-line-strong bg-surface text-text transition-colors hover:border-[#ff7a18] hover:text-[#e45500]"
                 >
                   <ArrowLeft aria-hidden="true" className="rtl-flip size-4" />
                 </button>
@@ -254,7 +254,7 @@ export function CaseStudyGallery({
                   onClick={goNext}
                   aria-label={labels.nextSlide}
                   data-cursor="pointer"
-                  className="inline-flex size-10 items-center justify-center rounded-full border border-line-strong bg-surface text-text transition-colors hover:border-[#ff7a18] hover:text-[#6b5a52]"
+                  className="inline-flex size-10 items-center justify-center rounded-full border border-line-strong bg-surface text-text transition-colors hover:border-[#ff7a18] hover:text-[#e45500]"
                 >
                   <ArrowRight aria-hidden="true" className="rtl-flip size-4" />
                 </button>
@@ -264,7 +264,7 @@ export function CaseStudyGallery({
         }
       >
         {activeItem ? (
-          <div className="relative overflow-hidden rounded-2xl border border-line bg-[#f9eee7]">
+          <div className="relative overflow-hidden rounded-2xl border border-line bg-[#130e14]">
             <Image
               src={activeItem.media.url}
               alt={activeItem.media.alt || activeItem.caption || projectTitle}

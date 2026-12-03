@@ -88,7 +88,7 @@ export function CaseStudyFactsRail({ locale, project, labels }: CaseStudyFactsRa
                   key={fact.label}
                   className="flex flex-col gap-1.5 px-5 py-4 sm:px-6 sm:py-5 [&:last-child:nth-child(odd)]:col-span-2 sm:[&:last-child:nth-child(odd)]:col-span-1"
                 >
-                  <dt className="text-[11px] font-bold tracking-[0.14em] text-daylight-muted uppercase rtl:tracking-normal rtl:normal-case">
+                  <dt className="text-[11px] font-bold tracking-[0.14em] text-[#6d7384] uppercase rtl:tracking-normal rtl:normal-case">
                     {fact.label}
                   </dt>
                   <dd
@@ -111,7 +111,7 @@ export function CaseStudyFactsRail({ locale, project, labels }: CaseStudyFactsRa
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-9">
                 {project.services.length > 0 ? (
                   <div className="space-y-2.5">
-                    <h2 className="text-[11px] font-bold tracking-[0.14em] text-daylight-muted uppercase rtl:tracking-normal rtl:normal-case">
+                    <h2 className="text-[11px] font-bold tracking-[0.14em] text-[#6d7384] uppercase rtl:tracking-normal rtl:normal-case">
                       {labels.services}
                     </h2>
                     <div className="flex flex-wrap gap-2">
@@ -125,7 +125,7 @@ export function CaseStudyFactsRail({ locale, project, labels }: CaseStudyFactsRa
                           <span>{service.title}</span>
                           <ArrowUpRight
                             aria-hidden="true"
-                            className="rtl-flip size-3.5 text-[#8a90a0] transition-colors group-hover:text-daylight-accent"
+                            className="rtl-flip size-3.5 text-[#8a90a0] transition-colors group-hover:text-[#e45500]"
                           />
                         </Link>
                       ))}
@@ -135,7 +135,7 @@ export function CaseStudyFactsRail({ locale, project, labels }: CaseStudyFactsRa
 
                 {project.technologies.length > 0 ? (
                   <div className="space-y-2.5">
-                    <h2 className="text-[11px] font-bold tracking-[0.14em] text-daylight-muted uppercase rtl:tracking-normal rtl:normal-case">
+                    <h2 className="text-[11px] font-bold tracking-[0.14em] text-[#6d7384] uppercase rtl:tracking-normal rtl:normal-case">
                       {labels.technologies}
                     </h2>
                     <ul className="flex flex-wrap gap-1.5">
@@ -167,7 +167,7 @@ export function CaseStudyFactsRail({ locale, project, labels }: CaseStudyFactsRa
 
               {externalLinks.length > 0 ? (
                 <div className="flex flex-col items-start gap-2.5 border-t border-[rgba(21,28,44,0.08)] pt-4 lg:col-span-3 lg:items-end lg:border-s lg:border-t-0 lg:ps-6 lg:pt-0">
-                  <span className="text-[11px] font-bold tracking-[0.14em] text-daylight-muted uppercase rtl:tracking-normal rtl:normal-case">
+                  <span className="text-[11px] font-bold tracking-[0.14em] text-[#6d7384] uppercase rtl:tracking-normal rtl:normal-case">
                     {labels.liveLinks || (isRtl ? "روابط مباشرة" : "Live links")}
                   </span>
                   <div className="flex flex-wrap items-center gap-2 lg:justify-end">
@@ -179,12 +179,12 @@ export function CaseStudyFactsRail({ locale, project, labels }: CaseStudyFactsRa
                         rel="noopener noreferrer"
                         data-cursor="pointer"
                         aria-label={`${link.label} (${labels.openInNewTab})`}
-                        className="group inline-flex h-10 items-center gap-2 rounded-full border border-[#ff8a24]/50 bg-[#fff1e6] px-4 text-xs font-semibold text-[#241b18] shadow-[0_10px_22px_-12px_rgba(242,92,5,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ff9c3c] hover:bg-[#ffe3d0] sm:text-sm"
+                        className="group inline-flex h-10 items-center gap-2 rounded-full border border-[#ff8a24]/50 bg-[#19100d] px-4 text-xs font-semibold text-white shadow-[0_10px_22px_-12px_rgba(242,92,5,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ff9c3c] hover:bg-[#ff6e0a] sm:text-sm"
                       >
                         <span>{link.label}</span>
                         <ArrowUpRight
                           aria-hidden="true"
-                          className="rtl-flip size-3.5 text-[#ac4715] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#241b18] rtl:group-hover:-translate-x-0.5"
+                          className="rtl-flip size-3.5 text-[#ff9638] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white rtl:group-hover:-translate-x-0.5"
                         />
                       </a>
                     ))}

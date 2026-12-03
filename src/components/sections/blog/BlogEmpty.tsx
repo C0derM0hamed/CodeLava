@@ -27,7 +27,7 @@ export function BlogEmpty({ title, lead, primary, secondary }: BlogEmptyProps) {
       {primary || secondary ? (
         <div className="relative z-10 mt-2 flex flex-wrap items-center justify-center gap-3.5">
           {primary ? (
-            <VolcanicPillCta href={primary.href} label={primary.label} variant="glass" />
+            <VolcanicPillCta href={primary.href} label={primary.label} variant="obsidian" />
           ) : null}
           {secondary ? (
             <VolcanicPillCta href={secondary.href} label={secondary.label} variant="glass" />

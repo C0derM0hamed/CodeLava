@@ -2,21 +2,11 @@ import Image from "next/image";
 
 export const volcanoImage = "/media/hero/volcano.webp";
 
-export const lightCardVolcanoImage = "/media/cards/volcano-light.webp";
-
-export function VolcanoImage({
-  className,
-  sizes = "100vw",
-  src = volcanoImage,
-}: {
-  className: string;
-  sizes?: string;
-  src?: string;
-}) {
+export function VolcanoImage({ className, sizes = "100vw" }: { className: string; sizes?: string }) {
   return (
     <div aria-hidden="true" className={className}>
       <Image
-        src={src}
+        src={volcanoImage}
         alt=""
         fill
         sizes={sizes}

@@ -45,10 +45,10 @@ export function HomeAboutTeaser({
   const locale = useLocale() as AppLocale;
   return (
     <section aria-labelledby="home-about-title" className="hs-volcanic-band">
-      <VolcanicWaveEdge position="top" emblem outerBg="#f3eeeb" innerBg="#fbf1ea" />
+      <VolcanicWaveEdge position="top" emblem outerBg="#f3eeeb" innerBg="#130e14" />
 
-      <div className="hs-volcanic-band__body">
-        <div aria-hidden="true" className="hs-about-bg" />
+      <div className="hs-volcanic-band__body surface-dark">
+        <div aria-hidden="true" className="hs-volcanic-band__grid" />
 
         <div className="container-lava relative z-10 space-y-12 sm:space-y-14">
           {/* Top 12-col Asymmetric Story Split */}
@@ -76,7 +76,7 @@ export function HomeAboutTeaser({
                 title={title}
                 description={description}
                 titleId="home-about-title"
-                surface="light"
+                surface="dark"
                 size="lg"
               />
               <VolcanicPillCta href="/about" label={ctaLabel} variant="lava" rings />
@@ -96,7 +96,7 @@ export function HomeAboutTeaser({
                         <StepIcon icon={value.icon} className="size-5" />
                       </span>
                       <span aria-hidden="true" className="hs-card-index-wrap">
-                        <span dir="ltr" className="hs-card-index text-daylight-accent">
+                        <span dir="ltr" className="hs-card-index text-[#ff9638]">
                           {formatNumber(index + 1, locale, { minimumIntegerDigits: 2, useGrouping: false })}
                         </span>
                         <span className="hs-card-rule !inline-size-8 !bg-[linear-gradient(90deg,rgba(255,138,36,0.65),rgba(255,138,36,0.08))] rtl:!bg-[linear-gradient(270deg,rgba(255,138,36,0.65),rgba(255,138,36,0.08))]" />
@@ -104,10 +104,10 @@ export function HomeAboutTeaser({
                     </div>
 
                     <div className="relative z-10 space-y-2">
-                      <h3 className="font-display text-lg font-bold leading-snug text-[#241b18]">
+                      <h3 className="font-display text-lg font-bold leading-snug text-white">
                         {value.title}
                       </h3>
-                      <p className="text-sm leading-relaxed text-[#6b5a52]">{value.body}</p>
+                      <p className="text-sm leading-relaxed text-[#d7cbc3]/84">{value.body}</p>
                     </div>
                   </div>
                 </Reveal>
@@ -117,7 +117,7 @@ export function HomeAboutTeaser({
         </div>
       </div>
 
-      <VolcanicWaveEdge position="bottom" outerBg="#f7f3f1" innerBg="#fbf1ea" />
+      <VolcanicWaveEdge position="bottom" outerBg="#f7f3f1" innerBg="#120d13" />
     </section>
   );
 }

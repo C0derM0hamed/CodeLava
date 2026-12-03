@@ -522,6 +522,10 @@
   background: linear-gradient(264deg, rgba(255, 122, 24, 0.24) 0%, rgba(255, 122, 24, 0.06) 100%);
 }
 
+.faq-sidebar-btn--empty {
+  opacity: 0.52;
+}
+
 .faq-sidebar-btn:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
@@ -707,19 +711,19 @@
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 700;
-  color: var(--daylight-muted);
+  color: #6b7285;
   font-variant-numeric: tabular-nums;
   transition: background 240ms ease, color 220ms ease, border-color 220ms ease, box-shadow 240ms ease;
 }
 
 .faq-card-item:hover .faq-card-num {
   border-color: rgba(255, 134, 38, 0.35);
-  color: var(--daylight-accent-text);
+  color: #c2470a;
 }
 
 .faq-card-item[data-state="open"] .faq-card-num {
   border-color: transparent;
-  background: var(--gradient-cta-daylight);
+  background: linear-gradient(135deg, #ff8f26 0%, #f55900 100%);
   color: #ffffff;
   box-shadow: 0 6px 16px -6px rgba(242, 88, 0, 0.6);
 }
@@ -952,9 +956,9 @@
   min-block-size: 2.35rem;
   padding-inline: 0.9rem;
   border-radius: 9999px;
-  border: 1px solid var(--daylight-line);
-  background: #fff8f2;
-  color: var(--daylight-body);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.055);
+  color: #f6ece4;
   font-size: 0.8125rem;
   font-weight: 600;
   text-decoration: none;
@@ -964,7 +968,7 @@
 .faq-still-channel:hover {
   border-color: rgba(255, 138, 36, 0.62);
   background: rgba(255, 122, 24, 0.16);
-  color: var(--daylight-heading);
+  color: #ffffff;
 }
 
 .faq-still-channel:focus-visible {

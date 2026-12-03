@@ -125,12 +125,12 @@ export function ProcessCadence({
             <aside className="proc-tooling-panel" aria-label={tooling.title}>
               <VolcanicFissureArt className="opacity-55" />
 
-              <div className="relative z-10 space-y-2.5 border-b border-[#ad7254]/12 pb-4">
+              <div className="relative z-10 space-y-2.5 border-b border-white/12 pb-4">
                 <CodeEmblemTag label={tooling.tag} />
-                <h3 className="font-display text-xl font-bold leading-snug text-[#241b18] sm:text-2xl">
+                <h3 className="font-display text-xl font-bold leading-snug text-white sm:text-2xl">
                   {tooling.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-[#6b5a52]">
+                <p className="text-sm leading-relaxed text-[#dfd5ce]/80">
                   {tooling.subtitle}
                 </p>
               </div>
@@ -140,7 +140,7 @@ export function ProcessCadence({
                   const GroupIcon = TOOL_GROUP_ICONS[group.key];
                   return (
                     <div key={group.key} className="space-y-2">
-                      <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-[#ac4715] uppercase rtl:tracking-normal rtl:normal-case">
+                      <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-[#ffb066] uppercase rtl:tracking-normal rtl:normal-case">
                         <GroupIcon size={14} strokeWidth={2} aria-hidden="true" />
                         <span>{group.label}</span>
                       </div>
@@ -158,11 +158,11 @@ export function ProcessCadence({
                 })}
               </div>
 
-              <div className="relative z-10 mt-auto flex items-start gap-2.5 rounded-2xl border border-[#ff8a1f]/28 bg-white/[0.04] p-3.5 text-xs leading-relaxed text-[#6b5a52]">
+              <div className="relative z-10 mt-auto flex items-start gap-2.5 rounded-2xl border border-[#ff8a1f]/28 bg-white/[0.04] p-3.5 text-xs leading-relaxed text-[#e8ddd5]/85">
                 <Sparkles
                   size={15}
                   aria-hidden="true"
-                  className="mt-0.5 shrink-0 text-[#ac4715]"
+                  className="mt-0.5 shrink-0 text-[#ff9c3c]"
                 />
                 <p>{tooling.footnote}</p>
               </div>
