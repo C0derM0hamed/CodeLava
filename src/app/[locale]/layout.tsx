@@ -8,6 +8,7 @@ import { dirOf, routing } from "@/i18n/routing";
 import { brandIcons, buildMetadata } from "@/lib/seo";
 import { SiteHeader, SiteFooter, SkipLink, PageTransition } from "@/components/site";
 import type { FooterSocialLink } from "@/components/site";
+import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { ToastProvider } from "@/components/ui/Toast";
 import { FlameCursor } from "@/experience/cursor";
 import { SmoothScrollProvider } from "@/experience/fx/SmoothScrollProvider";
@@ -68,6 +69,7 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
                 socials={socials}
               />
             </SmoothScrollProvider>
+            <WhatsAppButton fallbackHref={`/${locale}/contact`} number={contact.whatsapp?.trim() || contact.phone || ""} label={locale === "ar" ? "تواصل معنا على واتساب" : "Chat with us on WhatsApp"} />
             <FlameCursor viewLabelEn="View" viewLabelAr="عرض" />
           </ToastProvider>
         </NextIntlClientProvider>
