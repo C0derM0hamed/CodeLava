@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/components/ui/cn";
@@ -26,9 +26,25 @@ export function DeviceShowcase({ locale, device, projectTitle, gallery, headingT
   const items = screensFor(gallery.map((g) => ({ ...g.media, caption: g.caption })), device);
   const [active, setActive] = useState(0);
   const swipe = useRef<{ x: number; y: number; id: number } | null>(null);
+  const thumbsRef = useRef<HTMLUListElement>(null);
+  const interacted = useRef(false);
+
+  // Keep the active thumbnail visible inside the rail (horizontal only — never scrolls the page).
+  useEffect(() => {
+    const rail = thumbsRef.current;
+    const thumb = rail?.children[active] as HTMLElement | undefined;
+    if (!rail || !thumb || !interacted.current) return;
+    const r = rail.getBoundingClientRect();
+    const t = thumb.getBoundingClientRect();
+    const delta = t.left + t.width / 2 - (r.left + r.width / 2);
+    rail.scrollBy({ left: delta, behavior: "smooth" });
+  }, [active]);
 
   const goTo = useCallback(
-    (i: number) => setActive(Math.max(0, Math.min(items.length - 1, i))),
+    (i: number) => {
+      interacted.current = true;
+      setActive(Math.max(0, Math.min(items.length - 1, i)));
+    },
     [items.length],
   );
 
@@ -128,7 +144,7 @@ export function DeviceShowcase({ locale, device, projectTitle, gallery, headingT
           </div>
 
           {items.length > 1 ? (
-            <ul className={cn("dv-thumbs", device === "phone" ? "dv-thumbs--phone" : "dv-thumbs--desktop")}>
+            <ul ref={thumbsRef} className={cn("dv-thumbs", device === "phone" ? "dv-thumbs--phone" : "dv-thumbs--desktop")}>
               {items.map((m, i) => (
                 <li key={m.id}>
                   <button

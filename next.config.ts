@@ -45,7 +45,7 @@ const nextConfig: NextConfig = {
     "*": ["./src/**", "./tests/**", "./test-results/**", "./docs/**", "./scripts/**", "./storage/**", "./drizzle/**", "./public/**", "./*.md", "./tsconfig.tsbuildinfo"],
   },
   images: {
-    formats: ["image/webp"], // AVIF encoding is very CPU-heavy on a small VPS
+    formats: ["image/avif", "image/webp"], // AVIF ~30% smaller; encodes are cached on a persistent volume and pre-warmed after deploy
     deviceSizes: [640, 828, 1080, 1280, 1920], // fewer variants = fewer sharp encodes + less cache disk
     imageSizes: [64, 128, 256, 384],
     minimumCacheTTL: 60 * 60 * 24 * 30,

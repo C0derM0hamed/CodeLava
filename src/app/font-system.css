@@ -14,3 +14,12 @@ html[lang="ar"] :is(
 html[lang="ar"] .text-xs {
   font-size: 0.8125rem;
 }
+
+/* iOS zooms the page when a focused field is under 16px — keep every form control at 16px on phones. */
+@media (max-width: 767.98px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}

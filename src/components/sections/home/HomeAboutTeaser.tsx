@@ -57,7 +57,7 @@ export function HomeAboutTeaser({
             <Reveal mode="block" className="hs-about-art-stage lg:col-span-5">
               <div className="hs-about-art-frame group aspect-[4/3]">
                 <Image
-                  src="/brand/logo-key-art.png"
+                  src="/brand/logo-key-art.webp"
                   alt={imageAlt}
                   fill
                   sizes="(max-width: 1023px) 92vw, 620px"

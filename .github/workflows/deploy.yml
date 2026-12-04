@@ -65,4 +65,5 @@ jobs:
           ssh root@$HOST 'mkdir -p /opt/codelava/incoming'
           scp release.tgz root@$HOST:/opt/codelava/incoming/release.tgz
           scp deploy/server-deploy.sh root@$HOST:/opt/codelava/deploy.sh
+          scp deploy/warm-images.sh root@$HOST:/opt/codelava/warm-images.sh
           ssh root@$HOST 'bash /opt/codelava/deploy.sh'

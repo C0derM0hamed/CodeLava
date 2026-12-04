@@ -38,7 +38,13 @@ docker compose up -d --force-recreate web
 for i in $(seq 1 30); do
   sleep 2
   code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3100/en || true)
-  if [ "$code" = 200 ]; then echo "deploy ok"; rm -f "$REL"; exit 0; fi
+  if [ "$code" = 200 ]; then
+    echo "deploy ok"; rm -f "$REL"
+    # Pre-encode every optimised image (AVIF + WebP) through nginx so visitors never wait on sharp.
+    # Already-cached variants return instantly, so only new images cost CPU. Sequential = gentle.
+    [ -f warm-images.sh ] && setsid nohup nice -n 10 bash warm-images.sh < /dev/null > warm-images.log 2>&1 &
+    exit 0
+  fi
 done
 
 echo "health check failed ($code) — rolling back"

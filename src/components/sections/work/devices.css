@@ -106,7 +106,10 @@
 .dv-arrow:hover:not(:disabled) { border-color: #ff8a1f; background: #2a150c; }
 .dv-arrow:disabled { opacity: 0.35; cursor: default; }
 
-.dv-thumbs { display: flex; gap: 0.75rem; justify-content: center; overflow-x: auto; padding: 0.5rem 0.25rem; scrollbar-width: thin; }
+.dv-thumbs { display: flex; gap: 0.75rem; overflow-x: auto; padding: 0.5rem 0.25rem; scrollbar-width: thin; scroll-behavior: smooth; }
+/* Centre when it fits, scroll from the start when it doesn't (justify-content:center clips the start). */
+.dv-thumbs > li:first-child { margin-inline-start: auto; }
+.dv-thumbs > li:last-child { margin-inline-end: auto; }
 .dv-thumb {
   position: relative; display: block; overflow: hidden; border-radius: 10px;
   border: 2px solid rgb(255 255 255 / 0.12); opacity: 0.55;

@@ -135,7 +135,7 @@ export function AboutHero({
 
                 <div className="abt-monolith__frame group aspect-[16/10]">
                   <Image
-                    src="/brand/logo-key-art.png"
+                    src="/brand/logo-key-art.webp"
                     alt={imageAlt}
                     fill
                     priority
