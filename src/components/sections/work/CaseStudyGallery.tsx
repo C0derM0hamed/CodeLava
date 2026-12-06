@@ -220,7 +220,7 @@ export function CaseStudyGallery({
                       aria-label={labels.goToSlidePrefix.replace("{number}", slideNo)}
                       data-cursor="pointer"
                       className={cn(
-                        "relative h-10 w-16 overflow-hidden rounded-lg border transition-all",
+                        "relative h-10 w-16 overflow-hidden rounded-lg border transition-[border-color,opacity,transform]",
                         selected
                           ? "border-[#ff7a18] ring-2 ring-[#ff7a18]/50"
                           : "border-line opacity-60 hover:opacity-100",

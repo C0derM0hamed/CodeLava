@@ -126,7 +126,7 @@ export function Accordion({
                         isOpen ? "text-accent-text" : "text-faint",
                       )}
                     >
-                      {formatNumber(idx + 1, locale, { minimumIntegerDigits: 2, useGrouping: false })}
+                      {formatNumber(idx + 1, locale, { minimumIntegerDigits: 2, useGrouping: false, arabicIndic: false })}
                     </span>
                   ) : null}
                   <span className="flex flex-col gap-1">

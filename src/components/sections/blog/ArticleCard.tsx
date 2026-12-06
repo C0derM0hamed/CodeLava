@@ -247,11 +247,9 @@ export function FeaturedArticle({
         >
           <div className="hs-work-chrome">
             <div className="flex min-w-0 items-center gap-2.5">
-              <span aria-hidden="true" className="hs-work-dots">
-                <span className="hs-work-dot hs-work-dot--hot" />
-                <span className="hs-work-dot" />
-                <span className="hs-work-dot" />
-              </span>
+              {article.publishedAt ? (
+                <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-[#ff8a24]" />
+              ) : null}
               {article.publishedAt ? (
                 <time
                   dateTime={article.publishedAt}

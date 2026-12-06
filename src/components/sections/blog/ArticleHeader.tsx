@@ -81,7 +81,7 @@ export function ArticleHeader({
             <Link
               href="/blog"
               data-cursor="pointer"
-              className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-white/16 bg-white/[0.06] px-4 py-1.5 text-xs font-semibold text-white/90 backdrop-blur-md transition-all hover:border-[#ff8a24]/60 hover:bg-[#ff8a24]/15 hover:text-white sm:text-sm"
+              className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-white/16 bg-white/[0.06] px-4 py-1.5 text-xs font-semibold text-white/90 backdrop-blur-md transition-[border-color,background-color,color,transform] active:scale-[0.98] motion-reduce:active:scale-100 hover:border-[#ff8a24]/60 hover:bg-[#ff8a24]/15 hover:text-white sm:text-sm"
             >
               <ArrowLeft
                 aria-hidden="true"
@@ -196,11 +196,7 @@ export function ArticleHeader({
               <div className="blg-cover-stage">
                 <div className="hs-work-chrome">
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <span aria-hidden="true" className="hs-work-dots">
-                      <span className="hs-work-dot hs-work-dot--hot" />
-                      <span className="hs-work-dot" />
-                      <span className="hs-work-dot" />
-                    </span>
+                    <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-[#ff8a24]" />
                     <span dir="ltr" className="truncate font-mono text-[0.72rem] text-white/58">
                       codelava://insights/{article.slug}
                     </span>

@@ -116,12 +116,10 @@
 .tech-hero-kpi__value {
   font-family: var(--font-hero-display);
   font-size: clamp(1.3rem, 1rem + 0.55vw, 1.7rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.05;
-  background-image: linear-gradient(96deg, #ffb86c 0%, #ff821a 55%, #f55900 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-variant-numeric: tabular-nums;
+  color: var(--lava-300);
 }
 
 .tech-console-tile {

@@ -172,7 +172,7 @@ export function ContactWorkspace({
                     </div>
                     <h2
                       id="contact-form-title"
-                      className="font-display text-2xl font-extrabold tracking-tight text-[#151c2c] sm:text-[1.75rem]"
+                      className="font-display text-2xl font-bold tracking-tight text-[#151c2c] sm:text-[1.75rem]"
                     >
                       {formTitle}
                     </h2>
@@ -222,7 +222,7 @@ export function ContactWorkspace({
                     <p className="text-[11px] font-bold tracking-[0.18em] text-[#c2470a] uppercase rtl:tracking-normal rtl:normal-case">
                       {channelsEyebrow}
                     </p>
-                    <h3 className="font-display text-lg font-extrabold text-[#151c2c]">
+                    <h3 className="font-display text-lg font-bold text-[#151c2c]">
                       {channelsTitle}
                     </h3>
                   </div>
@@ -297,7 +297,7 @@ export function ContactWorkspace({
                 <div className="relative z-10 flex flex-col items-start gap-4">
                   <CodeEmblemTag label={quoteCard.tag} />
                   <div className="space-y-1.5">
-                    <h3 className="font-display text-xl font-extrabold leading-snug text-white">
+                    <h3 className="font-display text-xl font-bold leading-snug text-white">
                       {quoteCard.title}
                     </h3>
                     <p className="text-sm leading-relaxed text-[#e6dad1]/84">
@@ -327,7 +327,7 @@ export function ContactWorkspace({
                   </p>
                   <h3
                     id="contact-offices-title"
-                    className="font-display text-xl font-extrabold text-[#151c2c] sm:text-2xl"
+                    className="font-display text-xl font-bold text-[#151c2c] sm:text-2xl"
                   >
                     {officesTitle}
                   </h3>

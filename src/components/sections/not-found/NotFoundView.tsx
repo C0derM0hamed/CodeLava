@@ -173,7 +173,7 @@ export function NotFoundView({
                         <div className="space-y-1.5">
                           <h3
                             className={cn(
-                              "font-display text-lg font-extrabold leading-snug sm:text-xl",
+                              "font-display text-lg font-bold leading-snug sm:text-xl",
                               isFeatured ? "text-white" : "text-[#151c2c]",
                             )}
                           >

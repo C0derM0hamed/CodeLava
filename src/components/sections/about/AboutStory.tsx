@@ -60,7 +60,7 @@ export function AboutStory({
 }: AboutStoryProps) {
   const statements = [
     { ...mission, obsidian: false, icon: Compass },
-    { ...vision, obsidian: true, icon: Flame },
+    { ...vision, obsidian: false, icon: Flame },
   ];
 
   const formatIdx = (n: number) =>
@@ -172,8 +172,8 @@ export function AboutStory({
                       <h3
                         className={
                           item.obsidian
-                            ? "font-display text-xl font-extrabold leading-snug text-white whitespace-pre-line sm:text-[1.35rem]"
-                            : "font-display text-xl font-extrabold leading-snug text-[#151c2c] whitespace-pre-line sm:text-[1.35rem]"
+                            ? "font-display text-xl font-bold leading-snug text-white whitespace-pre-line sm:text-[1.35rem]"
+                            : "font-display text-xl font-bold leading-snug text-[#151c2c] whitespace-pre-line sm:text-[1.35rem]"
                         }
                       >
                         {item.title}

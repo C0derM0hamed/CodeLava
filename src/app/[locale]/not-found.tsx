@@ -34,7 +34,7 @@ export default async function LocaleNotFound() {
 
   const destinations: NotFoundDestination[] = KEY_PAGES.map((item, idx) => ({
     key: item.key,
-    number: formatNumber(idx + 1, locale, { minimumIntegerDigits: 2, useGrouping: false }),
+    number: formatNumber(idx + 1, locale, { minimumIntegerDigits: 2, useGrouping: false, arabicIndic: false }),
     href: item.href,
     label: item.key === "quote" ? tn("getQuote") : tn(item.key),
     description: t(`links.${item.key}`),
@@ -42,18 +42,21 @@ export default async function LocaleNotFound() {
   }));
 
   return (
-    <NotFoundView
-      statusBadge={t("badge")}
-      eyebrow={t("eyebrow")}
-      heroTitle={t("heroTitle")}
-      description={t("description")}
-      homeCtaLabel={t("home")}
-      contactCtaLabel={t("contactCta")}
-      destinationsEyebrow={t("destinationsEyebrow")}
-      destinationsTitle={t("destinationsTitle")}
-      destinationsLead={t("destinationsLead")}
-      navAriaLabel={tn("mainLabel")}
-      destinations={destinations}
-    />
+    <>
+      <title>{`${t("title")} — CodeLava`}</title>
+      <NotFoundView
+        statusBadge={t("badge")}
+        eyebrow={t("eyebrow")}
+        heroTitle={t("heroTitle")}
+        description={t("description")}
+        homeCtaLabel={t("home")}
+        contactCtaLabel={t("contactCta")}
+        destinationsEyebrow={t("destinationsEyebrow")}
+        destinationsTitle={t("destinationsTitle")}
+        destinationsLead={t("destinationsLead")}
+        navAriaLabel={t("destinationsNavLabel")}
+        destinations={destinations}
+      />
+    </>
   );
 }

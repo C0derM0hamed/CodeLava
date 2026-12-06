@@ -94,7 +94,7 @@ export function CaseStudyFactsRail({ locale, project, labels }: CaseStudyFactsRa
                   <dd
                     className={
                       fact.mono
-                        ? "font-display text-base font-extrabold text-[#151c2c] tabular-nums sm:text-lg"
+                        ? "font-display text-base font-bold text-[#151c2c] tabular-nums sm:text-lg"
                         : "text-sm font-bold text-[#151c2c] sm:text-[0.95rem]"
                     }
                   >
@@ -120,7 +120,7 @@ export function CaseStudyFactsRail({ locale, project, labels }: CaseStudyFactsRa
                           key={service.id}
                           href={`/services/${service.slug}`}
                           data-cursor="pointer"
-                          className="group inline-flex items-center gap-1.5 rounded-full border border-[rgba(21,28,44,0.12)] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#151c2c] shadow-xs transition-all hover:border-[#ff8a24]/60 hover:bg-[#fff6ef] hover:text-[#d94c00]"
+                          className="group inline-flex items-center gap-1.5 rounded-full border border-[rgba(21,28,44,0.12)] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#151c2c] shadow-xs transition-[border-color,background-color,color,transform] active:scale-[0.98] motion-reduce:active:scale-100 hover:border-[#ff8a24]/60 hover:bg-[#fff6ef] hover:text-[#d94c00]"
                         >
                           <span>{service.title}</span>
                           <ArrowUpRight
@@ -179,12 +179,12 @@ export function CaseStudyFactsRail({ locale, project, labels }: CaseStudyFactsRa
                         rel="noopener noreferrer"
                         data-cursor="pointer"
                         aria-label={`${link.label} (${labels.openInNewTab})`}
-                        className="group inline-flex h-10 items-center gap-2 rounded-full border border-[#ff8a24]/50 bg-[#19100d] px-4 text-xs font-semibold text-white shadow-[0_10px_22px_-12px_rgba(242,92,5,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ff9c3c] hover:bg-[#ff6e0a] sm:text-sm"
+                        className="group inline-flex h-10 items-center gap-2 rounded-full border border-[#ff8a24]/50 bg-[#19100d] px-4 text-xs font-semibold text-white shadow-[0_10px_22px_-12px_rgba(242,92,5,0.5)] transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-[#ff9c3c] hover:bg-[#ff6e0a] active:scale-[0.98] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 sm:text-sm"
                       >
                         <span>{link.label}</span>
                         <ArrowUpRight
                           aria-hidden="true"
-                          className="rtl-flip size-3.5 text-[#ff9638] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white rtl:group-hover:-translate-x-0.5"
+                          className="rtl-flip size-3.5 text-[#ff9638] transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white rtl:group-hover:-translate-x-0.5"
                         />
                       </a>
                     ))}

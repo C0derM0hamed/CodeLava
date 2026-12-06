@@ -80,13 +80,7 @@ export function AboutHero({
                 {line1 ? <span className="svc-title__line1 text-white">{line1}</span> : null}
                 {line2 ? (
                   <span className="svc-title__accent-wrap">
-                    <span
-                      className="svc-title__line2"
-                      style={{
-                        backgroundImage:
-                          "linear-gradient(96deg, #ff9d3b 0%, #ff7a18 52%, #f25800 100%)",
-                      }}
-                    >
+                    <span className="svc-title__line2">
                       {line2}
                     </span>
                     <ServiceBrushSwoosh />

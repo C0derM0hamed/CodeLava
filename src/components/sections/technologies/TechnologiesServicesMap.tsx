@@ -126,7 +126,7 @@ export function TechnologiesServicesMap({
                   <div className="relative z-10 space-y-2">
                     <h3
                       className={cn(
-                        "font-display text-xl font-extrabold leading-snug tracking-[-0.015em] rtl:tracking-normal",
+                        "font-display text-xl font-bold leading-snug tracking-[-0.015em] rtl:tracking-normal",
                         featured ? "text-white" : "text-[#131826]",
                       )}
                     >
@@ -232,7 +232,7 @@ export function TechnologiesServicesMap({
                       <span
                         aria-hidden="true"
                         className={cn(
-                          "inline-grid size-9 place-items-center rounded-full border transition-all duration-300 group-hover:scale-105",
+                          "inline-grid size-9 place-items-center rounded-full border transition-[transform,border-color,background-color,color] duration-300 group-hover:scale-105",
                           featured
                             ? "border-[#ffce92]/45 bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] text-white shadow-[0_0_16px_rgba(255,114,20,0.65)]"
                             : "border-[#151c2c]/14 bg-white/90 text-[#151c2c] group-hover:border-transparent group-hover:bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] group-hover:text-white group-hover:shadow-[0_0_16px_rgba(255,114,20,0.45)]",

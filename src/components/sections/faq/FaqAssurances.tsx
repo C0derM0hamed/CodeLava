@@ -92,7 +92,7 @@ export function FaqAssurances({
                       </div>
 
                       <div className="relative z-10 space-y-2">
-                        <h3 className="font-display text-lg font-extrabold leading-snug text-white">
+                        <h3 className="font-display text-lg font-bold leading-snug text-white">
                           {item.title}
                         </h3>
                         <p className="text-sm leading-relaxed text-[#e0d4cb]/82">{item.body}</p>

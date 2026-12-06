@@ -203,7 +203,7 @@ export function TechnologyExplorer({
 
                 <h3
                   id={`tech-heading-${category}`}
-                  className="font-display text-2xl font-extrabold tracking-[-0.02em] text-[#151c2c] rtl:tracking-normal sm:text-[1.65rem]"
+                  className="font-display text-2xl font-bold tracking-[-0.02em] text-[#151c2c] rtl:tracking-normal sm:text-[1.65rem]"
                 >
                   {labelOf(category)}
                 </h3>

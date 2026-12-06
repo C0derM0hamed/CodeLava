@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { useSmoothScroll } from "@/experience/fx/SmoothScrollProvider";
 import { CloseIcon } from "./Icons";
 import { cn } from "./cn";
 
@@ -51,6 +52,7 @@ export function Dialog({
   const descId = description ? `${uid}-desc` : undefined;
   const panelRef = useRef<HTMLDivElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const { stop, start } = useSmoothScroll();
 
   useEffect(() => {
     if (!open || typeof document === "undefined") return;
@@ -58,7 +60,7 @@ export function Dialog({
     previousFocusRef.current = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    window.__lenis?.stop();
+    stop();
 
     // Move focus inside dialog
     const focusTimer = requestAnimationFrame(() => {
@@ -101,10 +103,10 @@ export function Dialog({
       cancelAnimationFrame(focusTimer);
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = prevOverflow;
-      window.__lenis?.start();
+      start();
       previousFocusRef.current?.focus();
     };
-  }, [open, onClose]);
+  }, [open, onClose, stop, start]);
 
   if (!open || typeof document === "undefined") return null;
 

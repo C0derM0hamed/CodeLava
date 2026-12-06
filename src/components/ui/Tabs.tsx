@@ -115,7 +115,7 @@ export function Tabs({
               <span
                 aria-hidden="true"
                 className={cn(
-                  "pointer-events-none absolute inset-x-2 -bottom-px h-[2px] rounded-full transition-all duration-300 ease-[var(--ease-out-expo)]",
+                  "pointer-events-none absolute inset-x-2 -bottom-px h-[2px] rounded-full transition-[transform,opacity,background-color] duration-300 ease-[var(--ease-out-expo)]",
                   isActive ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0",
                 )}
                 style={{ background: "var(--gradient-cta)" }}

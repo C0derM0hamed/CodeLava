@@ -100,30 +100,8 @@ export function WorkHero({
 
         <div className="container-lava relative z-10">
           <div className="grid items-end gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Start: Volcanic Framed Display Column */}
+            {/* Start: Volcanic Editorial Display Column */}
             <div className="wk-hero__bracket flex flex-col items-start gap-6 lg:col-span-7">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 64 260"
-                fill="none"
-                preserveAspectRatio="none"
-                className="wk-hero__bracket-svg"
-              >
-                <defs>
-                  <linearGradient id="wk-bracket-grad" x1="32" y1="0" x2="8" y2="260" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#ffb347" />
-                    <stop offset="48%" stopColor="#ff7a14" />
-                    <stop offset="100%" stopColor="#f25500" stopOpacity="0.12" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M60 4 H24 L12 24 L2 256"
-                  stroke="url(#wk-bracket-grad)"
-                  strokeWidth="3.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
 
               <div
                 className="wk-enter flex flex-wrap items-center gap-3"
@@ -193,11 +171,6 @@ export function WorkHero({
                     <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] text-[#ff9b3d] uppercase rtl:tracking-normal rtl:normal-case">
                       <span aria-hidden="true">&lt;/&gt;</span>
                       <span>{intro?.title || hero.eyebrow || fallbackTitle}</span>
-                    </span>
-                    <span aria-hidden="true" className="hs-work-dots">
-                      <span className="hs-work-dot hs-work-dot--hot" />
-                      <span className="hs-work-dot" />
-                      <span className="hs-work-dot" />
                     </span>
                   </div>
 

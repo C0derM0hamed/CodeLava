@@ -131,7 +131,7 @@ export function CaseStudyNavigation({
                           <h3
                             className={
                               isSingleRelated
-                                ? "font-display text-2xl font-extrabold leading-snug text-[#151c2c] transition-colors group-hover:text-[#e45500] sm:text-3xl"
+                                ? "font-display text-2xl font-bold leading-snug text-[#151c2c] transition-colors group-hover:text-[#e45500] sm:text-3xl"
                                 : "font-display text-lg font-bold leading-snug text-[#151c2c] transition-colors group-hover:text-[#e45500] sm:text-xl"
                             }
                           >
@@ -152,7 +152,7 @@ export function CaseStudyNavigation({
 
                           {isSingleRelated && item.highlightMetric ? (
                             <div className="inline-flex items-baseline gap-2.5 rounded-2xl border border-[#ff8a24]/25 bg-[#fff5ec] px-4 py-2">
-                              <span dir="ltr" className="font-mono text-base font-extrabold text-[#e45500] tabular-nums">
+                              <span dir="ltr" className="font-mono text-base font-bold text-[#e45500] tabular-nums">
                                 {item.highlightMetric.value}
                               </span>
                               <span className="text-xs font-semibold text-[#5a504a]">
@@ -222,7 +222,7 @@ export function CaseStudyNavigation({
                     </span>
                   </span>
 
-                  <span className="relative z-10 font-display text-xl font-extrabold leading-snug text-[#151c2c] transition-colors group-hover:text-[#e45500] sm:text-2xl">
+                  <span className="relative z-10 font-display text-xl font-bold leading-snug text-[#151c2c] transition-colors group-hover:text-[#e45500] sm:text-2xl">
                     {prev.title}
                   </span>
                 </Link>
@@ -251,7 +251,7 @@ export function CaseStudyNavigation({
                     </span>
                   </span>
 
-                  <span className="relative z-10 font-display text-2xl font-extrabold leading-tight text-white transition-colors duration-300 group-hover:text-[#ff9b3d] sm:text-3xl">
+                  <span className="relative z-10 font-display text-2xl font-bold leading-tight text-white transition-colors duration-300 group-hover:text-[#ff9b3d] sm:text-3xl">
                     {next.title}
                   </span>
                 </Link>

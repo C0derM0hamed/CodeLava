@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import { cn } from "@/components/ui/cn";
 import { Link } from "@/i18n/navigation";
@@ -112,31 +110,41 @@ export function WorkLedger({
     const root = rootRef.current;
     if (!root) return;
 
-    gsap.registerPlugin(ScrollTrigger);
-    const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray<HTMLElement>("[data-portfolio-card]", root);
-      for (const [i, card] of cards.entries()) {
-        gsap.fromTo(
-          card,
-          { y: 20, opacity: 0.01 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.68,
-            delay: (i % 3) * 0.06,
-            ease: "power3.out",
-            clearProps: "transform,opacity",
-            scrollTrigger: {
-              trigger: card,
-              start: "top 92%",
-              once: true,
-            },
-          },
-        );
-      }
-    }, root);
+    const cards = Array.from(root.querySelectorAll<HTMLElement>("[data-portfolio-card]"));
+    if (cards.length === 0) return;
 
-    return () => ctx.revert();
+    const revealCard = (card: HTMLElement, idx: number) => {
+      card.style.transition = `transform 480ms var(--ease-out-expo) ${(idx % 3) * 55}ms, opacity 360ms var(--ease-out-expo) ${(idx % 3) * 55}ms`;
+      card.style.opacity = "1";
+      card.style.transform = "translate3d(0, 0, 0)";
+    };
+
+    const vh = window.innerHeight || 900;
+    const pendingCards: { el: HTMLElement; idx: number }[] = [];
+    cards.forEach((card, idx) => {
+      if (card.getBoundingClientRect().top < vh + 60) {
+        revealCard(card, idx);
+      } else {
+        card.style.opacity = "0";
+        card.style.transform = "translate3d(0, 16px, 0)";
+        pendingCards.push({ el: card, idx });
+      }
+    });
+
+    if (pendingCards.length === 0) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const match = pendingCards.find((item) => item.el === entry.target);
+          if (match) revealCard(match.el, match.idx);
+          io.unobserve(entry.target);
+        }
+      },
+      { threshold: 0, rootMargin: "0px 0px 80px 0px" },
+    );
+    for (const item of pendingCards) io.observe(item.el);
+    return () => io.disconnect();
   }, [projects]);
 
   if (projects.length === 0) return null;

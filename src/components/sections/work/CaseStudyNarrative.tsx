@@ -222,7 +222,7 @@ export function CaseStudyNarrative({
                           aria-current={active ? "location" : undefined}
                           data-cursor="pointer"
                           className={cn(
-                            "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-all duration-200",
+                            "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-[background-color,color,border-color] duration-200",
                             active
                               ? "bg-[#fff4eb] font-bold text-[#151c2c]"
                               : "font-medium text-[#52586b] hover:bg-[#f7f2ee] hover:text-[#151c2c]",
@@ -231,7 +231,7 @@ export function CaseStudyNarrative({
                           <span
                             aria-hidden="true"
                             className={cn(
-                              "h-4 w-[3px] rounded-full transition-all duration-300",
+                              "h-4 w-[3px] rounded-full transition-[height,background-color,opacity] duration-300",
                               active
                                 ? "bg-gradient-to-b from-[#ff8a1f] to-[#f25500]"
                                 : "bg-transparent group-hover:bg-[rgba(21,28,44,0.18)]",
@@ -302,7 +302,7 @@ export function CaseStudyNarrative({
                       <p className="text-[11px] font-bold tracking-[0.16em] text-[#e45500] uppercase rtl:tracking-normal rtl:normal-case">
                         {chapterEyebrow}
                       </p>
-                      <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#151c2c] rtl:tracking-normal sm:text-[1.75rem]">
+                      <h2 className="font-display text-2xl font-bold tracking-tight text-[#151c2c] rtl:tracking-normal sm:text-[1.75rem]">
                         {chapter.label}
                       </h2>
                     </div>
