@@ -45,13 +45,12 @@ function renderSplitWords(
 }
 
 /**
- * Angled glowing orange bracket framing the inline-start edge of the home hero copy block
- * (top-left lip → 45° chamfer → diagonal stem aligned with the italic/parallelogram slant).
- * Mirrored in RTL via CSS.
+ * Architectural volcanic ridge-line frame flanking the inline-start edge of dark heroes:
+ * faceted bevel crest + glowing basalt diamond node + upright tapered fissure vein.
+ * Mirrored automatically in RTL via CSS logical properties & scaleX(-1).
  */
 function HeroFrameBracket({ variant }: { variant: "primary" | "return" }) {
-  const gradId = variant === "primary" ? "hero-bracket-grad-a" : "hero-bracket-grad-b";
-
+  const gradId = variant === "primary" ? "hero-ridge-grad-a" : "hero-ridge-grad-b";
   return (
     <div
       aria-hidden="true"
@@ -61,7 +60,7 @@ function HeroFrameBracket({ variant }: { variant: "primary" | "return" }) {
       )}
     >
       <svg
-        viewBox="0 0 100 260"
+        viewBox="0 0 44 260"
         fill="none"
         preserveAspectRatio="none"
         className={cn(
@@ -71,46 +70,44 @@ function HeroFrameBracket({ variant }: { variant: "primary" | "return" }) {
         style={variant === "primary" ? ({ "--enter-delay": "60ms" } as CSSProperties) : undefined}
       >
         <defs>
-          <linearGradient id={gradId} x1="96" y1="8" x2="6" y2="256" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#ffb347" stopOpacity="1" />
-            <stop offset="16%" stopColor="#ff8a1f" stopOpacity="1" />
-            <stop offset="52%" stopColor="#f26a00" stopOpacity="0.72" />
-            <stop offset="82%" stopColor="#f26a00" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#f26a00" stopOpacity="0" />
+          <linearGradient id={gradId} x1="22" y1="6" x2="10" y2="256" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#ffcf6b" stopOpacity="1" />
+            <stop offset="18%" stopColor="#ff8a2a" stopOpacity="0.96" />
+            <stop offset="56%" stopColor="#e94e06" stopOpacity="0.64" />
+            <stop offset="86%" stopColor="#b8360a" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#b8360a" stopOpacity="0" />
           </linearGradient>
         </defs>
+        {/* Subtle atmospheric trace */}
         <path
-          d="M96 9H64L42 36L4 256"
+          d="M36 9 H18 L10 18 V116 L15 124 L7 132 L12 140 L10 148 V254"
           stroke={`url(#${gradId})`}
-          strokeWidth="7"
+          strokeWidth="4.2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          opacity="0.34"
+          opacity="0.18"
           vectorEffect="non-scaling-stroke"
         />
+        {/* Crisp volcanic ridge spine with single mid-shaft fissure jog */}
         <path
-          d="M96 9H64L42 36L4 256"
+          d="M36 9 H18 L10 18 V116 L15 124 L7 132 L12 140 L10 148 V254"
           stroke={`url(#${gradId})`}
-          strokeWidth="3"
+          strokeWidth="1.85"
           strokeLinecap="round"
           strokeLinejoin="round"
           vectorEffect="non-scaling-stroke"
+        />
+        {/* Faceted amber crater crest node */}
+        <path
+          d="M17.5 5.8 L20.7 9 L17.5 12.2 L14.3 9 Z"
+          fill="#ffcf6b"
+          opacity="0.95"
         />
       </svg>
     </div>
   );
 }
 
-/**
- * Self-contained hero copy block:
- * - Phase A (dark): angled orange bracket, wide-tracked editorial eyebrow with glowing orange streak,
- *   heavy italic 2-line display headline (white + #ff8a1f→#f26a00 gradient), muted 2-line lead copy,
- *   and skewed parallelogram CTAs that drift upward and clear cleanly as the volcano erupts.
- * - Phase B (dark hero stage only): a cohesive closing composition in the same visual language
- *   (angled bracket, eyebrow + streak line, word-by-word scroll-staggered heavy italic headline,
- *   and skewed parallelogram CTAs) that resolves alongside/under the CodeLava identity mark.
- * - Light tone (/about): daylight editorial copy block with frosted chip and pill CTAs.
- */
 export function HomeHeroCopy({
   eyebrow,
   title,
@@ -123,7 +120,7 @@ export function HomeHeroCopy({
   const [first, second] = splitHeadline(title);
   const firstWordsCount = first.trim().split(/\s+/).filter(Boolean).length;
   const secondWordsCount = second ? second.trim().split(/\s+/).filter(Boolean).length : 0;
-  const totalWords = Math.max(1, firstWordsCount + secondWordsCount);
+  const totalWords = firstWordsCount + secondWordsCount;
   const dark = tone === "dark";
 
   return (
@@ -200,7 +197,7 @@ export function HomeHeroCopy({
 
         <div className="hero-scroll-layer hero-scroll-layer--cta">
           <div
-            className={cn("home-hero-enter hero-actions", dark && "hero-actions--skew")}
+            className="home-hero-enter hero-actions"
             style={{ "--enter-delay": "240ms" } as CSSProperties}
           >
             <HeroCta href="/quote" variant="primary" tone={tone}>
@@ -218,22 +215,26 @@ export function HomeHeroCopy({
           className="hero-return-stack hero-return-stack--framed"
           data-hero-phase="b"
           data-hero-hidden="true"
-          inert
+          data-tone={tone}
         >
           <HeroFrameBracket variant="return" />
-
           {eyebrow ? (
-            <div className="hero-return-eyebrow hero-eyebrow-editorial">
+            <div className="hero-eyebrow-editorial hero-return-eyebrow">
               <span className="hero-eyebrow-editorial__label">{eyebrow}</span>
               <span aria-hidden="true" className="hero-eyebrow-editorial__streak hero-return-streak" />
             </div>
-          ) : (
-            <span aria-hidden="true" className="hero-return-rule" />
-          )}
+          ) : null}
 
-          <p className="hero-return-title" role="heading" aria-level={2}>
+          <span aria-hidden="true" className="hero-return-rule" />
+
+          <p className="hero-return-title" aria-hidden="true">
             <span className="block">
-              {renderSplitWords(first, 0, "hero-return-word hero-word--base-dark", totalWords)}
+              {renderSplitWords(
+                first,
+                0,
+                "hero-word--base-dark hero-return-word",
+                totalWords,
+              )}
             </span>
             {second ? (
               <>
@@ -242,7 +243,7 @@ export function HomeHeroCopy({
                   {renderSplitWords(
                     second,
                     firstWordsCount,
-                    "hero-return-word hero-word--accent-dark",
+                    "hero-word--accent-dark hero-return-word",
                     totalWords,
                   )}
                 </span>
@@ -250,11 +251,11 @@ export function HomeHeroCopy({
             ) : null}
           </p>
 
-          <div className="hero-return-actions hero-actions hero-actions--skew">
-            <HeroCta href="/quote" variant="primary" tone="dark">
+          <div className="hero-actions hero-return-actions">
+            <HeroCta href="/quote" variant="primary" tone={tone}>
               {primaryLabel}
             </HeroCta>
-            <HeroCta href="/work" variant="secondary" tone="dark">
+            <HeroCta href="/work" variant="secondary" tone={tone}>
               {secondaryLabel}
             </HeroCta>
           </div>

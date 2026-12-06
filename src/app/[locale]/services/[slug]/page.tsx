@@ -168,13 +168,7 @@ export default async function ServicePage({ params }: Props) {
                 {titleLine1 ? <span className="svc-title__line1 text-white">{titleLine1}</span> : null}
                 {titleLine2 ? (
                   <span className="svc-title__accent-wrap">
-                    <span
-                      className="svc-title__line2"
-                      style={{
-                        backgroundImage:
-                          "linear-gradient(96deg, #ff9d3b 0%, #ff7a18 52%, #f25800 100%)",
-                      }}
-                    >
+                    <span className="svc-title__line2">
                       {titleLine2}
                     </span>
                     <ServiceBrushSwoosh />
@@ -540,7 +534,7 @@ export default async function ServicePage({ params }: Props) {
                           </span>
                           <span
                             aria-hidden="true"
-                            className="inline-grid size-9 place-items-center rounded-full border border-[#151c2c]/14 bg-white text-[#151c2c] transition-all duration-300 group-hover:border-transparent group-hover:bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] group-hover:text-white group-hover:shadow-[0_0_16px_rgba(255,114,20,0.6)]"
+                            className="inline-grid size-9 place-items-center rounded-full border border-[#151c2c]/14 bg-white text-[#151c2c] transition-[border-color,background-color,color,box-shadow,transform] duration-300 group-hover:border-transparent group-hover:bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] group-hover:text-white group-hover:shadow-[0_0_16px_rgba(255,114,20,0.6)]"
                           >
                             <ArrowRightIcon size={15} />
                           </span>

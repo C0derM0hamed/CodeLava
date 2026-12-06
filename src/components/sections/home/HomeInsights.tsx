@@ -167,7 +167,7 @@ export function HomeInsights({
   if (latest.length === 0) return null;
 
   const [lead, ...rest] = latest;
-  const fmtIndex = (n: number) => formatNumber(n, locale, { minimumIntegerDigits: 2, useGrouping: false });
+  const fmtIndex = (n: number) => formatNumber(n, locale, { minimumIntegerDigits: 2, useGrouping: false, arabicIndic: false });
 
   return (
     <section aria-labelledby="home-insights-title" className="hs-band hs-band--pearl">

@@ -5,7 +5,6 @@ import { formatNumber } from "@/lib/i18n-content";
 import type { AppLocale } from "@/i18n/routing";
 import type { ProcessStep } from "@/server/queries/types";
 import {
-  VolcanicFissureArt,
   VolcanicHeading,
   VolcanicPillCta,
   VolcanicWaveEdge,
@@ -106,15 +105,7 @@ export function HomeProcessBand({
                 d={path}
                 fill="none"
                 stroke="url(#hs-proc-grad)"
-                strokeWidth="10"
-                vectorEffect="non-scaling-stroke"
-                style={{ filter: "blur(8px)", opacity: 0.52 }}
-              />
-              <path
-                d={path}
-                fill="none"
-                stroke="url(#hs-proc-grad)"
-                strokeWidth="2"
+                strokeWidth="1.5"
                 vectorEffect="non-scaling-stroke"
                 strokeLinecap="round"
               />
@@ -156,6 +147,7 @@ export function HomeProcessBand({
                 const stepNumber = formatNumber(index + 1, locale, {
                   minimumIntegerDigits: 2,
                   useGrouping: false,
+                  arabicIndic: false,
                 });
                 const isStaggered = index % 2 === 1;
 
@@ -168,11 +160,6 @@ export function HomeProcessBand({
                     className={`min-w-0 ${isStaggered ? "lg:mt-8" : ""}`}
                   >
                     <article className="hs-proc-card group">
-                      <span aria-hidden="true" dir="ltr" className="hs-proc-card__ghost">
-                        {stepNumber}
-                      </span>
-                      <VolcanicFissureArt className="opacity-35 transition-opacity duration-300 group-hover:opacity-75" />
-
                       {/* Top Row: Volcanic Icon Tile + Oversized Index */}
                       <div className="relative z-10 flex items-center justify-between gap-3">
                         <span aria-hidden="true" className="hs-proc-card__tile">

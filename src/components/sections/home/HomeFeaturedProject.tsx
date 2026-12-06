@@ -115,15 +115,13 @@ export function HomeFeaturedProject({
               {/* Minimal volcanic studio chrome bar */}
               <div className="hs-work-chrome flex-wrap">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span aria-hidden="true" className="hs-work-dots">
-                    <span className="hs-work-dot hs-work-dot--hot" />
-                    <span className="hs-work-dot" />
-                    <span className="hs-work-dot" />
-                  </span>
                   {metaParts.length > 0 ? (
-                    <span className="truncate font-mono text-[0.72rem] text-white/55">
-                      {metaParts.join(" · ")}
-                    </span>
+                    <>
+                      <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-[#ff8a24]" />
+                      <span className="truncate font-mono text-[0.72rem] text-white/55">
+                        {metaParts.join(" · ")}
+                      </span>
+                    </>
                   ) : null}
                 </div>
 
@@ -192,7 +190,7 @@ export function HomeFeaturedProject({
               <div className="relative z-10 flex items-center justify-between gap-3">
                 <span aria-hidden="true" className="hs-card-index-wrap">
                   <span dir="ltr" className="hs-card-index text-[#ff922e]">
-                    {formatNumber(1, locale, { minimumIntegerDigits: 2, useGrouping: false })}
+                    {formatNumber(1, locale, { minimumIntegerDigits: 2, useGrouping: false, arabicIndic: false })}
                   </span>
                   <span className="hs-card-rule !bg-[linear-gradient(90deg,rgba(255,138,36,0.75),rgba(255,138,36,0.1))] rtl:!bg-[linear-gradient(270deg,rgba(255,138,36,0.75),rgba(255,138,36,0.1))]" />
                 </span>
