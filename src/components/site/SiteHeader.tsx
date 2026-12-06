@@ -120,6 +120,22 @@ export function SiteHeader({
     };
   }, [forceElevated, hideOnScrollDown, menuOpen, pathname, position]);
 
+  useEffect(() => {
+    const targets = document.querySelectorAll<HTMLElement>(
+      "main, footer, .wa-fab, [data-cta-banner-shell]",
+    );
+    targets.forEach((el) => {
+      if (menuOpen) {
+        el.setAttribute("inert", "");
+      } else {
+        el.removeAttribute("inert");
+      }
+    });
+    return () => {
+      targets.forEach((el) => el.removeAttribute("inert"));
+    };
+  }, [menuOpen]);
+
   const closeMenu = useCallback(() => {
     setMenuOpen(false);
     requestAnimationFrame(() => menuTriggerRef.current?.focus());
@@ -140,12 +156,12 @@ export function SiteHeader({
           "z-[var(--z-header)] border-b transition-[transform,background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-[var(--ease-out-expo)]",
           "focus-within:translate-y-0",
           hidden && !menuOpen ? "-translate-y-full" : "translate-y-0",
-          darkChrome && "surface-dark !bg-transparent",
+          darkChrome && "surface-dark",
           isElevated
             ? darkChrome
-              ? "border-white/10 !bg-ink-950/75 shadow-[0_12px_32px_-16px_rgba(0,0,0,0.7)] backdrop-blur-xl backdrop-saturate-150"
-              : "border-line bg-surface-glass shadow-[var(--shadow-header)] backdrop-blur-xl backdrop-saturate-150"
-            : "border-transparent bg-transparent",
+              ? "border-white/10 !bg-[var(--surface-glass)] shadow-[0_12px_32px_-16px_rgba(0,0,0,0.7)] backdrop-blur-xl backdrop-saturate-150"
+              : "border-line !bg-[var(--surface-glass)] shadow-[var(--shadow-header)] backdrop-blur-xl backdrop-saturate-150"
+            : "border-transparent !bg-transparent",
           className,
         )}
       >

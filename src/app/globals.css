@@ -66,7 +66,7 @@
   --bg-elevated: var(--pearl-100);
   --surface: var(--pearl-50);
   --surface-2: var(--pearl-100);
-  --surface-glass: color-mix(in oklab, var(--pearl-50) 82%, transparent);
+  --surface-glass: color-mix(in oklab, var(--pearl-50) 93%, transparent);
   --line: color-mix(in oklab, var(--ink-900) 8%, transparent);
   --line-strong: color-mix(in oklab, var(--ink-900) 15%, transparent);
   --line-lava: color-mix(in oklab, var(--lava-500) 30%, transparent);
@@ -164,7 +164,7 @@
   --radius-pill: 999px;
 
   /* Motion */
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
   --ease-lava: cubic-bezier(0.65, 0.05, 0.36, 1);
 
@@ -203,7 +203,7 @@
   --bg-elevated: var(--ink-800);
   --surface: var(--ink-800);
   --surface-2: var(--ink-700);
-  --surface-glass: color-mix(in oklab, var(--ink-900) 80%, transparent);
+  --surface-glass: color-mix(in oklab, var(--ink-900) 86%, transparent);
   --line: color-mix(in oklab, var(--ash-50) 10%, transparent);
   --line-strong: color-mix(in oklab, var(--ash-50) 20%, transparent);
   --line-input: color-mix(in oklab, var(--ash-50) 42%, transparent);
@@ -246,6 +246,7 @@
   --color-bg-elevated: var(--bg-elevated);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-surface-glass: var(--surface-glass);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-line-lava: var(--line-lava);
@@ -481,10 +482,11 @@ body {
 }
 
 .text-lava-gradient {
-  background-image: var(--gradient-lava-wordmark);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent-text);
+}
+
+:is(.surface-dark, [data-surface="dark"]) .text-lava-gradient {
+  color: var(--lava-400);
 }
 
 /* Brand mark auto-tone switching between light surfaces and dark bands/heroes */
@@ -748,6 +750,8 @@ html.cursor-flame-active select {
 
 .lava-seam-hairline {
   background: var(--gradient-heat-seam);
+  background-size: 200% 100%;
+  animation: lava-seam-flow 6s var(--ease-lava) infinite;
 }
 
 .scrollbar-none {
@@ -767,12 +771,85 @@ html.cursor-flame-active select {
   }
 }
 
-/* Floating WhatsApp button */
-.wa-fab {
-  position: fixed; inset-inline-end: 20px; bottom: 20px; z-index: 90;
-  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
-  background: #25d366; color: #fff; box-shadow: 0 6px 20px rgb(0 0 0 / .35);
-  transition: transform .2s ease, box-shadow .2s ease;
+/* Floating WhatsApp button — calm GPU breathing ripple + hover lift */
+@keyframes wa-fab-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.44;
+  }
+  58%, 100% {
+    transform: scale(1.66);
+    opacity: 0;
+  }
 }
-.wa-fab:hover { transform: scale(1.08); box-shadow: 0 8px 26px rgb(37 211 102 / .45); }
+
+@keyframes wa-fab-breathe {
+  0%, 62%, 100% {
+    transform: scale(1);
+  }
+  18% {
+    transform: scale(1.045);
+  }
+  34% {
+    transform: scale(1.015);
+  }
+}
+
+.wa-fab {
+  position: fixed;
+  inset-inline-end: 18px;
+  bottom: 18px;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: radial-gradient(125% 125% at 28% 22%, #3be87a 0%, #25d366 56%, #16b353 100%);
+  color: #fff;
+  box-shadow: 0 8px 22px -4px rgb(15 20 34 / 0.36), inset 0 1px 0 rgb(255 255 255 / 0.28);
+  animation: wa-fab-breathe 3.4s var(--ease-out-expo) infinite;
+  transition: transform 220ms var(--ease-out-expo), box-shadow 220ms var(--ease-out-expo);
+}
+
+.wa-fab::before,
+.wa-fab::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.wa-fab::before {
+  background: radial-gradient(circle, rgb(37 211 102 / 0.38) 0%, rgb(255 121 38 / 0.14) 72%, transparent 100%);
+  animation: wa-fab-ripple 3.4s var(--ease-out-expo) infinite;
+}
+
+.wa-fab::after {
+  border: 1.5px solid rgb(37 211 102 / 0.5);
+  animation: wa-fab-ripple 3.4s var(--ease-out-expo) 0.42s infinite;
+}
+
+.wa-fab:hover {
+  animation-play-state: paused;
+  transform: scale(1.07);
+  box-shadow: 0 10px 28px -2px rgb(37 211 102 / 0.48), 0 0 18px rgb(255 121 38 / 0.16);
+}
+.wa-fab:hover::before,
+.wa-fab:hover::after {
+  animation-play-state: paused;
+  opacity: 0;
+}
+.wa-fab:active { transform: scale(0.94); }
 .wa-fab:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+@media (max-width: 639px) {
+  .wa-fab {
+    inset-inline-end: 14px;
+    bottom: 14px;
+    width: 46px;
+    height: 46px;
+  }
+}

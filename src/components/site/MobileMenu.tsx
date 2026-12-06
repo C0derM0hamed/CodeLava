@@ -6,8 +6,9 @@ import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { Logo } from "@/components/brand/Logo";
 import { ActionLink } from "@/components/ui/ActionLink";
-import { ArrowRightIcon, CloseIcon } from "@/components/ui/Icons";
+import { CloseIcon } from "@/components/ui/Icons";
 import { cn } from "@/components/ui/cn";
+import { useSmoothScroll } from "@/experience/fx/SmoothScrollProvider";
 import { LocaleSwitch } from "./LocaleSwitch";
 
 export interface NavItem {
@@ -43,13 +44,14 @@ export function MobileMenu({
 }: MobileMenuProps) {
   const t = useTranslations("nav");
   const panelRef = useRef<HTMLDivElement | null>(null);
+  const { stop, start } = useSmoothScroll();
 
   useEffect(() => {
     if (!open || typeof document === "undefined") return;
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    window.__lenis?.stop();
+    stop();
 
     const frame = requestAnimationFrame(() => {
       const first = panelRef.current?.querySelector<HTMLElement>(FOCUSABLE_SELECTOR);
@@ -85,9 +87,9 @@ export function MobileMenu({
       cancelAnimationFrame(frame);
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = prevOverflow;
-      window.__lenis?.start();
+      start();
     };
-  }, [open, onClose]);
+  }, [open, onClose, stop, start]);
 
   return (
     <div
@@ -130,9 +132,9 @@ export function MobileMenu({
         </button>
       </div>
 
-      {/* Large nav */}
+      {/* Clean editorial navigation list — no generic index counters or repeated arrows */}
       <nav aria-label={t("mainLabel")} className="container-lava flex-1 overflow-y-auto py-5">
-        <ul className="flex flex-col">
+        <ul className="flex flex-col gap-1.5">
           {navItems.map((item, idx) => {
             const isActive =
               item.href === "/"
@@ -142,9 +144,9 @@ export function MobileMenu({
             return (
               <li
                 key={item.key}
-                style={{ transitionDelay: open ? `${40 + idx * 35}ms` : "0ms" }}
+                style={{ transitionDelay: open ? `${40 + Math.min(idx, 5) * 32}ms` : "0ms" }}
                 className={cn(
-                  "border-b border-line/80 transition-[opacity,transform] duration-500 ease-[var(--ease-out-expo)]",
+                  "transition-[opacity,transform] duration-500 ease-[var(--ease-out-expo)]",
                   open ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0",
                 )}
               >
@@ -156,47 +158,44 @@ export function MobileMenu({
                     onClose();
                   }}
                   className={cn(
-                    "group flex min-h-14 items-center justify-between gap-4 rounded-[var(--radius-md)] px-2 py-2.5 transition-colors duration-200",
-                    isActive ? "bg-accent-soft/75" : "hover:bg-surface/70",
+                    "group relative flex min-h-12 items-center justify-between gap-3 rounded-[var(--radius-md)] px-4 py-3 transition-[background-color,color,box-shadow,transform] duration-200 active:scale-[0.99]",
+                    isActive
+                      ? "bg-ink-900 text-ash-50 shadow-[var(--shadow-card)]"
+                      : "text-text/90 hover:bg-surface hover:text-accent-text hover:shadow-[var(--shadow-xs)]",
                   )}
                 >
-                  <span className="flex items-baseline gap-3.5">
+                  <span className="flex items-center gap-3">
                     <span
-                      dir="ltr"
                       aria-hidden="true"
                       className={cn(
-                        "font-mono text-xs tabular-nums transition-colors",
-                        isActive ? "font-semibold text-accent-text" : "text-faint group-hover:text-accent-text",
+                        "h-4 w-[3px] shrink-0 rounded-full transition-[transform,opacity,background-color] duration-250 ease-[var(--ease-out-expo)]",
+                        isActive
+                          ? "scale-y-100 bg-lava-400 shadow-[0_0_10px_rgb(255_121_38/0.8)]"
+                          : "scale-y-0 bg-lava-500 opacity-0 group-hover:scale-y-100 group-hover:opacity-100",
                       )}
-                    >
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
+                    />
                     <span
                       className={cn(
-                        "font-display text-[1.5rem] font-bold leading-tight tracking-[-0.02em] transition-colors rtl:tracking-normal",
-                        isActive ? "text-accent-text" : "text-text group-hover:text-accent-text",
+                        "font-display text-[1.35rem] font-semibold leading-snug tracking-[-0.015em] rtl:tracking-normal",
+                        isActive ? "text-ash-50" : "text-inherit",
                       )}
                     >
                       {t(item.key)}
                     </span>
                   </span>
-                  <span
-                    className={cn(
-                      "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-[background-color,color,transform] duration-300",
-                      isActive
-                        ? "bg-surface text-accent-text shadow-[var(--shadow-xs)]"
-                        : "text-faint group-hover:translate-x-0.5 group-hover:text-accent-text rtl:group-hover:-translate-x-0.5",
-                    )}
-                  >
-                    <ArrowRightIcon size={18} />
-                  </span>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="h-2 w-2 shrink-0 rounded-full bg-lava-400 shadow-[0_0_10px_rgb(255_121_38/0.9)]"
+                    />
+                  )}
                 </Link>
               </li>
             );
           })}
         </ul>
 
-        <div className="mt-6 flex items-center justify-between gap-3 rounded-[var(--radius-md)] border border-line bg-surface/85 px-4 py-3 shadow-[var(--shadow-xs)]">
+        <div className="mt-5 flex items-center justify-between gap-3 rounded-[var(--radius-md)] border border-line bg-surface/85 px-4 py-3 shadow-[var(--shadow-xs)]">
           <span className="text-sm font-medium text-muted">{t("language")}</span>
           <LocaleSwitch
             size="sm"

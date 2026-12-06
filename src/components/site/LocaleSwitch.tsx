@@ -44,6 +44,7 @@ export function LocaleSwitch({
       <span lang={nextLocale} className="leading-none">
         {t("switchToLocale")}
       </span>
+      <span className="sr-only"> — {t("switchLanguageAria")}</span>
     </>
   );
 
@@ -52,7 +53,6 @@ export function LocaleSwitch({
       <button
         type="button"
         onClick={() => onLocaleChange(nextLocale)}
-        aria-label={t("switchLanguageAria")}
         data-cursor="pointer"
         className={classes}
       >
@@ -65,7 +65,6 @@ export function LocaleSwitch({
     <Link
       href={pathname}
       locale={nextLocale}
-      aria-label={t("switchLanguageAria")}
       data-cursor="pointer"
       className={classes}
     >

@@ -153,14 +153,17 @@ export function SiteFooter({
   }
 
   return (
-    <footer className={cn("relative [--cta-overlap:clamp(5rem,7vw,6.5rem)]", className)}>
+    <div className={cn("relative [--cta-overlap:clamp(5rem,7vw,6.5rem)]", className)}>
       {showCta ? (
-        <div className="container-lava relative z-10 pt-[clamp(2.5rem,4.5vw,4.5rem)]">
+        <div
+          data-cta-banner-shell=""
+          className="container-lava relative z-10 pt-[clamp(2.5rem,4.5vw,4.5rem)]"
+        >
           <CtaBanner {...cta} />
         </div>
       ) : null}
 
-      <div
+      <footer
         className={cn(
           "surface-dark cl-footer-volcanic relative overflow-hidden",
           showCta
@@ -297,7 +300,7 @@ export function SiteFooter({
             >
               <div className="relative overflow-hidden rounded-[var(--radius-lg)] border border-line-strong bg-[linear-gradient(155deg,color-mix(in_oklab,var(--lava-500)_12%,#1c120e)_0%,#160e0b_60%)] p-6 shadow-[var(--shadow-card)]">
                 <span aria-hidden="true" className="lava-seam-hairline pointer-events-none absolute inset-x-4 top-0 h-[1.5px] opacity-80" />
-                <p className="kicker-rule mb-2.5">{t("closingEyebrow")}</p>
+                <p className="kicker-rule mb-2.5">{t("directScopeEyebrow")}</p>
                 <h2 className="font-display text-lg font-semibold text-text">{t("startHeading")}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{t("startLead")}</p>
                 <ActionLink href="/quote" variant="primary" size="sm" className="mt-5">
@@ -308,7 +311,7 @@ export function SiteFooter({
           </div>
 
           {/* Bottom bar */}
-          <div className="flex flex-col gap-4 border-t border-line py-6 text-sm text-faint md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-4 border-t border-line py-6 pe-16 text-sm text-faint md:flex-row md:items-center md:justify-between lg:pe-20">
             <p>
               <bdi dir="ltr">© {displayYear} CodeLava.</bdi> {t("rights")}
             </p>
@@ -341,7 +344,7 @@ export function SiteFooter({
             </div>
           </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </div>
   );
 }
