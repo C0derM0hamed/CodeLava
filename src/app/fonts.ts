@@ -8,7 +8,7 @@ import "./font-system.css";
  *   code     JetBrains Mono
  * The legacy `--font-display-*` variables are aliased to the display families in
  * `font-system.css`, so every heading on the site resolves to the same faces.
- * Only the Latin body face is preloaded; the rest swap in on demand.
+ * Both Latin body & display faces preload cleanly to prevent LCP swap shifts.
  */
 export const bodyLatin = Geist({ subsets: ["latin"], variable: "--font-body-latin", display: "swap" });
 export const code = JetBrains_Mono({ subsets: ["latin"], variable: "--font-code", display: "swap", preload: false });
@@ -23,9 +23,8 @@ export const heroDisplayLatin = Poppins({
   subsets: ["latin"],
   variable: "--font-hero-latin",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
-  style: ["normal", "italic"],
-  preload: false,
+  weight: ["500", "600", "700"],
+  style: ["normal"],
 });
 export const heroDisplayArabic = Alexandria({
   subsets: ["arabic", "latin"],
