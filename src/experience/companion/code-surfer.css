@@ -1,0 +1,382 @@
+/* CodeLava Interactive Surf Companion ("Shihab / </> Surfer") — responsive fixed viewport layer.
+   Uses 2D GPU compositing only; stays safely below header/drawers/modals and supports touch/mouse play. */
+
+html.cs-grabbing-page,
+html.cs-grabbing-page * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+.cs-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: calc(var(--z-sticky) + 5);
+  overflow: hidden;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-layer {
+    display: none;
+  }
+}
+
+/* Full 2D viewport-positioned stage anchored top-left via GPU translate3d(x, y, 0) scale(s) */
+.cs-rig {
+  --cs-size: 84px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--cs-size);
+  height: var(--cs-size);
+  opacity: 0;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .cs-rig {
+    --cs-size: 108px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cs-rig {
+    --cs-size: 136px;
+  }
+}
+
+.cs-trigger {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  pointer-events: auto;
+  display: block;
+  outline: none;
+  user-select: none;
+  touch-action: none;
+  border-radius: 999px;
+}
+
+.cs-rig[data-grabbed="true"] .cs-trigger {
+  cursor: grabbing;
+}
+
+.cs-trigger:focus-visible {
+  border-radius: 999px;
+  outline: 2px solid var(--lava-500);
+  outline-offset: 2px;
+}
+
+.cs-art-wrap {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: filter 220ms var(--ease-out-expo);
+  filter: drop-shadow(0 8px 16px rgb(21 26 41 / 0.18));
+}
+
+.cs-art-wrap[data-facing="right"] {
+  transform: scaleX(-1);
+}
+
+.cs-trigger:hover .cs-art-wrap,
+.cs-rig[data-grabbed="true"] .cs-art-wrap {
+  filter: drop-shadow(0 12px 24px rgb(255 107 26 / 0.28));
+}
+
+.cs-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Dismiss button shown softly on hover (hidden while dragging so it never slips under mouse) */
+.cs-dismiss {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid rgb(248 250 252 / 0.24);
+  background: rgb(21 26 41 / 0.9);
+  color: var(--ash-50);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity 180ms ease-out,
+    transform 180ms var(--ease-out-expo),
+    background-color 180ms ease-out,
+    border-color 180ms ease-out;
+}
+
+.cs-rig[data-grabbed="true"] .cs-dismiss,
+.cs-rig[data-airborne="true"] .cs-dismiss,
+.cs-rig[data-entrance="true"] .cs-dismiss {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.cs-rig:hover .cs-dismiss,
+.cs-rig:focus-within .cs-dismiss {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (max-width: 1023px), (hover: none) {
+  .cs-dismiss {
+    top: 2px;
+    inset-inline-end: 0;
+    width: 20px;
+    height: 20px;
+    opacity: 0.72;
+    transform: scale(0.92);
+  }
+}
+
+.cs-dismiss:hover {
+  background: var(--lava-700);
+  border-color: var(--lava-400);
+}
+
+.cs-dismiss:focus-visible {
+  opacity: 1;
+  border-radius: 999px;
+  outline: 2px solid var(--lava-400);
+  outline-offset: 2px;
+}
+
+/* Responsive multi-line obsidian glass card — wraps neatly, impossible to overflow border */
+.cs-whisper {
+  position: absolute;
+  top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  width: max-content;
+  max-width: min(286px, calc(100vw - var(--cs-size) - 32px));
+  padding: 7px 12px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background: rgb(21 26 41 / 0.94);
+  border: 1px solid rgb(255 121 38 / 0.44);
+  box-shadow: 0 12px 28px -10px rgb(15 20 34 / 0.62);
+  color: var(--ash-50);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 220ms var(--ease-out-expo),
+    transform 240ms var(--ease-out-expo),
+    visibility 220ms linear;
+}
+
+.cs-whisper[data-side="left"] {
+  right: calc(100% + 6px);
+  left: auto;
+  top: 12px;
+  bottom: auto;
+  transform: translate3d(6px, 0, 0) scale(0.95);
+}
+
+.cs-whisper[data-side="right"] {
+  left: calc(100% + 6px);
+  right: auto;
+  top: 12px;
+  bottom: auto;
+  transform: translate3d(-6px, 0, 0) scale(0.95);
+}
+
+.cs-whisper[data-pos="above"][data-align="center"] {
+  top: auto;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  right: auto;
+  max-width: min(264px, calc(100vw - 36px));
+  transform: translate3d(-50%, 6px, 0) scale(0.95);
+}
+
+.cs-whisper[data-pos="above"][data-align="start"] {
+  top: auto;
+  bottom: calc(100% + 6px);
+  left: 0;
+  right: auto;
+  max-width: min(264px, calc(100vw - 36px));
+  transform: translate3d(0, 6px, 0) scale(0.95);
+}
+
+.cs-whisper[data-pos="above"][data-align="end"] {
+  top: auto;
+  bottom: calc(100% + 6px);
+  right: 0;
+  left: auto;
+  max-width: min(264px, calc(100vw - 36px));
+  transform: translate3d(0, 6px, 0) scale(0.95);
+}
+
+.cs-whisper[data-pos="below"][data-align="center"] {
+  top: calc(100% + 6px);
+  bottom: auto;
+  left: 50%;
+  right: auto;
+  max-width: min(264px, calc(100vw - 36px));
+  transform: translate3d(-50%, -6px, 0) scale(0.95);
+}
+
+.cs-whisper[data-pos="below"][data-align="start"] {
+  top: calc(100% + 6px);
+  bottom: auto;
+  left: 0;
+  right: auto;
+  max-width: min(264px, calc(100vw - 36px));
+  transform: translate3d(0, -6px, 0) scale(0.95);
+}
+
+.cs-whisper[data-pos="below"][data-align="end"] {
+  top: calc(100% + 6px);
+  bottom: auto;
+  right: 0;
+  left: auto;
+  max-width: min(264px, calc(100vw - 36px));
+  transform: translate3d(0, -6px, 0) scale(0.95);
+}
+
+.cs-whisper[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.cs-whisper[data-pos="above"][data-align="center"][data-visible="true"],
+.cs-whisper[data-pos="below"][data-align="center"][data-visible="true"] {
+  transform: translate3d(-50%, 0, 0) scale(1);
+}
+
+.cs-whisper[data-interactive="true"] {
+  pointer-events: auto;
+}
+
+.cs-whisper-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+}
+
+.cs-whisper-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex: none;
+  background: var(--lava-400);
+  box-shadow: 0 0 8px rgb(255 121 38 / 0.75);
+}
+
+.cs-whisper-text {
+  overflow-wrap: anywhere;
+}
+
+.cs-whisper-link {
+  color: var(--lava-300);
+  text-decoration: none;
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgb(255 121 38 / 0.16);
+  border: 1px solid rgb(255 121 38 / 0.36);
+  transition:
+    color 160ms ease-out,
+    background-color 160ms ease-out,
+    border-color 160ms ease-out;
+}
+
+.cs-whisper-link:hover {
+  color: #ffffff;
+  background: var(--lava-700);
+  border-color: var(--lava-400);
+}
+
+/* Minimized dock chip when user hides the surfer */
+.cs-dock {
+  position: absolute;
+  bottom: 84px;
+  inset-inline-end: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 121 38 / 0.42);
+  background: rgb(21 26 41 / 0.92);
+  color: var(--ash-50);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px -6px rgb(15 20 34 / 0.45);
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    transform 200ms var(--ease-out-expo),
+    border-color 180ms ease-out,
+    background-color 180ms ease-out;
+}
+
+.cs-dock:hover {
+  transform: translateY(-2px);
+  border-color: var(--lava-400);
+  background: var(--ink-800);
+}
+
+.cs-dock:focus-visible {
+  border-radius: 999px;
+  outline: 2px solid var(--lava-400);
+  outline-offset: 2px;
+}
+
+.cs-dock-code {
+  color: var(--lava-400);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+@media (max-width: 639px) {
+  .cs-whisper {
+    max-width: min(204px, calc(100vw - var(--cs-size) - 24px));
+    padding: 6px 10px;
+    font-size: 0.71rem;
+    border-radius: 12px;
+  }
+
+  .cs-whisper[data-pos="above"][data-align],
+  .cs-whisper[data-pos="below"][data-align] {
+    max-width: min(226px, calc(100vw - 24px));
+  }
+
+  .cs-dock {
+    bottom: 70px;
+    inset-inline-end: 14px;
+  }
+}
