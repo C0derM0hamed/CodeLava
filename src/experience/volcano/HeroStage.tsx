@@ -22,8 +22,8 @@ const HERO_SCROLL_PROPS = [
   "--hero-t-line2",
   "--hero-t-lead",
   "--hero-t-cta",
-  "--hero-return-p",
   "--hero-return-rule",
+  "--hero-return-p",
   "--hero-return-cta",
 ] as const;
 
@@ -37,8 +37,8 @@ export function HeroStage({ locale, children, className, titleId, soundLabels }:
     line2: -1,
     lead: -1,
     cta: -1,
-    returnP: -1,
     returnRule: -1,
+    returnP: -1,
     returnCta: -1,
     phaseAHidden: false,
     phaseBVisible: false,
@@ -49,7 +49,7 @@ export function HeroStage({ locale, children, className, titleId, soundLabels }:
   const ar = locale === "ar";
   const phases = ar
     ? ["سكون", "اشتعال", "ثوران", "تدفّق الكود", "الهوية"]
-    : ["Stillness", "Ignition", "Eruption", "Code flow", "Identity"];
+    : ["Stillness", "Ignition", "Eruption", "Code Flow", "Identity"];
 
   useEffect(() => {
     const resetCopy = () => {
@@ -57,14 +57,26 @@ export function HeroStage({ locale, children, className, titleId, soundLabels }:
       if (copyEl) {
         for (const prop of HERO_SCROLL_PROPS) copyEl.style.removeProperty(prop);
         const phaseA = copyEl.querySelector<HTMLElement>('[data-hero-phase="a"]');
+        const phaseACta = copyEl.querySelector<HTMLElement>(
+          '[data-hero-phase="a"] .hero-scroll-layer--cta',
+        );
         const phaseB = copyEl.querySelector<HTMLElement>('[data-hero-phase="b"]');
+        const phaseBCta = copyEl.querySelector<HTMLElement>(
+          '[data-hero-phase="b"] .hero-return-actions',
+        );
         if (phaseA) {
           phaseA.inert = false;
           delete phaseA.dataset.heroHidden;
         }
+        if (phaseACta) {
+          phaseACta.inert = false;
+        }
         if (phaseB) {
           phaseB.inert = true;
           phaseB.dataset.heroHidden = "true";
+        }
+        if (phaseBCta) {
+          phaseBCta.inert = true;
         }
       }
       lastStateRef.current = {
@@ -73,8 +85,8 @@ export function HeroStage({ locale, children, className, titleId, soundLabels }:
         line2: -1,
         lead: -1,
         cta: -1,
-        returnP: -1,
         returnRule: -1,
+        returnP: -1,
         returnCta: -1,
         phaseAHidden: false,
         phaseBVisible: false,
@@ -105,58 +117,59 @@ export function HeroStage({ locale, children, className, titleId, soundLabels }:
       const copyEl = copyRef.current;
       if (!copyEl || reducedMotionRef.current) return;
 
-      // Phase A (0 → 0.43): staggered drift & fade-out as the volcano erupts, keeping the middle scene clean.
-      const eyebrow = smoothstep(0.04, 0.34, p);
-      const line1 = smoothstep(0.07, 0.40, p);
-      const line2 = smoothstep(0.10, 0.43, p);
-      const lead = smoothstep(0.08, 0.39, p);
-      const cta = smoothstep(0.06, 0.36, p);
+      // Phase A: gentle drift & fade as the volcano erupts.
+      const eyebrow = Math.round(smoothstep(0.10, 0.42, p) * 1000) / 1000;
+      const line1 = Math.round(smoothstep(0.14, 0.48, p) * 1000) / 1000;
+      const line2 = Math.round(smoothstep(0.18, 0.52, p) * 1000) / 1000;
+      const lead = Math.round(smoothstep(0.14, 0.46, p) * 1000) / 1000;
+      const cta = Math.round(smoothstep(0.10, 0.44, p) * 1000) / 1000;
 
-      // Phase B (0.80 → 1.00): after the CodeLava logo finishes forming (reveal reaches 1.0 at p=0.82
-      // in daylight-scene.ts), reveal a calmer closing composition word-by-word plus both CTAs.
-      const returnP = clamp01((p - 0.80) / 0.14);
-      const returnRule = smoothstep(0.80, 0.87, p);
-      const returnCta = smoothstep(0.87, 0.97, p);
+      // Phase B: cohesive closing statement revealed alongside the CodeLava identity morph.
+      const returnRule = Math.round(smoothstep(0.72, 0.84, p) * 1000) / 1000;
+      const returnP = Math.round(smoothstep(0.74, 0.92, p) * 1000) / 1000;
+      const returnCta = Math.round(smoothstep(0.82, 0.96, p) * 1000) / 1000;
 
       const prev = lastStateRef.current;
       if (prev.eyebrow !== eyebrow) {
-        copyEl.style.setProperty("--hero-t-eyebrow", eyebrow.toFixed(4));
+        copyEl.style.setProperty("--hero-t-eyebrow", eyebrow.toFixed(3));
         prev.eyebrow = eyebrow;
       }
       if (prev.line1 !== line1) {
-        copyEl.style.setProperty("--hero-t-line1", line1.toFixed(4));
+        copyEl.style.setProperty("--hero-t-line1", line1.toFixed(3));
         prev.line1 = line1;
       }
       if (prev.line2 !== line2) {
-        copyEl.style.setProperty("--hero-t-line2", line2.toFixed(4));
+        copyEl.style.setProperty("--hero-t-line2", line2.toFixed(3));
         prev.line2 = line2;
       }
       if (prev.lead !== lead) {
-        copyEl.style.setProperty("--hero-t-lead", lead.toFixed(4));
+        copyEl.style.setProperty("--hero-t-lead", lead.toFixed(3));
         prev.lead = lead;
       }
       if (prev.cta !== cta) {
-        copyEl.style.setProperty("--hero-t-cta", cta.toFixed(4));
+        copyEl.style.setProperty("--hero-t-cta", cta.toFixed(3));
         prev.cta = cta;
       }
-      if (prev.returnP !== returnP) {
-        copyEl.style.setProperty("--hero-return-p", returnP.toFixed(4));
-        prev.returnP = returnP;
-      }
       if (prev.returnRule !== returnRule) {
-        copyEl.style.setProperty("--hero-return-rule", returnRule.toFixed(4));
+        copyEl.style.setProperty("--hero-return-rule", returnRule.toFixed(3));
         prev.returnRule = returnRule;
       }
+      if (prev.returnP !== returnP) {
+        copyEl.style.setProperty("--hero-return-p", returnP.toFixed(3));
+        prev.returnP = returnP;
+      }
       if (prev.returnCta !== returnCta) {
-        copyEl.style.setProperty("--hero-return-cta", returnCta.toFixed(4));
+        copyEl.style.setProperty("--hero-return-cta", returnCta.toFixed(3));
         prev.returnCta = returnCta;
       }
 
-      // Interactive whenever visible; inert only while hidden in between (fully reversible).
       const phaseAHidden = cta >= 0.85;
       if (prev.phaseAHidden !== phaseAHidden) {
         prev.phaseAHidden = phaseAHidden;
         const phaseA = copyEl.querySelector<HTMLElement>('[data-hero-phase="a"]');
+        const phaseACta = copyEl.querySelector<HTMLElement>(
+          '[data-hero-phase="a"] .hero-scroll-layer--cta',
+        );
         if (phaseA) {
           phaseA.inert = phaseAHidden;
           if (phaseAHidden) {
@@ -165,12 +178,18 @@ export function HeroStage({ locale, children, className, titleId, soundLabels }:
             delete phaseA.dataset.heroHidden;
           }
         }
+        if (phaseACta) {
+          phaseACta.inert = phaseAHidden;
+        }
       }
 
-      const phaseBVisible = returnP >= 0.08;
+      const phaseBVisible = clamp01(returnRule) > 0.04;
       if (prev.phaseBVisible !== phaseBVisible) {
         prev.phaseBVisible = phaseBVisible;
         const phaseB = copyEl.querySelector<HTMLElement>('[data-hero-phase="b"]');
+        const phaseBCta = copyEl.querySelector<HTMLElement>(
+          '[data-hero-phase="b"] .hero-return-actions',
+        );
         if (phaseB) {
           phaseB.inert = !phaseBVisible;
           if (phaseBVisible) {
@@ -178,6 +197,9 @@ export function HeroStage({ locale, children, className, titleId, soundLabels }:
           } else {
             phaseB.dataset.heroHidden = "true";
           }
+        }
+        if (phaseBCta) {
+          phaseBCta.inert = !phaseBVisible;
         }
       }
     },
@@ -235,7 +257,7 @@ export function HeroStage({ locale, children, className, titleId, soundLabels }:
               <div className="dl-cue-right">
                 <span className="dl-phases">
                   {phases.map((label, idx) => (
-                    <span key={label} data-dl-phase={idx} hidden={idx !== 0}>
+                    <span key={label} data-dl-phase={idx} data-active={idx === 0 ? "true" : "false"}>
                       {label}
                     </span>
                   ))}

@@ -1,5 +1,5 @@
 .dl-stage {
-  --dl-travel: 155svh;
+  --dl-travel: 145svh;
   --dl-progress: 0.05;
   --dl-copy-y: 0px;
   --hero-orange-start: #ff8a1f;
@@ -103,19 +103,19 @@
   background:
     linear-gradient(
       180deg,
-      color-mix(in oklab, var(--obsidian-950) 72%, transparent) 0%,
-      color-mix(in oklab, var(--obsidian-950) 28%, transparent) 16%,
-      transparent 34%,
-      transparent 68%,
-      color-mix(in oklab, var(--obsidian-950) 64%, transparent) 88%,
+      color-mix(in oklab, var(--obsidian-950) 76%, transparent) 0%,
+      color-mix(in oklab, var(--obsidian-950) 32%, transparent) 18%,
+      transparent 38%,
+      transparent 66%,
+      color-mix(in oklab, var(--obsidian-950) 68%, transparent) 88%,
       var(--obsidian-950) 100%
     ),
     linear-gradient(
       264deg,
-      color-mix(in oklab, var(--obsidian-950) 84%, transparent) 0%,
-      color-mix(in oklab, var(--obsidian-950) 62%, transparent) 34%,
-      color-mix(in oklab, var(--obsidian-950) 20%, transparent) 58%,
-      color-mix(in oklab, var(--obsidian-950) 4%, transparent) 82%,
+      color-mix(in oklab, var(--obsidian-950) 90%, transparent) 0%,
+      color-mix(in oklab, var(--obsidian-950) 74%, transparent) 38%,
+      color-mix(in oklab, var(--obsidian-950) 30%, transparent) 62%,
+      color-mix(in oklab, var(--obsidian-950) 6%, transparent) 84%,
       transparent 100%
     );
 }
@@ -188,6 +188,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  padding-inline-end: clamp(4.5rem, 6vw, 6.25rem);
   color: rgba(251, 247, 242, 0.72);
   font-size: 0.78rem;
   font-weight: 400;
@@ -223,8 +224,7 @@
   inline-size: 2px;
   block-size: 5px;
   border-radius: 999px;
-  background: var(--hero-orange-start);
-  box-shadow: 0 0 6px var(--hero-orange-start);
+  background: var(--lava-400);
   animation: dl-wheel 1.8s ease-in-out infinite;
 }
 
@@ -243,16 +243,30 @@
 }
 
 .dl-phases {
+  position: relative;
+  display: inline-grid;
+  align-items: center;
+  justify-items: end;
   font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--hero-orange-hot);
-  text-shadow: 0 0 14px color-mix(in oklab, var(--hero-orange-start) 45%, transparent);
+  color: var(--lava-300);
+}
+
+.dl-phases > span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.dl-phases > span[data-active="true"] {
+  opacity: 1;
 }
 
 [dir="rtl"] .dl-phases {
+  justify-items: start;
   font-family: var(--font-sans);
   letter-spacing: 0;
   text-transform: none;
@@ -272,10 +286,9 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--hero-orange-end), var(--hero-orange-hot));
+  background: var(--lava-400);
   transform: scaleX(var(--dl-progress, 0.05));
   transform-origin: left;
-  box-shadow: 0 0 10px var(--hero-orange-start);
 }
 
 [dir="rtl"] .dl-track i {
@@ -315,11 +328,11 @@
 
   .dl-overlay {
     align-self: end;
-    padding-block: calc(var(--header-h) + 1rem) 5.25rem;
+    padding-block: calc(var(--header-h) + 1rem) 3.75rem;
   }
 
   .dl-stage {
-    --dl-travel: 105svh;
+    --dl-travel: 95svh;
   }
 
   .dl-track {
@@ -333,7 +346,7 @@
   }
 
   .dl-overlay {
-    padding-block: calc(var(--header-h) + 1rem) 3rem;
+    padding-block: calc(var(--header-h) + 1.5rem) 4.75rem;
   }
 }
 

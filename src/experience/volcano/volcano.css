@@ -80,14 +80,6 @@
 }
 .cl-volcano-wordmark span {
   color: var(--lava-400);
-  background: linear-gradient(
-    120deg,
-    var(--lava-300) 0%,
-    var(--lava-400) 40%,
-    var(--lava-500) 78%
-  );
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 .cl-volcano-tag {
   font-family:
