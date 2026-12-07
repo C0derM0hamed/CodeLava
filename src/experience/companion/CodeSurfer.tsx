@@ -26,6 +26,54 @@ type Rect = { left: number; top: number; right: number; bottom: number };
 
 const DISMISS_STORAGE_KEY = "codelava:surfer-dismissed";
 
+/** `?csdebug=1` shows a small live panel with the mascot's inputs, for diagnosing real phones. */
+const csDebug: Record<string, string | number | boolean> = {};
+const dbg = (key: string, value: string | number | boolean) => {
+  csDebug[key] = value;
+};
+function mountDebugPanel(rig: HTMLElement): (() => void) | undefined {
+  if (!/[?&]csdebug\b/.test(window.location.search)) return undefined;
+  const el = document.createElement("pre");
+  el.style.cssText =
+    "position:fixed;top:4px;left:4px;z-index:2147483647;margin:0;padding:6px 8px;max-width:calc(100vw - 8px);" +
+    "font:10px/1.35 monospace;color:#fff;background:rgb(0 0 0 / .82);border-radius:6px;pointer-events:none;white-space:pre-wrap;direction:ltr;text-align:left";
+  document.body.appendChild(el);
+  let frames = 0;
+  let fps = 0;
+  let last = performance.now();
+  let raf = 0;
+  const count = () => {
+    frames++;
+    const now = performance.now();
+    if (now - last >= 1000) {
+      fps = Math.round((frames * 1000) / (now - last));
+      frames = 0;
+      last = now;
+    }
+    raf = requestAnimationFrame(count);
+  };
+  raf = requestAnimationFrame(count);
+  const timer = window.setInterval(() => {
+    const t = /translate3d\(([-\d.]+)px, ([-\d.]+)px/.exec(rig.style.transform);
+    const lines = {
+      ...csDebug,
+      fps,
+      pos: t ? `${Math.round(+t[1])},${Math.round(+t[2])}` : "?",
+      opacity: rig.style.opacity || "1",
+      mode: rig.dataset.mode || "",
+      scrollY: Math.round(window.scrollY),
+      vw: window.innerWidth,
+      vh: window.innerHeight,
+    };
+    el.textContent = Object.entries(lines).map(([k, v]) => `${k}: ${v}`).join("\n") + "\n" + navigator.userAgent.slice(0, 90);
+  }, 250);
+  return () => {
+    window.clearInterval(timer);
+    cancelAnimationFrame(raf);
+    el.remove();
+  };
+}
+
 const CARD_SELECTOR = [
   ".home-svc-card",
   ".service-card",
@@ -411,6 +459,13 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
     let dims = getMascotDimensions(vw);
     const finePointerMedia = window.matchMedia("(pointer: fine) and (hover: hover)");
     let canFollow = !reducedMotion && vw >= 640 && finePointerMedia.matches;
+    const unmountDebug = mountDebugPanel(rig);
+    dbg("reducedMotion", reducedMotion);
+    dbg("finePointer", finePointerMedia.matches);
+    dbg("canFollow", canFollow);
+    dbg("scrolls", 0);
+    dbg("visits", 0);
+    dbg("last", "-");
 
     const initialDock = getDockPoint(vw, vh, dims.width, dims.height, isAr);
 
@@ -489,10 +544,18 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
       };
       const visitStatic = () => {
         settleStatic = null;
-        if (bottomShown || document.hidden || performance.now() - lastVisitStatic < 3500) return;
+        if (bottomShown || document.hidden || performance.now() - lastVisitStatic < 3500) {
+          dbg("last", bottomShown ? "skip:bottom" : document.hidden ? "skip:hidden" : "skip:throttle");
+          return;
+        }
         const card = findCardInView(vh, visitedStatic);
-        if (!card) return;
+        if (!card) {
+          dbg("last", "skip:no-card");
+          return;
+        }
         visitedStatic.add(card);
+        dbg("visits", Number(csDebug.visits) + 1);
+        dbg("last", "visit(static)");
         lastVisitStatic = performance.now();
         const r = card.getBoundingClientRect();
         const perch = getCardPerch({ left: r.left, top: r.top, right: r.right, bottom: r.bottom }, vw, vh, dims.width, dims.height, isAr, card);
@@ -535,6 +598,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
         hideWhisper();
       };
       const onScrollStatic = () => {
+        dbg("scrolls", Number(csDebug.scrolls) + 1);
         if (touchOnly && vw < 1024) {
           if (visitingStatic) homeStatic();
           if (settleStatic !== null) window.clearTimeout(settleStatic);
@@ -558,6 +622,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
       document.addEventListener("focusout", onBlurStatic);
       window.addEventListener("scroll", onScrollStatic, { passive: true });
       return () => {
+        unmountDebug?.();
         clearWhisperTimer();
         for (const t of [settleStatic, returnStatic, fadeStatic]) if (t !== null) window.clearTimeout(t);
         window.removeEventListener("resize", onResizeStatic);
@@ -1043,7 +1108,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
       const host = parts.flameFilterHost;
       const filterId = svg.dataset.flameFilterId;
       if (host && filterId) {
-        if (fastFactor > 0.05) {
+        if (fastFactor > 0.05 && finePointerMedia.matches) {
           if (!state.flameFilterActive) {
             host.setAttribute("filter", `url(#${filterId})`);
             state.flameFilterActive = true;
@@ -1429,12 +1494,23 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
 
     const visitCardInView = () => {
       touchSettleTimer = null;
-      if (canFollow || isDocHidden || state.activeReason === "focus" || state.nearBottom) return;
+      if (canFollow || isDocHidden || state.activeReason === "focus" || state.nearBottom) {
+        dbg("last", canFollow ? "skip:canFollow" : isDocHidden ? "skip:hidden" : state.nearBottom ? "skip:bottom" : "skip:focus");
+        return;
+      }
       const now = performance.now();
-      if (now - lastTouchVisitAt < 3500) return;
+      if (now - lastTouchVisitAt < 3500) {
+        dbg("last", "skip:throttle");
+        return;
+      }
       const best = findCardInView(vh, touchVisited);
-      if (!best) return;
+      if (!best) {
+        dbg("last", "skip:no-card");
+        return;
+      }
       touchVisited.add(best);
+      dbg("visits", Number(csDebug.visits) + 1);
+      dbg("last", "visit");
       lastTouchVisitAt = now;
       engageCard(best);
       touchReturnTimer = clearTimeoutRef(touchReturnTimer);
@@ -1514,6 +1590,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
     };
 
     const onScroll = () => {
+      dbg("scrolls", Number(csDebug.scrolls) + 1);
       const now = performance.now();
       const curY = window.scrollY;
       const dy = curY - state.lastScrollY;
@@ -1667,6 +1744,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
       document.removeEventListener("click", onClick);
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("scroll", onScroll);
+      unmountDebug?.();
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
