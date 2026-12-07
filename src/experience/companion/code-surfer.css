@@ -1,279 +1,260 @@
-/* CodeLava Interactive Surf Companion ("Shihab / </> Surfer") — responsive fixed viewport layer.
-   Uses 2D GPU compositing only; stays safely below header/drawers/modals and supports touch/mouse play. */
-
-html.cs-grabbing-page,
-html.cs-grabbing-page * {
-  user-select: none !important;
-  -webkit-user-select: none !important;
-}
+/* CodeLava official mascot companion: articulated cut-out rig, lightweight & non-blocking. */
 
 .cs-layer {
   position: fixed;
   inset: 0;
-  pointer-events: none;
   z-index: calc(var(--z-sticky) + 5);
-  overflow: hidden;
-  display: block;
+  overflow: visible;
+  pointer-events: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cs-layer {
-    display: none;
-  }
-}
-
-/* Full 2D viewport-positioned stage anchored top-left via GPU translate3d(x, y, 0) scale(s) */
 .cs-rig {
-  --cs-size: 84px;
+  --cs-width: 110px;
   position: absolute;
   top: 0;
   left: 0;
-  width: var(--cs-size);
-  height: var(--cs-size);
-  opacity: 0;
-  transform-origin: center center;
-  will-change: transform, opacity;
+  width: var(--cs-width);
+  aspect-ratio: 1312 / 1199;
+  opacity: 1;
   pointer-events: none;
+  will-change: transform;
 }
 
 @media (min-width: 640px) {
   .cs-rig {
-    --cs-size: 108px;
+    --cs-width: 148px;
   }
 }
 
 @media (min-width: 1024px) {
   .cs-rig {
-    --cs-size: 136px;
+    --cs-width: 168px;
   }
-}
-
-.cs-trigger {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  margin: 0;
-  border: 0;
-  background: transparent;
-  cursor: grab;
-  pointer-events: auto;
-  display: block;
-  outline: none;
-  user-select: none;
-  touch-action: none;
-  border-radius: 999px;
-}
-
-.cs-rig[data-grabbed="true"] .cs-trigger {
-  cursor: grabbing;
-}
-
-.cs-trigger:focus-visible {
-  border-radius: 999px;
-  outline: 2px solid var(--lava-500);
-  outline-offset: 2px;
 }
 
 .cs-art-wrap {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
-  transition: filter 220ms var(--ease-out-expo);
-  filter: drop-shadow(0 8px 16px rgb(21 26 41 / 0.18));
+  pointer-events: none;
+  transform-origin: 50% 60%;
+  filter: drop-shadow(0 12px 22px rgb(16 4 6 / 0.44));
 }
 
-.cs-art-wrap[data-facing="right"] {
-  transform: scaleX(-1);
+/* Gentle idle float takes over when the rAF loop sleeps (0% JS CPU at rest). */
+.cs-rig[data-settled="true"] .cs-art-wrap {
+  animation: cs-idle-float 4.2s ease-in-out infinite;
 }
 
-.cs-trigger:hover .cs-art-wrap,
-.cs-rig[data-grabbed="true"] .cs-art-wrap {
-  filter: drop-shadow(0 12px 24px rgb(255 107 26 / 0.28));
+.cs-rig[data-settled="true"][data-sleeping="true"] .cs-art-wrap {
+  animation: cs-sleep-breathe 5.8s ease-in-out infinite;
 }
 
 .cs-svg {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
+  overflow: visible;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Dim flames slightly while sleeping */
+.cs-crown-group {
+  transition: opacity 420ms ease-out;
+}
+
+.cs-svg[data-sleeping="true"] .cs-crown-group {
+  opacity: 0.72;
+}
+
+/* Subtle vector flame tongues & embers behind the raster flame crown */
+.cs-crown-tongue {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: cs-crown-flicker 2.4s ease-in-out infinite;
+}
+
+.cs-crown-tongue--2 {
+  animation-duration: 3.1s;
+  animation-delay: -1.1s;
+}
+
+.cs-crown-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cs-spark-rise 3.2s ease-out infinite;
+}
+
+.cs-crown-spark--2 {
+  animation-delay: -1.2s;
+  animation-duration: 3.8s;
+}
+
+.cs-crown-spark--3 {
+  animation-delay: -2.3s;
+  animation-duration: 2.9s;
+}
+
+/* Subtle 2.5s glow pulse over headphone cup `</>` and chest hex badge `</>` */
+.cs-glyph-glow {
+  animation: cs-glyph-pulse 2.5s ease-in-out infinite;
+}
+
+.cs-svg[data-sleeping="true"] .cs-glyph-glow {
+  animation: none;
+  opacity: 0.08;
+}
+
+/* Slow rotational shimmer along the orbit ellipse (raster orbit symbols stay crisp) */
+.cs-orbit-dash {
+  animation: cs-orbit-flow 7.5s linear infinite;
+}
+
+.cs-svg[data-sleeping="true"] .cs-orbit-dash {
+  animation-duration: 15s;
+}
+
+/* Pooled floating holographic code particles around the character (max 6 alive) */
+.cs-holo-glyph {
+  fill: #ffd87a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 38px;
+  font-weight: 800;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cs-holo-rise 4.8s ease-out infinite;
+}
+
+/* Sleep "z" glyphs */
+.cs-sleep-z {
+  fill: #ffd89b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 56px;
+  font-weight: 800;
+  opacity: 0;
+  animation: cs-sleep-z-float 3.4s ease-out infinite;
+}
+
+.cs-sleep-z--2 {
+  font-size: 46px;
+  animation-delay: -1.1s;
+}
+
+.cs-sleep-z--3 {
+  font-size: 64px;
+  animation-delay: -2.2s;
+}
+
+/* Pooled DOM trail & click-burst particles (transform + opacity only, zero reflow) */
+.cs-fx-pool {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
   overflow: visible;
 }
 
-/* Dismiss button shown softly on hover (hidden while dragging so it never slips under mouse) */
-.cs-dismiss {
-  position: absolute;
-  top: 6px;
-  inset-inline-end: 2px;
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
-  border: 1px solid rgb(248 250 252 / 0.24);
-  background: rgb(21 26 41 / 0.9);
-  color: var(--ash-50);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  cursor: pointer;
-  pointer-events: auto;
-  opacity: 0;
-  transform: scale(0.85);
-  transition:
-    opacity 180ms ease-out,
-    transform 180ms var(--ease-out-expo),
-    background-color 180ms ease-out,
-    border-color 180ms ease-out;
-}
-
-.cs-rig[data-grabbed="true"] .cs-dismiss,
-.cs-rig[data-airborne="true"] .cs-dismiss,
-.cs-rig[data-entrance="true"] .cs-dismiss {
-  opacity: 0 !important;
+.cs-fx-particle {
+  position: fixed;
+  top: 0;
+  left: 0;
   pointer-events: none;
+  opacity: 0;
+  color: #ffd56b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 0 8px rgb(255 110 24 / 0.88);
+  transform: translate3d(-9999px, -9999px, 0);
 }
 
-.cs-rig:hover .cs-dismiss,
-.cs-rig:focus-within .cs-dismiss {
-  opacity: 1;
-  transform: scale(1);
+.cs-fx-particle[data-kind="burst"] {
+  color: #fff2b2;
+  font-size: 12px;
+  text-shadow: 0 0 10px rgb(255 140 30 / 0.95);
 }
 
-@media (max-width: 1023px), (hover: none) {
-  .cs-dismiss {
-    top: 2px;
-    inset-inline-end: 0;
-    width: 20px;
-    height: 20px;
-    opacity: 0.72;
-    transform: scale(0.92);
-  }
+.cs-fx-particle[data-anim="a"] {
+  animation: cs-fx-fly-a 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.cs-dismiss:hover {
-  background: var(--lava-700);
-  border-color: var(--lava-400);
+.cs-fx-particle[data-anim="b"] {
+  animation: cs-fx-fly-b 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.cs-dismiss:focus-visible {
-  opacity: 1;
-  border-radius: 999px;
-  outline: 2px solid var(--lava-400);
-  outline-offset: 2px;
+.cs-fx-particle[data-kind="burst"][data-anim="a"] {
+  animation-duration: 740ms;
 }
 
-/* Responsive multi-line obsidian glass card — wraps neatly, impossible to overflow border */
+.cs-fx-particle[data-kind="burst"][data-anim="b"] {
+  animation-duration: 740ms;
+}
+
+/* Bilingual whisper bubble */
 .cs-whisper {
   position: absolute;
-  top: 12px;
+  z-index: 2;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 4px 8px;
+  flex-wrap: wrap;
+  gap: 5px 9px;
   width: max-content;
-  max-width: min(286px, calc(100vw - var(--cs-size) - 32px));
-  padding: 7px 12px;
-  box-sizing: border-box;
+  max-width: min(268px, calc(100vw - 28px));
+  padding: 8px 12px;
+  border: 1px solid rgb(255 130 48 / 0.42);
   border-radius: 14px;
-  background: rgb(21 26 41 / 0.94);
-  border: 1px solid rgb(255 121 38 / 0.44);
-  box-shadow: 0 12px 28px -10px rgb(15 20 34 / 0.62);
+  background: rgb(24 10 12 / 0.94);
+  box-shadow: 0 14px 32px -12px rgb(10 3 5 / 0.72), 0 0 24px rgb(255 83 20 / 0.12);
   color: var(--ash-50);
   font-family: inherit;
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.4;
   white-space: normal;
-  pointer-events: none;
   opacity: 0;
   visibility: hidden;
-  transition:
-    opacity 220ms var(--ease-out-expo),
-    transform 240ms var(--ease-out-expo),
-    visibility 220ms linear;
+  pointer-events: none;
+  transition: opacity 180ms ease-out, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 180ms linear;
 }
 
 .cs-whisper[data-side="left"] {
-  right: calc(100% + 6px);
-  left: auto;
-  top: 12px;
-  bottom: auto;
-  transform: translate3d(6px, 0, 0) scale(0.95);
+  top: 46%;
+  right: calc(100% + 10px);
+  transform: translate3d(8px, -50%, 0) scale(0.96);
 }
 
 .cs-whisper[data-side="right"] {
-  left: calc(100% + 6px);
-  right: auto;
-  top: 12px;
-  bottom: auto;
-  transform: translate3d(-6px, 0, 0) scale(0.95);
+  top: 46%;
+  left: calc(100% + 10px);
+  transform: translate3d(-8px, -50%, 0) scale(0.96);
 }
 
-.cs-whisper[data-pos="above"][data-align="center"] {
-  top: auto;
-  bottom: calc(100% + 6px);
+.cs-whisper[data-side="above"] {
+  bottom: calc(100% + 10px);
   left: 50%;
-  right: auto;
-  max-width: min(264px, calc(100vw - 36px));
-  transform: translate3d(-50%, 6px, 0) scale(0.95);
+  transform: translate3d(-50%, 8px, 0) scale(0.96);
 }
 
-.cs-whisper[data-pos="above"][data-align="start"] {
-  top: auto;
-  bottom: calc(100% + 6px);
-  left: 0;
-  right: auto;
-  max-width: min(264px, calc(100vw - 36px));
-  transform: translate3d(0, 6px, 0) scale(0.95);
-}
-
-.cs-whisper[data-pos="above"][data-align="end"] {
-  top: auto;
-  bottom: calc(100% + 6px);
-  right: 0;
-  left: auto;
-  max-width: min(264px, calc(100vw - 36px));
-  transform: translate3d(0, 6px, 0) scale(0.95);
-}
-
-.cs-whisper[data-pos="below"][data-align="center"] {
-  top: calc(100% + 6px);
-  bottom: auto;
+.cs-whisper[data-side="below"] {
+  top: calc(100% + 10px);
   left: 50%;
-  right: auto;
-  max-width: min(264px, calc(100vw - 36px));
-  transform: translate3d(-50%, -6px, 0) scale(0.95);
-}
-
-.cs-whisper[data-pos="below"][data-align="start"] {
-  top: calc(100% + 6px);
-  bottom: auto;
-  left: 0;
-  right: auto;
-  max-width: min(264px, calc(100vw - 36px));
-  transform: translate3d(0, -6px, 0) scale(0.95);
-}
-
-.cs-whisper[data-pos="below"][data-align="end"] {
-  top: calc(100% + 6px);
-  bottom: auto;
-  right: 0;
-  left: auto;
-  max-width: min(264px, calc(100vw - 36px));
-  transform: translate3d(0, -6px, 0) scale(0.95);
+  transform: translate3d(-50%, -8px, 0) scale(0.96);
 }
 
 .cs-whisper[data-visible="true"] {
   opacity: 1;
   visibility: visible;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translate3d(0, -50%, 0) scale(1);
 }
 
-.cs-whisper[data-pos="above"][data-align="center"][data-visible="true"],
-.cs-whisper[data-pos="below"][data-align="center"][data-visible="true"] {
+.cs-whisper[data-side="above"][data-visible="true"],
+.cs-whisper[data-side="below"][data-visible="true"] {
   transform: translate3d(-50%, 0, 0) scale(1);
 }
 
-.cs-whisper[data-interactive="true"] {
+.cs-whisper[data-interactive="true"][data-visible="true"] {
   pointer-events: auto;
 }
 
@@ -287,10 +268,10 @@ html.cs-grabbing-page * {
 .cs-whisper-dot {
   width: 6px;
   height: 6px;
-  border-radius: 999px;
   flex: none;
-  background: var(--lava-400);
-  box-shadow: 0 0 8px rgb(255 121 38 / 0.75);
+  border-radius: 999px;
+  background: #ffd23f;
+  box-shadow: 0 0 10px rgb(255 210 63 / 0.72);
 }
 
 .cs-whisper-text {
@@ -298,85 +279,256 @@ html.cs-grabbing-page * {
 }
 
 .cs-whisper-link {
-  color: var(--lava-300);
-  text-decoration: none;
-  font-weight: 700;
-  white-space: nowrap;
   padding: 2px 9px;
+  border: 1px solid rgb(255 130 48 / 0.4);
   border-radius: 999px;
-  background: rgb(255 121 38 / 0.16);
-  border: 1px solid rgb(255 121 38 / 0.36);
-  transition:
-    color 160ms ease-out,
-    background-color 160ms ease-out,
-    border-color 160ms ease-out;
-}
-
-.cs-whisper-link:hover {
-  color: #ffffff;
-  background: var(--lava-700);
-  border-color: var(--lava-400);
-}
-
-/* Minimized dock chip when user hides the surfer */
-.cs-dock {
-  position: absolute;
-  bottom: 84px;
-  inset-inline-end: 18px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 11px;
-  border-radius: 999px;
-  border: 1px solid rgb(255 121 38 / 0.42);
-  background: rgb(21 26 41 / 0.92);
-  color: var(--ash-50);
-  font-family: inherit;
-  font-size: 0.75rem;
+  background: rgb(255 106 19 / 0.16);
+  color: #ffd7a5;
   font-weight: 700;
-  box-shadow: 0 8px 20px -6px rgb(15 20 34 / 0.45);
-  cursor: pointer;
-  pointer-events: auto;
-  transition:
-    transform 200ms var(--ease-out-expo),
-    border-color 180ms ease-out,
-    background-color 180ms ease-out;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 160ms ease-out, background-color 160ms ease-out, border-color 160ms ease-out;
 }
 
-.cs-dock:hover {
-  transform: translateY(-2px);
-  border-color: var(--lava-400);
-  background: var(--ink-800);
+.cs-whisper-link:hover,
+.cs-whisper-link:focus-visible {
+  border-color: #ffb25b;
+  background: rgb(255 106 19 / 0.3);
+  color: #fff8eb;
 }
 
-.cs-dock:focus-visible {
+/* Dismiss button: only interactive control on the mascot rig itself */
+.cs-dismiss {
+  position: absolute;
+  top: 4px;
+  inset-inline-end: 4px;
+  z-index: 3;
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgb(255 225 193 / 0.28);
   border-radius: 999px;
-  outline: 2px solid var(--lava-400);
+  background: rgb(24 10 12 / 0.88);
+  color: var(--ash-50);
+  cursor: pointer;
+  opacity: 0.52;
+  pointer-events: auto;
+  transform: scale(0.92);
+  transition: opacity 180ms ease-out, transform 180ms ease-out, background-color 180ms ease-out;
+}
+
+.cs-dismiss:hover,
+.cs-dismiss:focus-visible {
+  opacity: 1;
+  background: #b3260f;
+  transform: scale(1);
+  outline: 2px solid rgb(255 178 91 / 0.85);
   outline-offset: 2px;
 }
 
+/* Restore pill when dismissed */
+.cs-dock {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgb(255 130 48 / 0.45);
+  border-radius: 999px;
+  background: rgb(24 10 12 / 0.94);
+  box-shadow: 0 10px 24px -8px rgb(10 3 5 / 0.6);
+  color: var(--ash-50);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  pointer-events: auto;
+  transition: transform 180ms ease-out, border-color 180ms ease-out;
+}
+
+.cs-layer[data-locale="ar"] .cs-dock {
+  right: auto;
+  left: 18px;
+}
+
+.cs-dock:hover,
+.cs-dock:focus-visible {
+  border-color: #ffb25b;
+  outline: 2px solid rgb(255 178 91 / 0.65);
+  outline-offset: 2px;
+  transform: translateY(-2px);
+}
+
 .cs-dock-code {
-  color: var(--lava-400);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  color: #ffd23f;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+/* Pause every CSS animation immediately when tab is hidden */
+.cs-layer[data-hidden="true"] * {
+  animation-play-state: paused !important;
+}
+
+/* Keyframes (transform / opacity / stroke-dashoffset only) */
+@keyframes cs-idle-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes cs-sleep-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+  50% {
+    transform: translate3d(0, 2px, 0) scale(1.015, 0.985);
+  }
+}
+
+@keyframes cs-crown-flicker {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: rotate(-3deg) scale(0.96, 1);
+  }
+  50% {
+    opacity: 0.98;
+    transform: rotate(3.5deg) scale(1.04, 1.07);
+  }
+}
+
+@keyframes cs-spark-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.6);
+  }
+  25% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-14px, -72px, 0) scale(0.18);
+  }
+}
+
+@keyframes cs-glyph-pulse {
+  0%,
+  100% {
+    opacity: 0.14;
+  }
+  50% {
+    opacity: 0.76;
+  }
+}
+
+@keyframes cs-orbit-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -2140;
+  }
+}
+
+@keyframes cs-holo-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.75);
+  }
+  22% {
+    opacity: 0.68;
+  }
+  75% {
+    opacity: 0.36;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(16px, -92px, 0) scale(0.5);
+  }
+}
+
+@keyframes cs-sleep-z-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(-10px, 20px, 0) scale(0.65);
+  }
+  25% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(38px, -110px, 0) scale(1.08);
+  }
+}
+
+@keyframes cs-fx-fly-a {
+  0% {
+    opacity: 0.95;
+    transform: translate3d(var(--p-x), var(--p-y), 0) scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--p-x) + var(--p-dx)), calc(var(--p-y) + var(--p-dy)), 0) scale(0.35);
+  }
+}
+
+@keyframes cs-fx-fly-b {
+  0% {
+    opacity: 0.95;
+    transform: translate3d(var(--p-x), var(--p-y), 0) scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--p-x) + var(--p-dx)), calc(var(--p-y) + var(--p-dy)), 0) scale(0.35);
+  }
 }
 
 @media (max-width: 639px) {
   .cs-whisper {
-    max-width: min(204px, calc(100vw - var(--cs-size) - 24px));
-    padding: 6px 10px;
+    max-width: min(216px, calc(100vw - 24px));
+    padding: 7px 10px;
     font-size: 0.71rem;
-    border-radius: 12px;
   }
 
-  .cs-whisper[data-pos="above"][data-align],
-  .cs-whisper[data-pos="below"][data-align] {
-    max-width: min(226px, calc(100vw - 24px));
+  .cs-dismiss {
+    top: 2px;
+    inset-inline-end: 2px;
+    opacity: 0.78;
   }
 
   .cs-dock {
-    bottom: 70px;
-    inset-inline-end: 14px;
+    right: 14px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+
+  .cs-layer[data-locale="ar"] .cs-dock {
+    right: auto;
+    left: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-layer *,
+  .cs-rig[data-settled="true"] .cs-art-wrap {
+    animation: none !important;
+  }
+
+  .cs-whisper,
+  .cs-whisper[data-visible="true"],
+  .cs-crown-group {
+    transition: none;
   }
 }
