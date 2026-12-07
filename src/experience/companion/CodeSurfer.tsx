@@ -231,6 +231,26 @@ function getCardPerch(
   };
 }
 
+/** Touch screens: the not-yet-visited card that is mostly on screen and closest to the viewport centre. */
+function findCardInView(vh: number, visited: WeakSet<HTMLElement>): HTMLElement | null {
+  const mid = vh / 2;
+  let best: HTMLElement | null = null;
+  let bestDist = Infinity;
+  for (const el of document.querySelectorAll<HTMLElement>(CARD_SELECTOR)) {
+    if (el.closest(".cs-layer") || visited.has(el)) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) continue;
+    const visible = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+    if (visible < Math.min(r.height, vh) * 0.7) continue;
+    const dist = Math.abs((r.top + r.bottom) / 2 - mid);
+    if (dist < bestDist) {
+      best = el;
+      bestDist = dist;
+    }
+  }
+  return best;
+}
+
 function describeCard(card: HTMLElement, isAr: boolean): { text: string; cta: boolean; isProject: boolean } {
   const titleNode =
     card.querySelector("h2, h3, h4, [data-card-title]") ??
@@ -439,10 +459,55 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
       }
 
       let bottomShown = false;
+      // Touch + reduced motion: no flight, but still visit the card in view with a soft fade (fades are motion-safe).
+      const touchOnly = !window.matchMedia("(pointer: fine) and (hover: hover)").matches;
+      const visitedStatic = new WeakSet<HTMLElement>();
+      let settleStatic: number | null = null;
+      let returnStatic: number | null = null;
+      let fadeStatic: number | null = null;
+      let visitingStatic = false;
+      let lastVisitStatic = 0;
+      rig.style.transition = "opacity 200ms ease";
+      const placeStatic = (point: Point, facing: 1 | -1, after?: () => void) => {
+        if (fadeStatic !== null) window.clearTimeout(fadeStatic);
+        rig.style.opacity = "0";
+        fadeStatic = window.setTimeout(() => {
+          fadeStatic = null;
+          rig.style.transform = `translate3d(${point.x.toFixed(1)}px, ${point.y.toFixed(1)}px, 0)`;
+          parts.flip?.setAttribute("transform", `translate(${cx} 0) scale(${facing} 1) translate(${-cx} 0)`);
+          rig.style.opacity = "1";
+          after?.();
+        }, 210);
+      };
+      const homeStatic = () => {
+        if (returnStatic !== null) window.clearTimeout(returnStatic);
+        returnStatic = null;
+        if (!visitingStatic) return;
+        visitingStatic = false;
+        hideWhisper();
+        placeStatic(getDockPoint(vw, vh, dims.width, dims.height, isAr), initialFacing);
+      };
+      const visitStatic = () => {
+        settleStatic = null;
+        if (bottomShown || document.hidden || performance.now() - lastVisitStatic < 3500) return;
+        const card = findCardInView(vh, visitedStatic);
+        if (!card) return;
+        visitedStatic.add(card);
+        lastVisitStatic = performance.now();
+        const r = card.getBoundingClientRect();
+        const perch = getCardPerch({ left: r.left, top: r.top, right: r.right, bottom: r.bottom }, vw, vh, dims.width, dims.height, isAr, card);
+        visitingStatic = true;
+        const desc = describeCard(card, isAr);
+        placeStatic(perch.point, perch.faceTargetDir, () =>
+          showWhisper(desc.text, desc.cta, 0, perch.side, bubbleShift(perch.point, dims.width, vw, perch.side)),
+        );
+        returnStatic = window.setTimeout(homeStatic, 4200);
+      };
       const onResizeStatic = () => {
         vw = window.innerWidth;
         vh = window.innerHeight;
         dims = getMascotDimensions(vw);
+        if (visitingStatic) return; // mobile URL bar show/hide resizes mid-visit; the next scroll sends it home
         const dock = getDockPoint(vw, vh, dims.width, dims.height, isAr);
         rig.style.transform = `translate3d(${dock.x.toFixed(1)}px, ${dock.y.toFixed(1)}px, 0)`;
         setWhisperSide(isAr ? "right" : "left");
@@ -470,6 +535,11 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
         hideWhisper();
       };
       const onScrollStatic = () => {
+        if (touchOnly && vw < 1024) {
+          if (visitingStatic) homeStatic();
+          if (settleStatic !== null) window.clearTimeout(settleStatic);
+          settleStatic = window.setTimeout(visitStatic, 650);
+        }
         const docH = document.documentElement.scrollHeight;
         const nearBottom = docH > vh + 120 && window.scrollY + vh >= docH * 0.92;
         if (nearBottom && !bottomShown) {
@@ -489,6 +559,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
       window.addEventListener("scroll", onScrollStatic, { passive: true });
       return () => {
         clearWhisperTimer();
+        for (const t of [settleStatic, returnStatic, fadeStatic]) if (t !== null) window.clearTimeout(t);
         window.removeEventListener("resize", onResizeStatic);
         document.removeEventListener("pointerover", onHoverStatic, true);
         document.removeEventListener("pointerout", onOutStatic, true);
@@ -1361,21 +1432,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
       if (canFollow || isDocHidden || state.activeReason === "focus" || state.nearBottom) return;
       const now = performance.now();
       if (now - lastTouchVisitAt < 3500) return;
-      const mid = vh / 2;
-      let best: HTMLElement | null = null;
-      let bestDist = Infinity;
-      for (const el of document.querySelectorAll<HTMLElement>(CARD_SELECTOR)) {
-        if (el.closest(".cs-layer") || touchVisited.has(el)) continue;
-        const r = el.getBoundingClientRect();
-        if (r.width === 0 || r.height === 0) continue;
-        const visible = Math.min(r.bottom, vh) - Math.max(r.top, 0);
-        if (visible < Math.min(r.height, vh) * 0.7) continue;
-        const dist = Math.abs((r.top + r.bottom) / 2 - mid);
-        if (dist < bestDist) {
-          best = el;
-          bestDist = dist;
-        }
-      }
+      const best = findCardInView(vh, touchVisited);
       if (!best) return;
       touchVisited.add(best);
       lastTouchVisitAt = now;
