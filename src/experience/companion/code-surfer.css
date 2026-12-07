@@ -41,6 +41,13 @@
   filter: drop-shadow(0 12px 22px rgb(16 4 6 / 0.44));
 }
 
+/* Touch screens: a blurred drop-shadow re-rasterises with every pose change and stutters phones. */
+@media (hover: none), (pointer: coarse) {
+  .cs-art-wrap {
+    filter: none;
+  }
+}
+
 /* Gentle idle float takes over when the rAF loop sleeps (0% JS CPU at rest). */
 .cs-rig[data-settled="true"] .cs-art-wrap {
   animation: cs-idle-float 4.2s ease-in-out infinite;

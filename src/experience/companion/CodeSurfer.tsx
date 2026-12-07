@@ -466,7 +466,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
       let returnStatic: number | null = null;
       let fadeStatic: number | null = null;
       let visitingStatic = false;
-      let lastVisitStatic = 0;
+      let lastVisitStatic = -Infinity;
       rig.style.transition = "opacity 200ms ease";
       const placeStatic = (point: Point, facing: 1 | -1, after?: () => void) => {
         if (fadeStatic !== null) window.clearTimeout(fadeStatic);
@@ -668,7 +668,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
     // Touch screens have no hover: after the visitor stops scrolling, visit the card in view.
     let touchSettleTimer: number | null = null;
     let touchReturnTimer: number | null = null;
-    let lastTouchVisitAt = 0;
+    let lastTouchVisitAt = -Infinity;
     const touchVisited = new WeakSet<HTMLElement>();
     let hoverDwellTimer: number | null = null;
     let glanceReturnTimer: number | null = null;
@@ -1521,13 +1521,16 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
       state.lastScrollY = curY;
       state.lastScrollTime = now;
 
-      // Apply slight opposite vertical lag drift proportional to scroll velocity
-      const scrollVel = clamp(dy / dt, -2600, 2600);
-      state.scrollDriftVel = clamp(state.scrollDriftVel - scrollVel * 0.045, -240, 240);
-      state.scrollDriftY = clamp(state.scrollDriftY, -34, 34);
-
       resetInactivityTimer();
-      wakeLoop();
+
+      // Desktop only: a slight opposite drift proportional to scroll velocity. On touch screens this
+      // would repaint the mascot on every scroll frame and make the page stutter, so it stays still.
+      if (canFollow) {
+        const scrollVel = clamp(dy / dt, -2600, 2600);
+        state.scrollDriftVel = clamp(state.scrollDriftVel - scrollVel * 0.045, -240, 240);
+        state.scrollDriftY = clamp(state.scrollDriftY, -34, 34);
+        wakeLoop();
+      }
 
       if (!canFollow) {
         // Touch: head home as soon as the visitor scrolls on, then look for a new card once they stop.
