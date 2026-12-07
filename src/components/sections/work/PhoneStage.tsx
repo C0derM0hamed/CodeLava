@@ -1,17 +1,18 @@
 import Image from "next/image";
 import type { MediaView } from "@/server/queries";
 import { DeviceFrame } from "./DeviceFrame";
-import { screensFor } from "./device";
+import { hasStatusBar, screenRatio, screensFor } from "./device";
 
 /**
  * A fan of phones showing a mobile project's screens: the first shot in the centre,
  * the rest stepping back and tilting outward on both sides.
  */
-export function PhoneStage({ screens, title, max = 3, sizes = "200px" }: {
+export function PhoneStage({ screens, title, max = 3, sizes = "200px", priority = false }: {
   screens: MediaView[];
   title: string;
   max?: number;
   sizes?: string;
+  priority?: boolean;
 }) {
   const shots = screensFor(screens, "phone").slice(0, max);
   if (shots.length === 0) return null;
@@ -32,8 +33,19 @@ export function PhoneStage({ screens, title, max = 3, sizes = "200px" }: {
             kind="phone"
             className={i === 0 ? "dv-phone--main" : "dv-phone--back"}
             style={{ ["--depth" as string]: depth, ["--side" as string]: side }}
+            ratio={screenRatio(shot)}
+            island={hasStatusBar(shot)}
           >
-            <Image src={shot.url} alt={i === 0 ? shot.alt || title : ""} fill sizes={sizes} className="object-cover object-top" />
+            <Image
+              src={shot.url}
+              alt={i === 0 ? shot.alt || title : ""}
+              fill
+              sizes={sizes}
+              priority={priority && i === 0}
+              placeholder={shot.blurDataUrl ? "blur" : "empty"}
+              blurDataURL={shot.blurDataUrl ?? undefined}
+              className="object-cover object-top"
+            />
           </DeviceFrame>
         );
       })}

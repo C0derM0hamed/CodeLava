@@ -7,7 +7,7 @@ import { cn } from "@/components/ui/cn";
 import type { AppLocale } from "@/i18n/routing";
 import { VolcanicHeading, VolcanicWaveEdge } from "../home/HomePrimitives";
 import { DeviceFrame } from "./DeviceFrame";
-import { screensFor, type DeviceKind } from "./device";
+import { hasStatusBar, screenRatio, screensFor, type DeviceKind } from "./device";
 import type { CaseStudyGalleryItem } from "./types";
 
 export interface DeviceShowcaseProps {
@@ -95,7 +95,11 @@ export function DeviceShowcase({ locale, device, projectTitle, gallery, headingT
           <div className={cn("dv-showcase", device === "phone" ? "dv-showcase--phone" : "dv-showcase--desktop")}>
             <div aria-hidden="true" className="dv-showcase__glow" />
             <div className="dv-float">
-              <DeviceFrame kind={device}>
+              <DeviceFrame
+                kind={device}
+                ratio={device === "phone" && items[active] ? screenRatio(items[active]) : undefined}
+                island={!items[active] || hasStatusBar(items[active])}
+              >
                 <div
                   className="dv-stack"
                   tabIndex={0}
@@ -153,6 +157,7 @@ export function DeviceShowcase({ locale, device, projectTitle, gallery, headingT
                     aria-current={i === active}
                     aria-label={`${labels.goToSlidePrefix.replace("{index}", String(i + 1)).replace("{number}", String(i + 1))}`}
                     className="dv-thumb"
+                    style={device === "phone" ? ({ ["--r" as string]: screenRatio(m).toFixed(4) } as React.CSSProperties) : undefined}
                   >
                     <Image src={m.url} alt="" fill sizes={device === "phone" ? "96px" : "200px"} className="object-cover object-top" />
                   </button>

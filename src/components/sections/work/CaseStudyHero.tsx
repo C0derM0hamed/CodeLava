@@ -7,6 +7,7 @@ import { formatNumber } from "@/lib/i18n-content";
 import type { ProjectDetail } from "@/server/queries";
 import { CodeEmblemTag, VolcanicSwoosh, VolcanicWaveEdge } from "../home/HomePrimitives";
 import { CaseStudyMediaFrame } from "./CaseStudyMediaFrame";
+import { deviceFor } from "./device";
 
 export interface CaseStudyHeroProps {
   locale: AppLocale;
@@ -207,6 +208,13 @@ export function CaseStudyHero({
               title={project.title}
               cover={project.cover}
               video={project.video}
+              phoneScreens={
+                deviceFor(project) === "phone"
+                  ? [project.cover, ...project.gallery.map((g) => g.media)].filter(
+                      (m, i, all): m is NonNullable<typeof m> => !!m && all.findIndex((o) => o?.id === m.id) === i,
+                    )
+                  : undefined
+              }
               chromeMeta={chromeMeta || undefined}
               categoryName={project.category?.name}
               playLabel={labels.playVideo}
