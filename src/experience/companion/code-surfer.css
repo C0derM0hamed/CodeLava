@@ -234,13 +234,13 @@
 .cs-whisper[data-side="above"] {
   bottom: calc(100% + 10px);
   left: 50%;
-  transform: translate3d(-50%, 8px, 0) scale(0.96);
+  transform: translate3d(calc(-50% + var(--cs-shift, 0px)), 8px, 0) scale(0.96);
 }
 
 .cs-whisper[data-side="below"] {
   top: calc(100% + 10px);
   left: 50%;
-  transform: translate3d(-50%, -8px, 0) scale(0.96);
+  transform: translate3d(calc(-50% + var(--cs-shift, 0px)), -8px, 0) scale(0.96);
 }
 
 .cs-whisper[data-visible="true"] {
@@ -251,7 +251,7 @@
 
 .cs-whisper[data-side="above"][data-visible="true"],
 .cs-whisper[data-side="below"][data-visible="true"] {
-  transform: translate3d(-50%, 0, 0) scale(1);
+  transform: translate3d(calc(-50% + var(--cs-shift, 0px)), 0, 0) scale(1);
 }
 
 .cs-whisper[data-interactive="true"][data-visible="true"] {
