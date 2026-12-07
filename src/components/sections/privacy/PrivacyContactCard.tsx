@@ -113,7 +113,7 @@ export function PrivacyContactCard({
                 <div className="space-y-2.5">
                   <h3
                     id="privacy-contact-card-title"
-                    className="font-display text-2xl font-extrabold leading-snug text-white sm:text-[1.7rem]"
+                    className="font-display text-2xl font-bold leading-snug text-white sm:text-[1.7rem]"
                   >
                     {cardTitle}
                   </h3>

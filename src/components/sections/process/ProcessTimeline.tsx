@@ -322,7 +322,7 @@ export function ProcessTimeline({
                         {phase.icon}
                       </span>
                       <div className="min-w-0">
-                        <h3 className="font-display text-xl font-extrabold leading-snug text-[#151c2c] sm:text-[1.45rem]">
+                        <h3 className="font-display text-xl font-bold leading-snug text-[#151c2c] sm:text-[1.45rem]">
                           {phase.title}
                         </h3>
                         <p className="mt-2 max-w-[60ch] text-[0.94rem] leading-relaxed text-[#474e61]">

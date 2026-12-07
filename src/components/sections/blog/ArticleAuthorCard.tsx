@@ -64,7 +64,7 @@ export function ArticleAuthorCard({
           ) : (
             <span
               aria-hidden="true"
-              className="grid size-full place-items-center font-display text-2xl font-extrabold text-[#ff9c3c]"
+              className="grid size-full place-items-center font-display text-2xl font-bold text-[#ff9c3c]"
             >
               {initials(author.name)}
             </span>

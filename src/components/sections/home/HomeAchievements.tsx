@@ -26,7 +26,7 @@ function StatValue({ item, locale }: { item: Achievement; locale: AppLocale }) {
         <span>{`${item.prefix ?? ""}${item.value}`}</span>
       )}
       {item.suffix ? (
-        <span className="bg-[linear-gradient(96deg,#ff8a1f_0%,#f25500_100%)] bg-clip-text text-transparent">
+        <span className="text-[var(--accent-text)]">
           {item.suffix}
         </span>
       ) : null}
@@ -82,7 +82,7 @@ export function AchievementsCard({
       )}
     >
       {items.map((item, index) => {
-        const idxLabel = formatNumber(index + 1, locale, { minimumIntegerDigits: 2, useGrouping: false });
+        const idxLabel = formatNumber(index + 1, locale, { minimumIntegerDigits: 2, useGrouping: false, arabicIndic: false });
         return (
           <div
             key={item.id}

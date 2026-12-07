@@ -336,8 +336,8 @@ export function HomeTestimonials({
   const activeMeta = PLATFORM_META[activeItem.source] ?? PLATFORM_META.other;
   const activeRole = [activeItem.authorRole, activeItem.company].filter(Boolean).join(" · ");
   const maxFive = formatNumber(5, locale, { useGrouping: false });
-  const slideCurrent = formatNumber(activeIndex + 1, locale, { minimumIntegerDigits: 2, useGrouping: false });
-  const slideTotal = formatNumber(filtered.length, locale, { minimumIntegerDigits: 2, useGrouping: false });
+  const slideCurrent = formatNumber(activeIndex + 1, locale, { minimumIntegerDigits: 2, useGrouping: false, arabicIndic: false });
+  const slideTotal = formatNumber(filtered.length, locale, { minimumIntegerDigits: 2, useGrouping: false, arabicIndic: false });
 
   const desktopGridCols =
     filtered.length === 1
@@ -398,10 +398,10 @@ export function HomeTestimonials({
               data-cursor="pointer"
               onClick={() => setSelectedPlatform("all")}
               className={cn(
-                "inline-flex h-10 items-center gap-2 rounded-full border px-4 text-[0.8125rem] font-semibold transition-all duration-300",
+                "inline-flex h-10 items-center gap-2 rounded-full border px-4 text-[0.8125rem] font-semibold transition-[border-color,background-color,color,box-shadow,transform] duration-300 active:scale-[0.98] motion-reduce:active:scale-100",
                 selectedPlatform === "all"
-                  ? "border-[#ff8a24]/70 bg-[linear-gradient(135deg,#25150e_0%,#120b0c_100%)] text-white shadow-[0_10px_24px_-10px_rgba(242,92,5,0.45)]"
-                  : "border-[#151c2c]/12 bg-white/90 text-[#444b5d] shadow-xs hover:border-[#ff8a24]/45 hover:text-[#151c2c]",
+                  ? "border-[#151c2c] bg-[#151c2c] text-white"
+                  : "border-[#151c2c]/12 bg-white/90 text-[#444b5d] shadow-xs hover:border-[#c2470a]/45 hover:text-[#151c2c]",
               )}
             >
               <span>{labels.allPlatforms}</span>
@@ -409,7 +409,7 @@ export function HomeTestimonials({
                 dir="ltr"
                 className={cn(
                   "rounded-full px-1.5 py-0.5 font-mono text-[0.72rem] tabular-nums",
-                  selectedPlatform === "all" ? "bg-[#ff8a1f]/20 text-[#ffbe7a]" : "bg-[#f4efec] text-[#5c6375]",
+                  selectedPlatform === "all" ? "bg-white/14 text-[#ffb37c]" : "bg-[#f4efec] text-[#5c6375]",
                 )}
               >
                 {formatNumber(testimonials.length, locale, { useGrouping: false })}
@@ -431,10 +431,10 @@ export function HomeTestimonials({
                     if (first) setActiveId(first.id);
                   }}
                   className={cn(
-                    "inline-flex h-10 items-center gap-1.5 rounded-full border ps-1.5 pe-3 text-[0.8125rem] font-semibold transition-all duration-300",
+                    "inline-flex h-10 items-center gap-1.5 rounded-full border ps-1.5 pe-3 text-[0.8125rem] font-semibold transition-[border-color,background-color,color,box-shadow,transform] duration-300 active:scale-[0.98] motion-reduce:active:scale-100",
                     active
-                      ? "border-[#ff8a24]/70 bg-[linear-gradient(135deg,#25150e_0%,#120b0c_100%)] text-white shadow-[0_10px_24px_-10px_rgba(242,92,5,0.45)]"
-                      : "border-[#151c2c]/12 bg-white/90 text-[#151c2c] shadow-xs hover:-translate-y-0.5 hover:border-[#ff8a24]/45 hover:shadow-card",
+                      ? "border-[#151c2c] bg-[#151c2c] text-white"
+                      : "border-[#151c2c]/12 bg-white/90 text-[#151c2c] shadow-xs hover:-translate-y-0.5 hover:border-[#c2470a]/45 hover:shadow-card",
                   )}
                 >
                   <PlatformIcon source={stat.source} size={22} />
@@ -541,7 +541,7 @@ export function HomeTestimonials({
                           onClick={() => setActiveId(item.id)}
                           data-cursor="pointer"
                           className={cn(
-                            "h-1.5 rounded-full transition-all duration-300",
+                            "h-1.5 rounded-full transition-[width,background-color,box-shadow] duration-300",
                             isCurrent ? "w-7 bg-[#ff8a1f] shadow-[0_0_10px_#ff8a1f]" : "w-1.5 bg-white/20 hover:bg-white/40",
                           )}
                         />
@@ -556,7 +556,7 @@ export function HomeTestimonials({
                     onClick={() => stepSpotlight(-1)}
                     aria-label={labels.previous}
                     data-cursor="pointer"
-                    className="grid size-10 place-items-center rounded-full border border-white/16 bg-white/6 text-ash-50 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ff8f26]/65 hover:bg-white/12 sm:size-11"
+                    className="grid size-10 place-items-center rounded-full border border-white/16 bg-white/6 text-ash-50 transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-[#ff8f26]/65 hover:bg-white/12 active:scale-[0.96] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 sm:size-11"
                   >
                     <ArrowLeftIcon size={17} />
                   </button>
@@ -565,7 +565,7 @@ export function HomeTestimonials({
                     onClick={() => stepSpotlight(1)}
                     aria-label={labels.next}
                     data-cursor="pointer"
-                    className="grid size-10 place-items-center rounded-full bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] text-white shadow-[0_0_20px_rgba(255,114,20,0.6)] transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 sm:size-11"
+                    className="grid size-10 place-items-center rounded-full bg-[var(--lava-500)] text-white transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[var(--lava-600)] active:scale-[0.96] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 sm:size-11"
                   >
                     <ArrowRightIcon size={17} />
                   </button>

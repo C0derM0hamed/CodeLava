@@ -12,8 +12,8 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding-block: calc(var(--header-h) + clamp(3rem, 2.2rem + 3.2vw, 5.5rem))
-    clamp(3.75rem, 2.75rem + 3vw, 5.75rem);
+  padding-block: calc(var(--header-h) + clamp(1.5rem, 1.1rem + 1.5vw, 2.75rem))
+    clamp(2.25rem, 1.75rem + 1.75vw, 3.25rem);
   background-color: #100b10;
   background-image:
     radial-gradient(58% 62% at 50% 30%, rgba(255, 118, 22, 0.25) 0%, rgba(212, 62, 0, 0.1) 42%, transparent 72%),
@@ -121,37 +121,21 @@
 
 .nf-monument__digits {
   font-family: var(--font-hero-display);
-  font-size: clamp(4.75rem, 15.5vw, 10.75rem);
-  font-weight: 900;
+  font-size: clamp(4rem, 11vw, 7.75rem);
+  font-weight: 700;
   line-height: 0.92;
   letter-spacing: -0.055em;
   font-variant-numeric: tabular-nums;
-  background-image: linear-gradient(175deg, #fff1d6 0%, #ffb347 22%, #ff8a1f 52%, #f25500 84%, #b83200 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter:
-    drop-shadow(0 12px 32px rgba(242, 82, 0, 0.48))
-    drop-shadow(0 0 46px rgba(255, 138, 31, 0.28));
+  color: var(--lava-400);
+  text-shadow: 0 12px 32px rgba(7, 6, 10, 0.55);
   user-select: none;
 }
 
 /* ================================================================ 02. HELPFUL DESTINATIONS BAND */
 
 .nf-links-band {
-  background-color: #f7f3f1;
-  background-image:
-    linear-gradient(180deg, transparent 62%, var(--bg) 100%),
-    radial-gradient(40% 48% at 12% 18%, rgba(255, 146, 68, 0.1) 0%, transparent 70%),
-    radial-gradient(48% 54% at 88% 82%, rgba(255, 224, 206, 0.25) 0%, transparent 72%);
+  background-color: var(--bg);
   padding-block-end: clamp(2.25rem, 1.5rem + 1.8vw, 3.5rem);
-}
-
-[dir="rtl"] .nf-links-band {
-  background-image:
-    linear-gradient(180deg, transparent 62%, var(--bg) 100%),
-    radial-gradient(40% 48% at 88% 18%, rgba(255, 146, 68, 0.1) 0%, transparent 70%),
-    radial-gradient(48% 54% at 12% 82%, rgba(255, 224, 206, 0.25) 0%, transparent 72%);
 }
 
 /* Porcelain Destination Card */
@@ -165,8 +149,8 @@
   gap: 1.25rem;
   height: 100%;
   border-radius: 24px;
-  border: 1.5px solid rgba(255, 255, 255, 0.96);
-  background: linear-gradient(180deg, #ffffff 0%, #fdfaf7 100%);
+  border: 1px solid rgba(21, 28, 44, 0.085);
+  background: var(--surface);
   padding: clamp(1.35rem, 1.1rem + 0.7vw, 1.75rem);
   text-decoration: none;
   box-shadow:

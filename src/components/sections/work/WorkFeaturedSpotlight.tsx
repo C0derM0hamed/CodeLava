@@ -88,11 +88,9 @@ export function WorkFeaturedSpotlight({
                     >
                       <div className="hs-work-chrome flex-wrap">
                         <div className="flex min-w-0 items-center gap-2.5">
-                          <span aria-hidden="true" className="hs-work-dots">
-                            <span className="hs-work-dot hs-work-dot--hot" />
-                            <span className="hs-work-dot" />
-                            <span className="hs-work-dot" />
-                          </span>
+                          {metaParts.length > 0 ? (
+                            <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-[#ff8a24]" />
+                          ) : null}
                           {metaParts.length > 0 ? (
                             <span className="truncate font-mono text-[0.72rem] text-white/60">
                               {metaParts.join(" · ")}

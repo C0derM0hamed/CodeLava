@@ -135,12 +135,10 @@
 .qt-hero-kpi__value {
   font-family: var(--font-hero-display);
   font-size: clamp(1.02rem, 0.88rem + 0.45vw, 1.42rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.2;
-  background-image: linear-gradient(96deg, #ffb86c 0%, #ff821a 55%, #f55900 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-variant-numeric: tabular-nums;
+  color: var(--lava-300);
 }
 
 .qt-console-item {
@@ -337,7 +335,7 @@
 .qt-wizard-card .quote-panel > h2 {
   font-family: var(--font-hero-display);
   font-size: clamp(1.3rem, 1.08rem + 0.72vw, 1.7rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: #151c2c;

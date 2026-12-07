@@ -95,13 +95,7 @@ export function BlogHero({
                 {line1 ? <span className="svc-title__line1 text-white">{line1}</span> : null}
                 {line2 ? (
                   <span className="svc-title__accent-wrap">
-                    <span
-                      className="svc-title__line2"
-                      style={{
-                        backgroundImage:
-                          "linear-gradient(96deg, #ff9d3b 0%, #ff7a18 52%, #f25800 100%)",
-                      }}
-                    >
+                    <span className="svc-title__line2">
                       {line2}
                     </span>
                     <ServiceBrushSwoosh />
@@ -151,11 +145,6 @@ export function BlogHero({
                 <div className="relative z-10 space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-4">
                     <ServiceCodeTag label={badgeTag} />
-                    <span aria-hidden="true" className="hs-work-dots">
-                      <span className="hs-work-dot hs-work-dot--hot" />
-                      <span className="hs-work-dot" />
-                      <span className="hs-work-dot" />
-                    </span>
                   </div>
 
                   {stats ? (
@@ -167,20 +156,20 @@ export function BlogHero({
                       }
                     >
                       <div className="blg-hero-kpi">
-                        <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#d8cbc2]/85">
+                        <dt className="flex w-full items-center gap-1.5 text-[11px] font-medium text-[#d8cbc2]/85">
                           <BookOpen aria-hidden="true" className="size-3.5 shrink-0 text-[#ff9638]" />
-                          <dt className="truncate">{stats.articleLabel}</dt>
-                        </div>
+                          <span className="truncate">{stats.articleLabel}</span>
+                        </dt>
                         <dd dir="ltr" className="blg-hero-kpi__value tabular-nums">
                           {stats.articleCount}
                         </dd>
                       </div>
 
                       <div className="blg-hero-kpi">
-                        <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#d8cbc2]/85">
+                        <dt className="flex w-full items-center gap-1.5 text-[11px] font-medium text-[#d8cbc2]/85">
                           <Layers aria-hidden="true" className="size-3.5 shrink-0 text-[#ff9638]" />
-                          <dt className="truncate">{stats.topicLabel}</dt>
-                        </div>
+                          <span className="truncate">{stats.topicLabel}</span>
+                        </dt>
                         <dd dir="ltr" className="blg-hero-kpi__value tabular-nums">
                           {stats.topicCount}
                         </dd>
@@ -188,10 +177,10 @@ export function BlogHero({
 
                       {stats.avgMinutes && stats.avgMinutesLabel ? (
                         <div className="blg-hero-kpi">
-                          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#d8cbc2]/85">
+                          <dt className="flex w-full items-center gap-1.5 text-[11px] font-medium text-[#d8cbc2]/85">
                             <Clock aria-hidden="true" className="size-3.5 shrink-0 text-[#ff9638]" />
-                            <dt className="truncate">{stats.avgMinutesLabel}</dt>
-                          </div>
+                            <span className="truncate">{stats.avgMinutesLabel}</span>
+                          </dt>
                           <dd className="blg-hero-kpi__value tabular-nums">
                             {stats.avgMinutes}
                           </dd>

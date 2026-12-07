@@ -98,7 +98,7 @@ export function CaseStudyHero({
             <Link
               href="/work"
               data-cursor="pointer"
-              className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-white/16 bg-white/[0.06] px-4 py-1.5 text-xs font-semibold text-white/90 backdrop-blur-md transition-all hover:border-[#ff8a24]/60 hover:bg-[#ff8a24]/15 hover:text-white sm:text-sm"
+              className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-white/16 bg-white/[0.06] px-4 py-1.5 text-xs font-semibold text-white/90 backdrop-blur-md transition-[border-color,background-color,color,transform] active:scale-[0.98] motion-reduce:active:scale-100 hover:border-[#ff8a24]/60 hover:bg-[#ff8a24]/15 hover:text-white sm:text-sm"
             >
               <ArrowLeft
                 aria-hidden="true"
@@ -187,7 +187,7 @@ export function CaseStudyHero({
                           ? `${labels.visitSite} (${labels.openInNewTab})`
                           : labels.visitSite
                       }
-                      className="group inline-flex items-center gap-2 rounded-full border border-[#ff8a24]/50 bg-[#2a150c]/80 px-4 py-2 text-xs font-semibold text-[#ffe6d2] backdrop-blur-md transition-all hover:border-[#ff9c3c] hover:bg-[#ff7a18] hover:text-white sm:text-sm"
+                      className="group inline-flex items-center gap-2 rounded-full border border-[#ff8a24]/50 bg-[#2a150c]/80 px-4 py-2 text-xs font-semibold text-[#ffe6d2] backdrop-blur-md transition-[border-color,background-color,color,transform] active:scale-[0.98] motion-reduce:active:scale-100 hover:border-[#ff9c3c] hover:bg-[#ff7a18] hover:text-white sm:text-sm"
                     >
                       <span>{labels.visitSite}</span>
                       <ArrowUpRight

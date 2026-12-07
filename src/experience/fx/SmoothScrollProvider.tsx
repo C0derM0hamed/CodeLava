@@ -12,12 +12,6 @@ import {
 } from "react";
 import type Lenis from "lenis";
 
-declare global {
-  interface Window {
-    __lenis?: Lenis;
-  }
-}
-
 export interface SmoothScrollContextValue {
   lenis: Lenis | null;
   isActive: boolean;
@@ -34,14 +28,18 @@ const SmoothScrollContext = createContext<SmoothScrollContextValue>({
   isActive: false,
   scrollTo: (target, options) => {
     if (typeof window === "undefined") return;
+    const behavior: ScrollBehavior = options?.immediate ? "auto" : "smooth";
     if (typeof target === "number") {
-      window.scrollTo({ top: target, behavior: options?.immediate ? "auto" : "smooth" });
+      window.scrollTo({ top: target + (options?.offset ?? 0), behavior });
     } else if (typeof target === "string") {
-      document.querySelector(target)?.scrollIntoView({
-        behavior: options?.immediate ? "auto" : "smooth",
-      });
+      const el = document.querySelector(target);
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY + (options?.offset ?? 0);
+        window.scrollTo({ top, behavior });
+      }
     } else {
-      target.scrollIntoView({ behavior: options?.immediate ? "auto" : "smooth" });
+      const top = target.getBoundingClientRect().top + window.scrollY + (options?.offset ?? 0);
+      window.scrollTo({ top, behavior });
     }
   },
   stop: () => {},
@@ -50,113 +48,80 @@ const SmoothScrollContext = createContext<SmoothScrollContextValue>({
 
 export interface SmoothScrollProviderProps {
   children: ReactNode;
-  /** Disable smooth scrolling explicitly (e.g. inside admin). */
   disabled?: boolean;
-  /** Lenis lerp factor (lower = silkier). Default 0.12. */
   lerp?: number;
 }
 
 /**
- * Coordinates Lenis inertia scrolling with GSAP ScrollTrigger.
- * Exposes the active instance on `window.__lenis` and via `useSmoothScroll()`.
- * Automatically disabled when `prefers-reduced-motion: reduce` is active.
+ * Lightweight Lenis-only smooth wheel scrolling on fine-pointer desktops
+ * (zero GSAP / ScrollTrigger coupling, autoRaf internal loop, native touch on mobile).
  */
 export function SmoothScrollProvider({
   children,
   disabled = false,
-  lerp = 0.12,
+  lerp = 0.1,
 }: SmoothScrollProviderProps) {
-  const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
+  const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
 
   useEffect(() => {
     if (disabled || typeof window === "undefined") return;
-
+    const mqFine = window.matchMedia("(pointer: fine) and (hover: hover)");
     const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    // Touch devices already have native momentum scrolling — Lenis only adds work there.
-    const coarse = window.matchMedia("(pointer: coarse)").matches && !window.matchMedia("(any-pointer: fine)").matches;
-    if (coarse) return;
+    if (!mqFine.matches || mqReduced.matches) return;
 
     let cancelled = false;
-    let activeLenis: Lenis | null = null;
-    let tickerFn: ((time: number) => void) | null = null;
-    let libs:
-      | {
-          Lenis: typeof import("lenis").default;
-          gsap: typeof import("gsap").default;
-          ScrollTrigger: typeof import("gsap/ScrollTrigger").ScrollTrigger;
-        }
-      | null = null;
+    let active: Lenis | null = null;
+    let LenisCtor: typeof import("lenis").default | null = null;
 
     const teardown = () => {
-      if (tickerFn && libs) {
-        libs.gsap.ticker.remove(tickerFn);
-        tickerFn = null;
-      }
-      if (activeLenis) {
-        activeLenis.destroy();
-        activeLenis = null;
-      }
-      if (window.__lenis === lenisRef.current) {
-        delete window.__lenis;
+      if (active) {
+        active.destroy();
+        active = null;
       }
       lenisRef.current = null;
       setLenisInstance(null);
     };
 
-    const setup = () => {
-      if (!libs || cancelled) return;
-      if (mqReduced.matches) {
+    const sync = () => {
+      if (!LenisCtor || cancelled) return;
+      if (!mqFine.matches || mqReduced.matches) {
         teardown();
         return;
       }
-      if (activeLenis) return;
-      const { Lenis: LenisCtor, gsap, ScrollTrigger } = libs;
-
-      activeLenis = new LenisCtor({
+      if (active) return;
+      active = new LenisCtor({
         lerp,
         smoothWheel: true,
         wheelMultiplier: 1,
-        touchMultiplier: 1.25,
-        autoRaf: false,
+        autoRaf: true,
       });
-
-      activeLenis.on("scroll", ScrollTrigger.update);
-
-      tickerFn = (time: number) => {
-        activeLenis?.raf(time * 1000);
-      };
-      gsap.ticker.add(tickerFn);
-      gsap.ticker.lagSmoothing(0);
-
-      lenisRef.current = activeLenis;
-      window.__lenis = activeLenis;
-      setLenisInstance(activeLenis);
-      ScrollTrigger.refresh();
+      lenisRef.current = active;
+      setLenisInstance(active);
     };
 
-    // Load the scroll stack off the critical path, once the page is idle.
-    const load = () => {
-      void Promise.all([import("lenis"), import("gsap"), import("gsap/ScrollTrigger")]).then(
-        ([lenisMod, gsapMod, stMod]) => {
-          if (cancelled) return;
-          libs = { Lenis: lenisMod.default, gsap: gsapMod.default, ScrollTrigger: stMod.ScrollTrigger };
-          libs.gsap.registerPlugin(libs.ScrollTrigger);
-          setup();
-        },
-      );
+    const boot = () => {
+      void import("lenis").then((mod) => {
+        if (cancelled) return;
+        LenisCtor = mod.default;
+        sync();
+      });
     };
+
     const hasIdle = typeof window.requestIdleCallback === "function";
-    const idle = hasIdle ? window.requestIdleCallback(load, { timeout: 1500 }) : window.setTimeout(load, 300);
+    const idleId = hasIdle
+      ? window.requestIdleCallback(boot, { timeout: 1200 })
+      : window.setTimeout(boot, 180);
 
-    const onReducedChange = () => setup();
-    mqReduced.addEventListener("change", onReducedChange);
+    mqFine.addEventListener("change", sync);
+    mqReduced.addEventListener("change", sync);
 
     return () => {
       cancelled = true;
-      if (hasIdle) window.cancelIdleCallback(idle);
-      else window.clearTimeout(idle);
-      mqReduced.removeEventListener("change", onReducedChange);
+      if (hasIdle) window.cancelIdleCallback(idleId);
+      else window.clearTimeout(idleId);
+      mqFine.removeEventListener("change", sync);
+      mqReduced.removeEventListener("change", sync);
       teardown();
     };
   }, [disabled, lerp]);

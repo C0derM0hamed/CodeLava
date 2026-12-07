@@ -109,7 +109,7 @@ export function FaqStillQuestions({
                 <div className="space-y-2.5">
                   <h3
                     id="faq-still-card-title"
-                    className="font-display text-2xl font-extrabold leading-snug text-white sm:text-[1.7rem]"
+                    className="font-display text-2xl font-bold leading-snug text-white sm:text-[1.7rem]"
                   >
                     {cardTitle}
                   </h3>

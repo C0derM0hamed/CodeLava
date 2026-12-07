@@ -5,7 +5,6 @@ import { StepIcon } from "@/components/sections/process/step-icon";
 import type { AppLocale } from "@/i18n/routing";
 import { formatNumber } from "@/lib/i18n-content";
 import {
-  CodeEmblemTag,
   VolcanicFissureArt,
   VolcanicHeading,
   VolcanicPillCta,
@@ -63,9 +62,6 @@ export function HomeAboutTeaser({
                   sizes="(max-width: 1023px) 92vw, 620px"
                   className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.035] motion-reduce:group-hover:scale-100"
                 />
-                <span className="pointer-events-none absolute start-3.5 top-3.5 z-10">
-                  <CodeEmblemTag label="CodeLava" />
-                </span>
               </div>
             </Reveal>
 
@@ -97,7 +93,7 @@ export function HomeAboutTeaser({
                       </span>
                       <span aria-hidden="true" className="hs-card-index-wrap">
                         <span dir="ltr" className="hs-card-index text-[#ff9638]">
-                          {formatNumber(index + 1, locale, { minimumIntegerDigits: 2, useGrouping: false })}
+                          {formatNumber(index + 1, locale, { minimumIntegerDigits: 2, useGrouping: false, arabicIndic: false })}
                         </span>
                         <span className="hs-card-rule !inline-size-8 !bg-[linear-gradient(90deg,rgba(255,138,36,0.65),rgba(255,138,36,0.08))] rtl:!bg-[linear-gradient(270deg,rgba(255,138,36,0.65),rgba(255,138,36,0.08))]" />
                       </span>

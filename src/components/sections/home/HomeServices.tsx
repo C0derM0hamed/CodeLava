@@ -1,7 +1,5 @@
-import { VolcanoImage } from "@/components/site/VolcanoImage";
 import { Layers, Target, Zap } from "lucide-react";
 import { ArrowRightIcon } from "@/components/ui/Icons";
-import { cn } from "@/components/ui/cn";
 import { Link } from "@/i18n/navigation";
 import { ServiceIcon } from "@/components/sections/services/service-icons";
 import type { Service } from "@/server/queries/types";
@@ -174,26 +172,6 @@ export function HomeServices({
               {line2 ? (
                 <span className="home-services-title__accent-wrap">
                   <span className="home-services-title__line2">{line2}</span>
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 380 26"
-                    fill="none"
-                    preserveAspectRatio="none"
-                    className="home-services-swoosh rtl-flip"
-                  >
-                    <defs>
-                      <linearGradient id="home-svc-swoosh-grad" x1="8" y1="13" x2="372" y2="13" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stopColor="#ff9a3c" stopOpacity="0.18" />
-                        <stop offset="26%" stopColor="#ff7a14" stopOpacity="0.96" />
-                        <stop offset="68%" stopColor="#f25200" stopOpacity="1" />
-                        <stop offset="100%" stopColor="#e54500" stopOpacity="0.22" />
-                      </linearGradient>
-                    </defs>
-                    <path
-                      d="M12 19.5 C120 5.5 248 2 368 18 C258 10.2 138 12.2 12 19.5 Z"
-                      fill="url(#home-svc-swoosh-grad)"
-                    />
-                  </svg>
                 </span>
               ) : null}
             </h2>
@@ -214,9 +192,6 @@ export function HomeServices({
             ) : null}
 
             <div className="home-services-cta-wrap">
-              {/* Concentric faint orange rings radiating behind the button */}
-              <span aria-hidden="true" className="home-services-cta-ring home-services-cta-ring--inner" />
-              <span aria-hidden="true" className="home-services-cta-ring home-services-cta-ring--outer" />
               <Link href="/services" data-cursor="pointer" className="home-services-cta group">
                 <span className="home-services-cta__label">{exploreLabel}</span>
                 <span aria-hidden="true" className="home-services-cta__circle">
@@ -234,7 +209,6 @@ export function HomeServices({
           <div className="min-w-0">
             <ul className="home-svc-grid">
               {tiles.map((service, index) => {
-                const featured = index === 0;
                 const badgeText =
                   service.projectCount > 0 && projectsBadge
                     ? projectsBadge(service.projectCount)
@@ -245,10 +219,7 @@ export function HomeServices({
                     <Link
                       href={`/services/${service.slug}`}
                       data-cursor="pointer"
-                      className={cn(
-                        "home-svc-card group",
-                        featured && "home-svc-card--featured",
-                      )}
+                      className="home-svc-card group active:scale-[0.99] motion-reduce:active:scale-100"
                     >
                       {/* Light-mode subtle silk wave contour */}
                       <svg
@@ -261,12 +232,12 @@ export function HomeServices({
                         <defs>
                           <linearGradient id={`light-silk-1-${index}`} x1="120" y1="260" x2="340" y2="125" gradientUnits="userSpaceOnUse">
                             <stop offset="0%" stopColor="#ebd8cd" stopOpacity="0.06" />
-                            <stop offset="55%" stopColor="#ead5c8" stopOpacity="0.28" />
-                            <stop offset="100%" stopColor="#f3e2d7" stopOpacity="0.34" />
+                            <stop offset="55%" stopColor="#ead5c8" stopOpacity="0.22" />
+                            <stop offset="100%" stopColor="#f3e2d7" stopOpacity="0.28" />
                           </linearGradient>
                           <linearGradient id={`light-silk-2-${index}`} x1="180" y1="260" x2="340" y2="165" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stopColor="#f2e2d8" stopOpacity="0.08" />
-                            <stop offset="100%" stopColor="#efe0d6" stopOpacity="0.32" />
+                            <stop offset="0%" stopColor="#f2e2d8" stopOpacity="0.06" />
+                            <stop offset="100%" stopColor="#efe0d6" stopOpacity="0.24" />
                           </linearGradient>
                         </defs>
                         <path
@@ -278,71 +249,6 @@ export function HomeServices({
                           fill={`url(#light-silk-2-${index})`}
                         />
                       </svg>
-
-                      {/* Dark/featured volcanic lava corner glow & molten fissure */}
-                      <div aria-hidden="true" className="home-svc-card__lava-art">
-                        <VolcanoImage className="home-svc-card__lava-photo" sizes="(max-width: 767px) 100vw, 480px" />
-                        <svg
-                          viewBox="0 0 340 260"
-                          preserveAspectRatio="none"
-                          fill="none"
-                          className="home-svc-card__lava-svg"
-                        >
-                          <defs>
-                            <radialGradient id={`lava-bloom-${index}`} cx="86%" cy="88%" r="62%">
-                              <stop offset="0%" stopColor="#ff7b16" stopOpacity="0.68" />
-                              <stop offset="44%" stopColor="#d94200" stopOpacity="0.3" />
-                              <stop offset="100%" stopColor="#140b08" stopOpacity="0" />
-                            </radialGradient>
-                            <linearGradient id={`lava-vein-${index}`} x1="138" y1="260" x2="340" y2="136" gradientUnits="userSpaceOnUse">
-                              <stop offset="0%" stopColor="#ff5500" stopOpacity="0.88" />
-                              <stop offset="42%" stopColor="#ff9b2e" stopOpacity="1" />
-                              <stop offset="72%" stopColor="#ffe7a6" stopOpacity="1" />
-                              <stop offset="100%" stopColor="#ff6a00" stopOpacity="0.95" />
-                            </linearGradient>
-                            <filter id={`lava-blur-${index}`} x="-25%" y="-25%" width="150%" height="150%">
-                              <feGaussianBlur stdDeviation="6.5" />
-                            </filter>
-                          </defs>
-
-                          {/* Fiery bottom-right ambient wash */}
-                          <rect width="340" height="260" fill={`url(#lava-bloom-${index})`} />
-
-                          {/* Dark volcanic rock slope silhouette (stays cleanly below description copy) */}
-                          <path
-                            d="M140 260 C168 244 192 224 214 208 C236 192 262 190 288 172 C308 158 324 146 340 134 L340 260 Z"
-                            fill="rgba(10, 6, 5, 0.86)"
-                          />
-
-                          {/* Wide molten fissure glow */}
-                          <path
-                            d="M138 260 C166 244 188 228 208 208 C228 190 256 188 282 172 C304 158 322 146 340 134"
-                            stroke="#ff6200"
-                            strokeWidth="14"
-                            strokeLinecap="round"
-                            filter={`url(#lava-blur-${index})`}
-                            opacity="0.92"
-                          />
-
-                          {/* Secondary molten crack lower right */}
-                          <path
-                            d="M214 260 C238 244 264 232 292 214 C312 202 326 192 340 184"
-                            stroke="#ff5e00"
-                            strokeWidth="6"
-                            strokeLinecap="round"
-                            filter={`url(#lava-blur-${index})`}
-                            opacity="0.58"
-                          />
-
-                          {/* Hot crisp molten core river */}
-                          <path
-                            d="M138 260 C166 244 188 228 208 208 C228 190 256 188 282 172 C304 158 322 146 340 134"
-                            stroke={`url(#lava-vein-${index})`}
-                            strokeWidth="2.5"
-                            strokeLinecap="round"
-                          />
-                        </svg>
-                      </div>
 
                       {/* Card Top Row: Icon tile + Projects badge */}
                       <div className="home-svc-card__top">

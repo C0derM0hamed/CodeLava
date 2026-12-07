@@ -121,6 +121,25 @@ export function FlameCursor({
     const cAsh = parseCssColor(styles.getPropertyValue("--ash-500"), { r: 140, g: 131, b: 121 });
     const cDeep = parseCssColor(styles.getPropertyValue("--lava-600"), { r: 233, g: 78, b: 6 });
 
+    // Pre-bake tip glow sprites once on mount so per-frame painting allocates zero gradients
+    const makeAuraSprite = (core: Rgb, mid: Rgb) => {
+      const sprite = document.createElement("canvas");
+      sprite.width = 64;
+      sprite.height = 64;
+      const sctx = sprite.getContext("2d");
+      if (sctx) {
+        const g = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+        g.addColorStop(0, `rgba(${core.r},${core.g},${core.b},1)`);
+        g.addColorStop(0.5, `rgba(${mid.r},${mid.g},${mid.b},0.45)`);
+        g.addColorStop(1, `rgba(${mid.r},${mid.g},${mid.b},0)`);
+        sctx.fillStyle = g;
+        sctx.fillRect(0, 0, 64, 64);
+      }
+      return sprite;
+    };
+    const auraSpriteDark = makeAuraSprite(cEmber, cLava);
+    const auraSpriteLight = makeAuraSprite(cLavaHot, cLava);
+
     // Pre-allocated particle pool (zero GC churn)
     const pool: Particle[] = Array.from({ length: POOL_SIZE }, () => ({
       active: false,
@@ -171,8 +190,15 @@ export function FlameCursor({
     let spawnCarry = 0;
     let rafId = 0;
     let lastTime = 0;
+    let lastCanvasStep = 0;
+    let pointerDirty = false;
     let activeCount = 0;
     let activeClassApplied = false;
+    let lastTarget: EventTarget | null = null;
+    let lastShownArrow: boolean | null = null;
+    let lastTone = "";
+    let lastHot = "";
+    let lastBadgeKey = "";
     // Track previous frame's painted bounds so we only clear dirty pixels (95%+ less fill-rate)
     let dirtyMinX = 0;
     let dirtyMinY = 0;
@@ -218,17 +244,43 @@ export function FlameCursor({
       p.isSmoke = smoke;
     };
 
+    const setBadge = (shown: boolean, label = "", rtl = false) => {
+      const key = shown ? `1|${rtl ? "r" : "l"}|${label}` : `0|${rtl ? "r" : "l"}`;
+      if (key === lastBadgeKey) return;
+      lastBadgeKey = key;
+      if (shown) {
+        if (badgeEl.textContent !== label) badgeEl.textContent = label;
+        badgeEl.dir = rtl ? "rtl" : "ltr";
+        badgeEl.style.opacity = "1";
+        badgeEl.style.transform = rtl
+          ? "translate3d(-14px, 18px, 0) scale(1)"
+          : "translate3d(20px, 18px, 0) scale(1)";
+      } else {
+        badgeEl.style.opacity = "0";
+        badgeEl.style.transform = rtl
+          ? "translate3d(-10px, 22px, 0) scale(0.9)"
+          : "translate3d(16px, 22px, 0) scale(0.9)";
+      }
+    };
+
     const inspectTarget = (target: EventTarget | null) => {
+      if (target === lastTarget) return;
+      lastTarget = target;
+
       if (!(target instanceof Element)) {
         isNativeMode = false;
         isHover = false;
         isView = false;
-        badgeEl.style.opacity = "0";
+        setBadge(false, "", isRtlContext);
         return;
       }
 
       isDarkSurface = Boolean(target.closest(DARK_SURFACE_SELECTOR));
-      pointerEl.dataset.cursorTone = isDarkSurface ? "dark" : "light";
+      const nextTone = isDarkSurface ? "dark" : "light";
+      if (nextTone !== lastTone) {
+        lastTone = nextTone;
+        pointerEl.dataset.cursorTone = nextTone;
+      }
 
       const dirHost = target.closest("[dir]");
       isRtlContext = (dirHost?.getAttribute("dir") ?? document.documentElement.dir) === "rtl";
@@ -237,7 +289,7 @@ export function FlameCursor({
         isNativeMode = true;
         isHover = false;
         isView = false;
-        badgeEl.style.opacity = "0";
+        setBadge(false, "", isRtlContext);
         return;
       }
 
@@ -247,31 +299,22 @@ export function FlameCursor({
       if (viewHost) {
         const customLabel = viewHost.getAttribute("data-cursor-label");
         const labelText = customLabel || (isRtlContext ? viewLabelAr : viewLabelEn);
-        if (badgeEl.textContent !== labelText) {
-          badgeEl.textContent = labelText;
-        }
-        badgeEl.dir = isRtlContext ? "rtl" : "ltr";
         isView = true;
         isHover = true;
-        badgeEl.style.opacity = "1";
-        badgeEl.style.transform = isRtlContext
-          ? "translate3d(-14px, 18px, 0) scale(1)"
-          : "translate3d(20px, 18px, 0) scale(1)";
+        setBadge(true, labelText, isRtlContext);
         return;
       }
 
       isView = false;
-      badgeEl.style.opacity = "0";
-      badgeEl.style.transform = isRtlContext
-        ? "translate3d(-10px, 22px, 0) scale(0.9)"
-        : "translate3d(16px, 22px, 0) scale(0.9)";
-
+      setBadge(false, "", isRtlContext);
       isHover = Boolean(target.closest(INTERACTIVE_SELECTOR));
     };
 
     const startLoop = () => {
       if (rafId !== 0 || document.hidden) return;
-      lastTime = performance.now();
+      const now = performance.now();
+      lastTime = now;
+      lastCanvasStep = now - 34;
       rafId = requestAnimationFrame(tick);
     };
 
@@ -290,6 +333,7 @@ export function FlameCursor({
       // Velocity & intensity
       const dx = x - lastX;
       const dy = y - lastY;
+      const moved = dx !== 0 || dy !== 0;
       const instSpeed = dt > 0 ? Math.hypot(dx, dy) / dt : 0;
       speed = speed * 0.72 + instSpeed * 0.28;
       lastX = x;
@@ -299,30 +343,54 @@ export function FlameCursor({
       const flare = isHover ? 0.55 : 0;
       const intensity = Math.min(1.25, speedNorm * 0.95 + flare + (isPressed ? 0.45 : 0));
 
-      // Imperative pointer arrow positioning — zero React re-renders, zero lag
+      // Imperative pointer arrow positioning — only update DOM attributes/styles when changed
       const showArrow = visible && !isNativeMode;
-      pointerEl.style.opacity = showArrow ? "1" : "0";
+      if (showArrow !== lastShownArrow) {
+        lastShownArrow = showArrow;
+        pointerEl.style.opacity = showArrow ? "1" : "0";
+      }
       if (showArrow) {
-        pointerEl.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-
-        const targetScale = isPressed ? 0.9 : isView ? 1.12 : isHover ? 1.08 : 1;
-        const targetRotate = Math.max(-10, Math.min(10, dx * 0.35));
+        const targetScale = isPressed ? 0.9 : isView ? 1.12 : isHover ? 1.04 : 1;
+        const maxTilt = isHover ? 4 : 10;
+        const targetRotate = Math.max(-maxTilt, Math.min(maxTilt, dx * (isHover ? 0.16 : 0.35)));
+        const scaleSettled = Math.abs(targetScale - currentScale) <= 0.002 && Math.abs(targetRotate - currentRotate) <= 0.05;
         currentScale += (targetScale - currentScale) * Math.min(1, dt * 18);
         currentRotate += (targetRotate - currentRotate) * Math.min(1, dt * 14);
-        arrowWrapEl.style.transform = `scale(${currentScale.toFixed(3)}) rotate(${currentRotate.toFixed(2)}deg)`;
-        arrowWrapEl.dataset.hot = isHover ? "1" : "0";
+
+        if (pointerDirty || moved) {
+          pointerEl.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+          pointerDirty = false;
+        }
+        if (!scaleSettled || moved) {
+          arrowWrapEl.style.transform = `scale(${currentScale.toFixed(3)}) rotate(${currentRotate.toFixed(2)}deg)`;
+        }
+        const nextHot = isHover && !isView ? "1" : "0";
+        if (nextHot !== lastHot) {
+          lastHot = nextHot;
+          arrowWrapEl.dataset.hot = nextHot;
+        }
       }
+
+      // When moving/clicking update embers smoothly; when stationary throttle canvas work to ~30fps
+      const canvasElapsedMs = now - lastCanvasStep;
+      const shouldStepCanvas = moved || isPressed || canvasElapsedMs >= 33;
+      if (!shouldStepCanvas) {
+        if ((showArrow || activeCount > 0) && !document.hidden) {
+          rafId = requestAnimationFrame(tick);
+        }
+        return;
+      }
+      const cdt = Math.min(canvasElapsedMs / 1000, 0.06);
+      lastCanvasStep = now;
 
       // Emit particles when visible and not over native text inputs
       if (showArrow) {
-        // Light surfaces: a few warm embers (idle ~3/s → ~30/s fast). Dark bands: livelier (~8 → ~60/s).
         const rate = isDarkSurface ? 8 + intensity * 52 : 3 + intensity * 26;
-        spawnCarry += rate * dt;
+        spawnCarry += rate * cdt;
 
         const count = Math.min(4, Math.floor(spawnCarry));
         spawnCarry -= count;
 
-        // Emit near pointer tip + fiery flank edge
         const tipX = x + 3;
         const tipY = y + 4;
         for (let i = 0; i < count; i++) {
@@ -358,22 +426,23 @@ export function FlameCursor({
           hasDirty = true;
         };
 
-        // Subtle incandescent aura directly at the arrow tip when flaring or moving fast
+        // Pre-baked tip aura drawn with 0 allocations
         if (showArrow && (isHover || speedNorm > 0.12)) {
           const auraR = (isDarkSurface ? 14 : 10) + intensity * (isDarkSurface ? 14 : 8);
-          const aura = ctx.createRadialGradient(x + 3, y + 4, 0, x + 3, y + 4, auraR);
           const auraAlpha = isDarkSurface
-            ? Math.min(0.3, 0.1 + intensity * 0.16)
-            : Math.min(0.14, 0.05 + intensity * 0.08);
-          const auraCore = isDarkSurface ? cEmber : cLavaHot;
-          aura.addColorStop(0, `rgba(${auraCore.r},${auraCore.g},${auraCore.b},${auraAlpha})`);
-          aura.addColorStop(0.5, `rgba(${cLava.r},${cLava.g},${cLava.b},${auraAlpha * 0.45})`);
-          aura.addColorStop(1, `rgba(${cLava.r},${cLava.g},${cLava.b},0)`);
+            ? Math.min(0.32, 0.1 + intensity * 0.16)
+            : Math.min(0.16, 0.05 + intensity * 0.08);
+          ctx.save();
           ctx.globalCompositeOperation = isDarkSurface ? "lighter" : "source-over";
-          ctx.fillStyle = aura;
-          ctx.beginPath();
-          ctx.arc(x + 3, y + 4, auraR, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.globalAlpha = auraAlpha;
+          ctx.drawImage(
+            isDarkSurface ? auraSpriteDark : auraSpriteLight,
+            x + 3 - auraR,
+            y + 4 - auraR,
+            auraR * 2,
+            auraR * 2,
+          );
+          ctx.restore();
           markDirty(x + 3, y + 4, auraR + 1);
         }
 
@@ -383,7 +452,7 @@ export function FlameCursor({
           const p = pool[i];
           if (!p.active) continue;
 
-          p.age += dt;
+          p.age += cdt;
           if (p.age >= p.life) {
             p.active = false;
             activeCount--;
@@ -392,11 +461,11 @@ export function FlameCursor({
 
           // Thermal rise + subtle organic turbulence
           const turb = Math.sin(p.age * 11 + p.phase) * 26;
-          p.vx += turb * dt;
+          p.vx += turb * cdt;
           p.vx *= 0.95;
-          p.vy -= (p.isSmoke ? 14 : 32) * dt;
-          p.x += p.vx * dt;
-          p.y += p.vy * dt;
+          p.vy -= (p.isSmoke ? 14 : 32) * cdt;
+          p.x += p.vx * cdt;
+          p.y += p.vy * cdt;
 
           if (p.isSmoke) {
             const t = p.age / p.life;
@@ -483,8 +552,13 @@ export function FlameCursor({
       }
       x = e.clientX;
       y = e.clientY;
+      pointerDirty = true;
       inspectTarget(e.target);
       startLoop();
+    };
+
+    const onScrollReset = () => {
+      lastTarget = null;
     };
 
     const onPointerDown = (e: PointerEvent) => {
@@ -516,8 +590,10 @@ export function FlameCursor({
       isHover = false;
       isView = false;
       isPressed = false;
+      lastShownArrow = false;
       pointerEl.style.opacity = "0";
-      badgeEl.style.opacity = "0";
+      lastTarget = null;
+      setBadge(false, "", isRtlContext);
     };
 
     const onVisibilityChange = () => {
@@ -541,6 +617,7 @@ export function FlameCursor({
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerdown", onPointerDown, { passive: true });
     window.addEventListener("pointerup", onPointerUp, { passive: true });
+    window.addEventListener("scroll", onScrollReset, { passive: true });
     document.documentElement.addEventListener("pointerleave", onPointerLeave, { passive: true });
     window.addEventListener("blur", onPointerLeave, { passive: true });
     window.addEventListener("resize", resize, { passive: true });
@@ -554,6 +631,7 @@ export function FlameCursor({
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("scroll", onScrollReset);
       document.documentElement.removeEventListener("pointerleave", onPointerLeave);
       window.removeEventListener("blur", onPointerLeave);
       window.removeEventListener("resize", resize);
@@ -581,7 +659,8 @@ export function FlameCursor({
       >
         <div
           ref={arrowWrapRef}
-          className="group/arrow origin-[2px_2px] will-change-transform"
+          data-hot="0"
+          className="group/arrow relative origin-[2px_2px] will-change-transform"
         >
           <svg
             width="20"
@@ -589,7 +668,7 @@ export function FlameCursor({
             viewBox="0 0 23 27"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className="block overflow-visible drop-shadow-[0_2px_3px_rgb(21_26_41/0.25)] transition-[filter] duration-200 group-data-[hot='1']/arrow:drop-shadow-[0_0_6px_var(--lava-400)]"
+            className="block overflow-visible drop-shadow-[0_2px_4px_rgb(21_26_41/0.28)] transition-[opacity,transform] duration-150 ease-out group-data-[hot='1']/arrow:scale-75 group-data-[hot='1']/arrow:opacity-0"
           >
             {/* Classic arrow: ink blade + white rim on light; inverted on dark bands; molten on hover */}
             <path
@@ -600,6 +679,30 @@ export function FlameCursor({
             />
             {/* Ember glint at the tip */}
             <circle cx="3.6" cy="4.4" r="1.35" fill="var(--lava-400)" />
+          </svg>
+
+          {/* Hover state: sculpted volcanic pointing hand (index tip anchored at pointer hotspot) */}
+          <svg
+            width="23"
+            height="25"
+            viewBox="0 0 24 26"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="pointer-events-none absolute -left-[5px] -top-[1px] block overflow-visible opacity-0 scale-75 drop-shadow-[0_3px_6px_rgb(21_26_41/0.34)] transition-[opacity,transform] duration-150 ease-out group-data-[hot='1']/arrow:scale-100 group-data-[hot='1']/arrow:opacity-100"
+          >
+            <path
+              d="M6.2 11.8V3.4C6.2 2.4 7.0 1.6 7.8 1.6C8.7 1.6 9.4 2.4 9.4 3.4V10.4C9.5 9.2 10.6 8.5 11.7 8.9C12.5 9.2 12.8 9.9 12.8 10.9C13.0 9.8 14.0 9.2 15.1 9.6C15.9 9.9 16.2 10.6 16.2 11.6C16.4 10.8 17.4 10.3 18.3 10.8C19.0 11.2 19.3 12.0 19.3 13.1V16.6C19.3 20.5 16.4 23.4 12.3 23.4H10.0C7.0 23.4 4.9 21.4 3.3 18.6L1.6 15.7C1.0 14.6 1.4 13.2 2.5 12.7C3.5 12.2 4.7 12.6 5.3 13.6L6.2 15.1V11.8Z"
+              strokeWidth="1.55"
+              strokeLinejoin="round"
+              strokeLinecap="round"
+              className="fill-lava-600 stroke-pearl-50 transition-[fill,stroke] duration-150 [[data-cursor-tone='dark']_&]:fill-pearl-50 [[data-cursor-tone='dark']_&]:stroke-ink-900"
+            />
+            <circle
+              cx="7.8"
+              cy="3.9"
+              r="1.15"
+              className="fill-ember [[data-cursor-tone='dark']_&]:fill-lava-500"
+            />
           </svg>
         </div>
 

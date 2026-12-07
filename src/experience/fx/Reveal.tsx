@@ -45,21 +45,32 @@ export function Reveal({
 }: RevealProps) {
   const hostRef = useRef<HTMLElement | null>(null);
   const [shown, setShown] = useState(immediate);
+  const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
-    if (immediate) {
-      const id = requestAnimationFrame(() => setShown(true));
-      return () => cancelAnimationFrame(id);
+    if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const id = requestAnimationFrame(() => {
+          setReduced(true);
+          setShown(true);
+        });
+        return () => cancelAnimationFrame(id);
+      }
     }
 
-    if (typeof window === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (immediate) {
       const id = requestAnimationFrame(() => setShown(true));
       return () => cancelAnimationFrame(id);
     }
 
     const node = hostRef.current;
     if (!node) return;
+
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight + 60) {
+      const id = requestAnimationFrame(() => setShown(true));
+      return () => cancelAnimationFrame(id);
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -71,7 +82,7 @@ export function Reveal({
           }
         }
       },
-      { threshold: 0.03, rootMargin: "0px 0px -2% 0px" },
+      { threshold: 0, rootMargin: "0px 0px 80px 0px" },
     );
 
     observer.observe(node);
@@ -93,11 +104,18 @@ export function Reveal({
             className="block overflow-hidden py-[0.14em] -my-[0.14em]"
           >
             <span
-              className="block will-change-transform"
+              className="block"
               style={{
-                transform: shown ? "translate3d(0, 0%, 0)" : "translate3d(0, 108%, 0)",
+                willChange: shown || reduced ? "auto" : "transform, opacity",
+                transform: reduced
+                  ? "none"
+                  : shown
+                    ? "translate3d(0, 0%, 0)"
+                    : "translate3d(0, 100%, 0)",
                 opacity: shown ? 1 : 0,
-                transition: `transform 760ms var(--ease-out-expo) ${delay + i * Math.max(stagger, 70)}ms, opacity 540ms ease-out ${delay + i * Math.max(stagger, 70)}ms`,
+                transition: reduced
+                  ? "none"
+                  : `transform 520ms var(--ease-out-expo) ${delay + Math.min(i * Math.max(stagger, 50), 200)}ms, opacity 360ms var(--ease-out-expo) ${delay + Math.min(i * Math.max(stagger, 50), 200)}ms`,
               }}
             >
               {line}
@@ -113,22 +131,31 @@ export function Reveal({
   if (mode === "words" && typeof children === "string") {
     const plain = children.replace(/\s*\n\s*/g, " ").trim();
     const tokens = tokenizeWords(children, highlight);
+    const wordCount = tokens.reduce((acc, tok) => acc + (tok.type === "word" ? 1 : 0), 0);
+    const cappedStep = wordCount > 1 ? Math.min(stagger, Math.floor(240 / (wordCount - 1))) : 0;
     let wordIndex = 0;
     return (
       <Tag ref={setRef as never} className={className} aria-label={plain}>
         {tokens.map((tok, i) => {
           if (tok.type === "br") return <br key={`br-${i}`} aria-hidden="true" />;
           const idx = wordIndex++;
-          const d = delay + idx * stagger;
+          const d = delay + Math.min(idx * cappedStep, 240);
           return (
             <span
               key={`${i}-${tok.text}`}
               aria-hidden="true"
-              className={`inline-block will-change-transform ${tok.highlight ? "text-lava-gradient" : ""}`}
+              className={`inline-block ${tok.highlight ? "text-lava-gradient" : ""}`}
               style={{
-                transform: shown ? "translate3d(0, 0, 0)" : "translate3d(0, 0.42em, 0)",
+                willChange: shown || reduced ? "auto" : "transform, opacity",
+                transform: reduced
+                  ? "none"
+                  : shown
+                    ? "translate3d(0, 0, 0)"
+                    : "translate3d(0, 0.35em, 0)",
                 opacity: shown ? 1 : 0,
-                transition: `transform 760ms var(--ease-out-expo) ${d}ms, opacity 560ms ease-out ${d}ms`,
+                transition: reduced
+                  ? "none"
+                  : `transform 480ms var(--ease-out-expo) ${d}ms, opacity 340ms var(--ease-out-expo) ${d}ms`,
               }}
             >
               {tok.text}
@@ -141,14 +168,22 @@ export function Reveal({
   }
 
   // Block mode (any ReactNode)
+  const blockDelay = Math.min(delay, 160);
   return (
     <Tag
       ref={setRef as never}
       className={className}
       style={{
-        transform: shown ? "translate3d(0, 0, 0)" : "translate3d(0, 20px, 0)",
+        willChange: shown || reduced ? "auto" : "transform, opacity",
+        transform: reduced
+          ? "none"
+          : shown
+            ? "translate3d(0, 0, 0)"
+            : "translate3d(0, 16px, 0)",
         opacity: shown ? 1 : 0,
-        transition: `transform 580ms var(--ease-out-expo) ${delay}ms, opacity 460ms ease-out ${delay}ms`,
+        transition: reduced
+          ? "none"
+          : `transform 440ms var(--ease-out-expo) ${blockDelay}ms, opacity 320ms var(--ease-out-expo) ${blockDelay}ms`,
       }}
     >
       {children}

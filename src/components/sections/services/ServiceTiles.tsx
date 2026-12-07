@@ -55,8 +55,9 @@ export function ServiceTiles({
         const count = service.projectCount ?? 0;
         const ordinal = locale
           ? formatNumber(index + 1, locale, {
-              minimumIntegerDigits: locale === "ar" ? 1 : 2,
+              minimumIntegerDigits: 2,
               useGrouping: false,
+              arabicIndic: false,
             })
           : String(index + 1).padStart(2, "0");
 

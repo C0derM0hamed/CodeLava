@@ -332,7 +332,7 @@ export function Checkbox({
           <span
             aria-hidden="true"
             className={cn(
-              "flex h-5 w-5 items-center justify-center rounded-[6px] border border-line-input bg-surface text-on-accent transition-all duration-200",
+              "flex h-5 w-5 items-center justify-center rounded-[6px] border border-line-input bg-surface text-on-accent transition-[border-color,background-color,box-shadow] duration-200",
               "group-hover:border-accent",
               "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus",
               "peer-checked:border-transparent peer-checked:[background-image:var(--gradient-cta)]",
@@ -342,7 +342,7 @@ export function Checkbox({
           >
             <CheckIcon
               size={13}
-              className="scale-75 opacity-0 transition-all duration-150 group-has-[:checked]:scale-100 group-has-[:checked]:opacity-100"
+              className="scale-75 opacity-0 transition-[transform,opacity] duration-150 group-has-[:checked]:scale-100 group-has-[:checked]:opacity-100"
             />
           </span>
         </span>

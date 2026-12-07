@@ -4,8 +4,8 @@ import { cn } from "@/components/ui/cn";
 
 export type LogoTone = "auto" | "light" | "dark";
 
-export const MARK_WIDTH = 519;
-export const MARK_HEIGHT = 337;
+export const MARK_WIDTH = 256;
+export const MARK_HEIGHT = 166;
 
 export interface LogoMarkProps {
   /** Rendered height in px (or any CSS length). Width follows the natural aspect ratio. */
@@ -65,7 +65,10 @@ export function LogoMark({
   const isDecorative = ariaHidden === true;
   const toneStyle = tone === "auto" ? undefined : LOGO_TONE_VARS[tone];
   const imgSizes = Number.isFinite(numericSize) && numericSize > 64 ? "220px" : "(max-width: 768px) 64px, 96px";
-  const imgStyle: CSSProperties = heightStyle ? { height: heightStyle, width: "auto" } : {};
+  const aspectRatio = `${MARK_WIDTH} / ${MARK_HEIGHT}`;
+  const imgStyle: CSSProperties = heightStyle
+    ? { height: heightStyle, width: "auto", aspectRatio }
+    : { aspectRatio };
   const imgClass = cn("block shrink-0 select-none object-contain", sizeClassName ? `${sizeClassName} w-auto` : "");
 
   return (

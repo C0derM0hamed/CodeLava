@@ -114,13 +114,7 @@ export function ContactHero({
                 {line1 ? <span className="svc-title__line1 text-white">{line1}</span> : null}
                 {line2 ? (
                   <span className="svc-title__accent-wrap">
-                    <span
-                      className="svc-title__line2"
-                      style={{
-                        backgroundImage:
-                          "linear-gradient(96deg, #ff9d3b 0%, #ff7a18 52%, #f25800 100%)",
-                      }}
-                    >
+                    <span className="svc-title__line2">
                       {line2}
                     </span>
                     <ServiceBrushSwoosh />
@@ -174,30 +168,25 @@ export function ContactHero({
                       <ServiceCodeTag label={consoleData.badge} />
                       <p className="text-xs text-[#d6c9bf]/78">{consoleData.subtitle}</p>
                     </div>
-                    <span aria-hidden="true" className="hs-work-dots pt-1.5">
-                      <span className="hs-work-dot hs-work-dot--hot" />
-                      <span className="hs-work-dot" />
-                      <span className="hs-work-dot" />
-                    </span>
                   </div>
 
                   {/* Response & Timezone Telemetry */}
                   <dl className="grid grid-cols-2 gap-2.5">
                     <div className="cnt-hero-kpi">
-                      <div className="flex w-full items-center gap-1.5 text-[11px] font-medium text-[#d8cbc2]/85">
+                      <dt className="flex w-full items-center gap-1.5 text-[11px] font-medium text-[#d8cbc2]/85">
                         <Clock aria-hidden="true" className="size-3.5 shrink-0 text-[#ff9638]" />
-                        <dt className="truncate">{consoleData.responseLabel}</dt>
-                      </div>
+                        <span className="truncate">{consoleData.responseLabel}</span>
+                      </dt>
                       <dd className="cnt-hero-kpi__value tabular-nums">
                         {consoleData.responseValue}
                       </dd>
                     </div>
 
                     <div className="cnt-hero-kpi">
-                      <div className="flex w-full items-center gap-1.5 text-[11px] font-medium text-[#d8cbc2]/85">
+                      <dt className="flex w-full items-center gap-1.5 text-[11px] font-medium text-[#d8cbc2]/85">
                         <Globe2 aria-hidden="true" className="size-3.5 shrink-0 text-[#ff9638]" />
-                        <dt className="truncate">{consoleData.zonesLabel}</dt>
-                      </div>
+                        <span className="truncate">{consoleData.zonesLabel}</span>
+                      </dt>
                       <dd className="cnt-hero-kpi__value">
                         {consoleData.zonesValue}
                       </dd>

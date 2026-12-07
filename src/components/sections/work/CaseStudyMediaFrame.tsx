@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { MediaView } from "@/server/queries";
 import { cn } from "@/components/ui/cn";
 import { CodeEmblemTag } from "../home/HomePrimitives";
@@ -44,32 +42,26 @@ export function CaseStudyMediaFrame({
     return () => mq.removeEventListener("change", sync);
   }, []);
 
-  // GSAP subtle depth scale on scroll (ScrollTrigger + Lenis aware)
+  // Subtle GPU scale settle on viewport entry without global ScrollTrigger listeners
   useEffect(() => {
     if (reducedMotion || typeof window === "undefined") return;
     const inner = mediaInnerRef.current;
     const frame = frameRef.current;
     if (!inner || !frame) return;
 
-    gsap.registerPlugin(ScrollTrigger);
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        inner,
-        { scale: 1.05 },
-        {
-          scale: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: frame,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-        },
-      );
-    }, frame);
-
-    return () => ctx.revert();
+    inner.style.transition = "transform 700ms cubic-bezier(0.22, 1, 0.36, 1)";
+    inner.style.transform = "scale(1.03)";
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          inner.style.transform = "scale(1)";
+          io.disconnect();
+        }
+      },
+      { threshold: 0.15 },
+    );
+    io.observe(frame);
+    return () => io.disconnect();
   }, [reducedMotion]);
 
   // Autoplay-on-visible video when not reduced motion
@@ -122,11 +114,9 @@ export function CaseStudyMediaFrame({
         {/* Minimal volcanic studio chrome bar */}
         <div className="hs-work-chrome">
           <div className="flex min-w-0 items-center gap-2.5">
-            <span aria-hidden="true" className="hs-work-dots">
-              <span className="hs-work-dot hs-work-dot--hot" />
-              <span className="hs-work-dot" />
-              <span className="hs-work-dot" />
-            </span>
+            {chromeMeta ? (
+              <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-[#ff8a24]" />
+            ) : null}
             {chromeMeta ? (
               <span className="truncate font-mono text-[0.72rem] text-white/55">
                 {chromeMeta}

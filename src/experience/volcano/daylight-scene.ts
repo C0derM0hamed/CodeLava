@@ -6,9 +6,14 @@ type Frame = { index: number; tier: Tier; bitmap: ImageBitmap };
 type Request = Pick<Frame, "index" | "tier">;
 
 const last = manifest.frameCount - 1;
-const anchors = [0, 0.25, 0.5, 0.75, 1].map(p => Math.round(last * p));
+const anchors = [0, 0.25, 0.5, 0.75, 1].map((p) => Math.round(last * p));
+const IDLE_FRAME_INTERVAL_MS = 34; // ~29fps ambient embers when not scrolling (prevents 120Hz burn)
 const key = ({ index, tier }: Request) => tier + "/" + String(index).padStart(3, "0");
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
+const smoothstep = (edge0: number, edge1: number, x: number) => {
+  const t = clamp((x - edge0) / (edge1 - edge0));
+  return t * t * (3 - 2 * t);
+};
 
 export function mountDaylight(art: HTMLElement, signal: AbortSignal, onProgress?: (progress: number) => void) {
   const stage = art.closest<HTMLElement>(".dl-stage");
@@ -29,13 +34,51 @@ export function mountDaylight(art: HTMLElement, signal: AbortSignal, onProgress?
   let active = false;
   let disposed = false;
   let raf = 0;
-  let lastTick = 0;
+  let lastPaintTime = 0;
+  let lastFrameRendered = -1;
+  let lastPinHeight = "";
   let target = 0;
   let direction = 1;
   let start = 0;
   let travel = 1;
   let progress = -1;
   let phase = -1;
+  let cachedFeatherKey = "";
+  let featherLeft: CanvasGradient | null = null;
+  let featherRight: CanvasGradient | null = null;
+  let featherTop: CanvasGradient | null = null;
+  let featherBottom: CanvasGradient | null = null;
+
+  function ensureFeatherGradients(x: number, y: number, width: number, height: number, w: number, h: number) {
+    if (!context) return;
+    const geomKey = `${x.toFixed(1)},${y.toFixed(1)},${width.toFixed(1)},${height.toFixed(1)},${w},${h}`;
+    if (geomKey === cachedFeatherKey) return;
+    cachedFeatherKey = geomKey;
+
+    const fadeW = Math.max(24, w * 0.14);
+    const fadeH = Math.max(24, h * 0.14);
+    const transparent = "rgba(0,0,0,0)";
+
+    const gL = context.createLinearGradient(0, 0, fadeW, 0);
+    gL.addColorStop(0, backdrop);
+    gL.addColorStop(1, transparent);
+    featherLeft = gL;
+
+    const gR = context.createLinearGradient(w - fadeW, 0, w, 0);
+    gR.addColorStop(0, transparent);
+    gR.addColorStop(1, backdrop);
+    featherRight = gR;
+
+    const gT = context.createLinearGradient(0, 0, 0, fadeH);
+    gT.addColorStop(0, backdrop);
+    gT.addColorStop(1, transparent);
+    featherTop = gT;
+
+    const gB = context.createLinearGradient(0, h - fadeH, 0, h);
+    gB.addColorStop(0, transparent);
+    gB.addColorStop(1, backdrop);
+    featherBottom = gB;
+  }
 
   function paint(dt: number) {
     let best: Frame | undefined;
@@ -48,24 +91,21 @@ export function mountDaylight(art: HTMLElement, signal: AbortSignal, onProgress?
     const id = key(best);
     cache.delete(id);
     cache.set(id, best);
+    lastFrameRendered = best.index;
+
     const { width: w, height: h } = canvas;
     const img = best.bitmap;
     const compact = art.clientWidth <= 900;
     const cover = Math.max(w / img.width, h / img.height);
-    // As the source fades to black, settle the filmed wordmark alongside the copy.
-    const t = clamp((best.index / last - 0.59) / 0.23);
-    const reveal = t * t * (3 - 2 * t);
-    const endScale = Math.min(w * (compact ? 0.94 : 0.54) / img.width, h * (compact ? 0.44 : 1) / img.height);
-    const scale = cover + (endScale - cover) * reveal;
-    const width = img.width * scale, height = img.height * scale;
-    const coverX = (w - width) * (compact ? 0.68 : rtl ? 0.66 : 0.34);
-    const endX = w * (compact ? 0.5 : rtl ? 0.27 : 0.73) - width / 2;
-    const coverY = (h - height) * (compact ? 0.42 : 0.46);
-    const endY = h * (compact ? 0.35 : 0.5) - height / 2;
+    const width = img.width * cover;
+    const height = img.height * cover;
+    const x = (w - width) * (compact ? 0.68 : rtl ? 0.66 : 0.34);
+    const y = (h - height) * (compact ? 0.42 : 0.46);
+    const clampedProgress = Math.max(0, progress);
+    const reveal = smoothstep(0.68, 0.80, clampedProgress);
+
     context.fillStyle = backdrop;
     context.fillRect(0, 0, w, h);
-    const x = coverX + (endX - coverX) * reveal;
-    const y = coverY + (endY - coverY) * reveal;
     context.drawImage(img, x, y, width, height);
 
     const frameRect = {
@@ -74,53 +114,65 @@ export function mountDaylight(art: HTMLElement, signal: AbortSignal, onProgress?
       width,
       height,
       reveal,
-      progress: Math.max(0, progress),
+      progress: clampedProgress,
       compact,
       dpr: currentDpr,
     };
 
-    // Volumetric crater bloom, heat shimmer & smooth ballistic lava arcs
+    // Volumetric crater bloom, convective shimmer & ballistic lava arcs
     fire.renderCraterLayer(context, dt, frameRect);
 
-    if (reveal > 0) {
-      // Feather the exposed film edges into the stage as the logo comes into view.
+    // Subtle edge feathering during final logo identity reveal + delicate crown embers
+    if (reveal > 0.01) {
+      ensureFeatherGradients(x, y, width, height, w, h);
+      context.save();
       context.globalAlpha = reveal;
-      const horizontal = context.createLinearGradient(x, y, x + width, y);
-      const vertical = context.createLinearGradient(x, y, x, y + height);
-      for (const [gradient, feather] of [[horizontal, 0.055], [vertical, 0.16]] as const) {
-        gradient.addColorStop(0, backdrop);
-        gradient.addColorStop(feather, "transparent");
-        gradient.addColorStop(1 - feather, "transparent");
-        gradient.addColorStop(1, backdrop);
-        context.fillStyle = gradient;
-        context.fillRect(x, y, width, height);
+      if (featherLeft) {
+        context.fillStyle = featherLeft;
+        context.fillRect(0, 0, w * 0.16, h);
       }
-      context.globalAlpha = 1;
+      if (featherRight) {
+        context.fillStyle = featherRight;
+        context.fillRect(w * 0.84, 0, w * 0.16, h);
+      }
+      if (featherTop) {
+        context.fillStyle = featherTop;
+        context.fillRect(0, 0, w, h * 0.16);
+      }
+      if (featherBottom) {
+        context.fillStyle = featherBottom;
+        context.fillRect(0, h * 0.84, w, h * 0.16);
+      }
+      context.restore();
+      fire.renderIdentityLayer(context, frameRect);
     }
 
-    // Subtle breathing glow & delicate rising embers from the settled CodeLava logo volcano
-    fire.renderIdentityLayer(context, frameRect);
-    canvas.style.opacity = String(clamp(target / Math.max(1, last * 0.08)));
+    canvas.style.opacity = String(clamp(target / Math.max(1, last * 0.12)));
     art.dataset.sequenceReady = "";
   }
 
   function wanted(): Request[] {
     const requests: Request[] = [{ index: target, tier }];
-    // Small persistent anchors also provide useful frames during large scroll jumps.
-    for (const index of anchors) requests.push({ index, tier: "mobile" });
-    const radius = tier === "hidpi" ? 1 : 3;
+    const radius = tier === "hidpi" ? 1 : 2;
     for (let d = 1; d <= radius; d++) {
       for (const sign of [direction, -direction]) {
         const index = target + sign * d;
         if (index >= 0 && index <= last) requests.push({ index, tier });
       }
     }
+    // Warm sparse keyframe anchors in the active tier only (never fetch mobile frames on desktop).
+    if (cache.size > 0) {
+      for (const index of anchors) {
+        if (index === 0 && tier !== "mobile") continue;
+        requests.push({ index, tier });
+      }
+    }
     return requests;
   }
 
   function trim() {
-    const limit = tier === "hidpi" ? 3 : 7;
-    const detail = [...cache].filter(([, f]) => f.tier !== "mobile" || !anchors.includes(f.index));
+    const limit = tier === "hidpi" ? 4 : 8;
+    const detail = [...cache].filter(([, f]) => !anchors.includes(f.index));
     for (const [id, frame] of detail.slice(0, Math.max(0, detail.length - limit))) {
       cache.delete(id);
       frame.bitmap.close();
@@ -151,30 +203,39 @@ export function mountDaylight(art: HTMLElement, signal: AbortSignal, onProgress?
   function update(now: number) {
     raf = 0;
     if (!active || disposed) return;
-    const dt = lastTick > 0 ? Math.min((now - lastTick) / 1000, 0.05) : 1 / 60;
-    lastTick = now;
 
     const next = clamp((scrollY - start) / travel);
-    if (progress !== next) {
+    const scrollChanged = Math.abs(next - progress) > 0.0005;
+    if (scrollChanged) {
       direction = next >= progress ? 1 : -1;
       progress = next;
       onProgress?.(next);
       target = Math.round(next * last);
-      stage!.style.setProperty("--dl-progress", String(next));
-      stage!.style.setProperty("--dl-copy-y", -24 * clamp((next - 0.55) / 0.45) + "px");
-      const index = next < 0.18 ? 0 : next < 0.33 ? 1 : next < 0.45 ? 2 : next < 0.72 ? 3 : 4;
+      stage!.style.setProperty("--dl-progress", next.toFixed(4));
+      stage!.style.setProperty("--dl-copy-y", (-20 * clamp((next - 0.5) / 0.5)).toFixed(1) + "px");
+      const index = next < 0.16 ? 0 : next < 0.36 ? 1 : next < 0.56 ? 2 : next < 0.76 ? 3 : 4;
       if (index !== phase) {
-        phases.forEach((node, i) => { node.hidden = i !== index; });
+        phases.forEach((node, i) => {
+          node.dataset.active = i === index ? "true" : "false";
+        });
         phase = index;
       }
     }
-    paint(dt);
+
+    const needNewFrame = target !== lastFrameRendered;
+    const elapsedMs = lastPaintTime > 0 ? now - lastPaintTime : IDLE_FRAME_INTERVAL_MS;
+    if (scrollChanged || needNewFrame || elapsedMs >= IDLE_FRAME_INTERVAL_MS) {
+      const dt = lastPaintTime > 0 ? Math.min(elapsedMs / 1000, 0.05) : 1 / 60;
+      lastPaintTime = now;
+      paint(dt);
+    }
+
     for (const frame of wanted()) {
       if (pending.size >= 2) break;
       const id = key(frame);
       if (!cache.has(id) && !pending.has(id) && (failures.get(id) ?? 0) < 2) void load(frame);
     }
-    // Keep the single rAF loop running while visible so live fire, shimmer & embers stay fluid
+
     schedule();
   }
 
@@ -184,38 +245,50 @@ export function mountDaylight(art: HTMLElement, signal: AbortSignal, onProgress?
 
   function measure() {
     if (!canvas || !pin || !stage) return;
-    const w = art.clientWidth, h = art.clientHeight;
-    const dpr = Math.min(devicePixelRatio || 1, 2, 3840 / Math.max(1, w, h));
+    // Read all layout metrics before any CSS writes to avoid forced synchronous reflow.
+    const w = art.clientWidth;
+    const h = art.clientHeight;
+    const pinHeight = pin.offsetHeight;
+    const stageTop = stage.getBoundingClientRect().top + scrollY;
+    const stageHeight = stage.offsetHeight;
+    const isStory = stage.hasAttribute("data-daylight-stage");
+
+    const dpr = Math.min(devicePixelRatio || 1, 1.35, 2560 / Math.max(1, w, h));
     currentDpr = dpr;
-    const width = Math.max(1, Math.round(w * dpr)), height = Math.max(1, Math.round(h * dpr));
+    const width = Math.max(1, Math.round(w * dpr));
+    const height = Math.max(1, Math.round(h * dpr));
     tier = w <= 900 ? "mobile" : width > 2100 ? "hidpi" : "desktop";
     if (width !== canvas.width || height !== canvas.height) {
       canvas.width = width;
       canvas.height = height;
     }
-    const pinHeight = pin.offsetHeight;
-    stage.style.setProperty("--dl-pin-height", pinHeight + "px");
-    start = stage.getBoundingClientRect().top + scrollY + Math.max(0, pinHeight - innerHeight);
-    travel = Math.max(1, stage.hasAttribute("data-daylight-stage") ? stage.offsetHeight - pinHeight : pinHeight);
+
+    const pinStr = pinHeight + "px";
+    if (pinStr !== lastPinHeight) {
+      lastPinHeight = pinStr;
+      stage.style.setProperty("--dl-pin-height", pinStr);
+    }
+    start = stageTop + Math.max(0, pinHeight - innerHeight);
+    travel = Math.max(1, isStory ? stageHeight - pinHeight : pinHeight);
     schedule();
   }
 
   const observer = new ResizeObserver(measure);
   observer.observe(art);
-  window.addEventListener("resize", measure);
+  window.addEventListener("resize", measure, { passive: true });
   window.addEventListener("scroll", schedule, { passive: true });
 
   function setVisible(value: boolean) {
     if (disposed || active === value) return;
     active = value;
     if (value) {
-      lastTick = 0;
+      lastPaintTime = 0;
       if (stage!.hasAttribute("data-daylight-stage")) stage!.dataset.story = "";
       measure();
     } else {
       cancelAnimationFrame(raf);
       raf = 0;
-      lastTick = 0;
+      lastPaintTime = 0;
       pending.forEach(controller => controller.abort());
     }
   }
@@ -234,7 +307,9 @@ export function mountDaylight(art: HTMLElement, signal: AbortSignal, onProgress?
     delete art.dataset.sequenceReady;
     delete stage!.dataset.story;
     for (const prop of ["--dl-pin-height", "--dl-progress", "--dl-copy-y"]) stage!.style.removeProperty(prop);
-    phases.forEach((node, i) => { node.hidden = i !== 0; });
+    phases.forEach((node, i) => {
+      node.dataset.active = i === 0 ? "true" : "false";
+    });
   }
 
   signal.addEventListener("abort", dispose, { once: true });

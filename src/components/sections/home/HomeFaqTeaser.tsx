@@ -36,7 +36,7 @@ export function HomeFaqTeaser({
   if (items.length === 0) return null;
 
   return (
-    <section aria-labelledby="home-faq-title" className="hs-band hs-band--ivory hs-band--seam-top">
+    <section aria-labelledby="home-faq-title" className="hs-band hs-band--ivory">
       <div className="container-lava relative z-10">
         <div className="hs-faq-layout">
           {/* Start Top: Editorial Heading + All Questions CTA */}
@@ -66,7 +66,7 @@ export function HomeFaqTeaser({
 
           {/* Start Bottom (appears after FAQs on mobile, under CTA on desktop): Dark Obsidian Help Card */}
           <div className="hs-faq-help-card w-full max-w-md lg:col-start-1 lg:row-start-2">
-            <VolcanicFissureArt className="opacity-65" />
+            <VolcanicFissureArt className="opacity-25" />
             <div className="relative z-10 flex flex-col items-start gap-3">
               <CodeEmblemTag label={tFaq("general")} />
               <h3 className="font-display text-lg font-bold leading-snug text-white">
@@ -81,7 +81,7 @@ export function HomeFaqTeaser({
                 <span>{tCommon("getInTouch")}</span>
                 <span
                   aria-hidden="true"
-                  className="inline-grid size-7 place-items-center rounded-full border border-[#ff8f26]/40 bg-[#ff6a00]/18 text-[#ff9b3d] transition-all duration-300 group-hover:border-transparent group-hover:bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] group-hover:text-white"
+                  className="inline-grid size-7 place-items-center rounded-full border border-[#ff8f26]/40 bg-[#ff6a00]/18 text-[#ff9b3d] transition-[border-color,background-color,color,transform] duration-300 group-hover:border-transparent group-hover:bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] group-hover:text-white"
                 >
                   <ArrowRightIcon
                     size={13}

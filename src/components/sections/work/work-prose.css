@@ -24,7 +24,7 @@
 .work-prose h4 {
   color: #151c2c;
   font-family: var(--font-hero-display);
-  font-weight: 800;
+  font-weight: 700;
   scroll-margin-top: calc(var(--header-h) + 2rem);
 }
 

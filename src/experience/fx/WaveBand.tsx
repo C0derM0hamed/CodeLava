@@ -41,25 +41,14 @@ function Edge({ position, rim, uid }: { position: "top" | "bottom"; rim: boolean
       </defs>
       <path d={FILL_PATH} fill="var(--ink-900)" />
       {rim ? (
-        <>
-          <path
-            d={RIM_PATH}
-            fill="none"
-            stroke={`url(#${gradId})`}
-            strokeWidth="7"
-            strokeLinecap="round"
-            vectorEffect="non-scaling-stroke"
-            style={{ filter: "blur(6px)", opacity: 0.55 }}
-          />
-          <path
-            d={RIM_PATH}
-            fill="none"
-            stroke={`url(#${gradId})`}
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            vectorEffect="non-scaling-stroke"
-          />
-        </>
+        <path
+          d={RIM_PATH}
+          fill="none"
+          stroke={`url(#${gradId})`}
+          strokeWidth="1.25"
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+        />
       ) : null}
     </svg>
   );

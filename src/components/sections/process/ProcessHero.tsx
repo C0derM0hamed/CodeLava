@@ -88,13 +88,7 @@ export function ProcessHero({
                 {heroLine1 ? <span className="svc-title__line1 text-white">{heroLine1}</span> : null}
                 {heroLine2 ? (
                   <span className="svc-title__accent-wrap">
-                    <span
-                      className="svc-title__line2"
-                      style={{
-                        backgroundImage:
-                          "linear-gradient(96deg, #ff9d3b 0%, #ff7a18 52%, #f25800 100%)",
-                      }}
-                    >
+                    <span className="svc-title__line2">
                       {heroLine2}
                     </span>
                     <ServiceBrushSwoosh />

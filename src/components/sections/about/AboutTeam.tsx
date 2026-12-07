@@ -106,7 +106,7 @@ export function AboutTeam({
                       ) : (
                         <span
                           aria-hidden="true"
-                          className="grid size-full place-items-center font-display text-5xl font-extrabold text-[#ff9c3c]/90"
+                          className="grid size-full place-items-center font-display text-5xl font-bold text-[#ff9c3c]/90"
                         >
                           {initials(member.name)}
                         </span>

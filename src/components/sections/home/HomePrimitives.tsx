@@ -17,31 +17,10 @@ function splitVolcanicTitle(title: string): [string, string | null] {
   return splitHeadline(clean);
 }
 
-/** Signature volcanic calligraphic brush swoosh underline (RTL-mirrored). */
-export function VolcanicSwoosh({ className }: { className?: string }) {
-  const uid = useId().replace(/[:«»]/g, "");
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 380 26"
-      fill="none"
-      preserveAspectRatio="none"
-      className={cn("hs-swoosh rtl-flip", className)}
-    >
-      <defs>
-        <linearGradient id={`hs-swoosh-${uid}`} x1="8" y1="13" x2="372" y2="13" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#ff9a3c" stopOpacity="0.16" />
-          <stop offset="26%" stopColor="#ff7a14" stopOpacity="0.96" />
-          <stop offset="68%" stopColor="#f25200" stopOpacity="1" />
-          <stop offset="100%" stopColor="#e54500" stopOpacity="0.2" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M12 19.5 C120 5.5 248 2 368 18 C258 10.2 138 12.2 12 19.5 Z"
-        fill={`url(#hs-swoosh-${uid})`}
-      />
-    </svg>
-  );
+/** Kept for export compatibility — editorial headings stay clean without curved swooshes. */
+export function VolcanicSwoosh({ className: _className }: { className?: string }) {
+  void _className;
+  return null;
 }
 
 export interface VolcanicHeadingProps {
@@ -94,7 +73,6 @@ export function VolcanicHeading({
         {line2 ? (
           <span className="hs-title__accent-wrap">
             <span className="hs-title__line2">{line2}</span>
-            <VolcanicSwoosh />
           </span>
         ) : null}
       </h2>
@@ -117,17 +95,10 @@ export function VolcanicPillCta({
   href,
   label,
   variant = "obsidian",
-  rings = false,
   className,
 }: VolcanicPillCtaProps) {
   return (
     <div className={cn("hs-pill-cta-wrap", className)}>
-      {rings ? (
-        <>
-          <span aria-hidden="true" className="hs-pill-cta-ring hs-pill-cta-ring--inner" />
-          <span aria-hidden="true" className="hs-pill-cta-ring hs-pill-cta-ring--outer" />
-        </>
-      ) : null}
       <Link href={href} data-cursor="pointer" className={cn("hs-pill-cta group", `hs-pill-cta--${variant}`)}>
         <span>{label}</span>
         <span aria-hidden="true" className="hs-pill-cta__circle">
@@ -173,10 +144,10 @@ export function VolcanicWaveEdge({
         <div aria-hidden="true" className="hs-wave-edge__emblem">
           <span className="hs-wave-edge__line hs-wave-edge__line--start" />
           <span className="hs-wave-edge__glyph">
-            <svg width="34" height="22" viewBox="0 0 40 26" fill="none">
+            <svg width="28" height="18" viewBox="0 0 40 26" fill="none">
               <path
                 d="M14 5L5 13L14 21M26 5L35 13L26 21M23 3L17 23"
-                stroke="#ff8f26"
+                stroke="#ff8a2a"
                 strokeWidth="2.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -197,9 +168,9 @@ export function VolcanicWaveEdge({
         <defs>
           <linearGradient id={`hs-wave-rim-${uid}`} x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#ff6a00" stopOpacity="0" />
-            <stop offset="18%" stopColor="#ff7a18" stopOpacity="0.68" />
-            <stop offset="50%" stopColor="#ffcf6b" stopOpacity="0.98" />
-            <stop offset="82%" stopColor="#ff7a18" stopOpacity="0.68" />
+            <stop offset="20%" stopColor="#ff7a18" stopOpacity="0.35" />
+            <stop offset="50%" stopColor="#ff9c3c" stopOpacity="0.52" />
+            <stop offset="80%" stopColor="#ff7a18" stopOpacity="0.35" />
             <stop offset="100%" stopColor="#ff6a00" stopOpacity="0" />
           </linearGradient>
         </defs>
@@ -208,15 +179,7 @@ export function VolcanicWaveEdge({
           d={waveCurve}
           fill="none"
           stroke={`url(#hs-wave-rim-${uid})`}
-          strokeWidth="9"
-          vectorEffect="non-scaling-stroke"
-          style={{ filter: "blur(7px)", opacity: 0.6 }}
-        />
-        <path
-          d={waveCurve}
-          fill="none"
-          stroke={`url(#hs-wave-rim-${uid})`}
-          strokeWidth="1.75"
+          strokeWidth="1.25"
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
         />
@@ -225,50 +188,10 @@ export function VolcanicWaveEdge({
   );
 }
 
-/** Subtle glowing molten rock fissure overlay for dark volcanic cards (RTL-mirrored). */
-export function VolcanicFissureArt({ className }: { className?: string }) {
-  const uid = useId().replace(/[:«»]/g, "");
-  return (
-    <div aria-hidden="true" className={cn("hs-fissure-art", className)}>
-      <svg viewBox="0 0 360 260" preserveAspectRatio="none" fill="none" className="h-full w-full">
-        <defs>
-          <radialGradient id={`hs-bloom-${uid}`} cx="88%" cy="90%" r="64%">
-            <stop offset="0%" stopColor="#ff7b16" stopOpacity="0.54" />
-            <stop offset="46%" stopColor="#d94200" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#140b08" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id={`hs-vein-${uid}`} x1="150" y1="260" x2="360" y2="132" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#ff5500" stopOpacity="0.78" />
-            <stop offset="45%" stopColor="#ff9b2e" stopOpacity="0.95" />
-            <stop offset="76%" stopColor="#ffe7a6" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#ff6a00" stopOpacity="0.88" />
-          </linearGradient>
-          <filter id={`hs-blur-${uid}`} x="-25%" y="-25%" width="150%" height="150%">
-            <feGaussianBlur stdDeviation="6" />
-          </filter>
-        </defs>
-        <rect width="360" height="260" fill={`url(#hs-bloom-${uid})`} />
-        <path
-          d="M158 260 C186 244 210 226 232 210 C256 192 282 190 308 172 C328 158 344 146 360 134 L360 260 Z"
-          fill="rgba(10, 6, 5, 0.72)"
-        />
-        <path
-          d="M156 260 C184 244 206 228 228 210 C250 192 278 190 304 172 C326 158 344 146 360 134"
-          stroke="#ff6200"
-          strokeWidth="12"
-          strokeLinecap="round"
-          filter={`url(#hs-blur-${uid})`}
-          opacity="0.78"
-        />
-        <path
-          d="M156 260 C184 244 206 228 228 210 C250 192 278 190 304 172 C326 158 344 146 360 134"
-          stroke={`url(#hs-vein-${uid})`}
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-      </svg>
-    </div>
-  );
+/** Kept for API compatibility — dark cards use crisp architectural surfaces without SVG blur lasers. */
+export function VolcanicFissureArt({ className: _className }: { className?: string }) {
+  void _className;
+  return null;
 }
 
 /** Subtle warm silk wave contours on light porcelain cards (matches Services cards 2-6). */
@@ -280,7 +203,10 @@ export function SilkContourArt({ className }: { className?: string }) {
       viewBox="0 0 340 260"
       preserveAspectRatio="none"
       fill="none"
-      className={cn("hs-silk-art", className)}
+      className={cn(
+        "hs-silk-art pointer-events-none absolute inset-0 z-0 h-full w-full rtl:-scale-x-100",
+        className,
+      )}
     >
       <defs>
         <linearGradient id={`hs-silk1-${uid}`} x1="120" y1="260" x2="340" y2="125" gradientUnits="userSpaceOnUse">
@@ -310,7 +236,7 @@ export function CodeEmblemTag({ label, className }: { label?: ReactNode; classNa
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/45 px-2.5 py-1 text-[0.72rem] font-semibold text-ash-50 backdrop-blur-md",
+        "inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[0.72rem] font-semibold text-ash-50",
         className,
       )}
     >

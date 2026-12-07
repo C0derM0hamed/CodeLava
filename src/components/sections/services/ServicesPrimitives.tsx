@@ -1,4 +1,3 @@
-import { VolcanoImage } from "@/components/site/VolcanoImage";
 import { useId, type ReactNode } from "react";
 import { ArrowDown } from "lucide-react";
 import { ArrowRightIcon } from "@/components/ui/Icons";
@@ -32,61 +31,51 @@ export function splitServiceHeadline(title: string): [string, string | null] {
   return [words.slice(0, pivot).join(" "), words.slice(pivot).join(" ")];
 }
 
-/** Signature volcanic calligraphic brush swoosh underline (RTL-mirrored). */
-export function ServiceBrushSwoosh({ className }: { className?: string }) {
-  const uid = useId().replace(/[:«»]/g, "");
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 380 26"
-      fill="none"
-      preserveAspectRatio="none"
-      className={cn("svc-swoosh rtl-flip", className)}
-    >
-      <defs>
-        <linearGradient id={`svc-swoosh-${uid}`} x1="8" y1="13" x2="372" y2="13" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#ff9a3c" stopOpacity="0.16" />
-          <stop offset="26%" stopColor="#ff7a14" stopOpacity="0.96" />
-          <stop offset="68%" stopColor="#f25200" stopOpacity="1" />
-          <stop offset="100%" stopColor="#e54500" stopOpacity="0.2" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M12 19.5 C120 5.5 248 2 368 18 C258 10.2 138 12.2 12 19.5 Z"
-        fill={`url(#svc-swoosh-${uid})`}
-      />
-    </svg>
-  );
+/** Kept for export compatibility — editorial headings stay clean without curved swooshes. */
+export function ServiceBrushSwoosh({ className: _className }: { className?: string }) {
+  void _className;
+  return null;
 }
 
-/** Angled glowing orange frame bracket flanking the inline-start side of dark heroes. */
+/** Architectural volcanic ridge frame flanking dark inner-page heroes (RTL-mirrored). */
 export function ServiceHeroBracket({ className }: { className?: string }) {
   const uid = useId().replace(/[:«»]/g, "");
   return (
     <div aria-hidden="true" className={cn("svc-hero-bracket", className)}>
-      <svg viewBox="0 0 88 320" fill="none" preserveAspectRatio="none" className="svc-hero-bracket__svg">
+      <svg viewBox="0 0 44 260" fill="none" preserveAspectRatio="none" className="svc-hero-bracket__svg">
         <defs>
-          <linearGradient id={`svc-brk-${uid}`} x1="88" y1="2" x2="6" y2="318" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#ff9b3d" stopOpacity="1" />
-            <stop offset="32%" stopColor="#ff7a14" stopOpacity="0.92" />
-            <stop offset="72%" stopColor="#f25800" stopOpacity="0.52" />
-            <stop offset="100%" stopColor="#f25800" stopOpacity="0" />
+          <linearGradient id={`svc-ridge-${uid}`} x1="22" y1="6" x2="10" y2="256" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#ffcf6b" stopOpacity="1" />
+            <stop offset="20%" stopColor="#ff8a2a" stopOpacity="0.95" />
+            <stop offset="58%" stopColor="#e94e06" stopOpacity="0.62" />
+            <stop offset="86%" stopColor="#b8360a" stopOpacity="0.16" />
+            <stop offset="100%" stopColor="#b8360a" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path
-          d="M84 4 H34 L12 32 L4 316"
-          stroke={`url(#svc-brk-${uid})`}
-          strokeWidth="2.5"
+          d="M36 9 H18 L10 18 V116 L15 124 L7 132 L12 140 L10 148 V254"
+          stroke={`url(#svc-ridge-${uid})`}
+          strokeWidth="4.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          opacity="0.18"
+          vectorEffect="non-scaling-stroke"
+        />
+        <path
+          d="M36 9 H18 L10 18 V116 L15 124 L7 132 L12 140 L10 148 V254"
+          stroke={`url(#svc-ridge-${uid})`}
+          strokeWidth="1.85"
           strokeLinecap="round"
           strokeLinejoin="round"
           vectorEffect="non-scaling-stroke"
         />
+        <path d="M17.5 5.8 L20.7 9 L17.5 12.2 L14.3 9 Z" fill="#ffcf6b" opacity="0.95" />
       </svg>
     </div>
   );
 }
 
-/** Glowing volcanic wave transition between light pearl/ivory and dark obsidian bands. */
+/** Clean architectural wave transition between light pearl/ivory and dark obsidian bands. */
 export function ServiceWaveEdge({
   position,
   emblem = false,
@@ -112,10 +101,10 @@ export function ServiceWaveEdge({
         <div aria-hidden="true" className="svc-wave-edge__emblem">
           <span className="svc-wave-edge__line svc-wave-edge__line--start" />
           <span className="svc-wave-edge__glyph">
-            <svg width="32" height="22" viewBox="0 0 40 26" fill="none">
+            <svg width="28" height="18" viewBox="0 0 40 26" fill="none">
               <path
                 d="M14 5L5 13L14 21M26 5L35 13L26 21M23 3L17 23"
-                stroke="#ff8f26"
+                stroke="#ff8a2a"
                 strokeWidth="2.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -136,9 +125,9 @@ export function ServiceWaveEdge({
         <defs>
           <linearGradient id={`svc-wave-rim-${uid}`} x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#ff6a00" stopOpacity="0" />
-            <stop offset="18%" stopColor="#ff7a18" stopOpacity="0.68" />
-            <stop offset="50%" stopColor="#ffcf6b" stopOpacity="0.98" />
-            <stop offset="82%" stopColor="#ff7a18" stopOpacity="0.68" />
+            <stop offset="20%" stopColor="#ff7a18" stopOpacity="0.35" />
+            <stop offset="50%" stopColor="#ff9c3c" stopOpacity="0.52" />
+            <stop offset="80%" stopColor="#ff7a18" stopOpacity="0.35" />
             <stop offset="100%" stopColor="#ff6a00" stopOpacity="0" />
           </linearGradient>
         </defs>
@@ -147,15 +136,7 @@ export function ServiceWaveEdge({
           d={waveCurve}
           fill="none"
           stroke={`url(#svc-wave-rim-${uid})`}
-          strokeWidth="9"
-          vectorEffect="non-scaling-stroke"
-          style={{ filter: "blur(7px)", opacity: 0.6 }}
-        />
-        <path
-          d={waveCurve}
-          fill="none"
-          stroke={`url(#svc-wave-rim-${uid})`}
-          strokeWidth="1.8"
+          strokeWidth="1.25"
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
         />
@@ -164,59 +145,11 @@ export function ServiceWaveEdge({
   );
 }
 
-/** Molten volcanic rock fissure art for featured obsidian cards (RTL-mirrored). */
-export function ServiceLavaFissure({ className, photo = false }: { className?: string; photo?: boolean }) {
-  const uid = useId().replace(/[:«»]/g, "");
-  return (
-    <div aria-hidden="true" className={cn("svc-lava-art", className)}>
-      {photo ? <VolcanoImage className="svc-lava-art__photo" sizes="(max-width: 767px) 100vw, 480px" /> : null}
-      <svg viewBox="0 0 360 260" preserveAspectRatio="none" fill="none" className="svc-lava-art__svg">
-        <defs>
-          <radialGradient id={`svc-bloom-${uid}`} cx="86%" cy="88%" r="64%">
-            <stop offset="0%" stopColor="#ff7b16" stopOpacity="0.62" />
-            <stop offset="44%" stopColor="#d94200" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="#140b08" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id={`svc-vein-${uid}`} x1="145" y1="260" x2="360" y2="132" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#ff5500" stopOpacity="0.86" />
-            <stop offset="44%" stopColor="#ff9b2e" stopOpacity="1" />
-            <stop offset="74%" stopColor="#ffe7a6" stopOpacity="1" />
-            <stop offset="100%" stopColor="#ff6a00" stopOpacity="0.92" />
-          </linearGradient>
-          <filter id={`svc-blur-${uid}`} x="-25%" y="-25%" width="150%" height="150%">
-            <feGaussianBlur stdDeviation="6.5" />
-          </filter>
-        </defs>
-        <rect width="360" height="260" fill={`url(#svc-bloom-${uid})`} />
-        <path
-          d="M152 260 C182 244 206 226 230 208 C254 190 280 188 308 170 C328 156 344 144 360 132 L360 260 Z"
-          fill="rgba(10, 6, 5, 0.8)"
-        />
-        <path
-          d="M150 260 C180 244 202 228 224 208 C246 190 276 188 302 170 C324 156 342 144 360 132"
-          stroke="#ff6200"
-          strokeWidth="13"
-          strokeLinecap="round"
-          filter={`url(#svc-blur-${uid})`}
-          opacity="0.88"
-        />
-        <path
-          d="M226 260 C252 244 280 232 308 214 C328 202 344 192 360 184"
-          stroke="#ff5e00"
-          strokeWidth="6"
-          strokeLinecap="round"
-          filter={`url(#svc-blur-${uid})`}
-          opacity="0.54"
-        />
-        <path
-          d="M150 260 C180 244 202 228 224 208 C246 190 276 188 302 170 C324 156 342 144 360 132"
-          stroke={`url(#svc-vein-${uid})`}
-          strokeWidth="2.4"
-          strokeLinecap="round"
-        />
-      </svg>
-    </div>
-  );
+/** Kept for API compatibility — dark cards use crisp architectural surfaces without SVG blur lasers. */
+export function ServiceLavaFissure({ className: _className, photo = false }: { className?: string; photo?: boolean }) {
+  void _className;
+  void photo;
+  return null;
 }
 
 /** Subtle warm silk wave contours on porcelain glass cards (RTL-mirrored). */
@@ -412,7 +345,6 @@ export function ServicePillCta({
   href,
   label,
   variant = "obsidian",
-  rings = false,
   direction = "forward",
   className,
 }: ServicePillCtaProps) {
@@ -444,12 +376,6 @@ export function ServicePillCta({
 
   return (
     <div className={cn("svc-pill-cta-wrap", className)}>
-      {rings ? (
-        <>
-          <span aria-hidden="true" className="svc-pill-cta-ring svc-pill-cta-ring--inner" />
-          <span aria-hidden="true" className="svc-pill-cta-ring svc-pill-cta-ring--outer" />
-        </>
-      ) : null}
       {isAnchor ? (
         <a href={href} data-cursor="pointer" className={cn("svc-pill-cta group", `svc-pill-cta--${variant}`)}>
           {inner}

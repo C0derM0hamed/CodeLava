@@ -5,7 +5,6 @@ import { ArrowRightIcon, PlusIcon } from "@/components/ui/Icons";
 import { Link } from "@/i18n/navigation";
 import { TechnologyLogo, resolveTechnologyBrand } from "@/components/sections/technologies/TechnologyLogo";
 import type { Technology } from "@/server/queries/types";
-import { SilkContourArt, VolcanicFissureArt } from "./HomePrimitives";
 import "./home-sections.css";
 
 const MAX_ALL_TILES = 11;
@@ -56,7 +55,7 @@ export function HomeTechMatrix({
             aria-pressed={selectedCategory === "all"}
             data-cursor="pointer"
             onClick={() => setSelectedCategory("all")}
-            className="hs-tech-filter"
+            className="hs-tech-filter active:scale-[0.98] motion-reduce:active:scale-100"
           >
             <span>{allLabel}</span>
           </button>
@@ -67,7 +66,7 @@ export function HomeTechMatrix({
               aria-pressed={selectedCategory === cat}
               data-cursor="pointer"
               onClick={() => setSelectedCategory(cat)}
-              className="hs-tech-filter"
+              className="hs-tech-filter active:scale-[0.98] motion-reduce:active:scale-100"
             >
               <span>{categoryLabels[cat]}</span>
             </button>
@@ -84,7 +83,6 @@ export function HomeTechMatrix({
                 className="hs-tech-tile group"
                 style={{ "--tech-brand": brand } as CSSProperties}
               >
-                <SilkContourArt className="opacity-70" />
                 <TechnologyLogo
                   technology={tech}
                   size="sm"
@@ -109,11 +107,10 @@ export function HomeTechMatrix({
 
         {showMoreCard && moreText ? (
           <li className="min-w-0">
-            <Link href="/technologies" data-cursor="pointer" className="hs-tech-more group">
-              <VolcanicFissureArt className="opacity-75" />
+            <Link href="/technologies" data-cursor="pointer" className="hs-tech-more group active:scale-[0.98] motion-reduce:active:scale-100">
               <span
                 aria-hidden="true"
-                className="relative z-10 grid size-10 place-items-center rounded-full bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] text-white shadow-[0_0_18px_rgba(255,114,20,0.65)] transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-110"
+                className="relative z-10 grid size-10 place-items-center rounded-full bg-[linear-gradient(135deg,#ff851b_0%,#ea5200_100%)] text-white transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-108"
               >
                 <PlusIcon size={17} />
               </span>

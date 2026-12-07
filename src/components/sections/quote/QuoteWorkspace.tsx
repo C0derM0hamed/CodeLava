@@ -139,7 +139,7 @@ export function QuoteWorkspace({
                     </div>
                     <h2
                       id="quote-wizard-card-title"
-                      className="font-display text-2xl font-extrabold tracking-tight text-[#151c2c] sm:text-[1.75rem]"
+                      className="font-display text-2xl font-bold tracking-tight text-[#151c2c] sm:text-[1.75rem]"
                     >
                       {formTitle}
                     </h2>
@@ -177,7 +177,7 @@ export function QuoteWorkspace({
                     <CodeEmblemTag label={trust.badge} />
                     <h2
                       id="quote-trust-title"
-                      className="font-display text-xl font-extrabold leading-snug text-white"
+                      className="font-display text-xl font-bold leading-snug text-white"
                     >
                       {trust.title}
                     </h2>
@@ -266,7 +266,7 @@ export function QuoteWorkspace({
             <Reveal mode="block" delay={80} className="min-w-0">
               <div className="qt-contact-card space-y-4">
                 <div className="space-y-1.5">
-                  <h3 className="font-display text-lg font-extrabold leading-snug text-[#151c2c]">
+                  <h3 className="font-display text-lg font-bold leading-snug text-[#151c2c]">
                     {quickHelp.title}
                   </h3>
                   <p className="text-sm leading-relaxed text-[#52596b]">{quickHelp.body}</p>

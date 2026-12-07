@@ -134,12 +134,10 @@
 .cnt-hero-kpi__value {
   font-family: var(--font-hero-display);
   font-size: clamp(0.98rem, 0.85rem + 0.45vw, 1.38rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.2;
-  background-image: linear-gradient(96deg, #ffb86c 0%, #ff821a 55%, #f55900 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-variant-numeric: tabular-nums;
+  color: var(--lava-300);
 }
 
 .cnt-console-link {

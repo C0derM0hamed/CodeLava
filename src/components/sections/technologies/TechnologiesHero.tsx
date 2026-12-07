@@ -113,13 +113,7 @@ export function TechnologiesHero({
                 {line1 ? <span className="svc-title__line1 text-white">{line1}</span> : null}
                 {line2 ? (
                   <span className="svc-title__accent-wrap">
-                    <span
-                      className="svc-title__line2"
-                      style={{
-                        backgroundImage:
-                          "linear-gradient(96deg, #ff9d3b 0%, #ff7a18 52%, #f25800 100%)",
-                      }}
-                    >
+                    <span className="svc-title__line2">
                       {line2}
                     </span>
                     <ServiceBrushSwoosh />
@@ -173,11 +167,6 @@ export function TechnologiesHero({
                       <ServiceCodeTag label={badgeTag} />
                       <p className="text-xs text-[#d6c9bf]/75">{consoleSubtitle}</p>
                     </div>
-                    <span aria-hidden="true" className="hs-work-dots pt-1.5">
-                      <span className="hs-work-dot hs-work-dot--hot" />
-                      <span className="hs-work-dot" />
-                      <span className="hs-work-dot" />
-                    </span>
                   </div>
 
                   {/* Stack KPI Telemetry */}
@@ -189,20 +178,20 @@ export function TechnologiesHero({
                     }
                   >
                     <div className="tech-hero-kpi">
-                      <div className="flex w-full items-center gap-1.5 text-[10.5px] font-medium text-[#d8cbc2]/85 sm:text-[11px]">
+                      <dt className="flex w-full items-center gap-1.5 text-[10.5px] font-medium text-[#d8cbc2]/85 sm:text-[11px]">
                         <Cpu aria-hidden="true" className="hidden size-3.5 shrink-0 text-[#ff9638] sm:inline" />
-                        <dt className="truncate">{stats.techLabel}</dt>
-                      </div>
+                        <span className="truncate">{stats.techLabel}</span>
+                      </dt>
                       <dd dir="ltr" className="tech-hero-kpi__value tabular-nums">
                         {stats.techCount}
                       </dd>
                     </div>
 
                     <div className="tech-hero-kpi">
-                      <div className="flex w-full items-center gap-1.5 text-[10.5px] font-medium text-[#d8cbc2]/85 sm:text-[11px]">
+                      <dt className="flex w-full items-center gap-1.5 text-[10.5px] font-medium text-[#d8cbc2]/85 sm:text-[11px]">
                         <Layers aria-hidden="true" className="hidden size-3.5 shrink-0 text-[#ff9638] sm:inline" />
-                        <dt className="truncate">{stats.layerLabel}</dt>
-                      </div>
+                        <span className="truncate">{stats.layerLabel}</span>
+                      </dt>
                       <dd dir="ltr" className="tech-hero-kpi__value tabular-nums">
                         {stats.layerCount}
                       </dd>
@@ -210,10 +199,10 @@ export function TechnologiesHero({
 
                     {stats.serviceCount && stats.serviceLabel ? (
                       <div className="tech-hero-kpi">
-                        <div className="flex w-full items-center gap-1.5 text-[10.5px] font-medium text-[#d8cbc2]/85 sm:text-[11px]">
+                        <dt className="flex w-full items-center gap-1.5 text-[10.5px] font-medium text-[#d8cbc2]/85 sm:text-[11px]">
                           <Boxes aria-hidden="true" className="hidden size-3.5 shrink-0 text-[#ff9638] sm:inline" />
-                          <dt className="truncate">{stats.serviceLabel}</dt>
-                        </div>
+                          <span className="truncate">{stats.serviceLabel}</span>
+                        </dt>
                         <dd dir="ltr" className="tech-hero-kpi__value tabular-nums">
                           {stats.serviceCount}
                         </dd>

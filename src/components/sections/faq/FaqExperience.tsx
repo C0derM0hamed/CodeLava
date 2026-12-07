@@ -396,13 +396,7 @@ export function FaqExperience({ locale, groups, hero, browser }: FaqExperiencePr
                 {heroLine1 ? <span className="svc-title__line1 text-white">{heroLine1}</span> : null}
                 {heroLine2 ? (
                   <span className="svc-title__accent-wrap">
-                    <span
-                      className="svc-title__line2"
-                      style={{
-                        backgroundImage:
-                          "linear-gradient(96deg, #ff9d3b 0%, #ff7a18 52%, #f25800 100%)",
-                      }}
-                    >
+                    <span className="svc-title__line2">
                       {heroLine2}
                     </span>
                     <ServiceBrushSwoosh />
@@ -513,30 +507,25 @@ export function FaqExperience({ locale, groups, hero, browser }: FaqExperiencePr
                       <ServiceCodeTag label={hero.console.badge} />
                       <p className="text-xs text-[#d6c9bf]/78">{hero.console.subtitle}</p>
                     </div>
-                    <span aria-hidden="true" className="hs-work-dots pt-1.5">
-                      <span className="hs-work-dot hs-work-dot--hot" />
-                      <span className="hs-work-dot" />
-                      <span className="hs-work-dot" />
-                    </span>
                   </div>
 
                   {/* Answers & Topics KPI Telemetry */}
                   <dl className="grid grid-cols-2 gap-2.5">
                     <div className="faq-hero-kpi">
-                      <div className="flex w-full items-center gap-1.5 text-[11px] font-medium text-[#d8cbc2]/85">
+                      <dt className="flex w-full items-center gap-1.5 text-[11px] font-medium text-[#d8cbc2]/85">
                         <HelpCircle aria-hidden="true" className="size-3.5 shrink-0 text-[#ff9638]" />
-                        <dt className="truncate">{hero.console.answersLabel}</dt>
-                      </div>
+                        <span className="truncate">{hero.console.answersLabel}</span>
+                      </dt>
                       <dd dir="ltr" className="faq-hero-kpi__value tabular-nums">
                         {hero.console.answersCount}
                       </dd>
                     </div>
 
                     <div className="faq-hero-kpi">
-                      <div className="flex w-full items-center gap-1.5 text-[11px] font-medium text-[#d8cbc2]/85">
+                      <dt className="flex w-full items-center gap-1.5 text-[11px] font-medium text-[#d8cbc2]/85">
                         <Layers aria-hidden="true" className="size-3.5 shrink-0 text-[#ff9638]" />
-                        <dt className="truncate">{hero.console.topicsLabel}</dt>
-                      </div>
+                        <span className="truncate">{hero.console.topicsLabel}</span>
+                      </dt>
                       <dd dir="ltr" className="faq-hero-kpi__value tabular-nums">
                         {hero.console.topicsCount}
                       </dd>
@@ -839,7 +828,7 @@ export function FaqExperience({ locale, groups, hero, browser }: FaqExperiencePr
                         <span>{browser.sidebarHelpCta}</span>
                         <span
                           aria-hidden="true"
-                          className="inline-grid size-6 place-items-center rounded-full border border-[#ff8f26]/40 bg-[#ff6a00]/18 text-[#ff9b3d] transition-all duration-300 group-hover:border-transparent group-hover:bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] group-hover:text-white"
+                          className="inline-grid size-6 place-items-center rounded-full border border-[#ff8f26]/40 bg-[#ff6a00]/18 text-[#ff9b3d] transition-[border-color,background-color,color] duration-300 group-hover:border-transparent group-hover:bg-[linear-gradient(135deg,#ff8f26_0%,#f55900_100%)] group-hover:text-white"
                         >
                           <ArrowRightIcon
                             size={12}
@@ -884,7 +873,7 @@ export function FaqExperience({ locale, groups, hero, browser }: FaqExperiencePr
                   >
                     <MessageCircleQuestion size={24} strokeWidth={1.8} />
                   </span>
-                  <h3 className="font-display text-xl font-extrabold text-[#151c2c]">
+                  <h3 className="font-display text-xl font-bold text-[#151c2c]">
                     {totalQuestions > 0 ? browser.noMatchesTitle : browser.emptyDb}
                   </h3>
                   {totalQuestions > 0 ? (
@@ -934,7 +923,7 @@ export function FaqExperience({ locale, groups, hero, browser }: FaqExperiencePr
                             <span aria-hidden="true" className="faq-group-head__icon">
                               <GroupIcon size={17} strokeWidth={1.95} />
                             </span>
-                            <h2 className="min-w-0 font-display text-lg font-extrabold leading-snug tracking-[-0.018em] text-[#151c2c] rtl:tracking-normal sm:text-[1.35rem]">
+                            <h2 className="min-w-0 font-display text-lg font-bold leading-snug tracking-[-0.018em] text-[#151c2c] rtl:tracking-normal sm:text-[1.35rem]">
                               {group.title}
                             </h2>
                           </div>

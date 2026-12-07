@@ -122,7 +122,7 @@ function VolcanoSoundToggleView({
         data-tone={tone}
         data-state={api.enabled ? "on" : "off"}
         aria-pressed={api.enabled}
-        aria-label={ariaLabel}
+        aria-label={`${visibleLabel} — ${ariaLabel}`}
         aria-busy={api.loading || undefined}
         onClick={handleClick}
         className="cl-sound-pill"
