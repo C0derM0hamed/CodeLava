@@ -5,6 +5,8 @@ import Image from "next/image";
 import type { MediaView } from "@/server/queries";
 import { cn } from "@/components/ui/cn";
 import { CodeEmblemTag } from "../home/HomePrimitives";
+import { PhoneStage } from "./PhoneStage";
+import { screensFor } from "./device";
 
 export interface CaseStudyMediaFrameProps {
   title: string;
@@ -14,6 +16,8 @@ export interface CaseStudyMediaFrameProps {
   categoryName?: string;
   playLabel: string;
   pauseLabel: string;
+  /** Mobile projects: show the screens in phones instead of one portrait shot letterboxed in a wide frame. */
+  phoneScreens?: MediaView[];
 }
 
 export function CaseStudyMediaFrame({
@@ -24,6 +28,7 @@ export function CaseStudyMediaFrame({
   categoryName,
   playLabel,
   pauseLabel,
+  phoneScreens,
 }: CaseStudyMediaFrameProps) {
   const frameRef = useRef<HTMLDivElement | null>(null);
   const mediaInnerRef = useRef<HTMLDivElement | null>(null);
@@ -108,6 +113,9 @@ export function CaseStudyMediaFrame({
 
   if (!cover && !video) return null;
 
+  const phones = !video && phoneScreens ? screensFor(phoneScreens, "phone") : [];
+  const showPhones = phones.length > 0 && phones.some((m) => m.width && m.height && m.height > m.width);
+
   return (
     <div className="wk-case-stage">
       <div ref={frameRef} className="wk-case-frame">
@@ -130,10 +138,16 @@ export function CaseStudyMediaFrame({
         <div className="relative overflow-hidden rounded-[19px] bg-[#0e0a0e]">
           <div
             ref={mediaInnerRef}
-            className="relative aspect-[16/9] w-full overflow-hidden will-change-transform"
+            className={cn(
+              "relative w-full overflow-hidden will-change-transform",
+              showPhones ? "aspect-[5/4] sm:aspect-[16/9]" : "aspect-[16/9]",
+            )}
           >
+            {showPhones ? (
+              <PhoneStage screens={phones} title={title} max={5} sizes="(max-width: 640px) 45vw, 280px" priority />
+            ) : null}
             {/* Poster / Cover Image (always rendered as LCP anchor & reduced-motion fallback) */}
-            {cover ? (
+            {cover && !showPhones ? (
               <Image
                 src={cover.url}
                 alt={cover.alt || title}

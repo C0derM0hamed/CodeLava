@@ -1,8 +1,11 @@
 /* ── Device mockups (phone / desktop) ───────────────────────────── */
 .dv-phone {
+  /* --r = screen height / width. The bezel is 3.2% of the width on every side,
+     so the whole phone is (0.936·r + 0.064) times taller than it is wide. */
+  --k: calc(0.936 * var(--r, 2.1667) + 0.064);
   position: relative;
-  aspect-ratio: 9 / 19.5;
-  padding: 3.2%;
+  aspect-ratio: 1 / var(--k);
+  transition: aspect-ratio 0.45s var(--ease-out-expo, ease);
   border-radius: 14% / 6.5%;
   background: linear-gradient(145deg, #3a2f36, #120c10 55%, #2a2026);
   box-shadow:
@@ -12,9 +15,9 @@
     0 0 40px -6px color-mix(in oklab, #ff8a1f 35%, transparent);
 }
 .dv-phone__screen {
-  position: relative;
-  inline-size: 100%;
-  block-size: 100%;
+  position: absolute;
+  inset-inline: 3.2%;
+  inset-block: calc(3.2% / var(--k));
   overflow: hidden;
   border-radius: 11% / 5.2%;
   background: #0b080a;
@@ -30,7 +33,9 @@
   background: #000;
   z-index: 3;
   pointer-events: none;
+  transition: opacity 0.3s;
 }
+.dv-phone__island[data-hidden] { opacity: 0; }
 .dv-desktop { position: relative; display: flex; flex-direction: column; align-items: center; }
 .dv-desktop__bezel {
   inline-size: 100%;
@@ -115,7 +120,7 @@
   border: 2px solid rgb(255 255 255 / 0.12); opacity: 0.55;
   transition: opacity .2s, border-color .2s, transform .2s;
 }
-.dv-thumbs--phone .dv-thumb { inline-size: 64px; aspect-ratio: 9 / 19.5; }
+.dv-thumbs--phone .dv-thumb { inline-size: 64px; aspect-ratio: 1 / var(--r, 2.1667); }
 .dv-thumbs--desktop .dv-thumb { inline-size: 150px; aspect-ratio: 16 / 10; }
 .dv-thumb:hover { opacity: 0.85; }
 .dv-thumb[aria-current="true"] { opacity: 1; border-color: #ff8a1f; transform: translateY(-3px); box-shadow: 0 6px 18px -6px #ff8a1f; }
