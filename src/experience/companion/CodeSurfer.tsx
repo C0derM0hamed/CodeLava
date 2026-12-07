@@ -25,6 +25,9 @@ type Point = { x: number; y: number };
 type Rect = { left: number; top: number; right: number; bottom: number };
 
 const DISMISS_STORAGE_KEY = "codelava:surfer-dismissed";
+/** Touch screens: how long scrolling must pause before the mascot visits a card, and the minimum gap between visits. */
+const TOUCH_SETTLE_MS = 420;
+const TOUCH_VISIT_GAP = 1400;
 
 /** `?csdebug=1` shows a small live panel with the mascot's inputs, for diagnosing real phones. */
 const csDebug: Record<string, string | number | boolean> = {};
@@ -516,7 +519,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
       let bottomShown = false;
       // Touch + reduced motion: no flight, but still visit the card in view with a soft fade (fades are motion-safe).
       const touchOnly = !window.matchMedia("(pointer: fine) and (hover: hover)").matches;
-      const visitedStatic = new WeakSet<HTMLElement>();
+      let visitedStatic = new WeakSet<HTMLElement>();
       let settleStatic: number | null = null;
       let returnStatic: number | null = null;
       let fadeStatic: number | null = null;
@@ -544,7 +547,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
       };
       const visitStatic = () => {
         settleStatic = null;
-        if (bottomShown || document.hidden || performance.now() - lastVisitStatic < 3500) {
+        if (bottomShown || document.hidden || performance.now() - lastVisitStatic < TOUCH_VISIT_GAP) {
           dbg("last", bottomShown ? "skip:bottom" : document.hidden ? "skip:hidden" : "skip:throttle");
           return;
         }
@@ -553,7 +556,8 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
           dbg("last", "skip:no-card");
           return;
         }
-        visitedStatic.add(card);
+        // Only skip the card it just visited, so scrolling back up brings it to earlier cards again.
+        visitedStatic = new WeakSet([card]);
         dbg("visits", Number(csDebug.visits) + 1);
         dbg("last", "visit(static)");
         lastVisitStatic = performance.now();
@@ -602,7 +606,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
         if (touchOnly && vw < 1024) {
           if (visitingStatic) homeStatic();
           if (settleStatic !== null) window.clearTimeout(settleStatic);
-          settleStatic = window.setTimeout(visitStatic, 650);
+          settleStatic = window.setTimeout(visitStatic, TOUCH_SETTLE_MS);
         }
         const docH = document.documentElement.scrollHeight;
         const nearBottom = docH > vh + 120 && window.scrollY + vh >= docH * 0.92;
@@ -734,7 +738,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
     let touchSettleTimer: number | null = null;
     let touchReturnTimer: number | null = null;
     let lastTouchVisitAt = -Infinity;
-    const touchVisited = new WeakSet<HTMLElement>();
+    let touchVisited = new WeakSet<HTMLElement>();
     let hoverDwellTimer: number | null = null;
     let glanceReturnTimer: number | null = null;
     let lastGlanceAt = 0;
@@ -1499,7 +1503,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
         return;
       }
       const now = performance.now();
-      if (now - lastTouchVisitAt < 3500) {
+      if (now - lastTouchVisitAt < TOUCH_VISIT_GAP) {
         dbg("last", "skip:throttle");
         return;
       }
@@ -1508,7 +1512,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
         dbg("last", "skip:no-card");
         return;
       }
-      touchVisited.add(best);
+      touchVisited = new WeakSet([best]);
       dbg("visits", Number(csDebug.visits) + 1);
       dbg("last", "visit");
       lastTouchVisitAt = now;
@@ -1600,14 +1604,13 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
 
       resetInactivityTimer();
 
-      // Desktop only: a slight opposite drift proportional to scroll velocity. On touch screens this
-      // would repaint the mascot on every scroll frame and make the page stutter, so it stays still.
-      if (canFollow) {
-        const scrollVel = clamp(dy / dt, -2600, 2600);
-        state.scrollDriftVel = clamp(state.scrollDriftVel - scrollVel * 0.045, -240, 240);
-        state.scrollDriftY = clamp(state.scrollDriftY, -34, 34);
-        wakeLoop();
-      }
+      // A slight opposite drift proportional to scroll velocity, so the mascot rides the scroll.
+      // Touch screens get a softer version (the costly blur/turbulence filters are already off there).
+      const driftGain = canFollow ? 0.045 : 0.03;
+      const scrollVel = clamp(dy / dt, -2600, 2600);
+      state.scrollDriftVel = clamp(state.scrollDriftVel - scrollVel * driftGain, -240, 240);
+      state.scrollDriftY = clamp(state.scrollDriftY, -34, 34);
+      wakeLoop();
 
       if (!canFollow) {
         // Touch: head home as soon as the visitor scrolls on, then look for a new card once they stop.
@@ -1616,7 +1619,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
           returnToDock();
         }
         touchSettleTimer = clearTimeoutRef(touchSettleTimer);
-        touchSettleTimer = window.setTimeout(visitCardInView, 650);
+        touchSettleTimer = window.setTimeout(visitCardInView, TOUCH_SETTLE_MS);
       }
 
       // Throttle cached rect & page-bottom recomputation
