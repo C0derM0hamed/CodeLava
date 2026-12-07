@@ -113,17 +113,29 @@ function isBubbleInsideViewport(
   vw: number,
   vh: number,
 ): boolean {
-  const bubbleW = Math.min(268, Math.max(185, vw - 28));
+  const bubbleW = bubbleWidth(vw);
   const bubbleH = 74;
   const gap = 12;
   const margin = 10;
   if (side === "left") return point.x - bubbleW - gap >= margin;
   if (side === "right") return point.x + w + bubbleW + gap <= vw - margin;
-  const left = point.x + w / 2 - bubbleW / 2;
-  if (left < margin || left + bubbleW > vw - margin) return false;
+  // Above/below bubbles are slid sideways to stay on screen (see bubbleShift), so only the vertical room matters.
   return side === "above"
     ? point.y - gap - bubbleH >= margin
     : point.y + h + gap + bubbleH <= vh - margin;
+}
+
+function bubbleWidth(vw: number): number {
+  // Mirrors .cs-whisper max-width (smaller on phones).
+  return vw < 640 ? Math.min(216, vw - 24) : Math.min(268, vw - 28);
+}
+
+/** Horizontal slide (px) that keeps a centred above/below bubble inside the viewport. */
+function bubbleShift(point: Point, w: number, vw: number, side: WhisperSide): number {
+  if (side !== "above" && side !== "below") return 0;
+  const bw = bubbleWidth(vw);
+  const left = point.x + w / 2 - bw / 2;
+  return Math.round(clamp(left, 10, Math.max(10, vw - 10 - bw)) - left);
 }
 
 function chooseWhisperSide(point: Point, w: number, h: number, vw: number, vh: number, isAr: boolean): WhisperSide {
@@ -313,6 +325,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
   const [whisperVisible, setWhisperVisible] = useState(false);
   const [showCtaLink, setShowCtaLink] = useState(false);
   const [whisperSide, setWhisperSide] = useState<WhisperSide>(isAr ? "right" : "left");
+  const [whisperShift, setWhisperShift] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [sleeping, setSleeping] = useState(false);
   const [scanning, setScanning] = useState(false);
@@ -395,8 +408,9 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
       }
     };
 
-    const showWhisper = (text: string, cta: boolean, duration = 0, side?: WhisperSide) => {
+    const showWhisper = (text: string, cta: boolean, duration = 0, side?: WhisperSide, shift = 0) => {
       clearWhisperTimer();
+      setWhisperShift(shift);
       setWhisperText(text);
       setShowCtaLink(cta);
       if (side) setWhisperSide(side);
@@ -580,6 +594,11 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
     let inactivityTimer: number | null = null;
     let idleCheckTimer: number | null = null;
     let returnHoverTimer: number | null = null;
+    // Touch screens have no hover: after the visitor stops scrolling, visit the card in view.
+    let touchSettleTimer: number | null = null;
+    let touchReturnTimer: number | null = null;
+    let lastTouchVisitAt = 0;
+    const touchVisited = new WeakSet<HTMLElement>();
     let hoverDwellTimer: number | null = null;
     let glanceReturnTimer: number | null = null;
     let lastGlanceAt = 0;
@@ -1321,8 +1340,51 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
       updateMode("hovering");
 
       const desc = describeCard(card, isAr);
-      showWhisper(desc.text, desc.cta, 0, perch.side);
+      showWhisper(desc.text, desc.cta, 0, perch.side, bubbleShift(perch.point, dims.width, vw, perch.side));
       wakeLoop();
+    };
+
+    const returnToDock = () => {
+      state.activeTarget = null;
+      state.activeTargetRect = null;
+      state.activeReason = null;
+      state.passwordShy = false;
+      hideWhisper();
+      state.goal = getDockPoint(vw, vh, dims.width, dims.height, isAr);
+      // Keep the current facing on the way home: turning back is an extra, visible flip.
+      updateMode(state.nearBottom ? "bottom" : "idle");
+      wakeLoop();
+    };
+
+    const visitCardInView = () => {
+      touchSettleTimer = null;
+      if (canFollow || isDocHidden || state.activeReason === "focus" || state.nearBottom) return;
+      const now = performance.now();
+      if (now - lastTouchVisitAt < 3500) return;
+      const mid = vh / 2;
+      let best: HTMLElement | null = null;
+      let bestDist = Infinity;
+      for (const el of document.querySelectorAll<HTMLElement>(CARD_SELECTOR)) {
+        if (el.closest(".cs-layer") || touchVisited.has(el)) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) continue;
+        const visible = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+        if (visible < Math.min(r.height, vh) * 0.7) continue;
+        const dist = Math.abs((r.top + r.bottom) / 2 - mid);
+        if (dist < bestDist) {
+          best = el;
+          bestDist = dist;
+        }
+      }
+      if (!best) return;
+      touchVisited.add(best);
+      lastTouchVisitAt = now;
+      engageCard(best);
+      touchReturnTimer = clearTimeoutRef(touchReturnTimer);
+      touchReturnTimer = window.setTimeout(() => {
+        touchReturnTimer = null;
+        if (state.activeReason === "hover") returnToDock();
+      }, 4200);
     };
 
     const onPointerOut = (event: PointerEvent) => {
@@ -1335,14 +1397,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
       returnHoverTimer = clearTimeoutRef(returnHoverTimer);
       returnHoverTimer = window.setTimeout(() => {
         returnHoverTimer = null;
-        state.activeTarget = null;
-        state.activeTargetRect = null;
-        state.activeReason = null;
-        hideWhisper();
-        state.goal = getDockPoint(vw, vh, dims.width, dims.height, isAr);
-        // Keep the current facing on the way home: turning back is an extra, visible flip.
-        updateMode(state.nearBottom ? "bottom" : "idle");
-        wakeLoop();
+        returnToDock();
       }, 900);
     };
 
@@ -1366,7 +1421,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
         state.goal = perch.point;
         state.facingTarget = desc.isPassword ? (perch.faceTargetDir === 1 ? -1 : 1) : perch.faceTargetDir;
         updateMode("focusing");
-        showWhisper(desc.text, false, 0, perch.side);
+        showWhisper(desc.text, false, 0, perch.side, bubbleShift(perch.point, dims.width, vw, perch.side));
       } else {
         showWhisper(desc.text, false, 0, isAr ? "right" : "left");
       }
@@ -1382,15 +1437,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
       returnHoverTimer = clearTimeoutRef(returnHoverTimer);
       returnHoverTimer = window.setTimeout(() => {
         returnHoverTimer = null;
-        state.activeTarget = null;
-        state.activeTargetRect = null;
-        state.activeReason = null;
-        state.passwordShy = false;
-        hideWhisper();
-        state.goal = getDockPoint(vw, vh, dims.width, dims.height, isAr);
-        // Keep the current facing on the way home: turning back is an extra, visible flip.
-        updateMode(state.nearBottom ? "bottom" : "idle");
-        wakeLoop();
+        returnToDock();
       }, 320);
     };
 
@@ -1425,6 +1472,16 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
       resetInactivityTimer();
       wakeLoop();
 
+      if (!canFollow) {
+        // Touch: head home as soon as the visitor scrolls on, then look for a new card once they stop.
+        if (state.activeReason === "hover") {
+          touchReturnTimer = clearTimeoutRef(touchReturnTimer);
+          returnToDock();
+        }
+        touchSettleTimer = clearTimeoutRef(touchSettleTimer);
+        touchSettleTimer = window.setTimeout(visitCardInView, 650);
+      }
+
       // Throttle cached rect & page-bottom recomputation
       if (scrollThrottleTimer === null) {
         scrollThrottleTimer = window.setTimeout(() => {
@@ -1435,6 +1492,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
             const perch = getCardPerch(state.activeTargetRect, vw, vh, dims.width, dims.height, isAr, state.activeTarget);
             state.goal = perch.point;
             setWhisperSide(perch.side);
+            setWhisperShift(bubbleShift(perch.point, dims.width, vw, perch.side));
           }
           refreshBottomState();
         }, 90);
@@ -1450,7 +1508,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
         dims = getMascotDimensions(vw);
         canFollow = !reducedMotion && vw >= 640 && finePointerMedia.matches;
 
-        if (!canFollow) {
+        if (!canFollow && state.activeReason !== "hover") {
           state.goal = getDockPoint(vw, vh, dims.width, dims.height, isAr);
           state.facingTarget = isAr ? 1 : -1;
           setWhisperSide(isAr ? "right" : "left");
@@ -1534,6 +1592,8 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
       idleCheckTimer = clearTimeoutRef(idleCheckTimer);
       returnHoverTimer = clearTimeoutRef(returnHoverTimer);
       hoverDwellTimer = clearTimeoutRef(hoverDwellTimer);
+      touchSettleTimer = clearTimeoutRef(touchSettleTimer);
+      touchReturnTimer = clearTimeoutRef(touchReturnTimer);
       glanceReturnTimer = clearTimeoutRef(glanceReturnTimer);
       scrollThrottleTimer = clearTimeoutRef(scrollThrottleTimer);
       resizeThrottleTimer = clearTimeoutRef(resizeThrottleTimer);
@@ -1621,6 +1681,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
           className="cs-whisper"
           dir={isAr ? "rtl" : "ltr"}
           data-side={whisperSide}
+          style={{ ["--cs-shift" as string]: `${whisperShift}px` }}
           data-visible={whisperVisible ? "true" : "false"}
           data-interactive={showCtaLink ? "true" : "false"}
         >
