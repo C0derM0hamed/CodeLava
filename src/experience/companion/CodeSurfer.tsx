@@ -26,8 +26,11 @@ type Rect = { left: number; top: number; right: number; bottom: number };
 
 const DISMISS_STORAGE_KEY = "codelava:surfer-dismissed";
 /** Touch screens: how long scrolling must pause before the mascot visits a card, and the minimum gap between visits. */
-const TOUCH_SETTLE_MS = 420;
-const TOUCH_VISIT_GAP = 1400;
+const TOUCH_SETTLE_MS = 200;
+const TOUCH_VISIT_GAP = 650;
+// While the visitor keeps scrolling, hop to the card in view this often (touch only).
+const TOUCH_HOP_MS = 850;
+const TOUCH_HOP_MAX_SCROLL = 1500;
 
 /** `?csdebug=1` shows a small live panel with the mascot's inputs, for diagnosing real phones. */
 const csDebug: Record<string, string | number | boolean> = {};
@@ -738,6 +741,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
     let touchSettleTimer: number | null = null;
     let touchReturnTimer: number | null = null;
     let lastTouchVisitAt = -Infinity;
+    let lastTouchHopCheck = -Infinity;
     let touchVisited = new WeakSet<HTMLElement>();
     let hoverDwellTimer: number | null = null;
     let glanceReturnTimer: number | null = null;
@@ -849,7 +853,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
     const scheduleLookAround = () => {
       lookTimer = clearTimeoutRef(lookTimer);
       if (isDocHidden) return;
-      const delay = 3600 + Math.random() * 3400;
+      const delay = canFollow ? 3600 + Math.random() * 3400 : 1800 + Math.random() * 2000;
       lookTimer = window.setTimeout(() => {
         lookTimer = null;
         if (
@@ -861,6 +865,8 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
           state.pupilTargetX = (Math.random() * 2 - 1) * maxShift.x;
           state.pupilTargetY = (Math.random() * 2 - 1) * maxShift.y;
           state.lookActive = true;
+          // Touch has no cursor to chase, so it fidgets with a small hop now and then.
+          if (!canFollow && state.mode === "idle" && Math.random() < 0.55) triggerJump(14, 0.42, false);
           wakeLoop();
 
           lookReturnTimer = clearTimeoutRef(lookReturnTimer);
@@ -1140,7 +1146,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
       lastFrameTime = now;
 
       // 1. Critically-damped spring toward goal position (with max speed cap)
-      const omega = state.mode === "hovering" || state.mode === "focusing" ? 8.0 : 6.8;
+      const omega = state.mode === "hovering" || state.mode === "focusing" ? 11 : 9.5;
       const dx = state.pos.x - state.goal.x;
       const dy = state.pos.y - state.goal.y;
       const exp = Math.exp(-omega * dt);
@@ -1151,7 +1157,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
       let newVy = (state.vel.y - omega * (state.vel.y + omega * dy) * dt) * exp;
 
       // Enforce smooth max speed (prevents wild overshoot or teleporting)
-      const maxSpeed = 980;
+      const maxSpeed = 1500;
       const rawSpeed = Math.hypot(newVx, newVy);
       if (rawSpeed > maxSpeed) {
         const s = maxSpeed / rawSpeed;
@@ -1496,32 +1502,55 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
       wakeLoop();
     };
 
-    const visitCardInView = () => {
-      touchSettleTimer = null;
+    const tryTouchVisit = () => {
       if (canFollow || isDocHidden || state.activeReason === "focus" || state.nearBottom) {
         dbg("last", canFollow ? "skip:canFollow" : isDocHidden ? "skip:hidden" : state.nearBottom ? "skip:bottom" : "skip:focus");
-        return;
+        return false;
       }
       const now = performance.now();
       if (now - lastTouchVisitAt < TOUCH_VISIT_GAP) {
         dbg("last", "skip:throttle");
-        return;
+        return false;
       }
       const best = findCardInView(vh, touchVisited);
       if (!best) {
         dbg("last", "skip:no-card");
-        return;
+        return false;
       }
       touchVisited = new WeakSet([best]);
       dbg("visits", Number(csDebug.visits) + 1);
       dbg("last", "visit");
       lastTouchVisitAt = now;
       engageCard(best);
+      triggerJump(16, 0.4, true);
       touchReturnTimer = clearTimeoutRef(touchReturnTimer);
       touchReturnTimer = window.setTimeout(() => {
         touchReturnTimer = null;
         if (state.activeReason === "hover") returnToDock();
-      }, 4200);
+      }, 3200);
+      return true;
+    };
+
+    const visitCardInView = () => {
+      touchSettleTimer = null;
+      // Already perched on a card that is still on screen: stay with it a little longer.
+      if (touchTargetInView()) {
+        touchReturnTimer = clearTimeoutRef(touchReturnTimer);
+        touchReturnTimer = window.setTimeout(() => {
+          touchReturnTimer = null;
+          if (state.activeReason === "hover") returnToDock();
+        }, 3200);
+        return;
+      }
+      tryTouchVisit();
+    };
+
+    const touchTargetInView = () => {
+      const card = state.activeTarget;
+      if (!card || state.activeReason !== "hover") return false;
+      const r = card.getBoundingClientRect();
+      const visible = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+      return visible >= Math.min(r.height, vh) * 0.35;
     };
 
     const onPointerOut = (event: PointerEvent) => {
@@ -1613,10 +1642,20 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
       wakeLoop();
 
       if (!canFollow) {
-        // Touch: head home as soon as the visitor scrolls on, then look for a new card once they stop.
-        if (state.activeReason === "hover") {
+        // Touch: ride along with the card while it stays on screen, hop to the next card mid-scroll,
+        // and head home only on a fast flick or when nothing is left to visit.
+        const slowEnough = Math.abs(scrollVel) < TOUCH_HOP_MAX_SCROLL;
+        if (state.activeReason === "hover" && (!slowEnough || !touchTargetInView())) {
           touchReturnTimer = clearTimeoutRef(touchReturnTimer);
-          returnToDock();
+          if (!(slowEnough && tryTouchVisit())) returnToDock();
+        } else if (
+          slowEnough &&
+          state.activeReason !== "hover" &&
+          now - lastTouchVisitAt > TOUCH_HOP_MS &&
+          now - lastTouchHopCheck > 250
+        ) {
+          lastTouchHopCheck = now;
+          tryTouchVisit();
         }
         touchSettleTimer = clearTimeoutRef(touchSettleTimer);
         touchSettleTimer = window.setTimeout(visitCardInView, TOUCH_SETTLE_MS);
@@ -1626,7 +1665,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
       if (scrollThrottleTimer === null) {
         scrollThrottleTimer = window.setTimeout(() => {
           scrollThrottleTimer = null;
-          if (state.activeTarget && canFollow) {
+          if (state.activeTarget && (canFollow || state.activeReason === "hover")) {
             const rect = state.activeTarget.getBoundingClientRect();
             state.activeTargetRect = { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom };
             const perch = getCardPerch(state.activeTargetRect, vw, vh, dims.width, dims.height, isAr, state.activeTarget);
