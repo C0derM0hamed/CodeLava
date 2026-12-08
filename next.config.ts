@@ -53,6 +53,7 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     serverActions: { bodySizeLimit: "80mb" }, // quote form attachments (5 × 15MB) — validated per file server-side
+    inlineCss: true, // CSS ships inside the HTML: no render-blocking stylesheet round-trips on slow mobile networks
   },
   turbopack: {
     rules: {
