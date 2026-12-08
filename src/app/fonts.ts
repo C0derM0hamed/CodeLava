@@ -26,11 +26,12 @@ export const heroDisplayLatin = Poppins({
   weight: ["500", "600", "700"],
   style: ["normal"],
 });
+// Arabic subset only (Latin glyphs fall through to Poppins in the display stack). Preloaded so the
+// Arabic hero headline does not reflow when the face arrives late on slow mobile networks.
 export const heroDisplayArabic = Alexandria({
-  subsets: ["arabic", "latin"],
+  subsets: ["arabic"],
   variable: "--font-hero-arabic",
   display: "swap",
-  preload: false,
 });
 
 /** Apply on <html>. */
