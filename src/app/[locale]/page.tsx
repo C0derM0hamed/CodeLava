@@ -15,6 +15,7 @@ import {
   HomeServices,
   HomeTechnologies,
   HomeTestimonials,
+  HomeWhyIgnix,
 } from "@/components/sections/home";
 import { CtaBanner } from "@/components/site/CtaBanner";
 import { sectionRegistry } from "@/content/sections";
@@ -22,6 +23,7 @@ import { routing, type AppLocale } from "@/i18n/routing";
 import { formatNumber } from "@/lib/i18n-content";
 import { JsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/jsonld";
 import { buildMetadata, localizedPath } from "@/lib/seo";
+import type { Project } from "@/server/queries/types";
 import {
   getAchievements,
   getArticles,
@@ -48,6 +50,7 @@ const HOME_SECTION_KEYS = [
   "services",
   "work",
   "process",
+  "why",
   "technologies",
   "proof",
   "about",
@@ -61,22 +64,45 @@ function isHomeSectionKey(key: string): key is HomeSectionKey {
   return (HOME_SECTION_KEYS as readonly string[]).includes(key);
 }
 
+const LEGACY_HOME_COPY = new Set([
+  "Software & AI Solutions",
+  "حلول البرمجيات والذكاء الاصطناعي",
+  "We Turn Ideas Into\nReal Digital Products.",
+  "نحوّل الأفكار إلى\nمنتجات رقمية حقيقية.",
+  "CodeLava designs and engineers digital products, custom software and AI solutions around the way your business works.",
+  "تصمّم CodeLava وتطوّر منتجات رقمية وبرمجيات مخصّصة وحلول ذكاء اصطناعي تنسجم مع أسلوب عملك.",
+  "Start Your Project",
+  "ابدأ مشروعك",
+  "View Our Work",
+  "شاهد أعمالنا",
+  "Trusted by teams across the Gulf and beyond",
+  "شركاء نجاح في الخليج وخارجه",
+  "About CodeLava",
+  "عن CodeLava",
+  "We’re a team of engineers and designers building custom software, digital products and applied AI for businesses in the Gulf, Egypt and beyond — with the care we’d want for our own company.",
+  "نحن فريق من المهندسين والمصمّمين نبني برمجيات مخصّصة ومنتجات رقمية وحلول ذكاء اصطناعي للشركات في الخليج ومصر وخارجهما، بالعناية نفسها التي نريدها لشركتنا.",
+  "Answers to common questions about working with CodeLava.",
+  "إجابات عن أبرز الأسئلة حول العمل مع CodeLava.",
+]);
+
+function freshCopy(value: string | undefined, fallback: string) {
+  return !value || LEGACY_HOME_COPY.has(value) ? fallback : value;
+}
+
 export async function generateMetadata({ params }: HomeParams): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
 
-  const [pageMeta, sections, settings] = await Promise.all([
+  const [pageMeta, settings] = await Promise.all([
     getPageMeta("home", locale),
-    getPageSections("home", locale),
     getSiteSettings(locale),
   ]);
-  const hero = sections.find((s) => s.sectionKey === "hero")?.content;
 
   return buildMetadata({
     locale,
     path: "/",
     title: pageMeta?.title || settings.seo.title || undefined,
-    description: pageMeta?.description || hero?.description || settings.seo.description || undefined,
+    description: pageMeta?.description || settings.seo.description || undefined,
     image: pageMeta?.image ?? settings.seo.image ?? null,
     noindex: pageMeta?.noindex ?? settings.seo.noindex,
     canonical: pageMeta?.canonical,
@@ -94,10 +120,11 @@ export default async function HomePage({ params }: HomeParams) {
     tServices,
     tCommon,
     tA11y,
+    tMeta,
     sections,
     settings,
     services,
-    featured,
+    allProjects,
     processSteps,
     testimonials,
     achievements,
@@ -110,10 +137,11 @@ export default async function HomePage({ params }: HomeParams) {
     getTranslations({ locale, namespace: "services" }),
     getTranslations({ locale, namespace: "common" }),
     getTranslations({ locale, namespace: "a11y" }),
+    getTranslations({ locale, namespace: "meta" }),
     getPageSections("home", locale),
     getSiteSettings(locale),
     getServices(locale),
-    getProjects({ featured: true, limit: 1 }, locale),
+    getProjects({ limit: 12 }, locale),
     getProcessSteps(locale),
     getTestimonials({ limit: 16 }, locale),
     getAchievements(locale),
@@ -123,7 +151,24 @@ export default async function HomePage({ params }: HomeParams) {
     getFaqs({}, locale),
   ]);
 
-  const project = featured[0] ?? (await getProjects({ limit: 1 }, locale))[0] ?? null;
+  const project = allProjects.find((item) => item.featured) ?? allProjects[0] ?? null;
+  const remainingProjects = project ? allProjects.filter((item) => item.id !== project.id) : [];
+  const secondaryProjects: Project[] = [];
+  const seenCategories = new Set<string>(project?.category?.slug ? [project.category.slug] : []);
+  for (const candidate of remainingProjects) {
+    if (secondaryProjects.length >= 3) break;
+    const catSlug = candidate.category?.slug;
+    if (catSlug && !seenCategories.has(catSlug)) {
+      seenCategories.add(catSlug);
+      secondaryProjects.push(candidate);
+    }
+  }
+  for (const candidate of remainingProjects) {
+    if (secondaryProjects.length >= 3) break;
+    if (!secondaryProjects.some((picked) => picked.id === candidate.id)) {
+      secondaryProjects.push(candidate);
+    }
+  }
   const projectDetail = project ? await getProjectBySlug(project.slug, locale) : null;
 
   const visibleSections = sections.filter((s) => isHomeSectionKey(s.sectionKey));
@@ -131,6 +176,7 @@ export default async function HomePage({ params }: HomeParams) {
   const startsWithHero = visibleSections[0]?.sectionKey === "hero";
   const servicesDefaults = sectionRegistry.home.services.defaults;
   const workDefaults = sectionRegistry.home.work.defaults;
+  const whyDefaults = sectionRegistry.home.why.defaults;
   const ctaDefaults = sectionRegistry.home.cta.defaults;
 
   const renderers: Record<HomeSectionKey, (copy: SectionCopy) => ReactNode> = {
@@ -138,16 +184,23 @@ export default async function HomePage({ params }: HomeParams) {
       <HomeHero locale={locale}>
         <HomeHeroCopy
           tone="dark"
-          eyebrow={copy.eyebrow || tCommon("tagline")}
-          title={copy.title || t("title")}
-          description={copy.description || t("description")}
-          primaryLabel={copy.ctaLabel || t("startProject")}
-          secondaryLabel={copy.secondaryCtaLabel || t("viewWork")}
+          eyebrow={freshCopy(copy.eyebrow, tCommon("tagline"))}
+          title={freshCopy(copy.title, t("title"))}
+          description={freshCopy(copy.description, t("description"))}
+          primaryLabel={freshCopy(copy.ctaLabel, t("startProject"))}
+          secondaryLabel={freshCopy(copy.secondaryCtaLabel, t("viewWork"))}
+          proofItems={[
+            t("heroProof.reviews"),
+            t("heroProof.demos"),
+            t("heroProof.milestones"),
+            t("heroProof.ownership"),
+          ]}
+          returnTitle={t("heroReturnTitle")}
         />
       </HomeHero>
     ),
 
-    clients: (copy) => <HomeClientStrip label={copy.eyebrow || t("trustedBy")} clients={clientLogos} />,
+    clients: (copy) => <HomeClientStrip label={freshCopy(copy.eyebrow, t("trustedBy"))} clients={clientLogos} />,
 
     services: (copy) => {
       const customEyebrow =
@@ -185,6 +238,7 @@ export default async function HomePage({ params }: HomeParams) {
         allWorkLabel={t("allWork")}
         project={project}
         detail={projectDetail}
+        secondaryProjects={secondaryProjects}
         achievements={achievements}
       />
     ),
@@ -199,6 +253,42 @@ export default async function HomePage({ params }: HomeParams) {
         steps={processSteps}
       />
     ),
+
+    why: (copy) => {
+      const customEyebrow =
+        copy.eyebrow && copy.eyebrow !== whyDefaults.eyebrow[locale] ? copy.eyebrow : undefined;
+      const customTitle =
+        copy.title && copy.title !== whyDefaults.title[locale] ? copy.title : undefined;
+      const customDescription =
+        copy.description && copy.description !== whyDefaults.description[locale]
+          ? copy.description
+          : undefined;
+      const customCta =
+        copy.ctaLabel && copy.ctaLabel !== whyDefaults.ctaLabel[locale] ? copy.ctaLabel : undefined;
+
+      return (
+        <HomeWhyIgnix
+          eyebrow={customEyebrow || t("why.eyebrow")}
+          title={customTitle || t("why.title")}
+          description={customDescription || t("why.description")}
+          ctaLabel={customCta || t("why.cta")}
+          criterionHeading={t("why.criterionHeading")}
+          columns={{
+            freelancers: t("why.columns.freelancers"),
+            agencies: t("why.columns.agencies"),
+            ignix: t("why.columns.ignix"),
+          }}
+          recommendedBadge={t("why.recommendedBadge")}
+          rows={(["kpi", "demo", "coverage", "transparency", "ownership"] as const).map((key) => ({
+            key,
+            label: t(`why.rows.${key}.label`),
+            freelancers: t(`why.rows.${key}.freelancers`),
+            agencies: t(`why.rows.${key}.agencies`),
+            ignix: t(`why.rows.${key}.ignix`),
+          }))}
+        />
+      );
+    },
 
     technologies: (copy) => (
       <HomeTechnologies
@@ -245,9 +335,9 @@ export default async function HomePage({ params }: HomeParams) {
 
     about: (copy) => (
       <HomeAboutTeaser
-        eyebrow={copy.eyebrow || t("about.eyebrow")}
+        eyebrow={freshCopy(copy.eyebrow, t("about.eyebrow"))}
         title={copy.title || t("about.title")}
-        description={copy.description || t("about.description")}
+        description={freshCopy(copy.description, t("about.description"))}
         ctaLabel={copy.ctaLabel || t("about.cta")}
         imageAlt={t("about.imageAlt")}
         values={(["bilingual", "product", "partner"] as const).map((key) => ({
@@ -272,7 +362,7 @@ export default async function HomePage({ params }: HomeParams) {
       <HomeFaqTeaser
         eyebrow={copy.eyebrow}
         title={copy.title || t("allQuestions")}
-        description={copy.description}
+        description={freshCopy(copy.description, sectionRegistry.home.faq.defaults.description[locale])}
         exploreLabel={t("allQuestions")}
         faqs={faqs}
       />
@@ -305,6 +395,7 @@ export default async function HomePage({ params }: HomeParams) {
           sameAs,
           email: settings.contact.email || undefined,
           telephone: settings.contact.phone || undefined,
+          description: tMeta("description"),
         })}
       />
       <JsonLd data={websiteJsonLd({ url: localizedPath(locale, "/"), language: [locale] })} />

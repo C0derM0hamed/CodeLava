@@ -8,7 +8,7 @@ interface CodeToken {
 }
 
 const DEFAULT_SNIPPET: CodeToken[][] = [
-  [{ text: "// codelava::forge — distributed inference & event outbox", tone: "comment" }],
+  [{ text: "// ignix::forge — distributed inference & event outbox", tone: "comment" }],
   [
     { text: "export async function ", tone: "kw" },
     { text: "dispatchPipeline", tone: "fn" },

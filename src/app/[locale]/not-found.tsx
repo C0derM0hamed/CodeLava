@@ -43,7 +43,7 @@ export default async function LocaleNotFound() {
 
   return (
     <>
-      <title>{`${t("title")} — CodeLava`}</title>
+      <title>{`${t("title")} — Ignix`}</title>
       <NotFoundView
         statusBadge={t("badge")}
         eyebrow={t("eyebrow")}

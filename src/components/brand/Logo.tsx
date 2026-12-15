@@ -72,7 +72,7 @@ export function Logo({
           sizeClassName={isStacked ? undefined : spec.markClass}
           tone={tone}
           priority={priority}
-          title="CodeLava"
+          title="Ignix"
         />
       ) : null}
 
@@ -86,8 +86,8 @@ export function Logo({
             style={{ fontFamily: "var(--font-display-latin), var(--font-display), sans-serif" }}
             className={`inline-flex items-baseline font-bold leading-none tracking-[-0.03em] ${spec.text}`}
           >
-            <span style={{ color: "var(--logo-word)" }}>Code</span>
-            <span className="text-lava-gradient pe-[0.04em]">Lava.</span>
+            <span style={{ color: "var(--logo-word)" }}>Ign</span>
+            <span className="text-lava-gradient pe-[0.04em]">ix.</span>
           </span>
 
           {tagline ? (

@@ -11,6 +11,10 @@ export interface HomeHeroCopyProps {
   description?: string;
   primaryLabel: string;
   secondaryLabel: string;
+  /** Concise trust & delivery proof items shown directly below the Hero CTAs. */
+  proofItems?: string[];
+  /** Distinct delivery-promise statement revealed in scroll Phase B instead of repeating the H1. */
+  returnTitle?: string;
   /** Element id for the H1 (the hero section's aria-labelledby). */
   titleId?: string;
   /** "dark" when overlaid over the full-bleed volcano hero; "light" on daylight pages like /about. */
@@ -114,13 +118,17 @@ export function HomeHeroCopy({
   description,
   primaryLabel,
   secondaryLabel,
+  proofItems,
+  returnTitle,
   titleId = "home-hero-title",
   tone = "light",
 }: HomeHeroCopyProps) {
   const [first, second] = splitHeadline(title);
   const firstWordsCount = first.trim().split(/\s+/).filter(Boolean).length;
-  const secondWordsCount = second ? second.trim().split(/\s+/).filter(Boolean).length : 0;
-  const totalWords = firstWordsCount + secondWordsCount;
+  const [returnFirst, returnSecond] = splitHeadline(returnTitle || title);
+  const returnFirstWordsCount = returnFirst.trim().split(/\s+/).filter(Boolean).length;
+  const returnSecondWordsCount = returnSecond ? returnSecond.trim().split(/\s+/).filter(Boolean).length : 0;
+  const returnTotalWords = returnFirstWordsCount + returnSecondWordsCount;
   const dark = tone === "dark";
 
   return (
@@ -207,6 +215,26 @@ export function HomeHeroCopy({
               {secondaryLabel}
             </HeroCta>
           </div>
+          {proofItems && proofItems.length > 0 ? (
+            <ul
+              className="home-hero-enter hero-proof-strip"
+              style={{ "--enter-delay": "310ms" } as CSSProperties}
+              aria-label={eyebrow || title}
+            >
+              {proofItems.map((item, idx) => (
+                <li key={item} className="hero-proof-item">
+                  {idx > 0 ? (
+                    <span aria-hidden="true" className="hero-proof-sep">
+                      ·
+                    </span>
+                  ) : null}
+                  <span className={idx === 0 ? "hero-proof-text hero-proof-text--star" : "hero-proof-text"}>
+                    {item}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
       </div>
 
@@ -230,21 +258,21 @@ export function HomeHeroCopy({
           <p className="hero-return-title" aria-hidden="true">
             <span className="block">
               {renderSplitWords(
-                first,
+                returnFirst,
                 0,
                 "hero-word--base-dark hero-return-word",
-                totalWords,
+                returnTotalWords,
               )}
             </span>
-            {second ? (
+            {returnSecond ? (
               <>
                 {" "}
                 <span className="block">
                   {renderSplitWords(
-                    second,
-                    firstWordsCount,
+                    returnSecond,
+                    returnFirstWordsCount,
                     "hero-word--accent-dark hero-return-word",
-                    totalWords,
+                    returnTotalWords,
                   )}
                 </span>
               </>

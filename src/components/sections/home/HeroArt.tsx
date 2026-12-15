@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { LogoMark } from "@/components/brand/LogoMark";
+import { volcanoImage } from "@/components/site/VolcanoImage";
 import { cn } from "@/components/ui/cn";
 
 /**
@@ -12,7 +13,7 @@ export function HeroArt({ className }: { className?: string }) {
     <div aria-hidden="true" className={cn("home-hero-art", className)}>
       <div className="home-hero-art__sky" />
       <Image
-        src="/media/hero/volcano.webp"
+        src={volcanoImage}
         alt=""
         fill
         priority

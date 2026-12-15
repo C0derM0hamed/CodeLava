@@ -12,9 +12,9 @@ export default async function HeroLab({ searchParams }: { searchParams: Promise<
   const locale = ar ? "ar" : "en";
   const copy = (
     <>
-      <span className="kicker-rule">{ar ? "ابتكار يتدفق برمجياً" : "Software & AI Solutions"}</span>
-        <h1>{ar ? "ابنِ ما يدفع" : "Build what moves"}<br /> <span className="text-lava-gradient">{ar ? "أعمالك إلى الأمام." : "your business forward."}</span></h1>
-        <p>{ar ? "نصمّم ونطوّر منتجات رقمية وبرمجيات مخصّصة وحلول ذكاء اصطناعي تنسجم مع طريقة عملك." : "CodeLava designs and engineers digital products, custom software and AI solutions around the way your business works."}</p>
+      <span className="kicker-rule">{ar ? "تطوير ويب · تطبيقات جوال · متاجر إلكترونية · ذكاء اصطناعي" : "CUSTOM WEB · MOBILE · E-COMMERCE · UI/UX · APPLIED AI"}</span>
+        <h1>{ar ? "برمجيات تدفع" : "Software That Moves"}<br /> <span className="text-lava-gradient">{ar ? "أعمالك للأمام." : "Your Business Forward."}</span></h1>
+        <p>{ar ? "تصمّم Ignix وتطوّر منصات الويب وتطبيقات الجوال والمتاجر الإلكترونية وتجارب UI/UX وأتمتة الذكاء الاصطناعي حول مؤشرات أداء عملك." : "Ignix designs and delivers custom web platforms, mobile apps, e-commerce stores, UI/UX, and AI automation built around your business KPIs."}</p>
         <div className="dl-lab-actions">
           <a href={`/${locale}/quote`}>{ar ? "ناقش مشروعك معنا" : "Discuss your project"}<ArrowRight size={16} /></a>
           <a href="#services">{ar ? "اكتشف خدماتنا" : "Explore our services"}<ArrowDown size={15} /></a>

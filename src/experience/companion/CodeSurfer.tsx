@@ -1817,7 +1817,7 @@ export function CodeSurfer({ locale }: CodeSurferProps) {
           type="button"
           onClick={restore}
           className="cs-dock"
-          aria-label={isAr ? "إظهار شخصية CodeLava التفاعلية" : "Show CodeLava interactive companion"}
+          aria-label={isAr ? "إظهار شخصية Ignix التفاعلية" : "Show Ignix interactive companion"}
         >
           <span className="cs-dock-code" aria-hidden="true">
             &lt;/&gt;

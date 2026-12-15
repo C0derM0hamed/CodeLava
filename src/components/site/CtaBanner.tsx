@@ -5,6 +5,7 @@ import { useId, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/components/ui/cn";
 import { VolcanicPillCta, VolcanicSwoosh } from "@/components/sections/home/HomePrimitives";
+import { volcanoImage } from "./VolcanoImage";
 import "@/components/sections/home/home-sections.css";
 
 export interface CtaBannerLink {
@@ -39,7 +40,7 @@ export function CtaBanner({
   lead,
   primary,
   secondary,
-  imageSrc = "/media/hero/volcano.webp",
+  imageSrc = volcanoImage,
   headingLevel = "h2",
   className,
 }: CtaBannerProps) {

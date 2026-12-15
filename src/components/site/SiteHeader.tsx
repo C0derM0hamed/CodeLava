@@ -12,7 +12,6 @@ import { LocaleSwitch } from "./LocaleSwitch";
 import { MobileMenu, type NavItem } from "./MobileMenu";
 
 export const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
-  { key: "home", href: "/" },
   { key: "services", href: "/services" },
   { key: "work", href: "/work" },
   { key: "process", href: "/process" },
@@ -102,19 +101,10 @@ export function SiteHeader({
     // transitions animate it in — re-check until the new DOM has settled so the header never
     // keeps light-chrome (dark text) over a dark hero.
     const timers = [60, 250, 600, 1200].map((ms) => window.setTimeout(evaluate, ms));
-    let raf = 0;
-    const onMutate = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(evaluate);
-    };
-    const observer = new MutationObserver(onMutate);
-    observer.observe(document.body, { childList: true, subtree: true });
     window.addEventListener("scroll", evaluate, { passive: true });
     window.addEventListener("resize", evaluate, { passive: true });
     return () => {
       timers.forEach((id) => window.clearTimeout(id));
-      cancelAnimationFrame(raf);
-      observer.disconnect();
       window.removeEventListener("scroll", evaluate);
       window.removeEventListener("resize", evaluate);
     };

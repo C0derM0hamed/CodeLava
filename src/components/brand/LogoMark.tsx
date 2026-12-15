@@ -57,7 +57,7 @@ export function LogoMark({
   tone = "auto",
   priority = false,
   className = "",
-  title = "CodeLava",
+  title = "Ignix",
   "aria-hidden": ariaHidden,
 }: LogoMarkProps) {
   const numericSize = typeof size === "number" ? size : Number.parseFloat(size);

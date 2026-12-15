@@ -7,6 +7,8 @@ export { HomeServices } from "./HomeServices";
 export { HomeFeaturedProject } from "./HomeFeaturedProject";
 export { AchievementsCard } from "./HomeAchievements";
 export { HomeProcessBand } from "./HomeProcessBand";
+export { HomeWhyIgnix } from "./HomeWhyIgnix";
+export type { HomeWhyIgnixProps, WhyComparisonRow } from "./HomeWhyIgnix";
 export { HomeTechnologies } from "./HomeTechnologies";
 export { HomeTestimonials } from "./HomeTestimonials";
 export type { HomeTestimonialsLabels } from "./HomeTestimonials";

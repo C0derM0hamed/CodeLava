@@ -104,12 +104,12 @@ function OgLogoMark({ height = 42 }: { height?: number }) {
  * Uses pure flexbox + inline styles so Satori renders deterministically with zero external CSS.
  */
 export function CodeLavaOgTemplate({
-  kicker = "SOFTWARE & AI SOLUTIONS",
+  kicker = "CUSTOM WEB · MOBILE · E-COMMERCE · AI",
   title,
   subtitle,
   tags = [],
   locale = "en",
-  footerLabel = "CodeLava",
+  footerLabel = "Ignix",
 }: CodeLavaOgProps) {
   const isRtl = locale === "ar";
   const rowDir: CSSProperties["flexDirection"] = isRtl ? "row-reverse" : "row";
@@ -163,9 +163,8 @@ export function CodeLavaOgTemplate({
               letterSpacing: "-0.035em",
             }}
           >
-            <span style={{ color: OG_PALETTE.ash50 }}>Code</span>
-            <span style={{ color: OG_PALETTE.lava500 }}>Lava</span>
-            <span style={{ color: OG_PALETTE.ash50 }}>.</span>
+            <span style={{ color: OG_PALETTE.ash50 }}>Ign</span>
+            <span style={{ color: OG_PALETTE.lava500 }}>ix.</span>
           </div>
         </div>
 

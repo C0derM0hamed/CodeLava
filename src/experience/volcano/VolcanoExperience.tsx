@@ -17,7 +17,7 @@ export interface VolcanoProps {
 function Wordmark() {
   return (
     <span dir="ltr" className="cl-volcano-wordmark">
-      Code<span>Lava.</span>
+      Ign<span>ix.</span>
     </span>
   );
 }
@@ -93,7 +93,7 @@ export default function VolcanoExperience({
       <section
         ref={root}
         data-surface="dark"
-        aria-label="CodeLava"
+        aria-label="Ignix"
         lang={locale}
         dir={ar ? "rtl" : "ltr"}
         className={["cl-volcano-scene", className].filter(Boolean).join(" ")}

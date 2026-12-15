@@ -311,17 +311,18 @@
 @media (max-width: 900px) {
   .dl-poster,
   .dl-stage[dir="rtl"] .dl-poster {
-    object-position: 71% 42%; /* crater ~66% across; centred on phones */
+    object-position: 69% 42%; /* crater ~68.5% across; centred on phones */
   }
 
   .dl-scrim,
   [dir="rtl"] .dl-scrim {
     background: linear-gradient(
       180deg,
-      color-mix(in oklab, var(--obsidian-950) 75%, transparent) 0%,
-      color-mix(in oklab, var(--obsidian-950) 25%, transparent) 20%,
-      color-mix(in oklab, var(--obsidian-950) 42%, transparent) 48%,
-      color-mix(in oklab, var(--obsidian-950) 86%, transparent) 80%,
+      color-mix(in oklab, var(--obsidian-950) 72%, transparent) 0%,
+      color-mix(in oklab, var(--obsidian-950) 14%, transparent) 18%,
+      color-mix(in oklab, var(--obsidian-950) 18%, transparent) 44%,
+      color-mix(in oklab, var(--obsidian-950) 64%, transparent) 66%,
+      color-mix(in oklab, var(--obsidian-950) 90%, transparent) 84%,
       var(--obsidian-950) 100%
     );
   }

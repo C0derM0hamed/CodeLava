@@ -9,7 +9,7 @@ import { routing } from "@/i18n/routing";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export const alt = "CodeLava";
+export const alt = "Ignix";
 
 export default async function OpenGraphImage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -49,7 +49,7 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
         style={{ position: "absolute", top: 0, left: 0 }} />
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, #120c10 0%, transparent 100%)" }} />
       <div style={{ display: "flex", fontSize: 118, fontWeight: 700, letterSpacing: -6 }}>
-        Code<span style={{ color: "#ff6a00" }}>Lava.</span>
+        Ign<span style={{ color: "#ff6a00" }}>ix.</span>
       </div>
       <div style={{ display: "flex", width: 96, height: 3, marginTop: 25, marginBottom: 20, background: "#ff6a00" }} />
       {arabicImage ? (
