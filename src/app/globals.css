@@ -845,11 +845,46 @@ html.cursor-flame-active select {
 .wa-fab:active { transform: scale(0.94); }
 .wa-fab:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
+.wa-fab__badge {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  inset-inline-end: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(18, 12, 16, 0.92);
+  color: #fbf7f2;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+}
+
+.wa-fab__badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #25d366;
+  box-shadow: 0 0 8px rgba(37, 211, 102, 0.85);
+}
+
 @media (max-width: 639px) {
   .wa-fab {
     inset-inline-end: 14px;
     bottom: 14px;
     width: 46px;
     height: 46px;
+  }
+
+  .wa-fab__badge {
+    bottom: calc(100% + 6px);
+    padding: 2px 8px;
+    font-size: 0.625rem;
   }
 }

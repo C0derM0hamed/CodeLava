@@ -313,7 +313,7 @@ export function SiteFooter({
           {/* Bottom bar */}
           <div className="flex flex-col gap-4 border-t border-line py-6 pe-16 text-sm text-faint md:flex-row md:items-center md:justify-between lg:pe-20">
             <p>
-              <bdi dir="ltr">© {displayYear} CodeLava.</bdi> {t("rights")}
+              <bdi dir="ltr">© {displayYear} Ignix.</bdi> {t("rights")}
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
               <nav aria-label={t("legalLabel")} className="flex flex-wrap items-center gap-x-5 gap-y-2">

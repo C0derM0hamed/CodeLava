@@ -1571,3 +1571,102 @@
   background: linear-gradient(to bottom, #ffcf4a, #ff7a18 70%, #f25500);
   box-shadow: 0 0 16px #ff7a18;
 }
+
+/* ================================================================ 01b. MULTI-PROJECT KPI SUBCARDS */
+
+.hs-work-subcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(21, 28, 44, 0.09);
+  background: var(--surface);
+  box-shadow:
+    0 10px 26px -16px rgba(32, 20, 18, 0.08),
+    0 1px 3px rgba(32, 20, 18, 0.03);
+  transition:
+    transform 340ms var(--ease-out-expo),
+    border-color 280ms ease,
+    box-shadow 340ms var(--ease-out-expo);
+}
+
+.hs-work-subcard::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 18%;
+  z-index: 20;
+  block-size: 2px;
+  border-radius: 0 0 9999px 9999px;
+  background: linear-gradient(90deg, transparent, #ff8a1f 35%, #f25500 65%, transparent);
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.hs-work-subcard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 134, 38, 0.42);
+  box-shadow:
+    0 22px 44px -18px rgba(32, 20, 18, 0.14),
+    0 8px 22px -12px rgba(242, 92, 5, 0.2);
+}
+
+.hs-work-subcard:hover::before {
+  opacity: 1;
+}
+
+.hs-work-subcard:hover .hs-round-arrow {
+  border-color: transparent;
+  background: linear-gradient(135deg, #ff8f26 0%, #f55900 100%);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.hs-work-subcard__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #140e12;
+  border-bottom: 1px solid rgba(21, 28, 44, 0.08);
+}
+
+/* ================================================================ 02b. WHY IGNIX COMPARISON */
+
+.hs-why-table-shell {
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1px solid rgba(21, 28, 44, 0.09);
+  background: var(--surface);
+  box-shadow:
+    0 18px 40px -24px rgba(21, 28, 44, 0.12),
+    0 2px 6px rgba(21, 28, 44, 0.04);
+}
+
+.hs-why-col-ignix {
+  position: relative;
+  background: linear-gradient(180deg, #1b1113 0%, #120c10 100%);
+  border-inline-start: 1px solid rgba(255, 138, 36, 0.35);
+}
+
+.hs-why-col-ignix--head {
+  border-top: 2px solid #ff8a24;
+}
+
+.hs-why-mobile-card {
+  border-radius: 22px;
+  border: 1px solid rgba(21, 28, 44, 0.09);
+  background: var(--surface);
+  padding: 1.25rem;
+  box-shadow:
+    0 10px 26px -16px rgba(32, 20, 18, 0.08),
+    0 1px 3px rgba(32, 20, 18, 0.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-work-subcard:hover,
+  .hs-work-subcard:hover .hs-round-arrow {
+    transform: none;
+  }
+}

@@ -41,7 +41,7 @@ const PLATFORM_META: Record<
   bahr: { accent: "#0d9488", soft: "rgba(13, 148, 136, 0.14)", badgeText: "#0b756c", glyph: "ب" },
   freelancer: { accent: "#29b2fe", soft: "rgba(41, 178, 254, 0.14)", badgeText: "#0f7ab8", glyph: "FL" },
   clutch: { accent: "#ef4335", soft: "rgba(239, 67, 53, 0.14)", badgeText: "#c53024", glyph: "C" },
-  direct: { accent: "#ff6a00", soft: "rgba(255, 106, 0, 0.14)", badgeText: "#c2470a", glyph: "CL" },
+  direct: { accent: "#ff6a00", soft: "rgba(255, 106, 0, 0.14)", badgeText: "#c2470a", glyph: "IX" },
   other: { accent: "#ff8a2a", soft: "rgba(255, 138, 42, 0.14)", badgeText: "#c2470a", glyph: "★" },
 };
 

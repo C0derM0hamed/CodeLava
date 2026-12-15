@@ -49,16 +49,16 @@ export const sectionRegistry = {
   home: {
     hero: section("Home hero", {
       ...block(
-        copy("Software & AI Solutions", "حلول البرمجيات والذكاء الاصطناعي"),
-        copy("We Turn Ideas Into\nReal Digital Products.", "نحوّل الأفكار إلى\nمنتجات رقمية حقيقية."),
-        copy("CodeLava designs and engineers digital products, custom software and AI solutions around the way your business works.",
-          "تصمّم CodeLava وتطوّر منتجات رقمية وبرمجيات مخصّصة وحلول ذكاء اصطناعي تنسجم مع أسلوب عملك."),
+        copy("CUSTOM WEB · MOBILE · E-COMMERCE · UI/UX · APPLIED AI", "تطوير ويب · تطبيقات جوال · متاجر إلكترونية · UI/UX · ذكاء اصطناعي"),
+        copy("Software That Moves\nYour Business Forward.", "برمجيات تدفع\nأعمالك للأمام."),
+        copy("Ignix designs and delivers custom web platforms, mobile apps, e-commerce stores, UI/UX, and AI automation built around your business KPIs—with weekly working demos and 100% code ownership.",
+          "تصمّم Ignix وتطوّر منصات الويب وتطبيقات الجوال والمتاجر الإلكترونية وتجارب UI/UX وأتمتة الذكاء الاصطناعي حول مؤشرات أداء عملك — بعروض أسبوعية لنسخ حية وملكية كاملة للكود."),
       ),
-      ctaLabel: copy("Start Your Project", "ابدأ مشروعك"),
-      secondaryCtaLabel: copy("View Our Work", "شاهد أعمالنا"),
+      ctaLabel: copy("Get a Free 24h Scope", "احصل على خطة عمل مجانية"),
+      secondaryCtaLabel: copy("See Delivered Results", "شاهد نتائج مشاريعنا"),
     }),
     clients: section("Client logos", {
-      eyebrow: copy("Trusted by teams across the Gulf and beyond", "شركاء نجاح في الخليج وخارجه"),
+      eyebrow: copy("Trusted by teams in Egypt, the Gulf & Worldwide", "شركاء نجاح في مصر والخليج وحول العالم"),
     }),
     services: section("Services", block(
       copy("Services", "خدماتنا"), copy("Engineering for the way you work.", "هندسة برمجية تنسجم مع طريقة عملك."),
@@ -75,6 +75,17 @@ export const sectionRegistry = {
       copy("We make the important decisions visible, from discovery to release and beyond.",
         "نُبقي القرارات المهمة واضحة أمامك منذ الاكتشاف وحتى الإطلاق وما بعده."),
     )),
+    why: section("Why Ignix", {
+      ...block(
+        copy("Why Ignix", "لماذا Ignix؟"),
+        copy("Built for Outcomes,\nNot Overhead.", "نُصمّم للنتائج،\nلا للتعقيد."),
+        copy(
+          "See how Ignix compares to disconnected freelancers and traditional agencies across the metrics that actually determine whether your product ships and performs.",
+          "قارن بين أسلوب عمل Ignix والمستقلّين المتفرّقين والوكالات التقليدية عبر المعايير التي تحدّد فعليًا نجاح إطلاق منتجك وتحقيق أهداف عملك.",
+        ),
+      ),
+      ctaLabel: copy("Get a Free 24h Scope", "احصل على خطة عمل مجانية"),
+    }),
     technologies: section("Technologies", block(
       copy("Technologies", "التقنيات"), copy("Tools chosen for the job.", "لكل مشروع تقنياته المناسبة."),
       copy("We choose a stack your team can operate, maintain and extend as the product evolves.",
@@ -86,10 +97,10 @@ export const sectionRegistry = {
     )),
     about: section("About teaser", {
       ...block(
-        copy("About CodeLava", "عن CodeLava"),
+        copy("About Ignix", "عن Ignix"),
         copy("A software partner\nthat thinks like an owner", "شريك تقني\nيهتم بمشروعك كأنه مشروعه"),
-        copy("We’re a team of engineers and designers building custom software, digital products and applied AI for businesses in the Gulf, Egypt and beyond — with the care we’d want for our own company.",
-          "نحن فريق من المهندسين والمصمّمين نبني برمجيات مخصّصة ومنتجات رقمية وحلول ذكاء اصطناعي للشركات في الخليج ومصر وخارجهما، بالعناية نفسها التي نريدها لشركتنا."),
+        copy("Ignix designs and delivers custom web platforms, mobile apps, e-commerce stores, UI/UX, and applied AI for businesses across Egypt, the Gulf & Worldwide — focused on measurable outcomes and clean handover.",
+          "تصمّم Ignix وتطوّر منصات الويب وتطبيقات الجوال والمتاجر الإلكترونية وتجارب UI/UX وحلول الذكاء الاصطناعي للشركات في مصر والخليج وحول العالم — بتركيز كامل على النتائج القابلة للقياس والتسليم النظيف."),
       ),
       ctaLabel: copy("More about us", "تعرّف علينا أكثر"),
     }),
@@ -99,7 +110,7 @@ export const sectionRegistry = {
     )),
     faq: section("Frequently asked questions", block(
       copy("FAQ", "الأسئلة الشائعة"), copy("Before we get started.", "قبل أن نبدأ."),
-      copy("Answers to common questions about working with CodeLava.", "إجابات عن أبرز الأسئلة حول العمل مع CodeLava."),
+      copy("Answers to common questions about working with Ignix.", "إجابات عن أبرز الأسئلة حول العمل مع Ignix."),
     )),
     cta,
   },

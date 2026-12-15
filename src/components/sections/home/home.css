@@ -240,6 +240,7 @@
     letter-spacing: -0.025em;
     font-feature-settings: "kern" 1, "liga" 1;
     margin-block-end: 1.75rem;
+    text-wrap: balance;
     text-shadow: 0 8px 24px rgba(7, 6, 10, 0.55);
   }
 
@@ -342,14 +343,14 @@
 
 .hero-eyebrow-editorial__label {
   font-family: var(--font-sans);
-  font-size: clamp(0.65rem, 0.6rem + 0.18vw, 0.8125rem);
+  font-size: clamp(0.65rem, 0.6rem + 0.16vw, 0.78rem);
   font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: 0.28em;
+  line-height: 1.35;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: color-mix(in oklab, var(--pearl-50) 86%, var(--ink-200));
   text-shadow: 0 2px 12px color-mix(in oklab, var(--obsidian-950) 75%, transparent);
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .hero-eyebrow-editorial__streak {
@@ -357,8 +358,9 @@
   display: inline-flex;
   align-items: center;
   flex: 0 1 auto;
-  inline-size: clamp(3.5rem, 2.5rem + 6vw, 9.5rem);
-  min-inline-size: 2.5rem;
+  flex-shrink: 1;
+  inline-size: clamp(2.5rem, 2rem + 4.5vw, 7.5rem);
+  min-inline-size: 1.5rem;
   block-size: 14px;
 }
 
@@ -418,7 +420,7 @@
 
   .hero-eyebrow-editorial__label {
     font-size: 0.625rem;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.09em;
   }
 
   :is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .hero-eyebrow-editorial__label {
@@ -570,8 +572,7 @@
 
 @media (min-width: 1024px) {
   .home-hero-title--dark .hero-scroll-layer--line1,
-  .home-hero-title--dark .hero-scroll-layer--line2,
-  .dl-stage[data-story] .hero-return-title > span {
+  .home-hero-title--dark .hero-scroll-layer--line2 {
     white-space: nowrap;
   }
 }
@@ -674,6 +675,47 @@
   font-weight: 300;
   color: color-mix(in oklab, var(--pearl-50) 76%, var(--ink-300));
   text-shadow: 0 2px 16px color-mix(in oklab, var(--obsidian-950) 78%, transparent);
+}
+
+/* Above-the-fold proof strip beneath hero CTAs */
+.hero-proof-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  margin-block-start: 1.1rem;
+  padding: 0;
+  list-style: none;
+  max-inline-size: 46rem;
+}
+
+.hero-proof-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.hero-proof-sep {
+  color: rgba(255, 160, 72, 0.72);
+  font-weight: 700;
+}
+
+.hero-proof-text {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: rgba(247, 238, 232, 0.84);
+  text-shadow: 0 2px 12px rgba(7, 6, 10, 0.75);
+}
+
+.hero-proof-text--star {
+  color: #ffcf6b;
+  font-weight: 600;
+}
+
+:is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .hero-proof-text {
+  font-size: 0.84rem;
 }
 
 :is(:root:lang(ar), [lang="ar"], [dir="rtl"]) .hero-lead {

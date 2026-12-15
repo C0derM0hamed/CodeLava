@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { formatNumber } from "@/lib/i18n-content";
 import type { ProjectDetail } from "@/server/queries";
+import { volcanoImage } from "@/components/site/VolcanoImage";
 import { CodeEmblemTag, VolcanicSwoosh, VolcanicWaveEdge } from "../home/HomePrimitives";
 import { CaseStudyMediaFrame } from "./CaseStudyMediaFrame";
 import { deviceFor } from "./device";
@@ -61,7 +62,7 @@ export function CaseStudyHero({
         {/* Ambient photographic volcanic warmth at top-end */}
         <div aria-hidden="true" className="wk-hero__photo opacity-20">
           <Image
-            src="/media/hero/volcano.webp"
+            src={volcanoImage}
             alt=""
             fill
             sizes="(max-width: 1024px) 100vw, 68vw"

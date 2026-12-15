@@ -6,6 +6,7 @@ type Frame = { index: number; tier: Tier; bitmap: ImageBitmap };
 type Request = Pick<Frame, "index" | "tier">;
 
 const last = manifest.frameCount - 1;
+const frameVersion = "version" in manifest && manifest.version ? `?v=${manifest.version}` : "";
 const anchors = [0, 0.25, 0.5, 0.75, 1].map((p) => Math.round(last * p));
 const IDLE_FRAME_INTERVAL_MS = 34; // ~29fps ambient embers when not scrolling (prevents 120Hz burn)
 const key = ({ index, tier }: Request) => tier + "/" + String(index).padStart(3, "0");
@@ -49,32 +50,32 @@ export function mountDaylight(art: HTMLElement, signal: AbortSignal, onProgress?
   let featherTop: CanvasGradient | null = null;
   let featherBottom: CanvasGradient | null = null;
 
-  function ensureFeatherGradients(x: number, y: number, width: number, height: number, w: number, h: number) {
+  function ensureFeatherGradients(x: number, y: number, width: number, height: number) {
     if (!context) return;
-    const geomKey = `${x.toFixed(1)},${y.toFixed(1)},${width.toFixed(1)},${height.toFixed(1)},${w},${h}`;
+    const geomKey = `${x.toFixed(1)},${y.toFixed(1)},${width.toFixed(1)},${height.toFixed(1)}`;
     if (geomKey === cachedFeatherKey) return;
     cachedFeatherKey = geomKey;
 
-    const fadeW = Math.max(24, w * 0.14);
-    const fadeH = Math.max(24, h * 0.14);
+    const fadeW = Math.max(36, width * 0.16);
+    const fadeH = Math.max(36, height * 0.18);
     const transparent = "rgba(0,0,0,0)";
 
-    const gL = context.createLinearGradient(0, 0, fadeW, 0);
+    const gL = context.createLinearGradient(x, 0, x + fadeW, 0);
     gL.addColorStop(0, backdrop);
     gL.addColorStop(1, transparent);
     featherLeft = gL;
 
-    const gR = context.createLinearGradient(w - fadeW, 0, w, 0);
+    const gR = context.createLinearGradient(x + width - fadeW, 0, x + width, 0);
     gR.addColorStop(0, transparent);
     gR.addColorStop(1, backdrop);
     featherRight = gR;
 
-    const gT = context.createLinearGradient(0, 0, 0, fadeH);
+    const gT = context.createLinearGradient(0, y, 0, y + fadeH);
     gT.addColorStop(0, backdrop);
     gT.addColorStop(1, transparent);
     featherTop = gT;
 
-    const gB = context.createLinearGradient(0, h - fadeH, 0, h);
+    const gB = context.createLinearGradient(0, y + height - fadeH, 0, y + height);
     gB.addColorStop(0, transparent);
     gB.addColorStop(1, backdrop);
     featherBottom = gB;
@@ -97,12 +98,21 @@ export function mountDaylight(art: HTMLElement, signal: AbortSignal, onProgress?
     const img = best.bitmap;
     const compact = art.clientWidth <= 900;
     const cover = Math.max(w / img.width, h / img.height);
-    const width = img.width * cover;
-    const height = img.height * cover;
-    const x = (w - width) * (compact ? 0.68 : rtl ? 0.66 : 0.34);
-    const y = (h - height) * (compact ? 0.42 : 0.46);
     const clampedProgress = Math.max(0, progress);
-    const reveal = smoothstep(0.68, 0.80, clampedProgress);
+    const reveal = smoothstep(0.66, 0.82, clampedProgress);
+
+    const endScale = compact ? Math.min(cover * 0.86, (w * 1.15) / img.width) : cover * 0.68;
+    const scale = cover + (endScale - cover) * reveal;
+    const width = img.width * scale;
+    const height = img.height * scale;
+
+    const startX = (w - img.width * cover) * (compact ? 0.68 : rtl ? 0.66 : 0.34);
+    const startY = (h - img.height * cover) * (compact ? 0.42 : 0.46);
+    const endX = (compact ? w * 0.5 : rtl ? w * 0.30 : w * 0.70) - width * 0.5;
+    const endY = (compact ? h * 0.33 : h * 0.50) - height * 0.5;
+
+    const x = startX + (endX - startX) * reveal;
+    const y = startY + (endY - startY) * reveal;
 
     context.fillStyle = backdrop;
     context.fillRect(0, 0, w, h);
@@ -124,24 +134,26 @@ export function mountDaylight(art: HTMLElement, signal: AbortSignal, onProgress?
 
     // Subtle edge feathering during final logo identity reveal + delicate crown embers
     if (reveal > 0.01) {
-      ensureFeatherGradients(x, y, width, height, w, h);
+      ensureFeatherGradients(x, y, width, height);
+      const fadeW = Math.max(36, width * 0.16);
+      const fadeH = Math.max(36, height * 0.18);
       context.save();
       context.globalAlpha = reveal;
       if (featherLeft) {
         context.fillStyle = featherLeft;
-        context.fillRect(0, 0, w * 0.16, h);
+        context.fillRect(x - 2, y - 2, fadeW + 4, height + 4);
       }
       if (featherRight) {
         context.fillStyle = featherRight;
-        context.fillRect(w * 0.84, 0, w * 0.16, h);
+        context.fillRect(x + width - fadeW - 2, y - 2, fadeW + 4, height + 4);
       }
       if (featherTop) {
         context.fillStyle = featherTop;
-        context.fillRect(0, 0, w, h * 0.16);
+        context.fillRect(x - 2, y - 2, width + 4, fadeH + 4);
       }
       if (featherBottom) {
         context.fillStyle = featherBottom;
-        context.fillRect(0, h * 0.84, w, h * 0.16);
+        context.fillRect(x - 2, y + height - fadeH - 2, width + 4, fadeH + 4);
       }
       context.restore();
       fire.renderIdentityLayer(context, frameRect);
@@ -184,7 +196,7 @@ export function mountDaylight(art: HTMLElement, signal: AbortSignal, onProgress?
     const controller = new AbortController();
     pending.set(id, controller);
     try {
-      const response = await fetch("/media/hero/seq/" + id + "." + manifest.format, { signal: controller.signal, cache: "force-cache" });
+      const response = await fetch(`/media/hero/seq/${id}.${manifest.format}${frameVersion}`, { signal: controller.signal, cache: "force-cache" });
       if (!response.ok) throw new Error(String(response.status));
       const blob = await response.blob();
       if (controller.signal.aborted) return;

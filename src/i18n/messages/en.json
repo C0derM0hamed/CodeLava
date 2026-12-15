@@ -19,17 +19,17 @@
     "mainLabel": "Primary navigation",
     "switchToLocale": "العربية",
     "switchLanguageAria": "Switch language to Arabic",
-    "homeAria": "CodeLava home",
-    "getQuote": "Get a quote",
+    "homeAria": "Ignix home",
+    "getQuote": "Free Scope",
     "menuTitle": "Menu"
   },
   "footer": {
-    "tagline": "Software & AI Solutions",
+    "tagline": "Custom Web, Mobile, E-Commerce & AI",
     "navigation": "Explore",
     "contact": "Get in touch",
     "socials": "Follow us",
     "privacy": "Privacy policy",
-    "copyright": "© {year} CodeLava. All rights reserved.",
+    "copyright": "© {year} Ignix. All rights reserved.",
     "backToTop": "Back to top",
     "closingEyebrow": "Ready when you are",
     "directScopeEyebrow": "Direct scope",
@@ -44,22 +44,22 @@
     "ctaLead": "Let’s talk through your idea and turn it into a digital product that performs.",
     "ctaPrimary": "Get a quote",
     "ctaSecondary": "Contact us",
-    "blurb": "Custom software, web, mobile and AI solutions for ambitious businesses across the Gulf, Egypt and beyond.",
+    "blurb": "Custom web platforms, mobile apps, e-commerce stores, UI/UX, and AI automation built around measurable business KPIs for clients in Egypt, the Gulf & Worldwide.",
     "quickLinksHeading": "Quick links",
     "servicesHeading": "Services",
     "companyHeading": "Company",
     "contactInfoHeading": "Contact info",
     "startHeading": "Start a project",
-    "startLead": "Share your idea and requirements — we’ll come back with a clear scope and estimate.",
+    "startLead": "Share your goals and requirements — we’ll return within 24 hours with a clear scope and milestone plan.",
     "startCta": "Request a proposal",
-    "socialsLabel": "CodeLava on social media",
-    "followOn": "CodeLava on {network}",
+    "socialsLabel": "Ignix on social media",
+    "followOn": "Ignix on {network}",
     "legalLabel": "Legal"
   },
   "common": {
     "notifications": "Notifications",
-    "brand": "CodeLava",
-    "tagline": "Software & AI Solutions",
+    "brand": "Ignix",
+    "tagline": "CUSTOM WEB · MOBILE · E-COMMERCE · UI/UX · APPLIED AI",
     "discussProject": "Discuss your project",
     "getInTouch": "Get in touch",
     "requestQuote": "Request a quote",
@@ -87,17 +87,24 @@
     "removeFile": "Remove {name}"
   },
   "home": {
-    "title": "We Turn Ideas Into\nReal Digital Products.",
-    "description": "CodeLava designs and engineers digital products, custom software and AI solutions around the way your business works.",
+    "title": "Software That Moves\nYour Business Forward.",
+    "description": "Ignix designs and delivers custom web platforms, mobile apps, e-commerce stores, UI/UX, and AI automation built around your business KPIs—with weekly working demos and 100% code ownership.",
     "exploreWork": "Explore our work",
     "selectedWork": "Selected work",
     "clientPerspectives": "From our clients",
     "clients": "Clients",
     "achievements": "Milestones",
     "latestInsights": "Latest insights",
-    "startProject": "Start Your Project",
-    "viewWork": "View Our Work",
-    "trustedBy": "Trusted by teams across the Gulf and beyond",
+    "startProject": "Get a Free 24h Scope",
+    "viewWork": "See Delivered Results",
+    "trustedBy": "Trusted by teams in Egypt, the Gulf & Worldwide",
+    "heroProof": {
+      "reviews": "★ Verified 5.0 Client Reviews",
+      "demos": "Weekly Working Demos",
+      "milestones": "Clear Milestones",
+      "ownership": "100% Code Ownership"
+    },
+    "heroReturnTitle": "Clear Scope. On-Time Delivery.\nSoftware Built to Perform.",
     "exploreServices": "Explore All Services",
     "moreServices": "More services",
     "servicesSection": {
@@ -139,11 +146,56 @@
     "allArticles": "View all articles",
     "allQuestions": "View all questions",
     "about": {
-      "eyebrow": "About CodeLava",
+      "eyebrow": "About Ignix",
       "title": "A software partner\nthat thinks like an owner",
-      "description": "We’re a team of engineers and designers building custom software, digital products and applied AI for businesses in the Gulf, Egypt and beyond — with the care we’d want for our own company.",
+      "description": "Ignix designs and delivers custom web platforms, mobile apps, e-commerce stores, UI/UX, and applied AI for businesses across Egypt, the Gulf & Worldwide — focused on measurable outcomes and clean handover.",
       "cta": "More about us",
-      "imageAlt": "The CodeLava logo: code brackets around a glowing volcano"
+      "imageAlt": "The Ignix logo: code brackets around a glowing volcano"
+    },
+    "why": {
+      "eyebrow": "Why Ignix",
+      "title": "Built for Outcomes,\nNot Overhead.",
+      "description": "See how Ignix compares to disconnected freelancers and traditional agencies across the metrics that actually determine whether your product ships and performs.",
+      "cta": "Get a Free 24h Scope",
+      "criterionHeading": "What matters",
+      "columns": {
+        "freelancers": "Disconnected Freelancers",
+        "agencies": "Traditional Agencies",
+        "ignix": "Ignix"
+      },
+      "recommendedBadge": "Recommended",
+      "rows": {
+        "kpi": {
+          "label": "KPI Alignment",
+          "freelancers": "Builds isolated tickets without owning business outcomes",
+          "agencies": "Lengthy discovery decks detached from live product KPIs",
+          "ignix": "Every feature mapped to conversion, speed & operational KPIs"
+        },
+        "demo": {
+          "label": "Speed to First Demo",
+          "freelancers": "Unpredictable progress and uneven delivery rhythm",
+          "agencies": "Weeks of meetings before you see working software",
+          "ignix": "Free 24h scope plan & weekly working demos on live staging"
+        },
+        "coverage": {
+          "label": "Full-Stack Coverage",
+          "freelancers": "Siloed skills — you coordinate web, mobile, UX & AI yourself",
+          "agencies": "Slow handoffs across disconnected internal departments",
+          "ignix": "Unified Web, Mobile, E-Commerce, UI/UX & Applied AI under one roof"
+        },
+        "transparency": {
+          "label": "Transparent Delivery",
+          "freelancers": "Ad-hoc updates with inconsistent QA and documentation",
+          "agencies": "Account layers and slide decks that obscure real progress",
+          "ignix": "Clear milestones, direct communication & native AR/EN parity"
+        },
+        "ownership": {
+          "label": "100% Code Ownership",
+          "freelancers": "Undocumented codebases that are hard to extend or hand over",
+          "agencies": "Proprietary wrappers or friction when moving in-house",
+          "ignix": "100% Git repo, design system, cloud access & clean docs from day one"
+        }
+      }
     },
     "values": {
       "bilingual": {
@@ -1404,10 +1456,10 @@
     "formProgress": "Form progress"
   },
   "meta": {
-    "title": "CodeLava — Software & AI Solutions",
-    "description": "CodeLava designs and engineers custom software, digital products and applied AI solutions for businesses in the Gulf and beyond.",
-    "tagline": "Software & AI Solutions",
-    "imageAlt": "CodeLava. Software & AI Solutions.",
+    "title": "Ignix — Custom Web, Mobile App, E-Commerce & AI Development",
+    "description": "Ignix designs and builds custom web apps, mobile apps, e-commerce platforms, UI/UX, and AI automation around your business KPIs. Weekly working demos and 100% code ownership for clients in Egypt, the Gulf & worldwide.",
+    "tagline": "Custom Web, Mobile, E-Commerce, UI/UX & AI",
+    "imageAlt": "Ignix. Custom Web, Mobile App, E-Commerce & AI Development.",
     "privacy": "Privacy policy",
     "notFound": "Page not found"
   },
@@ -1828,6 +1880,7 @@
         "services": "Services",
         "work": "Work",
         "process": "Process",
+        "why": "Why Ignix",
         "technologies": "Technologies",
         "blog": "Blog",
         "faq": "FAQ",
@@ -1840,6 +1893,7 @@
         "services": "Services",
         "work": "Work and achievements",
         "process": "Process",
+        "why": "Why Ignix",
         "technologies": "Technologies",
         "proof": "Testimonials",
         "about": "About teaser",

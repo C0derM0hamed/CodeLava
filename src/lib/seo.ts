@@ -14,6 +14,7 @@ export const brandIcons = {
 
 const meta = { en: en.meta, ar: ar.meta };
 const ogLocales = { en: "en_US", ar: "ar_SA" };
+const ogExtraAlternateLocales = ["ar_EG", "ar_AE"] as const;
 
 export function localizedPath(locale: AppLocale, path = "/") {
   const segment = path.replace(/^\/+|\/+$/g, "");
@@ -47,7 +48,7 @@ export function buildMetadata({ locale, path, title, description, image, noindex
   const fallback = meta[locale];
   const page = localizedPath(locale, path);
   const url = absoluteUrl(canonical ?? page);
-  const displayTitle = title ? `${title} — CodeLava` : fallback.title;
+  const displayTitle = title ? `${title} — Ignix` : fallback.title;
   const summary = description ?? fallback.description;
   const socialImage = typeof image === "string" ? { url: image } : image ?? {
     url: localizedPath(locale, "/opengraph-image"), alt: fallback.imageAlt, width: 1200, height: 630,
@@ -63,9 +64,12 @@ export function buildMetadata({ locale, path, title, description, image, noindex
     alternates: { canonical: url, languages: languageAlternates(path) },
     robots: noindex ? { index: false, follow: true } : undefined,
     openGraph: {
-      type, siteName: "CodeLava", title: displayTitle, description: summary, url,
+      type, siteName: "Ignix", title: displayTitle, description: summary, url,
       locale: ogLocales[locale],
-      alternateLocale: locales.filter((value) => value !== locale).map((value) => ogLocales[value]),
+      alternateLocale: [
+        ...locales.filter((value) => value !== locale).map((value) => ogLocales[value]),
+        ...ogExtraAlternateLocales,
+      ],
       images,
     },
     twitter: { card: "summary_large_image", title: displayTitle, description: summary, images },

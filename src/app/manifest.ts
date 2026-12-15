@@ -3,9 +3,9 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "CodeLava",
-    short_name: "CodeLava",
-    description: "Software & AI Solutions",
+    name: "Ignix",
+    short_name: "Ignix",
+    description: "Custom Web, Mobile App, E-Commerce, UI/UX & AI Development",
     start_url: "/",
     scope: "/",
     display: "standalone",

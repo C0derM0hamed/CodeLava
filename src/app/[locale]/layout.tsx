@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { fontVariables } from "@/app/fonts";
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
   const metadata = buildMetadata({ locale, description: t("description") });
   return {
     ...metadata,
-    title: { default: t("title"), template: "%s — CodeLava" },
+    title: { default: t("title"), template: "%s — Ignix" },
     openGraph: { ...metadata.openGraph, title: t("title") },
     twitter: { ...metadata.twitter, title: t("title") },
     icons: brandIcons,
@@ -42,11 +42,15 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const [settings, tc, services] = await Promise.all([
+  const [settings, tc, services, allMessages] = await Promise.all([
     getSiteSettings(locale),
     getTranslations({ locale, namespace: "common" }),
     getServices(locale),
+    getMessages({ locale }),
   ]);
+  const publicMessages = Object.fromEntries(
+    Object.entries(allMessages).filter(([key]) => key !== "admin"),
+  );
   const { contact } = settings;
   const socials: FooterSocialLink[] = Object.entries(settings.socials)
     .filter(([, href]) => typeof href === "string" && /^https?:\/\//.test(href))
@@ -54,7 +58,7 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
   return (
     <html lang={locale} dir={dirOf(locale)} className={fontVariables}>
       <body>
-        <NextIntlClientProvider>
+        <NextIntlClientProvider locale={locale} messages={publicMessages}>
           <ToastProvider closeLabel={tc("close")} notificationsLabel={tc("notifications")}>
             <SkipLink />
             <SmoothScrollProvider>
@@ -69,7 +73,17 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
                 socials={socials}
               />
             </SmoothScrollProvider>
-            <WhatsAppButton fallbackHref={`/${locale}/contact`} number={contact.whatsapp?.trim() || DEFAULT_WHATSAPP} label={locale === "ar" ? "تواصل معنا على واتساب" : "Chat with us on WhatsApp"} />
+            <WhatsAppButton
+              fallbackHref={`/${locale}/contact`}
+              number={contact.whatsapp?.trim() || DEFAULT_WHATSAPP}
+              label={locale === "ar" ? "تواصل مع Ignix عبر واتساب (رد خلال 24 ساعة)" : "Chat with Ignix on WhatsApp (24h reply)"}
+              message={
+                locale === "ar"
+                  ? "مرحباً Ignix! أود مناقشة مشروع والحصول على خطة عمل مجانية خلال 24 ساعة."
+                  : "Hi Ignix! I'd like to discuss a project and get a free 24h scope."
+              }
+              replyBadge={locale === "ar" ? "رد خلال 24 ساعة" : "24h reply"}
+            />
             <DesktopExtras locale={locale} />
           </ToastProvider>
         </NextIntlClientProvider>

@@ -263,19 +263,19 @@ export function createVolcanoFire() {
   let seeded = false;
 
   function craterPoint(rect: VolcanoFrameRect) {
-    // Crater rim in 16:9 film image space (calibrated against hero sequence frames)
+    // Crater rim in 16:9 film image space (calibrated against Ignix hero sequence frames)
     return {
-      cx: rect.x + rect.width * 0.662,
-      cy: rect.y + rect.height * 0.408,
+      cx: rect.x + rect.width * 0.685,
+      cy: rect.y + rect.height * 0.422,
       scale: rect.height / 900,
     };
   }
 
   function logoPeakPoint(rect: VolcanoFrameRect) {
-    // Mini volcano peak inside the CodeLava identity mark at reveal → 1
+    // Mini volcano peak inside the Ignix identity mark at reveal → 1
     return {
       lx: rect.x + rect.width * 0.50,
-      ly: rect.y + rect.height * 0.34,
+      ly: rect.y + rect.height * 0.415,
       scale: rect.height / 440,
     };
   }

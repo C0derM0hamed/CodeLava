@@ -3,20 +3,68 @@ import { appUrl, absoluteUrl } from "./seo";
 const organizationId = new URL("/#organization", appUrl).toString();
 const websiteId = new URL("/#website", appUrl).toString();
 
-export function organizationJsonLd({ logo, sameAs = [], email, telephone }: {
-  logo?: string; sameAs?: string[]; email?: string; telephone?: string;
+export function organizationJsonLd({
+  logo,
+  sameAs = [],
+  email,
+  telephone,
+  description = "Ignix designs and builds custom web apps, mobile apps, e-commerce platforms, UI/UX, and AI automation around measurable business KPIs for clients in Egypt, the Gulf & worldwide.",
+}: {
+  logo?: string;
+  sameAs?: string[];
+  email?: string;
+  telephone?: string;
+  description?: string;
 } = {}) {
   return {
-    "@context": "https://schema.org", "@type": "Organization", "@id": organizationId,
-    name: "CodeLava", url: absoluteUrl("/"), logo: logo ? absoluteUrl(logo) : undefined,
-    sameAs: sameAs.length ? sameAs : undefined, email, telephone,
+    "@context": "https://schema.org",
+    "@type": ["Organization", "ProfessionalService"],
+    "@id": organizationId,
+    name: "Ignix",
+    alternateName: "إجنكس",
+    description,
+    url: absoluteUrl("/"),
+    logo: logo ? absoluteUrl(logo) : undefined,
+    sameAs: sameAs.length ? sameAs : undefined,
+    email,
+    telephone,
+    address: {
+      "@type": "PostalAddress",
+      addressCountry: "EG",
+    },
+    areaServed: [
+      { "@type": "Place", name: "Worldwide" },
+      { "@type": "Country", name: "Egypt" },
+      { "@type": "Country", name: "Saudi Arabia" },
+      { "@type": "Country", name: "United Arab Emirates" },
+      { "@type": "Continent", name: "Europe" },
+      { "@type": "Country", name: "United States" },
+    ],
+    knowsAbout: [
+      "Web Development",
+      "Mobile App Development",
+      "E-Commerce Development",
+      "UI/UX Design",
+      "AI Integration & Automation",
+    ],
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        telephone: telephone || undefined,
+        email: email || undefined,
+        availableLanguage: ["English", "Arabic"],
+        areaServed: ["EG", "SA", "AE", "US", "EU"],
+        url: absoluteUrl("/en/contact"),
+      },
+    ],
   };
 }
 
 export function websiteJsonLd({ url = "/", language = ["en", "ar"] }: { url?: string; language?: string | string[] } = {}) {
   return {
     "@context": "https://schema.org", "@type": "WebSite", "@id": websiteId,
-    name: "CodeLava", url: absoluteUrl(url), inLanguage: language, publisher: { "@id": organizationId },
+    name: "Ignix", url: absoluteUrl(url), inLanguage: language, publisher: { "@id": organizationId },
   };
 }
 

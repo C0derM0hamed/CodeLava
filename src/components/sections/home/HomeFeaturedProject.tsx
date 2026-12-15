@@ -29,6 +29,7 @@ export interface HomeFeaturedProjectProps {
   allWorkLabel: string;
   project: Project | null;
   detail: ProjectDetail | null;
+  secondaryProjects?: Project[];
   achievements: Achievement[];
 }
 
@@ -50,6 +51,7 @@ export function HomeFeaturedProject({
   allWorkLabel,
   project,
   detail,
+  secondaryProjects = [],
   achievements,
 }: HomeFeaturedProjectProps) {
   const hasStats = achievements.length > 0;
@@ -302,6 +304,118 @@ export function HomeFeaturedProject({
             </div>
           </Reveal>
         </div>
+
+        {/* Secondary Multi-Project KPI Showcase Row */}
+        {secondaryProjects.length > 0 ? (
+          <ul
+            className={
+              secondaryProjects.length === 2
+                ? "grid grid-cols-1 gap-5 md:grid-cols-2"
+                : "grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
+            }
+          >
+            {secondaryProjects.slice(0, 3).map((item, index) => {
+              const itemHref = `/work/${item.slug}`;
+              const idxLabel = formatNumber(index + 2, locale, {
+                minimumIntegerDigits: 2,
+                useGrouping: false,
+                arabicIndic: false,
+              });
+              const metaLabel = [item.clientName, item.industry]
+                .filter(Boolean)
+                .slice(0, 2)
+                .join(" · ");
+
+              return (
+                <Reveal as="li" mode="block" delay={index * 70} key={item.id} className="min-w-0">
+                  <Link
+                    href={itemHref}
+                    data-cursor="view"
+                    aria-label={`${item.title} — ${caseStudyLabel}`}
+                    className="hs-work-subcard group"
+                  >
+                    <div className="hs-work-subcard__media">
+                      {item.cover ? (
+                        <Image
+                          src={item.cover.url}
+                          alt={item.cover.alt || item.title}
+                          fill
+                          sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 400px"
+                          placeholder={item.cover.blurDataUrl ? "blur" : "empty"}
+                          blurDataURL={item.cover.blurDataUrl ?? undefined}
+                          className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
+                        />
+                      ) : (
+                        <div className="flex size-full flex-col justify-end gap-1 bg-gradient-to-br from-[#211512] via-[#140e12] to-[#0d090d] p-5">
+                          {item.clientName ? (
+                            <span className="text-xs text-white/65">{item.clientName}</span>
+                          ) : null}
+                          <span className="font-display text-lg font-bold text-white">{item.title}</span>
+                        </div>
+                      )}
+                      {item.category ? (
+                        <CodeEmblemTag
+                          label={item.category.name}
+                          className="absolute inset-block-start-3 inset-inline-start-3 z-10 backdrop-blur-md"
+                        />
+                      ) : null}
+                    </div>
+
+                    <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
+                      {item.highlightMetric ? (
+                        <div className="inline-flex w-fit max-w-full items-center gap-2 rounded-full border border-[#ff8a24]/30 bg-[#fff3ea] px-3 py-1">
+                          <span
+                            dir="ltr"
+                            className="font-mono text-xs font-bold text-[#d94d00] tabular-nums"
+                          >
+                            {item.highlightMetric.value}
+                          </span>
+                          <span className="truncate text-xs font-semibold text-[#1e2536]">
+                            {item.highlightMetric.label}
+                          </span>
+                        </div>
+                      ) : item.industry || item.clientName ? (
+                        <div className="inline-flex w-fit max-w-full items-center rounded-full border border-[#151c2c]/12 bg-[#f7f2ee] px-3 py-1 text-xs font-semibold text-[#3f4556]">
+                          <span className="truncate">{item.industry || item.clientName}</span>
+                        </div>
+                      ) : null}
+
+                      <h3 className="font-display text-lg font-bold leading-snug text-[#151c2c] transition-colors group-hover:text-[#d94d00]">
+                        {item.title}
+                      </h3>
+
+                      {item.summary ? (
+                        <p className="line-clamp-2 text-sm leading-relaxed text-[#4f5668]">
+                          {item.summary}
+                        </p>
+                      ) : null}
+
+                      <div className="mt-auto flex items-center justify-between gap-3 pt-2">
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <span dir="ltr" className="hs-card-index">
+                            {idxLabel}
+                          </span>
+                          {metaLabel ? (
+                            <span className="truncate text-xs font-medium text-[#687082]">
+                              {metaLabel}
+                            </span>
+                          ) : null}
+                        </div>
+                        <span aria-hidden="true" className="hs-round-arrow">
+                          <ArrowRightIcon
+                            size={15}
+                            strokeWidth={2}
+                            className="transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
+                          />
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                </Reveal>
+              );
+            })}
+          </ul>
+        ) : null}
 
         {/* Full-width Milestones Ribbon */}
         {hasStats ? (

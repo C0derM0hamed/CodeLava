@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import type { AppLocale } from "@/i18n/routing";
 import { formatNumber } from "@/lib/i18n-content";
+import { volcanoImage } from "@/components/site/VolcanoImage";
 import {
   VolcanicFissureArt,
   VolcanicPillCta,
@@ -88,7 +89,7 @@ export function WorkHero({
         {/* Ambient volcano photographic glow anchored to end side (mirrored in RTL) */}
         <div aria-hidden="true" className="wk-hero__photo">
           <Image
-            src="/media/hero/volcano.webp"
+            src={volcanoImage}
             alt=""
             fill
             priority

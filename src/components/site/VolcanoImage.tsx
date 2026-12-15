@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-export const volcanoImage = "/media/hero/volcano.webp";
+export const volcanoImage = "/media/hero/volcano.webp?v=ignix-2";
 
 export function VolcanoImage({ className, sizes = "100vw" }: { className: string; sizes?: string }) {
   return (
